@@ -10,7 +10,7 @@ Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
 
 MeTeOra si scarica dalla pagina delle release, https://github.com/GabrieleBattaglia/MeTeOra/releases/latest. Ci sono due file:
 
-- MeTeOra-Setup seguito dal numero della versione: il programma di installazione, che va bene quasi per tutti. Non chiede i diritti di amministratore, installa MeTeOra per il tuo utente, nella cartella AppData\Local\Programs\MeTeOra, e lo mette nel menu Start. Si disinstalla da Impostazioni di Windows, App installate; alla fine la disinstallazione chiede se cancellare anche playlist, impostazioni e marker.
+- MeTeOra-Setup.exe: il programma di installazione, che va bene quasi per tutti. Non chiede i diritti di amministratore, installa MeTeOra per il tuo utente, nella cartella AppData\Local\Programs\MeTeOra, e lo mette nel menu Start. Si disinstalla da Impostazioni di Windows, App installate; alla fine la disinstallazione chiede se cancellare anche playlist, impostazioni e marker.
 - MeTeOra.zip: la versione portatile, senza installazione. Si estrae in una cartella dove puoi scrivere, per esempio dentro Documenti o su una chiavetta, e si avvia MeTeOra.exe. Non metterla in C:\Programmi: MeTeOra tiene i suoi dati accanto al programma e lì si aggiorna, e in quella cartella senza i diritti di amministratore non si può scrivere.
 
 Il browser può dire che il file non viene scaricato spesso: in quel caso scegli di mantenerlo.

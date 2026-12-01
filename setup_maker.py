@@ -3,8 +3,9 @@
 # 05/10/2026: nasce con la 1.97.0, per la prima release.
 
 """Compila MeTeOra.iss con il compilatore di Inno Setup 6, passandogli la
-versione di version.py, e scrive MeTeOra-Setup-<versione>.exe nella
-cartella del progetto, accanto a MeTeOra.zip.
+versione di version.py, e scrive MeTeOra-Setup.exe nella cartella del
+progetto, accanto a MeTeOra.zip: dal 2 dicembre 2026 il nome non ha la
+versione, perche' il link a releases/latest/download resti valido.
 
 Si lancia dopo PyInstaller e zip_maker.py, dalla cartella del progetto:
 l'installatore prende dist/MeTeOra com'e', quindi va ripulita prima, come per
@@ -43,7 +44,7 @@ def main():
     if esito.returncode:
         print(f"Installatore non creato: ISCC ha finito con il codice {esito.returncode}.")
         return esito.returncode
-    print(f"Installatore creato: MeTeOra-Setup-{version.VERSION}.exe")
+    print(f"Installatore creato: MeTeOra-Setup.exe, versione {version.VERSION}")
     return 0
 
 
