@@ -1,6 +1,6 @@
 # MeTeOra, gli indirizzi in rete: le pagine dei siti, aperte con yt-dlp.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto.
+# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto. Nella 3.30.2 i flussi di YouTube provati appena trovati, e richiesti se YouTube li rifiuta.
 
 """Gli indirizzi in rete (3.2.0, issue 40).
 
@@ -23,6 +23,8 @@ le sue firme, e che e' l'altro componente. I flussi trovati si tengono per
 FLUSSO_VALIDO secondi, o fino alla scadenza scritta nell'indirizzo se viene
 prima: un brano rifatto, o ripreso dopo un cambio di uscita, riparte subito.
 Un flusso che non si apre si dimentica, e la prova dopo richiama yt-dlp.
+Un flusso di YouTube si prova appena trovato, chiedendone il primo byte: se
+YouTube lo rifiuta, si chiede subito a yt-dlp un flusso nuovo (3.30.2).
 
 yt-dlp si aggiorna da se' una volta al giorno, al primo indirizzo (Gabriele,
 5 novembre 2026): i siti cambiano spesso, e yt-dlp li rincorre. La versione
@@ -42,6 +44,7 @@ import shutil
 import subprocess
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -191,6 +194,9 @@ def quickjs_presente():
 _stato = threading.Condition()
 _processi = set()
 _aggiornamento_in_corso = False
+# Vero dopo chiudi(): nessuna chiamata nuova parte piu', nemmeno quella che
+# richiede un flusso rifiutato mentre MeTeOra si chiude (3.30.2).
+_chiuso = False
 
 
 def _comando(argomenti):
@@ -227,6 +233,8 @@ def _esegui(argomenti, attesa=ATTESA):
     with _stato:
         while _aggiornamento_in_corso:
             _stato.wait()
+        if _chiuso:
+            raise ErroreIndirizzo(_("MeTeOra si sta chiudendo"))
         try:
             processo = subprocess.Popen(_comando(argomenti), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,  # noqa: S603 - yt-dlp installato da MeTeOra
                 creationflags=_SENZA_FINESTRA)
@@ -346,6 +354,8 @@ def _cerca_con(ricerca, voci, trovato, fermo, attesa, conta=None):
     with _stato:
         while _aggiornamento_in_corso:
             _stato.wait()
+        if _chiuso:
+            raise ErroreIndirizzo(_("MeTeOra si sta chiudendo"))
         try:
             processo = subprocess.Popen(comando, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,  # noqa: S603 - yt-dlp installato da MeTeOra
                 creationflags=_SENZA_FINESTRA)
@@ -385,8 +395,11 @@ def _cerca_con(ricerca, voci, trovato, fermo, attesa, conta=None):
 
 
 def chiudi():
-    """Alla chiusura di MeTeOra: le chiamate in corso si fermano."""
+    """Alla chiusura di MeTeOra: le chiamate in corso si fermano, e non ne
+    partono altre (3.30.2)."""
+    global _chiuso
     with _stato:
+        _chiuso = True
         for processo in list(_processi):
             with contextlib.suppress(OSError):
                 processo.kill()
@@ -836,6 +849,74 @@ def dimentica(indirizzo):
         _flussi.pop(indirizzo, None)
 
 
+# Il flusso rifiutato (Gabriele, 3 dicembre 2026, 3.30.2). A volte YouTube da'
+# a yt-dlp un flusso che poi rifiuta con il 403 di HTTP, e lo rifiuta ogni
+# volta che lo si chiede; un flusso nuovo, chiesto di nuovo a yt-dlp, di
+# solito si apre. Misure del 3 dicembre 2026, con yt-dlp 2026.11.23, l'ultimo,
+# e il client TVHTML5: 9 flussi rifiutati su 15 alle 18:58, nessuno su 9 alle
+# 19:05. Libmpv, con un flusso rifiutato, dava errore, e la ripresa all'avvio
+# del brano dell'ultima volta falliva. Cosi' un flusso dei server di YouTube,
+# googlevideo.com, si prova appena yt-dlp lo da', chiedendone il primo byte;
+# se arriva il 403, si chiede a yt-dlp un flusso nuovo, fino a
+# RICHIESTE_DEL_FLUSSO_RIFIUTATO volte. Gli altri siti non si provano: non
+# l'hanno mai fatto, e la prova costa una connessione.
+RICHIESTE_DEL_FLUSSO_RIFIUTATO = 3
+ATTESA_DELLA_PROVA_DEL_FLUSSO = 5.0
+# Chiamata senza argomenti a ogni flusso rifiutato, se c'e', dal filo che
+# chiede il flusso: la finestra conta i rifiuti per le statistiche, anche
+# l'ultimo, dopo il quale non si richiede piu' niente, e anche nelle richieste
+# del brano seguente, della ripresa e dello speaker.
+al_rifiuto = None
+
+
+def _da_provare(indirizzo):
+    """Vero per un flusso dei server di YouTube, che si prova prima di darlo."""
+    parti = urllib.parse.urlsplit(indirizzo)
+    nome = (parti.hostname or "").lower()
+    return parti.scheme.lower() == "https" and (nome == "googlevideo.com" or nome.endswith(".googlevideo.com"))
+
+
+def _rifiutato(flusso, attesa=ATTESA_DELLA_PROVA_DEL_FLUSSO):
+    """Vero se YouTube rifiuta il flusso con il 403: se ne chiede il primo
+    byte, con le intestazioni HTTP date da yt-dlp, per l'indirizzo e per le
+    tracce audio a parte. Un errore di rete, o un'altra risposta, non e' un
+    rifiuto: il flusso va a libmpv, come prima della 3.30.2."""
+    campi = {}
+    for riga in flusso.intestazioni:
+        nome, _due_punti, valore = str(riga).partition(":")
+        if nome.strip():
+            campi[nome.strip()] = valore.strip()
+    campi["Range"] = "bytes=0-0"
+    for indirizzo in (flusso.indirizzo, *flusso.audio):
+        if not _da_provare(indirizzo):
+            continue
+        richiesta = urllib.request.Request(indirizzo, headers=campi)  # noqa: S310 - https, controllato da _da_provare
+        try:
+            with urllib.request.urlopen(richiesta, timeout=attesa) as risposta:  # noqa: S310 - https dei server di YouTube
+                risposta.read(1)
+        except urllib.error.HTTPError as e:
+            e.close()
+            if e.code == 403:
+                return True
+        except (OSError, http.client.HTTPException, ValueError):
+            pass
+    return False
+
+
+def _pagina_provata(indirizzo, argomenti):
+    """La Pagina che yt-dlp da' per gli argomenti, con un flusso che YouTube
+    non rifiuta: se lo rifiuta, si richiede, fino a
+    RICHIESTE_DEL_FLUSSO_RIFIUTATO volte. ErroreIndirizzo se li rifiuta tutti."""
+    volte = 1 + RICHIESTE_DEL_FLUSSO_RIFIUTATO
+    for _volta in range(volte):
+        pagina = _pagina(indirizzo, _esegui(argomenti))
+        if pagina.flusso is None or not _rifiutato(pagina.flusso):
+            return pagina
+        if al_rifiuto is not None:
+            al_rifiuto()
+    raise ErroreIndirizzo(_("YouTube ha rifiutato il flusso {volte} volte di fila; riprova fra poco").format(volte=volte))
+
+
 def esplora(indirizzo, video=False):
     """Che cosa c'e' a un indirizzo, la prima volta che si apre: un brano, con
     il flusso pronto, o una playlist con le sue voci. ErroreIndirizzo se non
@@ -843,7 +924,7 @@ def esplora(indirizzo, video=False):
     if diretto(indirizzo):
         nome = os.path.basename(urllib.parse.unquote(urllib.parse.urlsplit(indirizzo).path)) or sito(indirizzo)
         return Pagina(indirizzo, nome, flusso=Flusso(indirizzo))
-    pagina = _pagina(indirizzo, _esegui(["--flat-playlist", "-f", FORMATO_VIDEO if video else FORMATO_AUDIO, indirizzo]))
+    pagina = _pagina_provata(indirizzo, ["--flat-playlist", "-f", FORMATO_VIDEO if video else FORMATO_AUDIO, indirizzo])
     if pagina.flusso is not None:
         _tieni(indirizzo, video, pagina.flusso)
     return pagina
@@ -856,7 +937,7 @@ def risolvi(indirizzo, video=False):
     flusso = pronto(indirizzo, video)
     if flusso is not None:
         return Pagina(indirizzo, None, flusso=flusso)
-    pagina = _pagina(indirizzo, _esegui(["--no-playlist", "-f", FORMATO_VIDEO if video else FORMATO_AUDIO, indirizzo]))
+    pagina = _pagina_provata(indirizzo, ["--no-playlist", "-f", FORMATO_VIDEO if video else FORMATO_AUDIO, indirizzo])
     if pagina.flusso is None:
         raise ErroreIndirizzo(_("è una playlist, non un brano"))
     _tieni(indirizzo, video, pagina.flusso)

@@ -1,6 +1,6 @@
 # MeTeOra, la finestra principale: plancia dei comandi, console e cruscotto.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 i sottobrani dei SID, nella 1.3.0 il loop A-B, nella 1.4.0 il cestino, Nella 1.102.2 la voce del volume dice del livello originale e del limitatore. Nella 1.102.3 rubberband nei crediti. Nella 1.102.4 l'invito a offrire un caffe' non compare piu' alla chiusura: resta la voce delle impostazioni. Nella 1.103.0 le statistiche, con la loro voce nella plancia e Maiuscolo con F7. Nella 1.104.0 la pulizia all'avvio, le statistiche salvate subito, il file del crash svuotato ogni minuto e Rinomina file che porta con se' anche il punto da riprendere e lo storico. Nella 1.104.2 la stessa cartella con le maiuscole diverse e' una cartella sola. Nella 1.105.0 Dove sono, sull'apostrofo: tempo, brano e lista di cio' che suona, nella console e alla sintesi e al braille dei sottotitoli, dove la riga nuova prende il posto di quella di prima. Nella 1.105.1 la riga In riproduzione chiama la lista come Dove sono: Risultati e Preferiti, non piu' cartella Risultati e playlist Preferiti. Nella 1.109.0 Ordina e Mescola nel menu della playlist e dei Preferiti, e il ramo Playlist ricostruito tiene aperti anche i brani e i sottobrani che lo erano. Nella 1.110.0 la durata residua, su Maiuscolo con l'apostrofo: trascorso, mancante e totale di cio' che suonera' la plancia, con la percentuale ascoltata e l'ora di fine, nella console e alla sintesi e al braille dei sottotitoli. Nella 1.111.0 lo stato della selezione detto a NVDA nella plancia, con la sua voce delle impostazioni (issue 21). Nella 1.112.0 la pulizia all'avvio riconosce il disco di ogni lettera, e salta quelle usate da dischi diversi o con un disco che non riconosce, e tutte se il file dei dischi non si legge; Riconosci questo disco nel menu delle unita' contese, indicato dalla riga della pulizia, e il disco di una lettera guardato ogni volta che MeTeOra ne usa un file; le voci di una lettera diventata contesa, o riconosciuta a mano, mentre la pulizia lavorava restano; infine Riconosci questo disco chiede conferma con il conto delle voci, la Sentinella dice subito, con il suo suono, la lettera che rende contesa, e la riga della pulizia suggerisce Riconosci questo disco solo per le lettere usate da dischi diversi. Nella 1.113.0 l'importazione delle playlist M3U, M3U8 e PLS di altri programmi, con il comando Importa playlist, da Apri file e da Windows. Nella 1.113.1 l'etichetta di un file con piu' sottobrani somma solo le durate note e dice quanti sono senza durata, invece di cadere in errore (issue 24). Nella 1.113.3 la voce Barra dei comandi per il mouse dice il suo nome nell'errore, non quello dell'Inseguimento della plancia, e l'Inseguimento passa il suo (issue 26). Nella 1.113.5 le statistiche si scrivono solo se sono cambiate davvero, al piu' ogni mezz'ora, oltre che all'avvio e all'uscita. Nella 1.116.0 le schede audio che arrivano e se ne vanno, come le cuffie Bluetooth: PortAudio riletto, la scheda scelta lasciata e ritrovata, e il brano che riparte quando la sua uscita si perde. Nella 1.116.1 il tempo delle statistiche va alla scheda che suona davvero, non a quella scelta che manca.. Nella 1.116.2 il suono di piu' e meno fatto al volo, che dice il volume con la sua frequenza. Nella 1.116.3 i comandi che si muovono nel brano rispondono anche da fermi, ricaricandolo in pausa all'inizio (issue 39). Nella 1.119.0 gli speaker Cast fra le destinazioni, con la lista unica e il filtro, e le statistiche delle uscite (tappa 15 b, issue 31). Nella 2.0.6 il rinfresco dei Preferiti non porta piu' il fuoco su Playlist (issue 29). Nella 2.1.0 le voci Entra al PUB e Chiedi aiuto al PUB (issue 30). Nella 2.2.0 il segnalibro, su H (issue 37). Nella 2.4.0 i registri degli errori in Chiedi aiuto al PUB e i sostenitori nei crediti. Nella 2.7.0 le aperture in blocco in disparte, senza limiti e anche su Questo PC e Questa rete, con i comandi tutti su F9 (tappa 17). Nella 2.7.1 la precedenza ai tasti sul lavoro in disparte. Nella 2.7.2 i lettori di rete chiusi all'uscita. Nella 2.7.3 i tasti funzione nelle tabelle COMANDI_DEI_TASTI_FUNZIONE e INTERRUTTORI, lette dalla prova della guida rapida, e le righe del cruscotto nell'ordine della regola. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 la voce Componenti aggiuntivi delle impostazioni, e gli altri banchi liberi da scaricare. Nella 3.2.0 gli indirizzi in rete: Ctrl con V, Apri un indirizzo, il ramo Indirizzi, il flusso chiesto prima di suonare e in anticipo per il seguente, e yt-dlp aggiornato ogni giorno. Nella 3.3.0 il ramo Radio, con la ricerca delle radio, il titolo in onda, le dirette che non si saltano e i contatori di radio, componenti e lingua. Nella 3.3.1 la voce Lingua con la sua lista anche con una lingua sola. Nella 3.4.0 i Preferiti in rete, un ramo in cima ai Preferiti, con F4 che sceglie la categoria (issue 41). Nella 3.5.0 le registrazioni, con la famiglia di R e il ramo Registrazioni, e i comandi dei marker su T (issue 42). Nella 3.6.0 la scheda degli effetti, con Ctrl e Maiuscolo con Z (issue 43). Nella 3.7.0 la console letta da sola, con la famiglia di F10 (issue 44). Nella 3.8.0 D per i titoli in onda e i capitoli, e il capitolo nuovo detto suonando (issue 45). Nella 3.8.1 anche i caratteri di console e cruscotto hanno lo sfondo scelto, che NVDA legge. Nella 3.8.2 le radio ascoltate di recente nel sottoramo Recenti. Nella 3.9.0 Cerca contenuti negli Indirizzi, i risultati man mano e i dieci secondi per entrare negli Indirizzi (issue 47). Nella 3.9.1 l'avviso dei dieci secondi. Nella 3.9.2 formato, sorgente e primati delle registrazioni per le statistiche. Nella 3.10.0 Mostra altri risultati dei contenuti e Mostra altre radio. Nella 3.10.1 un minuto per entrare negli Indirizzi. Nella 3.10.2 un minuto anche per le radio Recenti. Nella 3.10.3 il suono della sorgente tenuta. Nella 3.11.2 il controllo di yt-dlp detto anche senza novità. Nella 3.11.3 le correzioni delle due verifiche delle novita' dalla 3.6.0 alla 3.11.1. Nella 3.11.4 la radio delle Recenti e il brano degli Indirizzi salgono subito in cima, con la coda che ricorda l'ordine di prima. Nella 3.11.5 le sorgenti Radio e Ricerca dei contenuti nelle statistiche. Nella 3.11.6 i conti del ripetitore dello speaker. Nella 3.12.0 il convertitore dal vivo per lo speaker. Nella 3.13.0 la voce Cartella delle registrazioni. Nella 3.13.2 l'attesa di Alt con R anche al passaggio, e le parti non unite dette. Nella 3.14.0 la voce Vai alla cartella delle registrazioni. Nella 3.15.0 la voce Formato e qualità delle registrazioni, a due passi. Nella 3.16.0 YouTube Music di riserva nella ricerca dei contenuti. Nella 3.16.1 le anteprime di SoundCloud tolte dai risultati. Nella 3.16.2 l'etichetta degli Indirizzi segue i brani entrati dopo il minuto di ascolto. Nella 3.17.0 le righe del karaoke dette con lo speaker, contate. Nella 3.17.1 la console che segue il fondo senza spostare il cursore. Nella 3.17.2 i sottotitoli e il karaoke nella console senza l'ora. Nella 3.18.0 la vista del karaoke a tutto schermo, con il video acceso. Nella 3.19.0 le righe con lo speaker contate tutte. Nella 3.19.1 i sottotitoli che scorrono senza la riga ridetta. Nella 3.20.0 le voci Dimensione del karaoke a tutto schermo e Colore della riga da cantare. Nella 3.26.0 Alt con R interruttore dell'attesa, che segue la sorgente senza i silenzi e riprova quelle non riuscite, i ricollegamenti, i marker e gli avvisi delle registrazioni, la chiusura che aspetta il salvataggio, l'aggiornamento che non la interrompe, lo spegnimento di Windows e il recupero all'avvio in disparte. Nella 3.26.4 Alt e Maiuscolo con R che ricontrolla dopo la domanda, e R che non aspetta l'unione. Nella 3.26.14 le lingue di due lettere, il suono del capitolo precedente su X e la riga della virgola. Nella 3.26.24 le riprove dell'attesa che tacciono fino all'audio, R durante il ricollegamento, la chiusura che lascia perdere gli avvii in sospeso, e i capitoli con il nome del loro marker. Nella 3.26.25 la lettura interrotta che riparte dal punto. Nella 3.27.0 la console letta anche solo alla sintesi (issue 49). Nella 3.29.0 Ctrl con X, che suona solo il brano selezionato e poi si ferma. Nella 3.30.0 Alt e Maiuscolo con M, che chiedono il volume in un campo. Nella 3.30.1 i capitoli fuori dal loop A-B, che non si suonano.
+# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 i sottobrani dei SID, nella 1.3.0 il loop A-B, nella 1.4.0 il cestino, Nella 1.102.2 la voce del volume dice del livello originale e del limitatore. Nella 1.102.3 rubberband nei crediti. Nella 1.102.4 l'invito a offrire un caffe' non compare piu' alla chiusura: resta la voce delle impostazioni. Nella 1.103.0 le statistiche, con la loro voce nella plancia e Maiuscolo con F7. Nella 1.104.0 la pulizia all'avvio, le statistiche salvate subito, il file del crash svuotato ogni minuto e Rinomina file che porta con se' anche il punto da riprendere e lo storico. Nella 1.104.2 la stessa cartella con le maiuscole diverse e' una cartella sola. Nella 1.105.0 Dove sono, sull'apostrofo: tempo, brano e lista di cio' che suona, nella console e alla sintesi e al braille dei sottotitoli, dove la riga nuova prende il posto di quella di prima. Nella 1.105.1 la riga In riproduzione chiama la lista come Dove sono: Risultati e Preferiti, non piu' cartella Risultati e playlist Preferiti. Nella 1.109.0 Ordina e Mescola nel menu della playlist e dei Preferiti, e il ramo Playlist ricostruito tiene aperti anche i brani e i sottobrani che lo erano. Nella 1.110.0 la durata residua, su Maiuscolo con l'apostrofo: trascorso, mancante e totale di cio' che suonera' la plancia, con la percentuale ascoltata e l'ora di fine, nella console e alla sintesi e al braille dei sottotitoli. Nella 1.111.0 lo stato della selezione detto a NVDA nella plancia, con la sua voce delle impostazioni (issue 21). Nella 1.112.0 la pulizia all'avvio riconosce il disco di ogni lettera, e salta quelle usate da dischi diversi o con un disco che non riconosce, e tutte se il file dei dischi non si legge; Riconosci questo disco nel menu delle unita' contese, indicato dalla riga della pulizia, e il disco di una lettera guardato ogni volta che MeTeOra ne usa un file; le voci di una lettera diventata contesa, o riconosciuta a mano, mentre la pulizia lavorava restano; infine Riconosci questo disco chiede conferma con il conto delle voci, la Sentinella dice subito, con il suo suono, la lettera che rende contesa, e la riga della pulizia suggerisce Riconosci questo disco solo per le lettere usate da dischi diversi. Nella 1.113.0 l'importazione delle playlist M3U, M3U8 e PLS di altri programmi, con il comando Importa playlist, da Apri file e da Windows. Nella 1.113.1 l'etichetta di un file con piu' sottobrani somma solo le durate note e dice quanti sono senza durata, invece di cadere in errore (issue 24). Nella 1.113.3 la voce Barra dei comandi per il mouse dice il suo nome nell'errore, non quello dell'Inseguimento della plancia, e l'Inseguimento passa il suo (issue 26). Nella 1.113.5 le statistiche si scrivono solo se sono cambiate davvero, al piu' ogni mezz'ora, oltre che all'avvio e all'uscita. Nella 1.116.0 le schede audio che arrivano e se ne vanno, come le cuffie Bluetooth: PortAudio riletto, la scheda scelta lasciata e ritrovata, e il brano che riparte quando la sua uscita si perde. Nella 1.116.1 il tempo delle statistiche va alla scheda che suona davvero, non a quella scelta che manca.. Nella 1.116.2 il suono di piu' e meno fatto al volo, che dice il volume con la sua frequenza. Nella 1.116.3 i comandi che si muovono nel brano rispondono anche da fermi, ricaricandolo in pausa all'inizio (issue 39). Nella 1.119.0 gli speaker Cast fra le destinazioni, con la lista unica e il filtro, e le statistiche delle uscite (tappa 15 b, issue 31). Nella 2.0.6 il rinfresco dei Preferiti non porta piu' il fuoco su Playlist (issue 29). Nella 2.1.0 le voci Entra al PUB e Chiedi aiuto al PUB (issue 30). Nella 2.2.0 il segnalibro, su H (issue 37). Nella 2.4.0 i registri degli errori in Chiedi aiuto al PUB e i sostenitori nei crediti. Nella 2.7.0 le aperture in blocco in disparte, senza limiti e anche su Questo PC e Questa rete, con i comandi tutti su F9 (tappa 17). Nella 2.7.1 la precedenza ai tasti sul lavoro in disparte. Nella 2.7.2 i lettori di rete chiusi all'uscita. Nella 2.7.3 i tasti funzione nelle tabelle COMANDI_DEI_TASTI_FUNZIONE e INTERRUTTORI, lette dalla prova della guida rapida, e le righe del cruscotto nell'ordine della regola. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 la voce Componenti aggiuntivi delle impostazioni, e gli altri banchi liberi da scaricare. Nella 3.2.0 gli indirizzi in rete: Ctrl con V, Apri un indirizzo, il ramo Indirizzi, il flusso chiesto prima di suonare e in anticipo per il seguente, e yt-dlp aggiornato ogni giorno. Nella 3.3.0 il ramo Radio, con la ricerca delle radio, il titolo in onda, le dirette che non si saltano e i contatori di radio, componenti e lingua. Nella 3.3.1 la voce Lingua con la sua lista anche con una lingua sola. Nella 3.4.0 i Preferiti in rete, un ramo in cima ai Preferiti, con F4 che sceglie la categoria (issue 41). Nella 3.5.0 le registrazioni, con la famiglia di R e il ramo Registrazioni, e i comandi dei marker su T (issue 42). Nella 3.6.0 la scheda degli effetti, con Ctrl e Maiuscolo con Z (issue 43). Nella 3.7.0 la console letta da sola, con la famiglia di F10 (issue 44). Nella 3.8.0 D per i titoli in onda e i capitoli, e il capitolo nuovo detto suonando (issue 45). Nella 3.8.1 anche i caratteri di console e cruscotto hanno lo sfondo scelto, che NVDA legge. Nella 3.8.2 le radio ascoltate di recente nel sottoramo Recenti. Nella 3.9.0 Cerca contenuti negli Indirizzi, i risultati man mano e i dieci secondi per entrare negli Indirizzi (issue 47). Nella 3.9.1 l'avviso dei dieci secondi. Nella 3.9.2 formato, sorgente e primati delle registrazioni per le statistiche. Nella 3.10.0 Mostra altri risultati dei contenuti e Mostra altre radio. Nella 3.10.1 un minuto per entrare negli Indirizzi. Nella 3.10.2 un minuto anche per le radio Recenti. Nella 3.10.3 il suono della sorgente tenuta. Nella 3.11.2 il controllo di yt-dlp detto anche senza novità. Nella 3.11.3 le correzioni delle due verifiche delle novita' dalla 3.6.0 alla 3.11.1. Nella 3.11.4 la radio delle Recenti e il brano degli Indirizzi salgono subito in cima, con la coda che ricorda l'ordine di prima. Nella 3.11.5 le sorgenti Radio e Ricerca dei contenuti nelle statistiche. Nella 3.11.6 i conti del ripetitore dello speaker. Nella 3.12.0 il convertitore dal vivo per lo speaker. Nella 3.13.0 la voce Cartella delle registrazioni. Nella 3.13.2 l'attesa di Alt con R anche al passaggio, e le parti non unite dette. Nella 3.14.0 la voce Vai alla cartella delle registrazioni. Nella 3.15.0 la voce Formato e qualità delle registrazioni, a due passi. Nella 3.16.0 YouTube Music di riserva nella ricerca dei contenuti. Nella 3.16.1 le anteprime di SoundCloud tolte dai risultati. Nella 3.16.2 l'etichetta degli Indirizzi segue i brani entrati dopo il minuto di ascolto. Nella 3.17.0 le righe del karaoke dette con lo speaker, contate. Nella 3.17.1 la console che segue il fondo senza spostare il cursore. Nella 3.17.2 i sottotitoli e il karaoke nella console senza l'ora. Nella 3.18.0 la vista del karaoke a tutto schermo, con il video acceso. Nella 3.19.0 le righe con lo speaker contate tutte. Nella 3.19.1 i sottotitoli che scorrono senza la riga ridetta. Nella 3.20.0 le voci Dimensione del karaoke a tutto schermo e Colore della riga da cantare. Nella 3.26.0 Alt con R interruttore dell'attesa, che segue la sorgente senza i silenzi e riprova quelle non riuscite, i ricollegamenti, i marker e gli avvisi delle registrazioni, la chiusura che aspetta il salvataggio, l'aggiornamento che non la interrompe, lo spegnimento di Windows e il recupero all'avvio in disparte. Nella 3.26.4 Alt e Maiuscolo con R che ricontrolla dopo la domanda, e R che non aspetta l'unione. Nella 3.26.14 le lingue di due lettere, il suono del capitolo precedente su X e la riga della virgola. Nella 3.26.24 le riprove dell'attesa che tacciono fino all'audio, R durante il ricollegamento, la chiusura che lascia perdere gli avvii in sospeso, e i capitoli con il nome del loro marker. Nella 3.26.25 la lettura interrotta che riparte dal punto. Nella 3.27.0 la console letta anche solo alla sintesi (issue 49). Nella 3.29.0 Ctrl con X, che suona solo il brano selezionato e poi si ferma. Nella 3.30.0 Alt e Maiuscolo con M, che chiedono il volume in un campo. Nella 3.30.1 i capitoli fuori dal loop A-B, che non si suonano. Nella 3.30.2 i flussi rifiutati da YouTube contati. Nella 3.30.3 la ripresa all'avvio di un brano di un sito che non si apre, richiesta in pausa, e poi ferma.
 # nella 1.5.0 le cartelle suonate con le sottocartelle, nella 1.6.0 i Preferiti, nella 1.7.0 conti e durate delle playlist, nella 1.8.0 il filtro,
 # nella 1.12.0 durate nella plancia, riga della console riscritta, F9 e F10, Maiuscolo+C;
 # nella 1.13.0 l'avanzamento automatico che segue la plancia, nella 1.14.0 l'inseguimento con Maiuscolo+F8,
@@ -1485,13 +1485,20 @@ class Finestra(wx.Frame):
             all_errore=lambda p: wx.CallAfter(self._brano_in_errore, p), ao=ao, volume=self.impostazioni["volume"],
             chiedi_il_seguente=lambda: wx.CallAfter(self._prepara_il_seguente),
             al_passaggio=lambda percorso, sottobrano: wx.CallAfter(self._passaggio, percorso, sottobrano),
-            al_caricamento=lambda: wx.CallAfter(self._aggiorna_il_video),
+            al_caricamento=lambda: wx.CallAfter(self._brano_caricato),
+            # Le tracce dello speaker e il lettore ombra arrivano prima che lo
+            # speaker apra il flusso: non dicono che il brano e' aperto
+            # (revisione della 3.30.3).
+            alle_tracce_lontane=lambda: wx.CallAfter(self._brano_caricato, False),
             ai_sottotitoli=lambda testo: wx.CallAfter(self._sottotitolo, testo), ai_sottotitoli_a_immagini=self._sottotitolo_a_immagini,
             al_salto=self._testo_superato, alle_uscite=lambda: wx.CallAfter(self._uscite_cambiate),
             all_uscita_persa=lambda percorso, sottobrano: wx.CallAfter(self._uscita_persa_dal_motore, percorso, sottobrano),
             al_titolo_in_onda=lambda titolo: wx.CallAfter(self._titolo_in_onda, titolo),
             alla_fine_anticipata=lambda percorso, sottobrano, secondi, riprende: wx.CallAfter(self._fine_anticipata, percorso, sottobrano, secondi,
                 riprende))
+        # I flussi di YouTube rifiutati, e richiesti a yt-dlp (3.30.2), si
+        # contano: l'avviso arriva dal filo che chiede il flusso.
+        indirizzi.al_rifiuto = lambda: wx.CallAfter(self._statistiche.conta, "flussi_rifiutati")
         # Velocita', tono, equalizzatore e dissolvenza salvati valgono per tutti
         # i brani, dal primo.
         self._applica_la_riproduzione()
@@ -1580,6 +1587,10 @@ class Finestra(wx.Frame):
         self._flusso_atteso = None
         self._flussi_in_anticipo = set()
         self._indirizzi_riprovati = set()
+        # La ripresa all'avvio di un brano di un sito, data al motore e non
+        # ancora aperta, come (brano, posizione, gia' riprovata), o None: se
+        # il motore non la apre, si riprova in pausa (3.30.3).
+        self._ripresa_da_rifare = None
         # Le radio (3.3.0): la playlist dell'ultima ricerca per nome, con il
         # testo cercato, o None.
         self._radio_trovate = None
@@ -6393,6 +6404,8 @@ class Finestra(wx.Frame):
         in corso, come X da capo. Con solo_questo, Ctrl con X, alla fine del
         brano ci si ferma (3.29.0)."""
         self._risvegliato = None
+        # Un brano scelto, o il seguente, chiude la ripresa all'avvio (3.30.3).
+        self._ripresa_da_rifare = None
         if formati.e_midi(brano.percorso) and not self._midi_pronti():
             self._prepara_i_midi(lambda: self._suona(pl, brano, evento, sottobrano, inizio, sfuma_lo_stesso, solo_questo))
             return
@@ -7034,6 +7047,12 @@ class Finestra(wx.Frame):
         if self._chiusa:
             return
         self._uscente = self._preparato = None
+        ripresa = self._ripresa_da_rifare
+        if ripresa is not None and ripresa[0].percorso == percorso:
+            self._ripresa_da_rifare = None
+            if self.coda.corrente is ripresa[0]:
+                self._ripresa_non_aperta(*ripresa)
+                return
         corrente = self.coda.corrente
         if formati.e_indirizzo(percorso):
             # Un flusso tenuto puo' essere scaduto: si dimentica, e il brano si
@@ -7051,6 +7070,34 @@ class Finestra(wx.Frame):
         self._segui_la_sorgente()
         segno = self._avanzamento_dopo_errore = object()
         self._dopo_il_suono(self._avanza_dopo_l_errore, segno)
+
+    def _ripresa_non_aperta(self, brano, posizione, riprovata):
+        """La ripresa all'avvio di un brano di un sito che il motore non ha
+        aperto (Gabriele, 3 dicembre 2026, 3.30.3). Prima la riprova
+        dell'errore lo faceva suonare, dall'inizio, e se non si apriva
+        nemmeno cosi' partiva il brano dopo. Ora il flusso si richiede al
+        sito una volta, e il brano torna in pausa al suo punto; se non si
+        apre di nuovo, la console lo dice, e nessun altro brano parte: X
+        riprova."""
+        indirizzi.dimentica(brano.percorso)
+        if not riprovata:
+            self._statistiche.conta("riprese_all_avvio_riprovate")
+            self._riprendi_l_indirizzo(brano, posizione, riprovata=True)
+            return
+        self._ripresa_fallita(brano)
+
+    def _ripresa_fallita(self, brano, motivo=None):
+        """La ripresa all'avvio che non si apre nemmeno richiedendo il flusso,
+        per il motore o gia' per yt-dlp, con il suo motivo (3.30.3): la
+        console lo dice, e nessun altro brano parte."""
+        self._statistiche.conta("riprese_all_avvio_fallite")
+        self._statistiche.brano_in_errore(brano.percorso)
+        self._aggiorna_etichette()
+        if motivo is None:
+            testo = _("{nome}, che suonava l'ultima volta, non si apre: X riprova.").format(nome=brano.nome_del_file)
+        else:
+            testo = _("{nome}, che suonava l'ultima volta, non si apre: {motivo}. X riprova.").format(nome=brano.nome_del_file, motivo=motivo)
+        self._riscontro("errore", testo)
 
     def _avanza_dopo_l_errore(self, segno):
         if segno is not self._avanzamento_dopo_errore or self.motore.in_corso:
@@ -7377,7 +7424,9 @@ class Finestra(wx.Frame):
     def _conta_la_ripartenza(self):
         """Un brano ricaricato da fermo per un comando (issue 39), che X o C
         fanno ripartire: per le statistiche parte adesso, come avrebbe fatto
-        X dopo lo stop."""
+        X dopo lo stop. Il brano della ripresa all'avvio che riparte e' aperto:
+        un suo errore dopo e' quello di sempre (3.30.3)."""
+        self._ripresa_da_rifare = None
         if self._risvegliato is not None and self._risvegliato == self.motore.in_corso:
             self._statistiche.brano_avviato(self.motore.in_corso, self.motore.sottobrano if self.motore.sottobrani else None)
         self._risvegliato = None
@@ -7387,8 +7436,10 @@ class Finestra(wx.Frame):
         return _("Riprende da {tempo}.").format(tempo=tempo(posizione)) if posizione is not None else _("Riprende.")
 
     def _comando_stop(self):
-        # V toglie la fermata di Ctrl con X qualunque strada prenda (3.29.0).
+        # V toglie la fermata di Ctrl con X qualunque strada prenda (3.29.0),
+        # e chiude la ripresa all'avvio (3.30.3).
         self._solo_questo = None
+        self._ripresa_da_rifare = None
         if self._flusso_atteso is not None:
             # Un indirizzo che si sta aprendo (3.2.0): V lo lascia perdere.
             self._flusso_atteso = None
@@ -7421,8 +7472,10 @@ class Finestra(wx.Frame):
         self._ferma_la_sfumatura()
         self._uscente = self._preparato = None
         self._risvegliato = None
-        # Lo stop chiude anche la fermata di Ctrl con X (3.29.0).
+        # Lo stop chiude anche la fermata di Ctrl con X (3.29.0) e la ripresa
+        # all'avvio (3.30.3).
         self._solo_questo = None
+        self._ripresa_da_rifare = None
         selezione = getattr(self.coda.playlist, "selezione", False)
         if selezione:
             # La playlist invisibile della selezione vive fino allo stop.
@@ -9524,6 +9577,20 @@ class Finestra(wx.Frame):
         self._dopo_il_suono(self._suono, evento)
 
     # Il video e i sottotitoli, tappa 7.
+
+    def _brano_caricato(self, aperto=True):
+        """Il motore o lo speaker hanno aperto un brano, o il motore ha le
+        tracce di quello dello speaker. Se il brano e' davvero aperto ed e'
+        quello della ripresa all'avvio, la ripresa e' riuscita, e un errore
+        dopo e' quello di sempre (3.30.3). aperto e' falso per l'avviso
+        alle_tracce_lontane del motore: le tracce del karaoke e dei
+        sottotitoli dello speaker, e il lettore ombra, arrivano prima che lo
+        speaker abbia aperto il flusso, e solo il suo avviso lo dice. Poi il
+        video, come prima."""
+        ripresa = self._ripresa_da_rifare
+        if aperto and ripresa is not None and self.motore.in_corso == ripresa[0].percorso:
+            self._ripresa_da_rifare = None
+        self._aggiorna_il_video()
 
     def _aggiorna_il_video(self):
         """Il video del brano in corso: la finestra si apre, se il video e'
@@ -13100,7 +13167,9 @@ class Finestra(wx.Frame):
         avvisi = {
             "alla_fine": lambda: wx.CallAfter(self._brano_finito),
             "all_errore": lambda percorso: wx.CallAfter(self._brano_in_errore, percorso),
-            "al_caricamento": lambda: wx.CallAfter(self._aggiorna_il_video),
+            # Lo speaker che apre il brano chiude la ripresa all'avvio (3.30.3):
+            # con lo speaker, il suo e' l'unico avviso che lo dice.
+            "al_caricamento": lambda: wx.CallAfter(self._brano_caricato, True),
             "all_interruzione": lambda: wx.CallAfter(self._speaker_interrotto),
             "al_guasto": lambda errore: wx.CallAfter(self._speaker_perso, errore),
             # Il titolo in onda della radio che MeTeOra ripete allo speaker (3.11.1).
@@ -13856,6 +13925,8 @@ class Finestra(wx.Frame):
             if ripartito:
                 self._vai_a(marker["tempo"])
                 self.motore.pausa(False, sfumando=True)
+                # Come X dalla pausa, chiude la ripresa all'avvio (3.30.3).
+                self._ripresa_da_rifare = None
             else:
                 self._vai_nel_brano(marker["tempo"])
             self._riscontro("marker_avanti" if avanti else "marker_indietro", f"{marker['nome']}, {durata_lunga(marker['tempo'])}.")
@@ -15698,17 +15769,27 @@ class Finestra(wx.Frame):
         # Dopo il suono dell'avvio, che parte un attimo prima.
         self._riscontro_dopo("ripresa_all_avvio", _("Riprendo da dove eri: {percorso}, in pausa a {tempo}. X riparte.").format(percorso=percorso, tempo=tempo(posizione)))
 
-    def _riprendi_l_indirizzo(self, brano, posizione):
+    def _riprendi_l_indirizzo(self, brano, posizione, riprovata=False):
         """La ripresa all'avvio di un brano di un sito: quando il flusso
         arriva, il brano va in pausa al suo punto, se intanto non e' partito
-        altro, per esempio con X."""
+        altro, per esempio con X. Con riprovata, il motore non l'aveva aperto,
+        e il flusso si richiede una volta (3.30.3): il brano conta come
+        avviato una volta sola."""
         self._metti_il_diretto(brano)
         if indirizzi.pronto(brano.percorso) is None and not indirizzi.ytdlp_presente():
             self._riscontro_dopo("errore", _("{nome}, che suonava l'ultima volta, è un indirizzo in rete, e senza yt-dlp non si apre.").format(nome=brano.nome_del_file))
             return
         video = self._video_negli_indirizzi(brano)
         self._controlla_ytdlp()
-        self.scrivi(_("Apro {nome}, da {sito}.").format(nome=brano.nome_del_file, sito=indirizzi.sito(brano.percorso)), "indirizzi")
+        if riprovata:
+            self.scrivi(_("{nome} non si è aperto: lo richiedo a {sito}, e resta in pausa.").format(nome=brano.nome_del_file, sito=indirizzi.sito(brano.percorso)),
+                "indirizzi")
+        else:
+            self.scrivi(_("Apro {nome}, da {sito}.").format(nome=brano.nome_del_file, sito=indirizzi.sito(brano.percorso)), "indirizzi")
+        # Il segno del flusso atteso, come per X (3.30.3): V lo toglie, con
+        # Stop: l'indirizzo non suona, e cosi' ogni brano scelto intanto; il
+        # flusso che arriva dopo non rimette in pausa niente.
+        segno = self._flusso_atteso = object()
 
         def lavoro():
             try:
@@ -15717,18 +15798,29 @@ class Finestra(wx.Frame):
                 return e
 
         def arrivato(esito):
-            if self._chiusa:
+            if self._chiusa or segno is not self._flusso_atteso:
                 return
+            self._flusso_atteso = None
             if isinstance(esito, Exception):
-                self._riscontro("errore", _("{nome} non si apre: {motivo}.").format(nome=brano.nome_del_file, motivo=esito))
+                if riprovata:
+                    self._ripresa_fallita(brano, esito)
+                else:
+                    self._riscontro("errore", _("{nome} non si apre: {motivo}.").format(nome=brano.nome_del_file, motivo=esito))
                 return
             self._scheda_dal_sito(brano, esito)
             if self.motore.in_corso or self.coda.corrente is not brano:
                 return
+            # Finche' il motore non lo apre, un suo errore richiede il flusso
+            # e lo rimette in pausa, invece di farlo suonare (3.30.3).
+            self._ripresa_da_rifare = (brano, posizione, riprovata)
             self.motore.suona(brano.percorso, inizio=posizione, in_pausa=True)
+            frase = _("Riprendo da dove eri: {percorso}, in pausa a {tempo}. X riparte.").format(percorso=self._percorso_da_dire(brano), tempo=tempo(posizione))
+            if riprovata:
+                # Avvio e suono della ripresa contano una volta sola.
+                self.scrivi(frase)
+                return
             self._statistiche.brano_avviato(brano.percorso, None, "ripresa_all_avvio")
-            self._riscontro_dopo("ripresa_all_avvio", _("Riprendo da dove eri: {percorso}, in pausa a {tempo}. X riparte.").format(
-                percorso=self._percorso_da_dire(brano), tempo=tempo(posizione)))
+            self._riscontro_dopo("ripresa_all_avvio", frase)
 
         indirizzi_in_disparte(lavoro, lambda esito: wx.CallAfter(arrivato, esito))
 
@@ -16143,7 +16235,9 @@ class Finestra(wx.Frame):
             self._apertura.esploratore.ferma()
         # I lettori di rete liberi si chiudono; uno appeso e' gia' abbandonato (2.7.2).
         lettore_di_rete.lettori.chiudi()
-        # Le chiamate a yt-dlp in corso si fermano (3.2.0).
+        # Le chiamate a yt-dlp in corso si fermano (3.2.0), e i loro rifiuti
+        # non si contano piu' (3.30.2).
+        indirizzi.al_rifiuto = None
         indirizzi.chiudi()
         if self._ricerca_cast is not None:
             # La ricerca chiude il suo zeroconf: in disparte, come lo speaker,

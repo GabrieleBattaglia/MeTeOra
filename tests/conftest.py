@@ -154,6 +154,14 @@ def indirizzi_senza_rete(monkeypatch, tmp_path):
     monkeypatch.setattr(indirizzi, "ultima_versione", senza_github)
     monkeypatch.setattr(indirizzi, "_flussi", {})
     monkeypatch.setattr(indirizzi, "_diretti", {})
+    # I flussi di YouTube non si provano in rete (3.30.2): nessuno e'
+    # rifiutato. Chi conta i rifiuti lo mette la finestra della prova, e a
+    # fine prova si toglie.
+    monkeypatch.setattr(indirizzi, "_rifiutato", lambda flusso, attesa=None: False)
+    monkeypatch.setattr(indirizzi, "al_rifiuto", None)
+    # La finestra della prova, chiudendosi, chiude gli indirizzi: la prova
+    # dopo li ritrova aperti.
+    monkeypatch.setattr(indirizzi, "_chiuso", False)
 
 
 @pytest.fixture(autouse=True)

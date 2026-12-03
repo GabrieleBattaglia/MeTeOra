@@ -1680,6 +1680,24 @@ def test_il_karaoke_con_lo_speaker(crea, avvisi, tmp_path):
     m.usa_il_lontano(None)
 
 
+def test_le_tracce_dello_speaker_hanno_il_loro_avviso(crea, avvisi, tmp_path):
+    # Revisione della 3.30.3: con alle_tracce_lontane, il testo del karaoke
+    # pronto per lo speaker avvisa con lui, non con al_caricamento, che per la
+    # finestra vuol dire brano aperto e chiude la ripresa all'avvio.
+    brano = _silenzio(tmp_path / "canzone.wav", 1)
+    (tmp_path / "canzone.lrc").write_text("[00:01.00]Prima riga\n", encoding="utf-8")
+    m = crea(al_caricamento=avvisi("al_caricamento"), alle_tracce_lontane=avvisi("alle_tracce_lontane"))
+    lontano = _LontanoFinto()
+    lontano.posizione = 0.0
+    m.usa_il_lontano(lontano)
+    m.imposta_il_karaoke("riga", 0)
+    m.suona(brano)
+    assert _aspetta(lambda: "alle_tracce_lontane" in avvisi.nomi())
+    assert "al_caricamento" not in avvisi.nomi()
+    m.stop()
+    m.usa_il_lontano(None)
+
+
 def test_i_sottotitoli_dei_video_con_lo_speaker(crea, avvisi, tmp_path):
     # Gabriele, 3.19.0: con lo speaker il video suona solo lassu'; il lettore
     # ombra, muto, apre lo stesso video, ne segue il punto e legge i sottotitoli.

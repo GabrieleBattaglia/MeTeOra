@@ -2,6 +2,20 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.30.3] - 2026-12-03
+
+- La ripresa all'avvio di un brano di un sito che non si apre resta in pausa, trovato da Gabriele con Slow Country Ballad in C: la riprova dopo l'errore, fatta per i brani che suonano, lo faceva suonare dall'inizio invece di rimetterlo in pausa al suo punto, e se nemmeno la riprova lo apriva partiva da sé il brano seguente della lista. Per scelta di Gabriele, ora il flusso si richiede al sito una volta, la console lo dice, e il brano torna in pausa al punto dell'ultima volta. Se non si apre nemmeno così, per il lettore o già per yt-dlp, la console dice che il brano dell'ultima volta non si apre, con il motivo quando c'è, e che X riprova, e nessun altro brano parte. Aperto il brano, sul PC o sullo speaker Cast, o fatto ripartire dalla pausa, un errore dopo, per esempio a flusso scaduto, si comporta come sempre. V, mentre il flusso si chiede, lo lascia perdere, con Stop: l'indirizzo non suona, come per X: prima il brano tornava in pausa lo stesso, appena il flusso arrivava. Così fa anche ogni brano scelto intanto.
+- Nelle statistiche, nella riga degli avvii con la ripresa, i brani dei siti richiesti al sito perché non si aprivano, e quelli rimasti chiusi anche così. Il brano ripreso conta come avviato una volta sola, e il suono della ripresa suona una volta.
+- Il manuale lo dice nella sezione degli indirizzi in rete.
+- Le prove sono in tests/test_indirizzi.py e in tests/test_motore.py.
+
+## [3.30.2] - 2026-12-03
+
+- Un flusso di YouTube che YouTube rifiuta non fa più fallire il brano, trovato da Gabriele con la ripresa all'avvio di Slow Country Ballad in C: a volte YouTube dà a yt-dlp un flusso e poi lo rifiuta con il 403 di HTTP, ogni volta che lo si chiede, e libmpv dava errore. Non dipendeva dal brano, né dal modo di avvio: X, B, il brano seguente e la ripresa ci cadevano tutti, a caso, e un'altra X, chiedendo un flusso nuovo, di solito lo apriva. Le misure del 3 dicembre 2026, con yt-dlp 2026.11.23, l'ultimo: 9 flussi rifiutati su 15 alle 18:58, nessuno su 9 alle 19:05. Per scelta di Gabriele, ora MeTeOra di ogni flusso dei server di YouTube chiede il primo byte appena yt-dlp lo dà e, se YouTube lo rifiuta, chiede subito a yt-dlp un flusso nuovo, fino a tre volte. Se li rifiuta tutti, il brano non si apre, come un brano che non si suona; dove la console dice il motivo, per esempio con X, dice che YouTube ha rifiutato il flusso quattro volte di fila e di riprovare fra poco. La prova vale per tutti i modi di aprire un brano di un sito, anche il brano seguente e lo speaker Cast; gli altri siti non si provano, perché non l'hanno mai fatto. Dopo la chiusura di MeTeOra nessuna chiamata nuova a yt-dlp parte più, nemmeno la richiesta di un flusso rifiutato.
+- Nelle statistiche, nella riga degli indirizzi in rete, i rifiuti di YouTube ai flussi appena dati, contati in ogni richiesta.
+- Il manuale lo dice nella sezione degli indirizzi in rete.
+- Le prove sono in tests/test_indirizzi.py.
+
 ## [3.30.1] - 2026-12-03
 
 - Un capitolo di un file che sta fuori dal loop A-B della sua lista non si suona più, come il suo file, e la console lo dice con la frase di sempre, issue 55, per scelta di Gabriele: X, Invio e il menu sul capitolo lo facevano partire lo stesso, contro la regola del manuale, e Ctrl con X, nella 3.29.0, faceva come loro. Sul file che suona già, il capitolo resta un salto, come prima.

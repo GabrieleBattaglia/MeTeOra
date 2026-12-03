@@ -1,6 +1,6 @@
 # MeTeOra, le prove degli indirizzi in rete: yt-dlp finto, niente rete.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026, 3.5.1: gli appunti con un indirizzo senza https://. Nella 3.9.0 la ricerca dei contenuti, i dieci secondi e i cento Indirizzi. Nella 3.10.0 la ricerca a pagine e Mostra altri risultati. Nella 3.26.9 il pezzo dei formati. Nella 3.26.14 i blocchi del WebVTT, lo scaricamento dei sottotitoli, anche a pezzi, e i capitoli senza segnaposto.
+# 10/11/2026, 3.5.1: gli appunti con un indirizzo senza https://. Nella 3.9.0 la ricerca dei contenuti, i dieci secondi e i cento Indirizzi. Nella 3.10.0 la ricerca a pagine e Mostra altri risultati. Nella 3.26.9 il pezzo dei formati. Nella 3.26.14 i blocchi del WebVTT, lo scaricamento dei sottotitoli, anche a pezzi, e i capitoli senza segnaposto. Nella 3.30.2 il flusso rifiutato da YouTube, provato e richiesto. Nella 3.30.3 la ripresa di un indirizzo che non si apre, in pausa.
 # 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.4.0 le prove dei Preferiti in rete (issue 41).
 
 import datetime
@@ -25,8 +25,10 @@ import statistiche
 from playlist import Archivio, Brano, Playlist
 from schedario import Schedario
 
-# La chiamata vera di yt-dlp, presa prima che il conftest la sostituisca.
+# La chiamata vera di yt-dlp, presa prima che il conftest la sostituisca, e
+# la prova vera del flusso (3.30.2).
 _ESEGUI_VERO = indirizzi._esegui
+_RIFIUTATO_VERO = indirizzi._rifiutato
 YOUTUBE = "https://www.youtube.com/watch?v=jNQXAC9IVRw"
 GOOGLEVIDEO = "https://rr2.googlevideo.com/videoplayback?expire=9999999999&id=1"
 INFO_YOUTUBE = {"title": "Me at the zoo", "duration": 19, "uploader": "jawed", "upload_date": "20050424", "url": GOOGLEVIDEO, "protocol": "https",
@@ -185,6 +187,69 @@ def test_i_flussi_tenuti_valgono_con_il_video_giusto_e_scadono(monkeypatch):
     assert indirizzi.pronto(YOUTUBE) is None
 
 
+def test_il_flusso_rifiutato_da_youtube_si_richiede(monkeypatch):
+    # Gabriele, 3 dicembre 2026 (3.30.2): YouTube a volte rifiuta con il 403
+    # il flusso che ha dato a yt-dlp; uno nuovo di solito si apre.
+    chiamate, provati, rifiuti = [], [], []
+    _risposte(monkeypatch, {YOUTUBE: INFO_YOUTUBE, ALBUM: INFO_ALBUM}, chiamate)
+    esiti = iter([True, True, False])
+    monkeypatch.setattr(indirizzi, "_rifiutato", lambda flusso: provati.append(flusso.indirizzo) or next(esiti))
+    monkeypatch.setattr(indirizzi, "al_rifiuto", lambda: rifiuti.append(1))
+    pagina = indirizzi.risolvi(YOUTUBE)
+    assert pagina.flusso.indirizzo == GOOGLEVIDEO and pagina.titolo == "Me at the zoo" and indirizzi.pronto(YOUTUBE) is pagina.flusso
+    assert len(chiamate) == 3 and provati == [GOOGLEVIDEO] * 3 and len(rifiuti) == 2
+    # Il flusso tenuto non si riprova.
+    indirizzi.risolvi(YOUTUBE)
+    assert len(provati) == 3 and len(chiamate) == 3
+    # Rifiutato ogni volta: dopo le richieste nuove, l'errore, e niente si tiene.
+    indirizzi.dimentica(YOUTUBE)
+    monkeypatch.setattr(indirizzi, "_rifiutato", lambda flusso: True)
+    with pytest.raises(indirizzi.ErroreIndirizzo, match=r"^YouTube ha rifiutato il flusso 4 volte di fila; riprova fra poco$"):
+        indirizzi.esplora(YOUTUBE)
+    assert len(chiamate) == 3 + 1 + indirizzi.RICHIESTE_DEL_FLUSSO_RIFIUTATO and indirizzi.pronto(YOUTUBE) is None and len(rifiuti) == 6
+    # Una playlist non ha flusso, e non si prova; senza chi conta, i rifiuti non si contano.
+    monkeypatch.setattr(indirizzi, "_rifiutato", lambda flusso: pytest.fail("una playlist non si prova"))
+    assert indirizzi.esplora(ALBUM).playlist
+    monkeypatch.setattr(indirizzi, "_rifiutato", lambda flusso: True)
+    monkeypatch.setattr(indirizzi, "al_rifiuto", None)
+    with pytest.raises(indirizzi.ErroreIndirizzo):
+        indirizzi.risolvi(YOUTUBE)
+
+
+def test_la_prova_del_flusso_chiede_il_primo_byte_a_youtube(monkeypatch):
+    import urllib.error
+
+    audio = "https://rr5.googlevideo.com/videoplayback?itag=251"
+    chieste, stati = [], {}
+
+    def apri(richiesta, timeout=None):
+        chieste.append((richiesta.full_url, dict(richiesta.header_items()), timeout))
+        stato = stati.get(richiesta.full_url, 206)
+        if isinstance(stato, Exception):
+            raise stato
+        if stato != 206:
+            raise urllib.error.HTTPError(richiesta.full_url, stato, "di prova", {}, io.BytesIO(b""))
+        return _RispostaFinta(b"x", richiesta.full_url)
+
+    monkeypatch.setattr(indirizzi.urllib.request, "urlopen", apri)
+    flusso = indirizzi.Flusso(GOOGLEVIDEO, ["User-Agent: Mozilla/5.0 (di prova)", "Accept: */*"], ["https://video.example/a.webm", audio])
+    assert not _RIFIUTATO_VERO(flusso)
+    # Solo i server di YouTube, con le intestazioni di yt-dlp, per il primo byte.
+    assert [c[0] for c in chieste] == [GOOGLEVIDEO, audio] and chieste[0][2] == indirizzi.ATTESA_DELLA_PROVA_DEL_FLUSSO
+    assert chieste[0][1] == {"User-agent": "Mozilla/5.0 (di prova)", "Accept": "*/*", "Range": "bytes=0-0"}
+    # Il 403, anche della sola traccia audio, e' un rifiuto; un altro errore, o la rete che manca, no.
+    stati[audio] = 403
+    assert _RIFIUTATO_VERO(flusso)
+    stati[audio] = 404
+    stati[GOOGLEVIDEO] = OSError("rete assente")
+    assert not _RIFIUTATO_VERO(flusso)
+    # Gli altri siti, un nome che finge di essere di YouTube e http non si provano.
+    quante = len(chieste)
+    for altro in ("https://t4.bcbits.com/stream/intro.mp3", "https://googlevideo.com.example/v", "http://rr2.googlevideo.com/v", "https://xgooglevideo.com/v"):
+        assert not _RIFIUTATO_VERO(indirizzi.Flusso(altro))
+    assert len(chieste) == quante
+
+
 def test_la_chiamata_vera_di_yt_dlp(monkeypatch):
     """Il comando, il JSON, gli errori e il tempo scaduto, con un processo finto."""
     monkeypatch.setattr(indirizzi, "_esegui", _ESEGUI_VERO)
@@ -231,6 +296,14 @@ def test_la_chiamata_vera_di_yt_dlp(monkeypatch):
     with pytest.raises(indirizzi.ErroreIndirizzo, match="60 secondi"):
         indirizzi._esegui([YOUTUBE])
     assert not indirizzi._processi
+    # Dopo la chiusura non parte piu' niente, nemmeno la richiesta di un
+    # flusso rifiutato (revisione della 3.30.2).
+    Processo.appeso = False
+    quanti = len(lanciati)
+    indirizzi.chiudi()
+    with pytest.raises(indirizzi.ErroreIndirizzo, match="MeTeOra si sta chiudendo"):
+        indirizzi._esegui([YOUTUBE])
+    assert len(lanciati) == quanti
 
 
 def _zip_di_ytdlp(versione):
@@ -698,6 +771,18 @@ def test_l_errore_del_motore_richiede_il_flusso_una_volta(finestra, con_ytdlp, m
     assert "Non riesco a suonare Me at the zoo." in "".join(finestra._righe[-3:]) and len(con_ytdlp) == 2
 
 
+def test_i_flussi_rifiutati_si_contano(finestra, con_ytdlp, monkeypatch):
+    # 3.30.2: la finestra conta i flussi che YouTube rifiuta, e le statistiche li dicono.
+    chiamate = []
+    _risposte(monkeypatch, {YOUTUBE: INFO_YOUTUBE}, chiamate)
+    esiti = iter([True, False])
+    monkeypatch.setattr(indirizzi, "_rifiutato", lambda flusso: next(esiti))
+    brano = finestra.archivio.metti_l_indirizzo(Brano(YOUTUBE, titolo="Me at the zoo"))
+    finestra._suona(finestra.archivio.indirizzi, brano)
+    assert len(chiamate) == 2 and len(con_ytdlp) == 1 and finestra._statistiche.dati["conti"]["flussi_rifiutati"] == 1
+    assert any("rifiuti di YouTube ai flussi appena dati: 1;" in riga for riga in finestra._statistiche.righe("3.30.2"))
+
+
 def test_lo_stop_ferma_l_attesa_del_flusso(finestra, con_ytdlp, monkeypatch):
     import finestra as modulo
 
@@ -801,6 +886,153 @@ def test_il_segnalibro_e_la_ripresa_di_un_indirizzo(finestra, con_ytdlp, monkeyp
     finestra.impostazioni["ripresa"] = {**stato, "posizione": 7.0}
     finestra.riprendi()
     assert con_ytdlp[-1] == (YOUTUBE, 7.0, True) and finestra.coda.corrente is brano
+
+
+def test_la_ripresa_di_un_indirizzo_che_non_si_apre_resta_in_pausa(finestra, con_ytdlp, monkeypatch):
+    # Gabriele, 3 dicembre 2026 (3.30.3): prima la riprova dell'errore faceva
+    # suonare dall'inizio il brano ripreso, e se non si apriva partiva il
+    # seguente. Ora si richiede il flusso, in pausa al suo punto, poi ci si ferma.
+    chiamate = []
+    _risposte(monkeypatch, {YOUTUBE: INFO_YOUTUBE}, chiamate)
+    brano = finestra.archivio.metti_l_indirizzo(Brano(YOUTUBE, titolo="Me at the zoo"))
+    finestra.archivio.metti_l_indirizzo(Brano(GOOGLEVIDEO, titolo="Il seguente"))
+    finestra.coda.imposta(finestra.archivio.indirizzi, brano)
+    finestra._riprendi_l_indirizzo(brano, 30.0)
+    assert con_ytdlp == [(YOUTUBE, 30.0, True)] and len(chiamate) == 1
+    finestra._brano_in_errore(YOUTUBE)
+    assert con_ytdlp[-1] == (YOUTUBE, 30.0, True) and len(con_ytdlp) == 2 and len(chiamate) == 2
+    assert any("Me at the zoo non si è aperto: lo richiedo a youtube.com, e resta in pausa." in riga for riga in finestra._righe[-3:])
+    # Non si apre nemmeno cosi': la console lo dice, e niente parte.
+    finestra._brano_in_errore(YOUTUBE)
+    assert len(con_ytdlp) == 2 and len(chiamate) == 2 and finestra._avanzamento_dopo_errore is None and finestra.coda.corrente is brano
+    assert finestra._righe[-1].startswith("Me at the zoo, che suonava l'ultima volta, non si apre: X riprova.")
+    dati = finestra._statistiche.dati
+    assert dati["conti"]["riprese_all_avvio_riprovate"] == 1 and dati["conti"]["riprese_all_avvio_fallite"] == 1
+    # L'avvio e il suono della ripresa contano una volta sola.
+    assert dati["modi"]["ripresa_all_avvio"] == 1 and dati["eventi"]["ripresa_all_avvio"] == 1 and dati["conti"]["errori_di_riproduzione"] == 1
+    assert any("richiesti al sito perché non si aprivano 1, e rimasti chiusi anche così 1." in riga for riga in finestra._statistiche.righe("3.30.3"))
+    # Aperta dal motore, la ripresa e' finita: un errore dopo e' quello di
+    # sempre, che richiede il flusso e fa suonare il brano.
+    finestra._riprendi_l_indirizzo(brano, 30.0)
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: YOUTUBE))
+    finestra._brano_caricato()
+    assert finestra._ripresa_da_rifare is None
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: None))
+    finestra._brano_in_errore(YOUTUBE)
+    assert con_ytdlp[-1] == (YOUTUBE, None, False)
+    # V, o un altro brano, chiudono la ripresa che aspetta il motore.
+    finestra._riprendi_l_indirizzo(brano, 30.0)
+    assert finestra._ripresa_da_rifare == (brano, 30.0, False)
+    finestra._comando_stop()
+    assert finestra._ripresa_da_rifare is None
+    # Anche X o C dalla pausa la chiudono: il brano e' aperto, e un errore
+    # dopo e' quello di sempre (revisione della 3.30.3, per lo speaker Cast,
+    # che apre il brano con il suo avviso).
+    finestra._riprendi_l_indirizzo(brano, 30.0)
+    finestra._conta_la_ripartenza()
+    assert finestra._ripresa_da_rifare is None
+
+
+def test_la_ripresa_riprovata_si_ferma_con_v_e_con_l_errore_di_yt_dlp(finestra, con_ytdlp, monkeypatch):
+    # Revisione della 3.30.3: V mentre il flusso si richiede lo lascia
+    # perdere, come per X; e se la richiesta fallisce gia' in yt-dlp, la
+    # ripresa e' fallita, con il motivo, e niente parte.
+    import finestra as modulo
+
+    tabella = {YOUTUBE: INFO_YOUTUBE}
+    _risposte(monkeypatch, tabella)
+    brano = finestra.archivio.metti_l_indirizzo(Brano(YOUTUBE, titolo="Me at the zoo"))
+    finestra.coda.imposta(finestra.archivio.indirizzi, brano)
+    finestra._riprendi_l_indirizzo(brano, 30.0)
+    in_attesa = []
+    monkeypatch.setattr(modulo, "indirizzi_in_disparte", lambda lavoro, al_termine: in_attesa.append((lavoro, al_termine)))
+    finestra._brano_in_errore(YOUTUBE)
+    finestra._comando_stop()
+    assert "Stop: l'indirizzo non suona." in finestra._righe[-1]
+    lavoro, al_termine = in_attesa.pop()
+    al_termine(lavoro())
+    assert len(con_ytdlp) == 1 and finestra._ripresa_da_rifare is None and "Riprendo" not in finestra._righe[-1]
+    # Di nuovo, con yt-dlp che dice di no alla richiesta.
+    monkeypatch.setattr(modulo, "indirizzi_in_disparte", lambda lavoro, al_termine: al_termine(lavoro()))
+    finestra._riprendi_l_indirizzo(brano, 30.0)
+    tabella[YOUTUBE] = "Video unavailable"
+    indirizzi.dimentica(YOUTUBE)
+    finestra._brano_in_errore(YOUTUBE)
+    assert finestra._righe[-1].startswith("Me at the zoo, che suonava l'ultima volta, non si apre: Video unavailable. X riprova.")
+    assert len(con_ytdlp) == 2 and finestra._avanzamento_dopo_errore is None and finestra.coda.corrente is brano
+    conti = finestra._statistiche.dati["conti"]
+    assert conti["riprese_all_avvio_riprovate"] == 2 and conti["riprese_all_avvio_fallite"] == 1 and conti["errori_di_riproduzione"] == 1
+
+
+def test_lo_speaker_che_apre_il_brano_chiude_la_ripresa(finestra, monkeypatch):
+    # Revisione della 3.30.3: l'avviso del caricamento del lettore lontano va
+    # a _brano_caricato, come quello del motore.
+    import finestra as modulo
+
+    class Filo:
+        """Il filo del collegamento, eseguito subito."""
+
+        def __init__(self, target, **_opzioni):
+            self.target = target
+
+        def start(self):
+            self.target()
+
+    avvisi, rimandati = {}, []
+
+    def lettore(*_argomenti, **chiavi):
+        avvisi.update(chiavi)
+        raise OSError("bastano gli avvisi")
+
+    with monkeypatch.context() as m:
+        m.setattr(finestra, "_ricerca_cast", types.SimpleNamespace(connetti=lambda *_a, **_c: None, ferma=lambda: None))
+        m.setattr(modulo.threading, "Thread", Filo)
+        m.setattr(modulo.trasmissione, "Server", lambda *_argomenti: types.SimpleNamespace(ferma=lambda: None))
+        m.setattr(modulo.trasmissione, "indirizzo_verso", lambda _indirizzo: "127.0.0.1")
+        m.setattr(modulo.lontano, "LettoreLontano", lettore)
+        m.setattr(modulo.wx, "CallAfter", lambda funzione, *argomenti, **_chiavi: rimandati.append((funzione, argomenti)))
+        finestra._collega_lo_speaker({"uuid": "u", "nome": "Cucina", "indirizzo": "192.168.1.9"})
+        avvisi["al_caricamento"]()
+    assert rimandati[-1] == (finestra._brano_caricato, (True,))
+    finestra._speaker_in_collegamento = None
+
+
+def test_le_tracce_dello_speaker_non_chiudono_la_ripresa(finestra, con_ytdlp, monkeypatch):
+    # Seconda revisione della 3.30.3: con lo speaker collegato, le tracce
+    # del karaoke e dei sottotitoli, e il lettore ombra, arrivano prima che
+    # lo speaker abbia aperto il flusso, con l'avviso alle_tracce_lontane
+    # del motore. Quell'avviso non chiude la ripresa: l'errore del flusso
+    # che arriva dopo la richiede ancora, in pausa. Lo decide chi avvisa,
+    # non lo stato dello speaker, che puo' cambiare in mezzo (terza
+    # revisione). L'avviso del lettore del PC, che ha aperto il brano, la chiude.
+    import finestra as modulo
+
+    _risposte(monkeypatch, {YOUTUBE: INFO_YOUTUBE})
+    brano = finestra.archivio.metti_l_indirizzo(Brano(YOUTUBE, titolo="Me at the zoo"))
+    finestra.coda.imposta(finestra.archivio.indirizzi, brano)
+    finestra._riprendi_l_indirizzo(brano, 30.0)
+    rimandati = []
+    monkeypatch.setattr(finestra, "_aggiorna_il_video", lambda: None)
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: YOUTUBE))
+    with monkeypatch.context() as m:
+        m.setattr(modulo.wx, "CallAfter", lambda funzione, *argomenti: rimandati.append((funzione, argomenti)))
+        finestra.motore._avvisa_le_tracce_lontane()
+    funzione, argomenti = rimandati.pop()
+    assert (funzione, argomenti) == (finestra._brano_caricato, (False,))
+    funzione(*argomenti)
+    assert finestra._ripresa_da_rifare == (brano, 30.0, False)
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: None))
+    finestra._brano_in_errore(YOUTUBE)
+    assert con_ytdlp[-1] == (YOUTUBE, 30.0, True) and finestra._ripresa_da_rifare == (brano, 30.0, True)
+    # L'avviso del lettore del PC dice che il brano e' aperto.
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: YOUTUBE))
+    with monkeypatch.context() as m:
+        m.setattr(modulo.wx, "CallAfter", lambda funzione, *argomenti: rimandati.append((funzione, argomenti)))
+        finestra.motore._al_caricamento()
+    funzione, argomenti = rimandati.pop()
+    assert (funzione, argomenti) == (finestra._brano_caricato, ())
+    funzione(*argomenti)
+    assert finestra._ripresa_da_rifare is None
 
 
 # I Preferiti in rete, issue 41 (3.4.0).
