@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.30.1] - 2026-12-03
+
+- Un capitolo di un file che sta fuori dal loop A-B della sua lista non si suona più, come il suo file, e la console lo dice con la frase di sempre, issue 55, per scelta di Gabriele: X, Invio e il menu sul capitolo lo facevano partire lo stesso, contro la regola del manuale, e Ctrl con X, nella 3.29.0, faceva come loro. Sul file che suona già, il capitolo resta un salto, come prima.
+- Il manuale lo dice nella sezione di X, in quella di Ctrl con X e nella sezione I file lunghi: audiolibri e film.
+- Le prove sono in tests/test_finestra.py.
+
 ## [3.30.0] - 2026-12-03
 
 - Alt e Maiuscolo con M aprono un campo dove scrivere il volume, chiesto da Gabriele: prima il numero si scriveva solo nelle impostazioni, che non arrivano allo speaker. Il campo propone il volume di adesso, già selezionato, e accetta un numero intero da 0 a 300 sul PC, da 0 a 100 sullo speaker Cast. Sullo speaker un numero oltre il 100 diventa 100, e la console lo dice, con la frase che ricorda che oltre il 100 si amplifica solo sulle schede del PC. Lo 0 fa da muto, come Ctrl e Alt con M, e il massimo vale come Alt con M: tutti e due ricordano il volume di prima, a cui Ctrl e Maiuscolo con M riportano. Esc lascia il volume com'era, e dice quello di adesso; un numero sbagliato, come 12.5 o una parola, lo dice con l'errore. Se mentre il campo è aperto la musica passa a uno speaker, o torna sul PC, il volume non si tocca, e la console lo dice: il numero era per l'altra uscita. Il suono del volume nuovo è quello di sempre, che lo dice con la sua frequenza.

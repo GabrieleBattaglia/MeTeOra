@@ -11152,7 +11152,8 @@ def test_v_toglie_la_fermata_anche_nell_attesa(finestra, monkeypatch, suoni_anno
 
 def test_ctrl_x_su_un_capitolo(finestra, monkeypatch, suoni_annotati):
     # Quarto giro di revisione della 3.29.0: Ctrl con X su un capitolo suona
-    # il file da li', anche fuori dal loop, come X, e alla fine si ferma.
+    # il file da li' e alla fine si ferma. Dalla 3.30.1, issue 55, fuori dal
+    # loop A-B non si suona, come con X.
     chiamate = []
     monkeypatch.setattr(finestra.motore, "suona", lambda percorso, sottobrano=None, inizio=None, **_altro: chiamate.append((percorso, inizio)))
     libro = r"C:\m\libro.m4b"
@@ -11167,5 +11168,55 @@ def test_ctrl_x_su_un_capitolo(finestra, monkeypatch, suoni_annotati):
     finestra.albero.Expand(file_libro)
     finestra._seleziona(list(finestra._figli(file_libro))[1])
     _tasto(finestra, "x", ctrl=True)
+    assert chiamate == [] and finestra._solo_questo is None and suoni_annotati[-1] == "fuori_dal_loop"
+    assert _ultima(finestra) == "libro.m4b è fuori dal loop: si suona solo fra il punto A e il punto B."
+    # Con il libro dentro il loop, il capitolo suona.
+    coda.punto_b = pl.brani[1]
+    _tasto(finestra, "x", ctrl=True)
     assert chiamate == [(libro, 900.0)] and finestra._solo_questo is pl.brani[1] and finestra._solo_in_corso()
     assert finestra._seguente_automatico() is None
+
+
+def test_capitolo_fuori_dal_loop(finestra, monkeypatch, suoni_annotati):
+    # 3.30.1, issue 55, scelta di Gabriele: X, Invio e il menu su un capitolo
+    # di un file fuori dal loop A-B della sua lista non lo suonano, come il
+    # file; dentro il loop, o in un'altra lista, il capitolo suona.
+    chiamate = []
+    monkeypatch.setattr(finestra.motore, "suona", lambda percorso, sottobrano=None, inizio=None, **_altro: chiamate.append((percorso, inizio)))
+    libro = r"C:\m\libro.m4b"
+    finestra.schedario.schede[libro] = {"dim": 1, "mod": 0, "durata": 1800.0, "tag": {}, "capitoli": [[0, "Inizio"], [900, "Meta'"]]}
+    finestra._aggiungi(None, [r"C:\m\canzone.mp3", libro])
+    pl = finestra.archivio.playlist[0]
+    coda = finestra.coda
+    coda.loop_playlist, coda.punto_a, coda.punto_b = pl, pl.brani[0], pl.brani[0]
+    nodo = next(finestra._figli(finestra.nodo_playlist))
+    finestra.albero.Expand(nodo)
+    file_libro = _voce_di(finestra, nodo, "libro.m4b")
+    finestra.albero.Expand(file_libro)
+    capitolo = list(finestra._figli(file_libro))[1]
+    finestra._seleziona(capitolo)
+    rifiuto = "libro.m4b è fuori dal loop: si suona solo fra il punto A e il punto B."
+    _tasto(finestra, "x")
+    assert chiamate == [] and suoni_annotati[-1] == "fuori_dal_loop" and _ultima(finestra) == rifiuto
+    # Invio fa lo stesso.
+    suoni_annotati.clear()
+    finestra._invio(wx.TreeEvent(wx.wxEVT_TREE_ITEM_ACTIVATED, finestra.albero, capitolo))
+    assert chiamate == [] and suoni_annotati == ["fuori_dal_loop"]
+    # La voce del menu fa lo stesso.
+    suoni_annotati.clear()
+    (nome, azione), = finestra._voci_del_menu(finestra._dati(capitolo))
+    assert nome == "Suona da questo capitolo"
+    azione()
+    assert chiamate == [] and suoni_annotati == ["fuori_dal_loop"]
+    # Senza loop su quella lista il capitolo suona.
+    coda.loop_playlist = coda.punto_a = coda.punto_b = None
+    _tasto(finestra, "x")
+    assert chiamate == [(libro, 900.0)] and coda.corrente is pl.brani[1]
+    # Sul file che suona gia', anche fuori dal loop, il capitolo resta un salto.
+    salti = []
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda _self: libro))
+    monkeypatch.setattr(type(finestra.motore), "posizione", property(lambda _self: 100.0))
+    monkeypatch.setattr(finestra, "_vai_a", lambda secondi: salti.append(secondi))
+    coda.loop_playlist, coda.punto_a, coda.punto_b = pl, pl.brani[0], pl.brani[0]
+    _tasto(finestra, "x")
+    assert salti == [900.0] and chiamate == [(libro, 900.0)] and suoni_annotati[-1] == "capitolo_successivo"
