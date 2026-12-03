@@ -11180,7 +11180,8 @@ def test_ctrl_x_su_un_capitolo(finestra, monkeypatch, suoni_annotati):
 def test_capitolo_fuori_dal_loop(finestra, monkeypatch, suoni_annotati):
     # 3.30.1, issue 55, scelta di Gabriele: X, Invio e il menu su un capitolo
     # di un file fuori dal loop A-B della sua lista non lo suonano, come il
-    # file; dentro il loop, o in un'altra lista, il capitolo suona.
+    # file; senza loop su quella lista il capitolo suona, e sul file che suona
+    # gia' resta un salto.
     chiamate = []
     monkeypatch.setattr(finestra.motore, "suona", lambda percorso, sottobrano=None, inizio=None, **_altro: chiamate.append((percorso, inizio)))
     libro = r"C:\m\libro.m4b"
