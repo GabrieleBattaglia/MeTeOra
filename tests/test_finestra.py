@@ -10750,3 +10750,422 @@ def test_il_karaoke_dal_video_chiede_l_immagine_a_youtube(finestra, monkeypatch,
     stato["tracce"]["sub"][0]["title"] = "Testo del karaoke, dal video"
     posti = finestra._posti_dei_sottotitoli()
     assert posti[4] is True and posti[2] == [] and posti[6] == 2
+
+
+def test_ctrl_x_suona_solo_il_brano_e_si_ferma(finestra, monkeypatch, suoni_annotati):
+    # Gabriele, 3.29.0: Ctrl con X suona il brano selezionato, e alla sua
+    # fine la musica si ferma, anche con la ripetizione e la casuale accese.
+    suonati = _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("a.mp3", "b.mp3", "c.mp3"))
+    finestra._seleziona(_voce_di(finestra, rock, "b.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    assert suonati == [("b.mp3", None)] and suoni_annotati[-1] == "play"
+    assert _ultima(finestra).endswith("Suona solo questo: alla sua fine mi fermo.")
+    finestra.impostazioni["ripetizione"] = "lista"
+    finestra.impostazioni["casuale"] = True
+    assert finestra._seguente_automatico() is None
+    finestra._brano_finito()
+    assert suonati == [("b.mp3", None)] and suoni_annotati[-1] == "fine_playlist" and finestra._solo_questo is None
+    assert _ultima(finestra) == "Fine di b.mp3: con Ctrl e X suonava solo lui, e la riproduzione si ferma."
+    conti = finestra._statistiche.dati["conti"]
+    assert conti["brani_suonati_da_soli"] == 1 and conti["fermate_dopo_il_brano_solo"] == 1
+    # Dopo, X suona come sempre: a b segue c.
+    finestra.impostazioni["ripetizione"] = "spenta"
+    finestra.impostazioni["casuale"] = False
+    _tasto(finestra, "x")
+    assert suonati[-1] == ("b.mp3", None) and finestra._seguente_automatico()[1].nome_del_file == "c.mp3"
+
+
+def test_ctrl_x_sul_brano_che_suona_lo_lascia_finire(finestra, monkeypatch, suoni_annotati):
+    # Gabriele, 3.29.0: sul brano in corso Ctrl con X non riparte da capo.
+    suonati = _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("a.mp3", "b.mp3", "c.mp3"))
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    _tasto(finestra, "x")
+    _tasto(finestra, "x", ctrl=True)
+    assert suonati == [("a.mp3", None)] and suoni_annotati[-1] == "timer_impostato"
+    assert _ultima(finestra) == "Suona solo questo: alla fine di a.mp3 mi fermo."
+    assert finestra._seguente_automatico() is None
+    # Un altro brano suonato, qui con B, toglie la fermata.
+    _tasto(finestra, "b")
+    assert suonati[-1] == ("b.mp3", None) and finestra._solo_questo is None
+    assert finestra._seguente_automatico()[1].nome_del_file == "c.mp3"
+    # Ctrl con X su b e poi X su b: X toglie la fermata, e riparte da capo.
+    finestra._seleziona(_voce_di(finestra, rock, "b.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    assert finestra._solo_questo is not None
+    _tasto(finestra, "x")
+    assert finestra._solo_questo is None and suoni_annotati[-1] == "da_capo"
+
+
+def test_ctrl_x_sulle_voci_che_non_sono_brani(finestra, monkeypatch, suoni_annotati):
+    suonati = _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("a.mp3", "b.mp3"))
+    finestra._seleziona(rock)
+    _tasto(finestra, "x", ctrl=True)
+    assert not suonati and suoni_annotati[-1] == "niente_da_suonare" and finestra._solo_questo is None
+    assert _ultima(finestra) == "Ctrl con X suona un brano solo e poi si ferma: porta il fuoco su un brano, un file, un sottobrano, un marker o un capitolo."
+    # Il brano fuori dal loop A-B non si suona, come con X.
+    pl = finestra.archivio.playlist[0]
+    coda = finestra.coda
+    coda.loop_playlist, coda.punto_a, coda.punto_b = pl, pl.brani[0], pl.brani[0]
+    finestra._seleziona(_voce_di(finestra, rock, "b.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    assert not suonati and suoni_annotati[-1] == "fuori_dal_loop" and finestra._solo_questo is None
+
+
+def test_ctrl_x_e_il_brano_che_non_si_suona(finestra, monkeypatch, suoni_annotati):
+    # Il brano in errore lo dice, e la musica non passa a un altro.
+    suonati = _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("a.mp3", "b.mp3"))
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    monkeypatch.setattr(finestra, "_dopo_il_suono", lambda funzione, *argomenti: funzione(*argomenti))
+    finestra.motore._in_corso = None
+    finestra._brano_in_errore(os.path.join(r"C:\m", "a.mp3"))
+    assert suonati == [("a.mp3", None)] and finestra._solo_questo is None and suoni_annotati[-1] == "errore"
+
+
+def test_durata_residua_di_ctrl_x(finestra, monkeypatch):
+    pl, _chiesti, _lettore = _cinque_brani(finestra, monkeypatch)
+    finestra._solo_questo = pl.brani[2]
+    finestra.impostazioni["ripetizione"] = "lista"
+    assert _durata_residua(finestra) == "Con Ctrl e X suona solo questo brano: mancano 4:10, finisce verso le 15:46, brano 3 di 5, playlist Rock."
+    # Dove sono lo dice, dopo la ripetizione.
+    assert _dove_sono(finestra).endswith(", suona solo questo, poi si ferma.")
+    # Il timer che scade prima resta.
+    monkeypatch.setattr(finestra, "_adesso", lambda: 1000.0)
+    finestra._timer_scade = 1100.0
+    assert _durata_residua(finestra).endswith("brano 3 di 5, playlist Rock, ma il timer ferma la musica alle 15:43.")
+    finestra._timer_scade = None
+    finestra.impostazioni["ripetizione"] = "spenta"
+
+
+def test_alt_maiuscolo_m_scrive_il_volume(finestra, monkeypatch, suoni_annotati, equalizzatore_annotato):
+    # Gabriele, 3.30.0: il volume scritto in un campo, che propone quello di adesso.
+    finestra.motore.volume = 80
+    dialogo = _DialogoFinto("120")
+    aperture = []
+    monkeypatch.setattr(modulo, "DialogoTesto", lambda *argomenti: aperture.append(argomenti[1:]) or dialogo(*argomenti))
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume 120, amplificato oltre il 100."
+    assert aperture == [("Volume, da 0 a 300: oltre il 100 si amplifica, e 0 fa da muto. Adesso è 80.", "Volume", "80")]
+    assert finestra.impostazioni["volume"] == 120 and equalizzatore_annotato[-1] == ("volume", 120)
+    # Oltre il massimo si porta al massimo, e lo si dice; il massimo vale
+    # come Alt con M, e lo zero come Ctrl e Alt con M.
+    dialogo.risposte = ["500"]
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume 300, amplificato oltre il 100. Volume della musica: 500 è oltre il massimo, ho messo 300."
+    assert finestra.impostazioni["volume_di_prima"] == 120
+    dialogo.risposte = ["0"]
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume 0."
+    assert _premi(finestra, "m", ctrl=True, maiuscolo=True) == "Volume 120, amplificato oltre il 100."
+    assert finestra.impostazioni["volume_di_prima"] == -1
+    dialogo.risposte = ["0"]
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume 0." and finestra.impostazioni["volume_di_prima"] == 120
+    assert _premi(finestra, "m", ctrl=True, maiuscolo=True) == "Volume 120, amplificato oltre il 100."
+    # Lo stesso volume lo dice; un numero sbagliato da' l'errore; Esc lascia com'era.
+    dialogo.risposte = ["120"]
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume già a 120." and suoni_annotati[-1] == "volume_al_limite"
+    dialogo.risposte = ["12.5"]
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == ("Volume della musica: 12.5 non è un numero intero; scrivi un numero intero da 0 a 300, "
+        "senza decimali. Volume non cambiato.")
+    assert suoni_annotati[-1] == "errore" and finestra.impostazioni["volume"] == 120
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoAnnullato())
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume non cambiato: resta 120."
+    assert finestra._statistiche.dati["conti"]["volumi_scritti"] == 5
+
+
+def test_alt_maiuscolo_m_sullo_speaker(finestra, monkeypatch, suoni_annotati, equalizzatore_annotato):
+    # Gabriele, 3.30.0: sullo speaker da 0 a 100, e oltre il 100 si mette 100, con l'avviso.
+    speaker = types.SimpleNamespace(nome="Cucina", volume=60)
+    monkeypatch.setattr(type(finestra.motore), "lontano", property(lambda _self: speaker))
+    dialogo = _DialogoFinto("150")
+    aperture = []
+    monkeypatch.setattr(modulo, "DialogoTesto", lambda *argomenti: aperture.append(argomenti[1:]) or dialogo(*argomenti))
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == ("Volume di Cucina 100. Volume di Cucina: 150 è oltre il massimo, ho messo 100. "
+        "Oltre il 100 si amplifica solo sulle schede del PC.")
+    assert aperture == [("Volume di Cucina, da 0 a 100: 0 fa da muto. Adesso è 60.", "Volume di Cucina", "60")]
+    assert speaker.volume == 100 and finestra._volume_di_prima() == 60
+    # Gia' al 100 la frase dell'amplificazione si dice una volta sola.
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == ("Volume di Cucina già al massimo, 100. Oltre il 100 si amplifica solo sulle schede del PC. "
+        "Volume di Cucina: 150 è oltre il massimo, ho messo 100.")
+    dialogo.risposte = ["40"]
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume di Cucina 40." and speaker.volume == 40
+    speaker.volume = None
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Il volume di Cucina non si legge." and suoni_annotati[-1] == "errore"
+
+
+def test_ctrl_x_tolta_da_ogni_brano_fatto_partire(finestra, monkeypatch, suoni_annotati):
+    # Revisione della 3.29.0: ogni brano fatto partire da chi ascolta toglie
+    # la fermata, anche un altro sottobrano dello stesso file o lo stesso
+    # brano; la ripresa dalla pausa con X la lascia, come C.
+    suonati = _finto_motore(finestra, monkeypatch)
+    sid = r"C:\m\a.sid"
+    monkeypatch.setattr(modulo.sottobrani, "info", lambda percorso: {"sottobrani": 4, "titoli": []} if percorso == sid else None)
+    monkeypatch.setattr(modulo.sottobrani, "durate", lambda percorso: [100.0] * 4 if percorso == sid else None)
+    nodo, = _playlist_di_prova(finestra, ("a.sid", "b.mp3"))
+    voce_del_sid = _voce_di(finestra, nodo, "a.sid")
+    finestra.albero.Expand(voce_del_sid)
+    finestra._seleziona(list(finestra._figli(voce_del_sid))[1])
+    _tasto(finestra, "x", ctrl=True)
+    assert suonati == [("a.sid", 2)] and finestra._solo_in_corso()
+    _tasto(finestra, "b")
+    assert suonati[-1] == ("a.sid", 3) and finestra._solo_questo is None and "Suona solo questo" not in _ultima(finestra)
+    # La cifra 1 suona la prima playlist dalla sua prima voce, qui lo stesso
+    # file del brano di Ctrl con X: la fermata si toglie lo stesso.
+    finestra.albero.Collapse(voce_del_sid)
+    finestra._seleziona(voce_del_sid)
+    _tasto(finestra, "x", ctrl=True)
+    assert finestra._solo_in_corso()
+    _tasto(finestra, "1")
+    assert finestra._solo_questo is None and "Suona solo questo" not in _ultima(finestra)
+    # La ripresa dalla pausa la lascia.
+    finestra._seleziona(_voce_di(finestra, nodo, "b.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    assert suonati[-1] == ("b.mp3", None) and finestra._solo_in_corso()
+    pause = []
+    monkeypatch.setattr(type(finestra.motore), "in_pausa", property(lambda _self: True))
+    monkeypatch.setattr(finestra.motore, "pausa", lambda valore=None, sfumando=False: pause.append(valore) or False)
+    _tasto(finestra, "x")
+    assert _ultima(finestra).startswith("Riprende") and finestra._solo_in_corso() and pause == [False]
+    # Ctrl con X sul brano in pausa non lo riprende, e non conta un brano in piu'.
+    conti = finestra._statistiche.dati["conti"]["brani_suonati_da_soli"]
+    _tasto(finestra, "x", ctrl=True)
+    assert suoni_annotati[-1] == "timer_impostato" and finestra._statistiche.dati["conti"]["brani_suonati_da_soli"] == conti
+    assert pause == [False] and _ultima(finestra) == "Suona solo questo: alla fine di b.mp3 mi fermo."
+    # V la toglie.
+    _tasto(finestra, "v")
+    assert finestra._solo_questo is None
+
+
+def test_ctrl_x_mette_la_fermata_solo_a_brano_partito(finestra, monkeypatch, suoni_annotati):
+    # Revisione della 3.29.0: un indirizzo aspetta il flusso, e la fermata
+    # arriva con lui; un flusso che non arriva non la lascia in sospeso.
+    suonati = _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("a.mp3",))
+    pl = finestra.archivio.playlist[0]
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    _tasto(finestra, "x")
+    indirizzo = Brano("https://www.youtube.com/watch?v=abcdefghijk")
+    pl.brani.append(indirizzo)
+    chiesti = []
+    monkeypatch.setattr(finestra, "_trova_il_flusso", lambda *argomenti: chiesti.append(argomenti))
+    finestra._suona(pl, indirizzo, solo_questo=True)
+    assert chiesti[-1][-1] is True and finestra._solo_questo is None and suonati == [("a.mp3", None)]
+    segno = finestra._flusso_atteso = object()
+    finestra._flusso_trovato(segno, pl, indirizzo, ValueError("sito giù"), ("play", None, None, False, True))
+    assert finestra._solo_questo is None and suoni_annotati[-1] == "errore"
+    # Ctrl con X sul brano che suona lascia perdere il flusso che stava arrivando.
+    finestra._flusso_atteso = object()
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    assert finestra._flusso_atteso is None and finestra._solo_in_corso()
+
+
+def test_ctrl_x_sul_sottobrano_della_selezione_che_suona(finestra, monkeypatch, suoni_annotati):
+    # Revisione della 3.29.0: nella selezione i sottobrani suonano come copie,
+    # e Ctrl con X sulla voce di quello che suona non lo fa ripartire.
+    suonati = _finto_motore(finestra, monkeypatch)
+    sid = r"C:\m\a.sid"
+    monkeypatch.setattr(modulo.sottobrani, "info", lambda percorso: {"sottobrani": 4, "titoli": []} if percorso == sid else None)
+    monkeypatch.setattr(modulo.sottobrani, "durate", lambda percorso: [100.0] * 4 if percorso == sid else None)
+    nodo, = _playlist_di_prova(finestra, ("a.sid", "b.mp3"))
+    voce_del_sid = _voce_di(finestra, nodo, "a.sid")
+    finestra.albero.Expand(voce_del_sid)
+    secondo, terzo = list(finestra._figli(voce_del_sid))[1:3]
+    finestra._seleziona(secondo)
+    finestra._aggiungi_alla_selezione(terzo)
+    _tasto(finestra, "x")
+    assert suonati == [("a.sid", 2)] and finestra.coda.playlist.selezione
+    finestra._seleziona(secondo)
+    _tasto(finestra, "x", ctrl=True)
+    assert suonati == [("a.sid", 2)] and suoni_annotati[-1] == "timer_impostato"
+    assert finestra._solo_questo is finestra.coda.corrente and finestra._solo_in_corso()
+
+
+class _DialogoCheCambiaUscita(_DialogoFinto):
+    """Un campo che, mentre e' aperto, lascia fare qualcosa al resto di
+    MeTeOra, come lo speaker che si collega o si perde."""
+
+    def __init__(self, risposta, intanto, esito=wx.ID_OK):
+        super().__init__(risposta)
+        self.intanto, self.esito = intanto, esito
+
+    def ShowModal(self):
+        self.intanto()
+        return self.esito
+
+
+def test_alt_maiuscolo_m_con_l_uscita_che_cambia(finestra, monkeypatch, suoni_annotati, equalizzatore_annotato):
+    # Revisione della 3.30.0: il numero era per l'uscita di quando il campo si
+    # e' aperto; se intanto la musica cambia uscita, il volume non si tocca.
+    speaker = types.SimpleNamespace(nome="Cucina", volume=60)
+    uscita = [None]
+    monkeypatch.setattr(type(finestra.motore), "lontano", property(lambda _self: uscita[0]))
+    finestra.motore.volume = 80
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoCheCambiaUscita("150", lambda: uscita.__setitem__(0, speaker)))
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Mentre il campo era aperto la musica è passata su Cucina: volume non cambiato."
+    assert suoni_annotati[-1] == "errore" and finestra.motore.volume == 80 and speaker.volume == 60
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoCheCambiaUscita("40", lambda: uscita.__setitem__(0, None)))
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Mentre il campo era aperto la musica è passata sul PC: volume non cambiato."
+    assert finestra.motore.volume == 80 and speaker.volume == 60 and "volumi_scritti" not in finestra._statistiche.dati["conti"]
+    # Esc dice il volume riletto, che il telefono puo' aver cambiato; con
+    # l'uscita cambiata, solo che non cambia.
+    uscita[0] = speaker
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoCheCambiaUscita("", lambda: setattr(speaker, "volume", 45), wx.ID_CANCEL))
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume non cambiato: resta 45."
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoCheCambiaUscita("", lambda: uscita.__setitem__(0, None), wx.ID_CANCEL))
+    assert _premi(finestra, "m", alt=True, maiuscolo=True) == "Volume non cambiato." and suoni_annotati[-1] == "annullamento"
+
+
+def test_ctrl_x_e_l_indirizzo_che_arriva_o_no(finestra, monkeypatch, suoni_annotati):
+    # Secondo giro di revisione della 3.29.0: la fermata si mette e si toglie
+    # quando un brano parte davvero. Un indirizzo chiesto mentre suona il
+    # brano di Ctrl con X non gliela toglie, se non arriva; con Ctrl con X,
+    # arriva con lui.
+    suonati = _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("a.mp3",))
+    pl = finestra.archivio.playlist[0]
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    assert finestra._solo_in_corso()
+    indirizzo = Brano("https://www.youtube.com/watch?v=abcdefghijk")
+    pl.brani.append(indirizzo)
+    pronto = [None]
+    monkeypatch.setattr(modulo.indirizzi, "pronto", lambda *_a: pronto[0])
+    monkeypatch.setattr(finestra, "_ytdlp_pronto", lambda dopo: True)
+    monkeypatch.setattr(finestra, "_controlla_ytdlp", lambda: None)
+    ritorni = []
+    monkeypatch.setattr(modulo, "indirizzi_in_disparte", lambda lavoro, al_termine: ritorni.append(al_termine))
+    monkeypatch.setattr(modulo.wx, "CallAfter", lambda funzione, *argomenti: funzione(*argomenti))
+    finestra._suona(pl, indirizzo)
+    assert finestra._solo_in_corso() and finestra._flusso_atteso is not None
+    ritorni.pop()(ValueError("sito giù"))
+    assert finestra._solo_in_corso() and suoni_annotati[-1] == "errore" and suonati == [("a.mp3", None)]
+    # Con Ctrl con X la fermata di a resta finche' l'indirizzo non parte.
+    finestra._suona(pl, indirizzo, solo_questo=True)
+    assert finestra._solo_in_corso() and finestra.coda.corrente is pl.brani[0]
+    pronto[0] = "flusso"
+    ritorni.pop()(types.SimpleNamespace(scheda=None, titolo=None))
+    assert suonati[-1] == ("watch?v=abcdefghijk", None) and finestra._solo_questo is indirizzo and finestra._solo_in_corso()
+    assert any(riga.startswith("In riproduzione") and "Suona solo questo: alla sua fine mi fermo." in riga for riga in finestra._righe[-4:])
+
+
+def test_ctrl_x_e_x_nella_selezione(finestra, monkeypatch, suoni_annotati):
+    # Secondo giro di revisione della 3.29.0: la copia del sottobrano della
+    # selezione vale solo finche' suona; X sulla sua voce la riprende dalla
+    # pausa dentro la selezione, e la fermata resta.
+    suonati = _finto_motore(finestra, monkeypatch)
+    sid = r"C:\m\a.sid"
+    monkeypatch.setattr(modulo.sottobrani, "info", lambda percorso: {"sottobrani": 4, "titoli": []} if percorso == sid else None)
+    monkeypatch.setattr(modulo.sottobrani, "durate", lambda percorso: [100.0] * 4 if percorso == sid else None)
+    nodo, = _playlist_di_prova(finestra, ("a.sid", "b.mp3"))
+    pl = finestra.archivio.playlist[0]
+    voce_del_sid = _voce_di(finestra, nodo, "a.sid")
+    finestra.albero.Expand(voce_del_sid)
+    secondo, terzo = list(finestra._figli(voce_del_sid))[1:3]
+    finestra._seleziona(secondo)
+    finestra._aggiungi_alla_selezione(terzo)
+    _tasto(finestra, "x")
+    finestra._seleziona(secondo)
+    _tasto(finestra, "x", ctrl=True)
+    copia = finestra.coda.corrente
+    assert finestra._solo_questo is copia and copia is not pl.brani[0]
+    pause = []
+    monkeypatch.setattr(type(finestra.motore), "in_pausa", property(lambda _self: True))
+    monkeypatch.setattr(finestra.motore, "pausa", lambda valore=None, sfumando=False: pause.append(valore) or False)
+    _tasto(finestra, "x")
+    assert _ultima(finestra).startswith("Riprende") and pause == [False] and suonati == [("a.sid", 2)]
+    assert finestra.coda.corrente is copia and finestra._solo_in_corso()
+    # A selezione finita la copia non vale piu': Ctrl con X suona il sottobrano
+    # dalla sua playlist.
+    monkeypatch.setattr(type(finestra.motore), "in_pausa", property(lambda _self: False))
+    finestra.motore._in_corso = None
+    finestra._seleziona(secondo)
+    _tasto(finestra, "x", ctrl=True)
+    assert suonati == [("a.sid", 2), ("a.sid", 2)] and finestra.coda.playlist is pl and finestra.coda.corrente is pl.brani[0]
+    assert finestra._solo_questo is pl.brani[0] and finestra._solo_in_corso()
+
+
+def test_ctrl_x_e_la_ripresa_dal_punto(finestra, monkeypatch, suoni_annotati):
+    # Secondo giro di revisione della 3.29.0: un file lungo riprende dal punto
+    # anche con Ctrl con X, e la riga consiglia Ctrl e Alt con Q, che non
+    # toglie la fermata, invece di X, che la toglierebbe.
+    _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("libro.m4b",))
+    monkeypatch.setattr(finestra.posizioni, "dove", lambda percorso: 720.0)
+    finestra._seleziona(_voce_di(finestra, rock, "libro.m4b"))
+    _tasto(finestra, "x", ctrl=True)
+    assert _ultima(finestra) == "Riprendo da 12:00, dove l'avevi lasciato: Ctrl e Alt con Q lo riportano all'inizio, e la fermata resta."
+    assert finestra._solo_in_corso()
+
+
+def test_ctrl_x_e_x_sullo_stesso_sottobrano_di_un_altra_lista(finestra, monkeypatch, suoni_annotati):
+    # Terzo giro di revisione della 3.29.0: la copia della selezione si
+    # riconosce dalla sua origine; lo stesso sottobrano in un'altra lista
+    # resta un'altra voce, e X e Ctrl con X lo suonano da li'.
+    suonati = _finto_motore(finestra, monkeypatch)
+    sid = r"C:\m\a.sid"
+    monkeypatch.setattr(modulo.sottobrani, "info", lambda percorso: {"sottobrani": 4, "titoli": []} if percorso == sid else None)
+    monkeypatch.setattr(modulo.sottobrani, "durate", lambda percorso: [100.0] * 4 if percorso == sid else None)
+    rock, jazz = _playlist_di_prova(finestra, ("a.sid", "b.mp3"), ("a.sid", "c.mp3"))
+    seconda = finestra.archivio.playlist[1]
+    sid_rock, sid_jazz = _voce_di(finestra, rock, "a.sid"), _voce_di(finestra, jazz, "a.sid")
+    finestra.albero.Expand(sid_rock)
+    finestra.albero.Expand(sid_jazz)
+    finestra._seleziona(list(finestra._figli(sid_rock))[1])
+    finestra._aggiungi_alla_selezione(list(finestra._figli(sid_rock))[2])
+    _tasto(finestra, "x")
+    assert suonati == [("a.sid", 2)] and finestra.coda.playlist.selezione
+    finestra._seleziona(list(finestra._figli(sid_jazz))[1])
+    _tasto(finestra, "x")
+    assert suonati == [("a.sid", 2), ("a.sid", 2)] and finestra.coda.playlist is seconda and finestra.coda.corrente is seconda.brani[0]
+    assert finestra._solo_questo is None
+    # Di nuovo la selezione di rock, poi Ctrl con X sulla voce di jazz.
+    finestra._seleziona(list(finestra._figli(sid_rock))[1])
+    finestra._aggiungi_alla_selezione(list(finestra._figli(sid_rock))[2])
+    _tasto(finestra, "x")
+    assert suonati[-1] == ("a.sid", 2) and finestra.coda.playlist.selezione
+    finestra._seleziona(list(finestra._figli(sid_jazz))[1])
+    _tasto(finestra, "x", ctrl=True)
+    assert len(suonati) == 4 and finestra.coda.playlist is seconda and finestra.coda.corrente is seconda.brani[0]
+    assert finestra._solo_in_corso()
+
+
+def test_v_toglie_la_fermata_anche_nell_attesa(finestra, monkeypatch, suoni_annotati):
+    # Terzo giro di revisione della 3.29.0: V la toglie anche quando ferma
+    # il brano che sta per partire dopo un errore, senza passare dallo stop.
+    _finto_motore(finestra, monkeypatch)
+    rock, = _playlist_di_prova(finestra, ("a.mp3", "b.mp3"))
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    _tasto(finestra, "x", ctrl=True)
+    attese = []
+    monkeypatch.setattr(finestra, "_dopo_il_suono", lambda funzione, *argomenti: attese.append((funzione, argomenti)))
+    finestra.motore._in_corso = None
+    finestra._brano_in_errore(os.path.join(r"C:\m", "a.mp3"))
+    assert finestra._solo_in_corso() and finestra._avanzamento_dopo_errore is not None
+    _tasto(finestra, "v")
+    assert _ultima(finestra) == "Stop: il brano seguente non parte." and finestra._solo_questo is None
+    funzione, argomenti = next((f, a) for f, a in attese if getattr(f, "__name__", "") == "_avanza_dopo_l_errore")
+    funzione(*argomenti)
+    assert finestra._solo_questo is None and not finestra._solo_in_corso()
+
+
+def test_ctrl_x_su_un_capitolo(finestra, monkeypatch, suoni_annotati):
+    # Quarto giro di revisione della 3.29.0: Ctrl con X su un capitolo suona
+    # il file da li', anche fuori dal loop, come X, e alla fine si ferma.
+    chiamate = []
+    monkeypatch.setattr(finestra.motore, "suona", lambda percorso, sottobrano=None, inizio=None, **_altro: chiamate.append((percorso, inizio)))
+    libro = r"C:\m\libro.m4b"
+    finestra.schedario.schede[libro] = {"dim": 1, "mod": 0, "durata": 1800.0, "tag": {}, "capitoli": [[0, "Inizio"], [900, "Meta'"]]}
+    finestra._aggiungi(None, [r"C:\m\canzone.mp3", libro])
+    pl = finestra.archivio.playlist[0]
+    coda = finestra.coda
+    coda.loop_playlist, coda.punto_a, coda.punto_b = pl, pl.brani[0], pl.brani[0]
+    nodo = next(finestra._figli(finestra.nodo_playlist))
+    finestra.albero.Expand(nodo)
+    file_libro = _voce_di(finestra, nodo, "libro.m4b")
+    finestra.albero.Expand(file_libro)
+    finestra._seleziona(list(finestra._figli(file_libro))[1])
+    _tasto(finestra, "x", ctrl=True)
+    assert chiamate == [(libro, 900.0)] and finestra._solo_questo is pl.brani[1] and finestra._solo_in_corso()
+    assert finestra._seguente_automatico() is None

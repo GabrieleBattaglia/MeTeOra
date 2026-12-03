@@ -2,6 +2,22 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.30.0] - 2026-12-03
+
+- Alt e Maiuscolo con M aprono un campo dove scrivere il volume, chiesto da Gabriele: prima il numero si scriveva solo nelle impostazioni, che non arrivano allo speaker. Il campo propone il volume di adesso, già selezionato, e accetta un numero intero da 0 a 300 sul PC, da 0 a 100 sullo speaker Cast. Sullo speaker un numero oltre il 100 diventa 100, e la console lo dice, con la frase che ricorda che oltre il 100 si amplifica solo sulle schede del PC. Lo 0 fa da muto, come Ctrl e Alt con M, e il massimo vale come Alt con M: tutti e due ricordano il volume di prima, a cui Ctrl e Maiuscolo con M riportano. Esc lascia il volume com'era, e dice quello di adesso; un numero sbagliato, come 12.5 o una parola, lo dice con l'errore. Se mentre il campo è aperto la musica passa a uno speaker, o torna sul PC, il volume non si tocca, e la console lo dice: il numero era per l'altra uscita. Il suono del volume nuovo è quello di sempre, che lo dice con la sua frequenza.
+- Nelle statistiche, i volumi scritti nel campo, e il comando nella classifica dei tasti.
+- La guida rapida, il capitolo del volume e quello dello speaker lo spiegano.
+- Le prove sono in tests/test_finestra.py.
+
+## [3.29.0] - 2026-12-03
+
+- Ctrl con X suona solo la voce selezionata, e alla sua fine la riproduzione si ferma, chiesto da Gabriele: X, finito il brano, passa a quelli che si vedono nella plancia. Vale su un brano, un file, un sottobrano, un marker e un capitolo, che suona il file da quel capitolo; sulle altre voci la console dice su quali si usa. Per scelta di Gabriele ripetizione, riproduzione casuale e loop A-B non contano: il brano suona una volta e la musica si ferma, con il suono della fine della lista e una frase sua, che dice che suonava solo lui. Come con X, un brano della stessa lista fuori dal loop A-B non si suona, mentre un capitolo sì. Sul brano che suona già, Ctrl con X non lo fa ripartire, e in pausa lo lascia in pausa: lo lascia finire e poi si ferma, e la console lo dice con il suono del timer impostato. Prima Ctrl con X andava a Windows, dove non faceva niente.
+- La riga In riproduzione ricorda che suona solo quel brano, Dove sono, sull'apostrofo, lo dice con le parole suona solo questo, poi si ferma, e la durata residua, con Maiuscolo e l'apostrofo, conta solo lui, con la frase Con Ctrl e X suona solo questo brano. Ogni brano fatto partire da chi ascolta toglie la fermata, anche lo stesso brano o un altro sottobrano dello stesso file: X, anche da capo, Z, B, Alt con N, le cifre, Ctrl e Maiuscolo con J, Invio e il menu della plancia; la ripresa dalla pausa la lascia, V la toglie. La fermata si mette e si toglie quando un brano parte davvero: un indirizzo che non si apre, o il No alla domanda dei MIDI, non la lasciano in sospeso e non la tolgono al brano che suona. Su un file lungo ripreso dal punto, la riga della ripresa consiglia Ctrl e Alt con Q per tornare all'inizio, perché X toglierebbe la fermata. Il timer di spegnimento, se scade prima, ferma la musica come sempre. Un brano che non si può suonare lo dice con l'errore, e la musica non passa a un altro.
+- X sulla voce del sottobrano che suona in una selezione lo riprende dalla pausa, o lo fa ripartire da capo, dentro la selezione: prima lo faceva ripartire fuori, nella sua playlist, e la selezione si perdeva. Trovato rivedendo Ctrl con X, che riconosce allo stesso modo il sottobrano che suona.
+- Nelle statistiche, i brani suonati da soli e le fermate alla loro fine, e il comando nella classifica dei tasti.
+- La guida rapida e il capitolo Suonare, mettere in pausa, fermare lo spiegano.
+- Le prove sono in tests/test_finestra.py.
+
 ## [3.28.5] - 2026-11-19
 
 Pubblicata il 19 novembre 2026, con l'installatore e lo zip: l'ottava release, che porta agli utenti tutto quello che è venuto dopo la 3.27.0, cioè il testo dei video karaoke, dalla 3.28.0 alla 3.28.5, e il riconoscimento dei caratteri che non si blocca più, della 3.27.1.

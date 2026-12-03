@@ -156,6 +156,8 @@ DESCRIZIONI_DEI_COMANDI = {
     "capitolo": _("il capitolo"), "ultimo_capitolo": _("ultimo capitolo"), "primo_capitolo": _("primo capitolo"), "passo_volume_giu": _("passo del volume giù"),
     "passo_volume_su": _("passo del volume su"), "passo_volume_predefinito": _("passo del volume predefinito"), "passo_volume_massimo": _("passo del volume massimo"),
     "passo_volume_minimo": _("passo del volume minimo"),
+    # Ctrl con X (3.29.0) e Alt e Maiuscolo con M (3.30.0).
+    "suona_solo_questo": _("suona solo il brano selezionato"), "scrivi_il_volume": _("volume scritto"),
 }
 # Le descrizioni degli altri tasti, per nome.
 DESCRIZIONI_DEI_TASTI = {
@@ -1371,6 +1373,8 @@ class Pagina:
         righe.append(_("Volume oltre 100, con il limitatore: {durata}, {percentuale} della riproduzione.").format(durata=durata(self.t("oltre_100")),
             percentuale=percentuale(self.t("oltre_100"), self.play)))
         righe.append(_("In muto mentre suonava: {durata}.").format(durata=durata(self.t("muto"))))
+        # Alt e Maiuscolo con M (3.30.0).
+        righe.append(_("Volumi scritti nel campo, con Alt e Maiuscolo e M: {n}.").format(n=self.c("volumi_scritti")))
         cambiata = self.t("velocita_cambiata")
         riga = _("Velocità diversa dal normale: {durata}, {percentuale}").format(durata=durata(cambiata), percentuale=percentuale(cambiata, self.play))
         if cambiata and "velocita_piu_alta" in record:
@@ -1685,6 +1689,9 @@ class Pagina:
             # Traduttori: i numeri dei timer; a_fine_brano è quanti di quelli impostati erano a fine brano.
             _("Timer di spegnimento: {impostati} impostati, di cui a fine brano {a_fine_brano}; {scaduti} scaduti, {tolti} tolti.").format(
                 impostati=self.e("timer_impostato"), a_fine_brano=self.c("timer_a_fine_brano"), scaduti=self.e("timer_scaduto"), tolti=self.e("timer_tolto")),
+            # Traduttori: Ctrl con X (3.29.0); fermate è quante volte la musica si è fermata alla fine di quei brani.
+            _("Brani suonati da soli, con Ctrl e X: {suonati}; fermate alla loro fine: {fermate}.").format(suonati=self.c("brani_suonati_da_soli"),
+                fermate=self.c("fermate_dopo_il_brano_solo")),
         ]
 
     # 12.
