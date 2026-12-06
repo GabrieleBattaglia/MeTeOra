@@ -1,7 +1,7 @@
-Il codice sorgente dei componenti di MeTeOra 3.30.3.
+Il codice sorgente dei componenti di MeTeOra 3.31.0.
 Il codice sorgente corrispondente di ogni componente incluso nel pacchetto si trova agli indirizzi qui sotto, alla versione esatta. Se uno non fosse più raggiungibile, chiedilo con una segnalazione su https://github.com/GabrieleBattaglia/MeTeOra/issues e lo riceverai.
-MeTeOra 3.30.3, con sidshim.dll e lo script che prepara le librerie (strumenti\prepara_ambiente.py): https://github.com/GabrieleBattaglia/MeTeOra, alla release della versione 3.30.3.
-GBUtils V324: https://github.com/GabrieleBattaglia/GBUtils/tree/050e93cff83d229a7c220d384857d3c4ccc154d6.
+MeTeOra 3.31.0, con sidshim.dll e lo script che prepara le librerie (strumenti\prepara_ambiente.py): https://github.com/GabrieleBattaglia/MeTeOra, alla release della versione 3.31.0.
+GBUtils V327: https://github.com/GabrieleBattaglia/GBUtils/tree/6fbbf34a94fe19c27912e62e8e9e01d6b5963252.
 libmpv-2.dll, build 20260928 di shinchiro, impronta SHA-256 0d5b9dbecb73e179ef39dc94314ff8905fab926a80f8d60a2367d824b7254e2e:
 mpv: https://github.com/mpv-player/mpv/tree/e470f8986e
 FFmpeg: https://github.com/FFmpeg/FFmpeg/tree/939c2c733
