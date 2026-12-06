@@ -1,0 +1,24 @@
+Collaudo di MeTeOra 3.31.0, revisione 1 del codice: tre prove che confermano o smentiscono tre rilievi di analisi_codice_revisione_1.txt e che posso fare solo con te, perché vogliono NVDA, Esplora risorse e l'Iliadbox veri. Cancella le righe che vanno bene, e su quelle che non vanno scrivi il commento dopo i due punti.
+Prova 1, rilievo R28: l'Invio tenuto giù sui dialoghi di sola lettura.
+Prima: MeTeOra 3.31.0 aperto, con NVDA acceso.
+Passo 1: porta il fuoco sulla voce Statistiche della plancia e premi Invio tenendolo giù un attimo più del solito, circa mezzo secondo; ripeti due o tre volte.
+Domanda 1: la finestra delle statistiche resta aperta ogni volta, oppure qualche volta si richiude da sola e sembra che il comando non abbia fatto niente?
+Passo 2: fai lo stesso sulla voce di menu dell'invito al caffè.
+Domanda 2: l'invito resta aperto ogni volta?
+Passo 3: fai lo stesso sulla voce che apre le Impostazioni, sempre con Invio tenuto giù mezzo secondo.
+Domanda 3: si apre solo l'elenco delle impostazioni, oppure l'Invio tenuto apre anche la prima impostazione dell'elenco?
+Esito:
+Prova 2, rilievo R43: più file aperti da Esplora risorse a MeTeOra già aperto.
+Prima: MeTeOra aperto e fermo; in Esplora risorse una cartella con almeno sei brani.
+Passo 1: seleziona cinque o sei brani e premi Invio, poi ascolta i primi cinque secondi.
+Domanda 1: il primo brano parte una volta sola, oppure parte, dopo uno o due secondi si interrompe e riparte da capo?
+Domanda 2: se riparte da capo, è un comportamento che vuoi tenere o un difetto da togliere?
+Esito:
+Prova 3, rilievo R13: l'Iliadbox col disco staccato. MeTeOra qui non serve, e anzi deve restare chiuso.
+Prima: chiudi MeTeOra e non riaprirlo finché il disco non è tornato al suo posto, perché se la condivisione rispondesse vuota la pulizia dell'avvio toglierebbe i brani di rete da playlist, Preferiti e marker.
+Passo 1: stacca il disco dall'Iliadbox, o smontalo dalla sua interfaccia, e aspetta un minuto.
+Passo 2: in PowerShell scrivi Test-Path \\ILIADBOX_SERVER\ILIADBOX e poi Get-ChildItem \\ILIADBOX_SERVER\ILIADBOX
+Domanda 1: Test-Path risponde True o False?
+Domanda 2: se risponde True, Get-ChildItem elenca qualcosa, non elenca niente, o dà un errore?
+Passo 3: riattacca il disco e controlla che la condivisione mostri di nuovo le cartelle, prima di riaprire MeTeOra.
+Esito:
