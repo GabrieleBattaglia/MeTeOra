@@ -1,6 +1,6 @@
 # MeTeOra, le prove della finestra principale, sul desktop nascosto.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.55.0 le prove di velocita', tono, equalizzatore e dissolvenza, e del passaggio fra due brani (tappa 4, issue 15). Nella 1.103.0 le prove delle statistiche. Nella 1.104.0 quelle della pulizia all'avvio, delle statistiche salvate subito e della rinomina che porta con se' il punto e lo storico. Nella 1.105.0 quelle di Dove sono, l'apostrofo. Nella 1.105.1 quella della riga In riproduzione con i nomi delle liste di Dove sono. Nella 1.109.0 quelle di Ordina e Mescola. Nella 1.110.0 quelle della durata residua, Maiuscolo con l'apostrofo. Nella 1.111.0 quelle dello stato della selezione dato a NVDA dalla plancia, con un client MSAA nel processo (issue 21). Nella 1.112.0 quelle dei dischi della pulizia, anche del loro file che non si legge, e la prova della pulizia che toglie i file spariti non fa piu' leggere allo schedario i file finti; poi Riconosci questo disco, la riga che lo indica e la Sentinella che guarda i dischi dei file usati; infine la domanda di Riconosci questo disco con il conto delle voci, e la riga e il suono della Sentinella. Nella 1.113.0 quelle dell'importazione delle playlist M3U, M3U8 e PLS. Nella 1.113.1 quella dell'etichetta di un file delle console con un sottobrano senza durata (issue 24). Nella 1.113.3 quella della Barra dei comandi per il mouse, che nell'errore dice il suo nome (issue 26). Nella 1.113.5 quelle delle statistiche scritte solo se cambiate, al piu' ogni mezz'ora. Nella 1.116.0 quelle delle schede audio che vanno e tornano, e del brano che riparte quando la sua uscita si perde. Nella 1.116.1 quella della scheda delle statistiche con la scelta che manca. Nella 1.116.2 quella dei suoni di piu' e meno fatti al volo. Nella 1.116.3 quella dei comandi da fermi (issue 39). Nella 1.119.0 quelle degli speaker Cast e della lista delle destinazioni. Nella 2.7.3 quelle della guida rapida, con ogni combinazione presa dalle tabelle dei tasti e le combinazioni di ogni tasto di seguito, nell'ordine della regola. Nella 3.1.0 i banchi scaricati nella cartella della prova, e le voci dei componenti aggiuntivi. Nella 3.2.0 il ramo Indirizzi fra i rami principali, e i componenti sono sei. Nella 3.3.0 il ramo Radio fra i rami principali, e gli indirizzi saltati dall'importazione sono rtsp e mms. Nella 3.5.0 i marker su T, il ramo Registrazioni fra i rami principali, e le voci delle registrazioni nelle impostazioni. Nella 3.7.0 F10 dice la console letta, e le voci nuove delle impostazioni. Nella 3.8.1 lo sfondo dei caratteri del cruscotto. Nella 3.26.9 la posizione attesa negli speaker finti. Nella 3.26.14 i capitoli dei siti e X su un capitolo. Nella 3.26.25 la ripartenza dopo una lettura interrotta.
+# 30/09/2026: nasce con la tappa 1. Nella 1.55.0 le prove di velocita', tono, equalizzatore e dissolvenza, e del passaggio fra due brani (tappa 4, issue 15). Nella 1.103.0 le prove delle statistiche. Nella 1.104.0 quelle della pulizia all'avvio, delle statistiche salvate subito e della rinomina che porta con se' il punto e lo storico. Nella 1.105.0 quelle di Dove sono, l'apostrofo. Nella 1.105.1 quella della riga In riproduzione con i nomi delle liste di Dove sono. Nella 1.109.0 quelle di Ordina e Mescola. Nella 1.110.0 quelle della durata residua, Maiuscolo con l'apostrofo. Nella 1.111.0 quelle dello stato della selezione dato a NVDA dalla plancia, con un client MSAA nel processo (issue 21). Nella 1.112.0 quelle dei dischi della pulizia, anche del loro file che non si legge, e la prova della pulizia che toglie i file spariti non fa piu' leggere allo schedario i file finti; poi Riconosci questo disco, la riga che lo indica e la Sentinella che guarda i dischi dei file usati; infine la domanda di Riconosci questo disco con il conto delle voci, e la riga e il suono della Sentinella. Nella 1.113.0 quelle dell'importazione delle playlist M3U, M3U8 e PLS. Nella 1.113.1 quella dell'etichetta di un file delle console con un sottobrano senza durata (issue 24). Nella 1.113.3 quella della Barra dei comandi per il mouse, che nell'errore dice il suo nome (issue 26). Nella 1.113.5 quelle delle statistiche scritte solo se cambiate, al piu' ogni mezz'ora. Nella 1.116.0 quelle delle schede audio che vanno e tornano, e del brano che riparte quando la sua uscita si perde. Nella 1.116.1 quella della scheda delle statistiche con la scelta che manca. Nella 1.116.2 quella dei suoni di piu' e meno fatti al volo. Nella 1.116.3 quella dei comandi da fermi (issue 39). Nella 1.119.0 quelle degli speaker Cast e della lista delle destinazioni. Nella 2.7.3 quelle della guida rapida, con ogni combinazione presa dalle tabelle dei tasti e le combinazioni di ogni tasto di seguito, nell'ordine della regola. Nella 3.1.0 i banchi scaricati nella cartella della prova, e le voci dei componenti aggiuntivi. Nella 3.2.0 il ramo Indirizzi fra i rami principali, e i componenti sono sei. Nella 3.3.0 il ramo Radio fra i rami principali, e gli indirizzi saltati dall'importazione sono rtsp e mms. Nella 3.5.0 i marker su T, il ramo Registrazioni fra i rami principali, e le voci delle registrazioni nelle impostazioni. Nella 3.7.0 F10 dice la console letta, e le voci nuove delle impostazioni. Nella 3.8.1 lo sfondo dei caratteri del cruscotto. Nella 3.26.9 la posizione attesa negli speaker finti. Nella 3.26.14 i capitoli dei siti e X su un capitolo. Nella 3.26.25 la ripartenza dopo una lettura interrotta. Nella 3.31.0 i File aperti.
 
 import contextlib
 import ctypes
@@ -6882,7 +6882,8 @@ def test_con_i_tasti_spenti_l_albero_cerca_per_iniziale(finestra):
 
 def test_i_file_aperti_da_windows(finestra, monkeypatch, suoni_annotati, tmp_path):
     # 1.91.0: dalla riga di comando, da un'altra copia o trascinati, i file
-    # arrivati insieme suonano come una lista sola, che non entra fra le playlist.
+    # arrivati insieme suonano come una lista sola, che non entra fra le
+    # playlist; dalla 3.31.0 e' quella dei File aperti, in ordine.
     suonati = _finto_motore(finestra, monkeypatch)
     for nome in ("b.mp3", "a.flac", "testo.txt"):
         (tmp_path / nome).write_bytes(b"")
@@ -6892,10 +6893,10 @@ def test_i_file_aperti_da_windows(finestra, monkeypatch, suoni_annotati, tmp_pat
     finestra.apri_dall_esterno([str(tmp_path / "a.flac"), str(tmp_path / "album"), str(tmp_path / "b.mp3")])
     assert finestra._apertura_esterna_pianificata
     finestra._apri_i_percorsi()
-    assert suonati == [("b.mp3", None)]
+    assert suonati == [("a.flac", None)]
     pl = finestra.coda.playlist
-    assert pl.nome == "file aperti" and [os.path.basename(b.percorso) for b in pl.brani] == ["b.mp3", "a.flac", "c.ogg"]
-    assert pl not in finestra.archivio.playlist
+    assert pl.nome == "File aperti" and [os.path.basename(b.percorso) for b in pl.brani] == ["a.flac", "b.mp3", "c.ogg"]
+    assert pl not in finestra.archivio.playlist and pl is finestra.file_aperti
     assert any(_senza_ora(r) == "MeTeOra non suona testo.txt: non è un formato che conosce, o non c'è." for r in finestra._righe)
     # Una cartella sola suona come X su di lei.
     cartelle = []
@@ -6907,6 +6908,112 @@ def test_i_file_aperti_da_windows(finestra, monkeypatch, suoni_annotati, tmp_pat
     finestra.apri_dall_esterno([str(tmp_path / "testo.txt")])
     finestra._apri_i_percorsi()
     assert suoni_annotati[-1] == "niente_da_suonare" and _ultima(finestra) == "Niente da suonare in quello che arriva da Windows."
+
+
+def test_i_file_aperti_nel_loro_ramo(finestra, monkeypatch, suoni_annotati, tmp_path):
+    # 3.31.0, segnalato da Marco Bernini: piu' file aperti insieme da Esplora
+    # risorse fanno una playlist temporanea, nel ramo File aperti, che suona
+    # dal primo, va avanti e si ferma all'ultimo; si salva come playlist e si
+    # chiude dal suo menu.
+    suonati = _finto_motore(finestra, monkeypatch)
+    cartella = tmp_path / "Concerto"
+    cartella.mkdir()
+    for nome in ("Traccia 10.mp3", "Traccia 2.mp3", "Traccia 1.mp3", "Traccia 3.mp3"):
+        (cartella / nome).write_bytes(b"")
+    # Le copie lanciate da Esplora risorse arrivano in un ordine qualsiasi.
+    for nome in ("Traccia 10.mp3", "Traccia 2.mp3", "Traccia 1.mp3"):
+        finestra.apri_dall_esterno([str(cartella / nome)], "copia")
+    finestra._apri_i_percorsi()
+    pl = finestra.file_aperti
+    assert [os.path.basename(b.percorso) for b in pl.brani] == ["Traccia 1.mp3", "Traccia 2.mp3", "Traccia 10.mp3"]
+    assert suonati == [("Traccia 1.mp3", None)] and finestra.coda.playlist is pl and pl not in finestra.archivio.playlist
+    assert any(_senza_ora(r) == "3 file aperti insieme: sono nel ramo File aperti della plancia." for r in finestra._righe)
+    nodo = finestra.nodo_file_aperti
+    radice = list(finestra._figli(finestra.albero.GetRootItem()))
+    assert radice[radice.index(finestra.nodo_preferiti) + 1] == nodo
+    assert finestra.albero.GetItemText(nodo) == "File aperti, brani: 3 (senza durata)"
+    assert [n for n, _a in finestra._voci_del_menu(finestra._dati(nodo))] == ["Riproduci", "Salva come playlist", "Chiudi", "Leggi i dettagli"]
+    assert finestra._nome_della_voce(nodo) == "File aperti"
+    finestra._seleziona(nodo)
+    assert finestra._ramo_della_ricerca()[0] == "nei File aperti"
+    finestra.albero.Expand(nodo)
+    assert [finestra._dati(v)["brano"] for v in finestra._figli(nodo)] == pl.brani
+    # La copia arrivata in ritardo, a tre secondi al piu' dall'arrivo prima,
+    # che riparte a ogni arrivo, vi si aggiunge al suo posto; la voce nuova si
+    # inserisce, e il fuoco resta sulla sua voce. Cio' che suona non cambia.
+    finestra._ultimo_arrivo_da_windows -= modulo.ACCODA_I_FILE_DA_WINDOWS - 0.5
+    fuoco = list(finestra._figli(nodo))[2]
+    finestra._seleziona(fuoco)
+    finestra.apri_dall_esterno([str(cartella / "Traccia 3.mp3")], "copia")
+    finestra._apri_i_percorsi()
+    assert finestra.file_aperti is pl and suonati == [("Traccia 1.mp3", None)]
+    assert [os.path.basename(b.percorso) for b in pl.brani] == ["Traccia 1.mp3", "Traccia 2.mp3", "Traccia 3.mp3", "Traccia 10.mp3"]
+    assert [finestra._dati(v)["brano"] for v in finestra._figli(nodo)] == pl.brani
+    assert finestra._voce_corrente() == fuoco and finestra._dati(fuoco)["brano"] is pl.brani[3]
+    assert finestra.albero.GetItemText(nodo) == "File aperti, brani: 4 (senza durata)"
+    assert _ultima(finestra) == "Aggiunto ai File aperti 1 file: ora sono 4."
+    # Va avanti da sola e, con la ripetizione spenta, si ferma all'ultimo.
+    assert finestra.impostazioni["ripetizione"] == "spenta"
+    for _brano in range(4):
+        finestra._brano_finito()
+    assert [s[0] for s in suonati] == ["Traccia 1.mp3", "Traccia 2.mp3", "Traccia 3.mp3", "Traccia 10.mp3"]
+    # Salva come playlist, con il nome della cartella proposto.
+    risposta = _DialogoFinto("Il concerto")
+    monkeypatch.setattr(modulo, "DialogoTesto", risposta)
+    finestra._salva_i_file_aperti()
+    salvata = finestra.archivio.playlist[-1]
+    assert salvata.nome == "Il concerto" and [b.percorso for b in salvata.brani] == [b.percorso for b in pl.brani]
+    assert all(a is not b for a, b in zip(salvata.brani, pl.brani, strict=True))
+    # Un gruppo nuovo, passati i tre secondi, ne prende il posto nello stesso ramo.
+    finestra._ultimo_arrivo_da_windows -= modulo.ACCODA_I_FILE_DA_WINDOWS + 1
+    finestra.apri_dall_esterno([str(cartella / "Traccia 3.mp3"), str(cartella / "Traccia 2.mp3")], "copia")
+    finestra._apri_i_percorsi()
+    assert finestra.nodo_file_aperti == nodo and finestra.file_aperti is not pl
+    assert suonati[-1] == ("Traccia 2.mp3", None) and finestra.albero.GetItemText(nodo) == "File aperti, brani: 2 (senza durata)"
+    assert not finestra.albero.IsExpanded(nodo)
+    # Un file solo, dopo, suona da se', come prima.
+    finestra._ultimo_arrivo_da_windows -= modulo.ACCODA_I_FILE_DA_WINDOWS + 1
+    finestra.apri_dall_esterno([str(cartella / "Traccia 1.mp3")], "copia")
+    finestra._apri_i_percorsi()
+    assert finestra.coda.playlist.nome == "file aperto" and len(finestra.file_aperti.brani) == 2
+    assert suonati[-1] == ("Traccia 1.mp3", None)
+    # Chiudi toglie il ramo, e il fuoco va alla voce dopo.
+    finestra._seleziona(nodo)
+    finestra._chiudi_i_file_aperti()
+    assert finestra.nodo_file_aperti is None and finestra.file_aperti is None
+    assert finestra._voce_corrente() == finestra.nodo_playlist and suoni_annotati[-1] == "ramo_chiuso"
+    assert _ultima(finestra) == "Il ramo File aperti è chiuso."
+    # La chiusura si conta a parte, non fra i rami chiusi con le frecce.
+    assert finestra._statistiche.dati["eventi"].get("ramo_chiuso", 0) == 0
+    conti = finestra._statistiche.dati["conti"]
+    assert conti["liste_dei_file_aperti"] == 2 and conti["file_nei_file_aperti"] == 6 and conti["playlist_dai_file_aperti"] == 1
+    assert conti["file_aperti_chiusi"] == 1
+
+
+def test_i_file_aperti_che_arrivano_alla_spicciolata(finestra, monkeypatch, tmp_path):
+    # Revisione della 3.31.0: il primo file arrivato da solo entra nei File
+    # aperti con il gruppo che lo segue; i nuovi che vanno davanti al primo,
+    # mentre il primo suona ancora, fanno ripartire dal primo; un brano
+    # scelto intanto, invece, continua.
+    suonati = _finto_motore(finestra, monkeypatch)
+    for nome in ("a.mp3", "b.mp3", "c.mp3", "d.mp3", "e.mp3"):
+        (tmp_path / nome).write_bytes(b"")
+    finestra.apri_dall_esterno([str(tmp_path / "c.mp3")], "copia")
+    finestra._apri_i_percorsi()
+    assert finestra.file_aperti is None and suonati == [("c.mp3", None)]
+    finestra.apri_dall_esterno([str(tmp_path / "d.mp3"), str(tmp_path / "e.mp3")], "copia")
+    finestra._apri_i_percorsi()
+    pl = finestra.file_aperti
+    assert [os.path.basename(b.percorso) for b in pl.brani] == ["c.mp3", "d.mp3", "e.mp3"] and suonati[-1] == ("c.mp3", None)
+    assert finestra.coda.playlist is pl
+    finestra.apri_dall_esterno([str(tmp_path / "a.mp3")], "copia")
+    finestra._apri_i_percorsi()
+    assert [os.path.basename(b.percorso) for b in pl.brani] == ["a.mp3", "c.mp3", "d.mp3", "e.mp3"] and suonati[-1] == ("a.mp3", None)
+    # Ora suona un altro brano della lista: quello resta.
+    finestra._suona(pl, pl.brani[2])
+    finestra.apri_dall_esterno([str(tmp_path / "b.mp3")], "copia")
+    finestra._apri_i_percorsi()
+    assert len(pl.brani) == 5 and suonati[-1] == ("d.mp3", None)
 
 
 def test_il_trascinamento_sulla_finestra(finestra, monkeypatch):

@@ -1,6 +1,6 @@
 # MeTeOra, il lettore multimediale accessibile: il programma da avviare.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.34.0 i problemi interni arrivano nella console. Nella 1.84.0 il controllo degli aggiornamenti. Nella 1.89.0 il registro degli errori e dei crash. Nella 1.90.0 le copie dei dati. Nella 1.91.0 i file passati da Windows e l'istanza unica. Nella 1.97.0 la versione giusta in App installate. Nella 1.103.0 le copie delle statistiche, e da dove arrivano i file aperti. Nella 1.104.0 le statistiche salvate subito e la pulizia all'avvio. Nella 1.112.0 le copie dei dischi della pulizia. Nella 2.7.2 il lettore di rete, con --lettore-di-rete. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 30/09/2026: nasce con la tappa 1. Nella 1.34.0 i problemi interni arrivano nella console. Nella 1.84.0 il controllo degli aggiornamenti. Nella 1.89.0 il registro degli errori e dei crash. Nella 1.90.0 le copie dei dati. Nella 1.91.0 i file passati da Windows e l'istanza unica. Nella 1.97.0 la versione giusta in App installate. Nella 1.103.0 le copie delle statistiche, e da dove arrivano i file aperti. Nella 1.104.0 le statistiche salvate subito e la pulizia all'avvio. Nella 1.112.0 le copie dei dischi della pulizia. Nella 2.7.2 il lettore di rete, con --lettore-di-rete. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.0 l'ascolto delle altre copie parte subito, prima di wx.
 
 """Avvia MeTeOra: controlla le librerie native e apre la finestra massimizzata.
 
@@ -18,9 +18,6 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "--lettore-di
 
     raise SystemExit(lettore_di_rete.principale())
 
-# Dopo il lettore di rete, che non lo vuole.
-import wx
-
 
 def main():
     import istanza
@@ -30,8 +27,16 @@ def main():
     da_aprire = [os.path.abspath(p) for p in sys.argv[1:]]
     # Prima di tutto, anche del registro: un MeTeOra gia' aperto riceve i
     # file e viene in primo piano, e questa copia non tocca niente (1.91.0).
-    if istanza.manda(da_aprire):
+    # Dalla 3.31.0 questa copia, se nessuno l'ha fatto, si mette subito in
+    # ascolto: le copie lanciate insieme da Esplora risorse, una per file,
+    # passano i loro file alla prima, invece di suonarli ciascuna per se'.
+    ascolto = istanza.avvia(da_aprire)
+    if ascolto is None:
         return 0
+    # Dopo l'istanza unica, che le copie da chiudere non lo caricano, e dopo
+    # il lettore di rete, che non lo vuole.
+    import wx
+
     app = wx.App(False)
     # Il registro degli errori e dei crash, per primo: anche un problema delle
     # librerie native ci finisce (1.89.0).
@@ -49,6 +54,7 @@ def main():
         registro.scrivi(f"MeTeOra non può partire: {e}")
         # Traduttori: il titolo della finestra di errore quando mancano le librerie di MeTeOra.
         wx.MessageBox(str(e), _("MeTeOra non può partire"), wx.OK | wx.ICON_ERROR)
+        ascolto.ferma()
         registro.chiudi()
         return 1
     import copie
@@ -70,10 +76,15 @@ def main():
     finestra.albero.SetFocus()
     suoni.suona("avvio", finestra.impostazioni["volume_effetti"])
     finestra.riprendi()
-    # Le copie di MeTeOra aperte dopo passano qui i loro file.
-    finestra.ascolto_delle_copie = istanza.Ascolto(lambda percorsi: wx.CallAfter(finestra.apri_dall_esterno, percorsi, "copia"))
+    # Le copie di MeTeOra aperte dopo passano qui i loro file; quelle partite
+    # mentre la finestra nasceva li hanno lasciati in attesa, e arrivano
+    # adesso, insieme a quelli di questa copia (3.31.0).
+    finestra.ascolto_delle_copie = ascolto
+    arrivati = ascolto.consegna_a(lambda percorsi: wx.CallAfter(finestra.apri_dall_esterno, percorsi, "copia"))
     if da_aprire:
         finestra.apri_dall_esterno(da_aprire, "avvio")
+    for della_copia in arrivati:
+        finestra.apri_dall_esterno(della_copia, "copia")
     # Le statistiche subito sul disco, e la pulizia dei file spariti (1.104.0).
     finestra.dopo_l_avvio()
     # Solo dall'eseguibile compilato, in un filo: la finestra intanto risponde.
@@ -85,6 +96,13 @@ def main():
         # deve dire la versione vera (1.97.0).
         import installazione
         installazione.aggiorna_la_versione(version.VERSION, percorsi.cartella_programma())
+        # Chi aveva gia' associato i formati prende la selezione multipla del
+        # verbo Apri, senza rifare le associazioni (3.31.0).
+        import contextlib
+
+        import associazioni
+        with contextlib.suppress(OSError):
+            associazioni.aggiorna(sys.executable)
     app.MainLoop()
     # L'uscita pulita: il file del crash si toglie.
     registro.scrivi("MeTeOra si chiude.")

@@ -1,6 +1,6 @@
 # MeTeOra, l'istanza unica: la seconda copia passa i file alla prima e si chiude.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.96.11 la sveglia dell'ascolto senza stretta di mano. Nella 1.97.0 il mutex che l'installatore riconosce. Nella 2.0.3 ferma sblocca il filo prima di chiudere il Listener (issue 36).
+# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.96.11 la sveglia dell'ascolto senza stretta di mano. Nella 1.97.0 il mutex che l'installatore riconosce. Nella 2.0.3 ferma sblocca il filo prima di chiudere il Listener (issue 36). Nella 3.31.0 l'ascolto subito, con avvia e consegna_a: le copie partite insieme da Esplora risorse diventano una.
 
 """L'istanza unica di MeTeOra (1.91.0).
 
@@ -18,6 +18,14 @@ il MeTeOra che magari e' aperto.
 La prima copia tiene anche un mutex con nome (1.97.0): l'installatore e il
 disinstallatore di Inno Setup lo cercano, con AppMutex di MeTeOra.iss, e
 chiedono di chiudere MeTeOra prima di toccarne i file.
+Dalla 3.31.0 l'ascolto parte subito, con avvia(), prima ancora della
+finestra: piu' file aperti insieme da Esplora risorse lanciano una copia
+per file, quasi nello stesso istante, e prima ciascuna, non trovando
+nessuno in ascolto, diventava un MeTeOra che suonava il suo file
+(segnalato da Marco Bernini). Ora la prima che prende la pipe resta; le
+altre, che non la possono piu' prendere, le passano i file e si chiudono.
+Cio' che arriva prima che la finestra sia pronta aspetta, e consegna_a()
+lo restituisce tutto insieme.
 """
 
 import contextlib
@@ -26,6 +34,7 @@ import hashlib
 import json
 import os
 import threading
+import time
 from ctypes import wintypes
 from multiprocessing.connection import Client, Listener
 
@@ -34,6 +43,11 @@ _ASFW_ANY = -1
 # Quante volte ferma() sblocca il filo dell'ascolto, a 50 ms l'una, prima di
 # lasciarlo: due secondi al piu' (issue 36).
 LIMITE_DEGLI_SBLOCCHI = 40
+# Quanti secondi una copia che non ha preso la pipe riprova a passare i suoi
+# file a quella che l'ha presa, e ogni quanto (3.31.0): la pipe c'e' gia',
+# quindi di solito basta il primo tentativo.
+ATTESA_DELLA_PRIMA = 5.0
+PASSO_DELL_ATTESA = 0.05
 
 
 def nome():
@@ -87,13 +101,45 @@ def manda(percorsi, nome_della_pipe=None):
     return True
 
 
+def avvia(percorsi, nome_della_pipe=None, attesa=ATTESA_DELLA_PRIMA):
+    """All'avvio, prima di tutto (3.31.0): se un MeTeOra e' gia' aperto, o
+    se un'altra copia partita nello stesso istante ha preso la pipe, gli
+    passa i percorsi e torna None, e questa copia si chiude. Altrimenti
+    torna l'Ascolto di questa copia, gia' in ascolto, che tiene da parte cio'
+    che arriva finche' consegna_a() non dice a chi darlo. Se la pipe non si
+    prende e nessuno risponde per tutta l'attesa, torna un Ascolto non
+    attivo, e MeTeOra parte lo stesso, come prima."""
+    if manda(percorsi, nome_della_pipe):
+        return None
+    ascolto = Ascolto(None, nome_della_pipe)
+    if ascolto.attiva:
+        return ascolto
+    # La pipe e' gia' di un'altra copia: le si passano i file. Il primo
+    # tentativo, di solito, riesce; i seguenti coprono l'attimo fra la pipe
+    # creata e il suo filo dell'ascolto. Se intanto la copia che l'aveva si
+    # chiude, o cade, la pipe torna libera: allora la prende questa.
+    fine = time.monotonic() + attesa
+    while True:
+        if manda(percorsi, nome_della_pipe):
+            return None
+        ascolto = Ascolto(None, nome_della_pipe)
+        if ascolto.attiva or time.monotonic() >= fine:
+            return ascolto
+        time.sleep(PASSO_DELL_ATTESA)
+
+
 class Ascolto:
     """La prima copia ascolta le altre: ricevi(percorsi) e' chiamata nel filo
     dell'ascolto, per ogni copia che si apre. Se la pipe c'e' gia', perche'
-    un'altra copia e' partita nello stesso istante, attiva e' falso."""
+    un'altra copia e' partita nello stesso istante, attiva e' falso.
+    ricevi puo' essere None (3.31.0): i percorsi aspettano, e consegna_a()
+    li restituisce quando la finestra e' pronta."""
 
     def __init__(self, ricevi, nome_della_pipe=None):
         self._ricevi = ricevi
+        # I percorsi arrivati prima di sapere a chi darli, copia per copia.
+        self._in_attesa = []
+        self._serratura = threading.Lock()
         self._nome = nome_della_pipe or nome()
         self._fermo = False
         self._mutex = None
@@ -123,7 +169,24 @@ class Ascolto:
                 messaggio = json.loads(connessione.recv_bytes(1 << 20).decode("utf-8"))
                 percorsi = messaggio.get("apri", [])
                 if isinstance(percorsi, list) and all(isinstance(p, str) for p in percorsi):
-                    self._ricevi(percorsi)
+                    self._consegna(percorsi)
+
+    def _consegna(self, percorsi):
+        with self._serratura:
+            ricevi = self._ricevi
+            if ricevi is None:
+                self._in_attesa.append(percorsi)
+                return
+        ricevi(percorsi)
+
+    def consegna_a(self, ricevi):
+        """Da qui in poi i percorsi vanno a ricevi, nel filo dell'ascolto;
+        torna quelli arrivati prima, una lista per copia, nell'ordine in cui
+        sono arrivati (3.31.0)."""
+        with self._serratura:
+            self._ricevi = ricevi
+            arrivati, self._in_attesa = self._in_attesa, []
+        return arrivati
 
     def ferma(self):
         """All'uscita: l'ascolto finisce, e il mutex si lascia."""

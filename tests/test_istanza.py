@@ -1,6 +1,6 @@
 # MeTeOra, le prove dell'istanza unica e delle associazioni dei formati: pipe di prova e registro finto.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.91.0. Nella 1.113.0 le associazioni delle playlist M3U e PLS. Nella 2.0.3 ferma che libera la pipe (issue 36). Nella 2.0.4 InstallDelete dell'installatore (issue 35).
+# 04/10/2026: nasce con la 1.91.0. Nella 1.113.0 le associazioni delle playlist M3U e PLS. Nella 2.0.3 ferma che libera la pipe (issue 36). Nella 2.0.4 InstallDelete dell'installatore (issue 35). Nella 3.31.0 le copie partite insieme e MultiSelectModel.
 
 """La pipe ha un nome solo per la prova, mai quello del MeTeOra che magari e'
 aperto; il registro di Windows e' finto, in memoria: niente di vero si tocca."""
@@ -8,6 +8,7 @@ aperto; il registro di Windows e' finto, in memoria: niente di vero si tocca."""
 import ctypes
 import os
 import threading
+import time
 import uuid
 from ctypes import wintypes
 
@@ -47,6 +48,71 @@ def test_la_seconda_copia_passa_i_file_alla_prima(tmp_path):
     finally:
         prima.ferma()
     assert istanza.manda(["dopo.mp3"], nome) is False
+
+
+def test_le_copie_partite_insieme_diventano_una(monkeypatch):
+    # 3.31.0, segnalato da Marco Bernini: la prima copia ascolta subito, e
+    # cio' che arriva prima della finestra aspetta consegna_a.
+    nome = _nome_di_prova()
+    prima = istanza.avvia(["uno.mp3"], nome)
+    try:
+        assert prima is not None and prima.attiva
+        # Una seconda copia passa i suoi file, e torna None: si chiude.
+        assert istanza.avvia(["due.mp3"], nome) is None
+        # La terza ha perso l'attimo: la sua prima manda non trova nessuno,
+        # la pipe non la prende, e riprova finche' la prima non risponde.
+        vera, tentativi = istanza.manda, []
+
+        def manda(percorsi, nome_della_pipe=None):
+            tentativi.append(percorsi)
+            return len(tentativi) > 2 and vera(percorsi, nome_della_pipe)
+
+        monkeypatch.setattr(istanza, "manda", manda)
+        monkeypatch.setattr(istanza, "PASSO_DELL_ATTESA", 0.01)
+        assert istanza.avvia(["tre.mp3"], nome) is None and len(tentativi) == 3
+        monkeypatch.setattr(istanza, "manda", vera)
+        # manda torna appena ha scritto: il filo dell'ascolto legge subito dopo.
+        fine = time.monotonic() + 10
+        while len(prima._in_attesa) < 2 and time.monotonic() < fine:
+            time.sleep(0.01)
+        arrivati = threading.Event()
+        dopo = []
+        assert prima.consegna_a(lambda percorsi: dopo.append(percorsi) or arrivati.set()) == [[os.path.abspath("due.mp3")], [os.path.abspath("tre.mp3")]]
+        assert istanza.manda(["quattro.mp3"], nome) is True
+        assert arrivati.wait(10) and dopo == [[os.path.abspath("quattro.mp3")]]
+        assert prima.consegna_a(dopo.append) == []
+    finally:
+        prima.ferma()
+
+
+def test_senza_risposta_si_parte_lo_stesso(monkeypatch):
+    # La pipe e' di un altro, che non risponde: dopo l'attesa si parte, con
+    # un ascolto non attivo, come prima della 3.31.0.
+    nome = _nome_di_prova()
+    altro = istanza.Ascolto(None, nome)
+    monkeypatch.setattr(istanza, "manda", lambda percorsi, nome_della_pipe=None: False)
+    try:
+        ascolto = istanza.avvia(["a.mp3"], nome, attesa=0.2)
+        assert ascolto is not None and ascolto.attiva is False
+        ascolto.ferma()
+    finally:
+        altro.ferma()
+
+
+def test_la_pipe_lasciata_libera_si_prende(monkeypatch):
+    # Revisione della 3.31.0: se la copia che ha la pipe si chiude mentre
+    # un'altra aspetta, quella che aspetta la prende, senza aspettare tutto.
+    nome = _nome_di_prova()
+    altro = istanza.Ascolto(None, nome)
+    monkeypatch.setattr(istanza, "manda", lambda percorsi, nome_della_pipe=None: False)
+    monkeypatch.setattr(istanza, "PASSO_DELL_ATTESA", 0.01)
+    threading.Timer(0.2, altro.ferma).start()
+    inizio = time.monotonic()
+    ascolto = istanza.avvia(["a.mp3"], nome, attesa=10)
+    try:
+        assert ascolto is not None and ascolto.attiva and time.monotonic() - inizio < 5
+    finally:
+        ascolto.ferma()
 
 
 def test_il_nome_della_pipe(monkeypatch):
@@ -133,6 +199,9 @@ def test_le_associazioni_si_scrivono_e_si_tolgono(monkeypatch):
     assert "MeTeOra.Video" in reg.chiavi[r"software\classes\.mkv\openwithprogids"]
     assert reg.chiavi[r"software\meteora\capabilities\fileassociations"][".flac"] == "MeTeOra.Audio"
     assert reg.chiavi[r"software\registeredapplications"]["MeTeOra"] == r"Software\MeTeOra\Capabilities"
+    # Dalla 3.31.0 il verbo Apri vale per qualunque numero di file selezionati.
+    for verbo in (r"applications\meteora.exe", "meteora.audio", "meteora.video", "meteora.playlist"):
+        assert reg.chiavi[rf"software\classes\{verbo}\shell\open"]["MultiSelectModel"] == "Player"
     associazioni.togli(reg)
     # Resta solo cio' che non e' di MeTeOra.
     assert reg.chiavi[r"software\classes\.mp3\openwithprogids"] == {"VLC.mp3": ""}
@@ -140,6 +209,29 @@ def test_le_associazioni_si_scrivono_e_si_tolgono(monkeypatch):
     assert "MeTeOra" not in reg.chiavi.get(r"software\registeredapplications", {})
     # Togliere di nuovo non rompe niente.
     associazioni.togli(reg)
+
+
+def test_la_selezione_multipla_a_chi_aveva_gia_associato(monkeypatch):
+    # 3.31.0: all'avvio, chi aveva associato i formati con una versione di
+    # prima prende MultiSelectModel, senza associare niente di nuovo.
+    avvisi = []
+    monkeypatch.setattr(associazioni, "_avvisa_windows", lambda: avvisi.append(True))
+    reg = _RegistroFinto()
+    eseguibile = r"C:\Programmi\MeTeOra\MeTeOra.exe"
+    assert associazioni.aggiorna(eseguibile, reg) is False and reg.chiavi == {} and avvisi == []
+    associazioni.registra(eseguibile, reg)
+    avvisi.clear()
+    verbi = [k for k in reg.chiavi if k.endswith(r"\shell\open")]
+    assert len(verbi) == 4
+    for verbo in verbi:
+        del reg.chiavi[verbo]["MultiSelectModel"]
+    # Un altro eseguibile, come una copia di prova, non tocca niente.
+    assert associazioni.aggiorna(r"D:\prova\MeTeOra.exe", reg) is False
+    assert all("MultiSelectModel" not in reg.chiavi[v] for v in verbi)
+    assert associazioni.aggiorna(eseguibile, reg) is True and avvisi == [True]
+    assert all(reg.chiavi[v]["MultiSelectModel"] == "Player" for v in verbi)
+    # Gia' a posto: niente da scrivere.
+    assert associazioni.aggiorna(eseguibile, reg) is False and avvisi == [True]
 
 
 def test_ferma_non_si_appende():
@@ -155,6 +247,8 @@ def test_ferma_non_si_appende():
     ascolto._fermo = False
     ascolto._mutex = None
     ascolto._ricevi = lambda percorsi: None
+    ascolto._in_attesa = []
+    ascolto._serratura = threading.Lock()
     ascolto._ascoltatore = Listener(nome, family="AF_PIPE", authkey=istanza._chiave(nome))
     ascolto._filo = threading.Thread(target=ascolto._ascolta, daemon=True)
     ascolto._filo.start()

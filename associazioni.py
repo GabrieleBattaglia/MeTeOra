@@ -1,6 +1,6 @@
 # MeTeOra, le associazioni dei formati: Apri con MeTeOra e le app predefinite di Windows.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.113.0 le playlist M3U, M3U8 e PLS, con un ProgID loro. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.113.0 le playlist M3U, M3U8 e PLS, con un ProgID loro. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.0 il verbo Apri con MultiSelectModel Player, anche per chi aveva gia' associato.
 
 """Le associazioni dei formati (1.91.0).
 
@@ -39,6 +39,11 @@ _APPLICAZIONE = rf"{_CLASSI}\Applications\MeTeOra.exe"
 _CAPACITA = r"Software\MeTeOra\Capabilities"
 _REGISTRATE = r"Software\RegisteredApplications"
 _SHCNE_ASSOCCHANGED = 0x08000000
+# Il modello della selezione multipla del verbo Apri (3.31.0): senza, con piu'
+# di 15 file selezionati Esplora risorse non lo offre, e Invio non fa niente.
+# Esplora risorse lancia comunque una copia di MeTeOra per file, e l'istanza
+# unica le riunisce.
+_SELEZIONE_MULTIPLA = {"MultiSelectModel": "Player"}
 
 
 def estensioni():
@@ -63,11 +68,13 @@ def registra(eseguibile, reg=winreg):
     icona = f'"{eseguibile}",0'
     tipi = estensioni()
     _scrivi(reg, _APPLICAZIONE, {"FriendlyAppName": NOME})
+    _scrivi(reg, rf"{_APPLICAZIONE}\shell\open", _SELEZIONE_MULTIPLA)
     _scrivi(reg, rf"{_APPLICAZIONE}\shell\open\command", {"": comando})
     _scrivi(reg, rf"{_APPLICAZIONE}\SupportedTypes", dict.fromkeys(tipi, ""))
     for progid, descrizione in PROGID:
         _scrivi(reg, rf"{_CLASSI}\{progid}", {"": descrizione})
         _scrivi(reg, rf"{_CLASSI}\{progid}\DefaultIcon", {"": icona})
+        _scrivi(reg, rf"{_CLASSI}\{progid}\shell\open", _SELEZIONE_MULTIPLA)
         _scrivi(reg, rf"{_CLASSI}\{progid}\shell\open\command", {"": comando})
     for estensione, progid in tipi.items():
         _scrivi(reg, rf"{_CLASSI}\{estensione}\OpenWithProgids", {progid: ""})
@@ -77,6 +84,35 @@ def registra(eseguibile, reg=winreg):
     _scrivi(reg, _REGISTRATE, {NOME: _CAPACITA})
     _avvisa_windows()
     return len(tipi)
+
+
+def aggiorna(eseguibile, reg=winreg):
+    """All'avvio del programma compilato (3.31.0): se MeTeOra e' gia'
+    associato, con questo eseguibile, al verbo Apri dell'applicazione e dei
+    ProgID manca la selezione multipla delle versioni di prima, e la si
+    scrive. Non associa niente di nuovo. Torna vero se ha scritto."""
+    comando = f'"{eseguibile}" "%1"'
+    verbi = [rf"{_APPLICAZIONE}\shell\open", *(rf"{_CLASSI}\{progid}\shell\open" for progid, _descrizione in PROGID)]
+    scritti = False
+    for verbo in verbi:
+        try:
+            with reg.OpenKey(reg.HKEY_CURRENT_USER, rf"{verbo}\command", 0, reg.KEY_READ) as chiave:
+                gia = reg.QueryValueEx(chiave, "")[0]
+        except OSError:
+            continue
+        if os.path.normcase(gia) != os.path.normcase(comando):
+            continue
+        try:
+            with reg.OpenKey(reg.HKEY_CURRENT_USER, verbo, 0, reg.KEY_READ) as chiave:
+                if reg.QueryValueEx(chiave, "MultiSelectModel")[0] == _SELEZIONE_MULTIPLA["MultiSelectModel"]:
+                    continue
+        except OSError:
+            pass
+        _scrivi(reg, verbo, _SELEZIONE_MULTIPLA)
+        scritti = True
+    if scritti:
+        _avvisa_windows()
+    return scritti
 
 
 def _cancella_albero(reg, percorso):
