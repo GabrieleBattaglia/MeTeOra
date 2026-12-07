@@ -1,6 +1,6 @@
 # MeTeOra, le registrazioni: le radio e gli indirizzi in rete scritti su file.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome.
+# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto.
 
 """Le registrazioni (3.5.0, issue 42).
 
@@ -131,6 +131,10 @@ RIPETIZIONE_DEI_TITOLI = 600.0
 BLOCCO_DELLA_COPIA = 1 << 20
 FILE_DELLE_PARTI = ".parti.json"
 VERSIONE_DELLE_PARTI = 1
+# Al recupero una parte piu' pesante di cosi' ha dentro dell'audio, e non si
+# cancella nemmeno se non lo si sa contare (3.31.1): le intestazioni di una
+# parte appena aperta stanno sotto i 10 KB, col riempimento del FLAC.
+PESO_DA_TENERE = 64 << 10
 _NON_VALIDI = re.compile(r'[<>:"/\\|?*\x00-\x1f]+')
 _PARTE_RIMASTA = re.compile(r"^(?P<base>.+)\.parziale(?P<numero>\d+)$")
 
@@ -1033,7 +1037,12 @@ class Registrazione:
         ha davvero, e il suo taglio si stima dall'ora della partenza e da
         quella dell'ultima scrittura. Un file delle parti rotto non ferma
         niente: valgono i numeri che si leggono. None anche se nessuna parte ha
-        l'audio, e allora non resta niente."""
+        l'audio, e allora non resta niente.
+        Dalla 3.31.1 la parte FLAC rimasta aperta si chiude sul posto e i
+        suoi secondi si contano dai fotogrammi: prima libmpv ne diceva zero, e
+        la parte si cancellava, o pochi, e l'unione la troncava. E una parte
+        che pesa piu' di PESO_DA_TENERE non si cancella mai, nemmeno se il
+        suo audio non si sa contare: allora le parti diventano file separati."""
         cartella_della_registrazione = os.path.dirname(percorso)
         file = sorted((int(trovato["numero"]), os.path.join(cartella_della_registrazione, nome)) for nome in _elenco(cartella_della_registrazione)
             if (trovato := _PARTE_RIMASTA.match(nome)) and os.path.join(cartella_della_registrazione, trovato["base"]) == percorso)
@@ -1055,12 +1064,25 @@ class Registrazione:
         in_corso = dati.get("in_corso") if isinstance(dati.get("in_corso"), dict) else {}
         chiuse = [voce for voce in dati.get("parti") or [] if isinstance(voce, dict)] if isinstance(dati.get("parti"), list) else []
         descritte = {str(voce.get("file")): voce for voce in [*chiuse, in_corso] if voce}
-        parti = []
+        parti, non_misurate = [], False
         for _numero_della_parte, nome in file:
             voce = descritte.get(os.path.basename(nome)) or {}
             marker = [[_numero(m[0]), str(m[1]), False, str(m[1])] for m in voce.get("marker") or [] if isinstance(m, list) and len(m) >= 2] if isinstance(
                 voce.get("marker"), list) else []
+            if formato == "flac":
+                # La parte FLAC rimasta aperta si chiude sul posto, senza
+                # ricodificare: l'unione e i file separati la vogliono chiusa.
+                with contextlib.suppress(Exception):
+                    _chiudi_il_flac(nome)
             presenti = _audio_della_parte(nome, formato)
+            if presenti <= 0 and _pesa(nome):
+                # Ha dei dati, ma non si sa quanto audio: non si butta e non
+                # si unisce, e tutte le parti diventano file separati.
+                parte = Parte(nome, max(0.0, _numero(voce.get("inizio"))))
+                parte.marker = marker
+                parti.append(parte)
+                non_misurate = True
+                continue
             if presenti <= 0:
                 if parti:
                     parti[-1].marker.extend([[parti[-1].secondi, m[1], False, m[3]] for m in marker])
@@ -1083,8 +1105,17 @@ class Registrazione:
         reg._parti = parti
         reg.stato = "finita"
         reg.recuperate = len(parti)
-        reg._solo_parti = not dati or os.path.exists(percorso)
+        reg._solo_parti = non_misurate or not dati or os.path.exists(percorso)
         return reg
+
+
+def _pesa(percorso):
+    """Vero se il file di una parte pesa piu' di PESO_DA_TENERE: ha dentro
+    dell'audio, e al recupero non si cancella."""
+    try:
+        return os.path.getsize(percorso) > PESO_DA_TENERE
+    except OSError:
+        return False
 
 
 def _descrizione_della_parte(parte):
@@ -1123,12 +1154,17 @@ def _taglio_stimato(percorso, secondi, voce):
 def _audio_della_parte(percorso, formato):
     """I secondi d'audio che il file di una parte ha davvero, dai suoi
     fotogrammi, dai campioni o dai pacchetti, anche se libmpv non l'ha chiuso;
-    zero se non ne ha, come la parte appena aperta al crollo. Il FLAC, e un
-    file che non si legge, li chiedono a libmpv."""
+    zero se non ne ha, come la parte appena aperta al crollo. Anche il FLAC,
+    dalla 3.31.1: di una parte non chiusa libmpv diceva zero, o la durata dei
+    pochi fotogrammi sondati. Un file che cosi' non si legge li chiede a
+    libmpv."""
     with contextlib.suppress(Exception):
         if not os.path.getsize(percorso):
             return 0.0
         with _mappa(percorso) as dati:
+            if formato == "flac":
+                frequenza, campioni, _dichiarati, _fine, _posto = _flac(dati)
+                return campioni / frequenza
             if formato in ("mp3", "aac"):
                 i = _lunghezza_id3(dati)
                 if formato == "mp3" and i + 7 <= len(dati) and dati[i] == 0xFF:
@@ -1148,7 +1184,7 @@ def _audio_della_parte(percorso, formato):
                     return 0.0
                 campioni = sum(_campioni_opus(pacchetto) for pacchetto in pacchetti if pacchetto)
                 return max(0, campioni - struct.unpack("<H", testa[10:12])[0]) / OPUS_HZ
-    # Il FLAC, e una parte che cosi' non si legge, li chiede a libmpv.
+    # Una parte che cosi' non si legge li chiede a libmpv.
     return _durata_del_file(percorso)
 
 
@@ -1283,7 +1319,19 @@ def _riscrivi(parti, uscita, formato, kbps, canali, frequenza, bit=BIT_PREDEFINI
     """Le parti di una registrazione in un file solo, ognuna senza i secondi
     da togliere in testa, con un libmpv in modo codifica che le legge di
     seguito, come una lista EDL. Torna i tratti, come _accoda; avanza riceve
-    a che punto e', e con fermata vera ci si ferma, con OSError."""
+    a che punto e', e con fermata vera ci si ferma, con OSError.
+    Un FLAC rimasto aperto prima si chiude, e se non si chiude non si unisce
+    (3.31.1): libmpv ne leggerebbe solo l'inizio, l'unione riuscirebbe lo
+    stesso, e la parte, cancellata dopo l'unione, sarebbe persa."""
+    if formato == "flac":
+        for parte in parti:
+            try:
+                chiuso = _chiudi_il_flac(parte.file)
+            except ValueError:
+                # Non e' un FLAC come lo scrive libmpv: lo legge lui, come prima.
+                chiuso = True
+            if not chiuso:
+                raise OSError(_("le parti della registrazione non si uniscono"))
     durate = [_durata_vera(parte, formato) for parte in parti]
     voci = []
     for parte in parti:
@@ -1787,3 +1835,141 @@ def _accoda_opus(parti, mappe, scrittore):
     pagine.fine(taglio_in_coda)
     tratti[-1][2] = max(0.0, tratti[-1][2] - taglio_in_coda / OPUS_HZ)
     return [tuple(tratto) for tratto in tratti]
+
+
+# Il FLAC: i fotogrammi contati, e la parte rimasta aperta chiusa sul posto
+# (3.31.1, rilievo R1 della revisione 1 del codice).
+def _tabella_crc(polinomio, bit):
+    """La tabella di una CRC che entra dal bit alto, come quelle del FLAC."""
+    alto, maschera, tabella = 1 << (bit - 1), (1 << bit) - 1, []
+    for n in range(256):
+        crc = n << (bit - 8)
+        for _giro in range(8):
+            crc = ((crc << 1) ^ polinomio if crc & alto else crc << 1) & maschera
+        tabella.append(crc)
+    return tuple(tabella)
+
+
+_CRC8_FLAC = _tabella_crc(0x07, 8)
+_CRC16_FLAC = _tabella_crc(0x8005, 16)
+# I campioni di un fotogramma, dal codice della sua intestazione; il 6 e il 7
+# li scrivono in coda all'intestazione.
+_BLOCCHI_FLAC = (0, 192, 576, 1152, 2304, 4608, 0, 0, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768)
+# La coda piu' lunga in cui si cerca l'ultimo fotogramma: un fotogramma di
+# 65535 campioni a otto canali e 32 bit sta sotto i 3 MB.
+_CODA_DEL_FLAC = 4 << 20
+
+
+def _testa_flac(dati, i):
+    """L'intestazione del fotogramma FLAC che comincia a i: (a blocchi
+    variabili, numero, campioni), dove numero e' quello del fotogramma, o del
+    suo primo campione se i blocchi sono variabili. None se li' non c'e'
+    un'intestazione con la sua CRC giusta."""
+    try:
+        if dati[i] != 0xFF or dati[i + 1] & 0xFE != 0xF8:
+            return None
+        blocco, frequenza = dati[i + 2] >> 4, dati[i + 2] & 0x0F
+        if not blocco or frequenza == 15 or dati[i + 3] >> 4 > 10 or (dati[i + 3] >> 1) & 7 == 3 or dati[i + 3] & 1:
+            return None
+        # Il numero, scritto come un carattere UTF-8 lungo fino a sette byte.
+        primo = dati[i + 4]
+        in_piu = 0 if primo < 0x80 else next((n for n, maschera in enumerate((0xE0, 0xF0, 0xF8, 0xFC, 0xFE, 0xFF), 1) if primo & maschera == (maschera << 1) & 0xFF),
+            None)
+        if in_piu is None:
+            return None
+        numero = primo if not in_piu else primo & (0x3F >> in_piu)
+        j = i + 5
+        for _byte in range(in_piu):
+            if dati[j] & 0xC0 != 0x80:
+                return None
+            numero, j = (numero << 6) | (dati[j] & 0x3F), j + 1
+        campioni = _BLOCCHI_FLAC[blocco]
+        if blocco == 6:
+            campioni, j = dati[j] + 1, j + 1
+        elif blocco == 7:
+            campioni, j = ((dati[j] << 8) | dati[j + 1]) + 1, j + 2
+        j += {12: 1, 13: 2, 14: 2}.get(frequenza, 0)
+        crc = 0
+        for b in dati[i:j]:
+            crc = _CRC8_FLAC[crc ^ b]
+        return (bool(dati[i + 1] & 1), numero, campioni) if crc == dati[j] else None
+    except IndexError:
+        return None
+
+
+def _flac(dati):
+    """Di un file FLAC: (frequenza, campioni, dichiarati, fine, posto).
+    dichiarati sono i campioni che dice l'intestazione, zero se libmpv non ha
+    chiuso il file; campioni quelli veri: i dichiarati, o, per il file non
+    chiuso, quelli dei fotogrammi interi, contati uno per uno. fine e' dove
+    finisce l'ultimo fotogramma intero, e posto dove stanno, nell'intestazione,
+    gli otto byte con i campioni dichiarati. ValueError se non e' un FLAC.
+    Di un FLAC non chiuso libmpv dice la durata dei pochi fotogrammi che ha
+    sondato, o zero: da qui la parte in corso al crollo persa o troncata."""
+    if bytes(dati[:4]) != b"fLaC":
+        raise ValueError("non e' un FLAC")
+    i, posto = 4, None
+    while True:
+        if i + 4 > len(dati):
+            raise ValueError("un FLAC senza fotogrammi")
+        tipo, lunghezza = dati[i], int.from_bytes(dati[i + 1:i + 4], "big")
+        if tipo & 0x7F == 0 and lunghezza >= 18 and posto is None:
+            posto = i + 14
+        i += 4 + lunghezza
+        if tipo & 0x80:
+            break
+    if posto is None or posto + 8 > len(dati):
+        raise ValueError("un FLAC senza la sua intestazione")
+    campo = int.from_bytes(dati[posto:posto + 8], "big")
+    frequenza, dichiarati = campo >> 44, campo & 0xFFFFFFFFF
+    if not frequenza:
+        raise ValueError("un FLAC senza frequenza")
+    if dichiarati:
+        return frequenza, dichiarati, dichiarati, len(dati), posto
+    campioni, fine, testa = 0, i, _testa_flac(dati, i)
+    marca = bytes(dati[i:i + 2])
+    while testa is not None:
+        variabile, numero, blocco = testa
+        atteso, j, seguente = (numero + blocco if variabile else numero + 1), i + 5, None
+        while (j := dati.find(marca, j)) >= 0:
+            seguente = _testa_flac(dati, j)
+            # Il fotogramma dopo ha il numero che segue: due byte uguali alla
+            # marca dentro l'audio non lo hanno.
+            if seguente is not None and seguente[0] == variabile and seguente[1] == atteso:
+                break
+            seguente, j = None, j + 1
+        if seguente is None:
+            # L'ultimo: e' intero se la sua CRC-16, in coda al file, torna.
+            if 8 <= len(dati) - i <= _CODA_DEL_FLAC:
+                crc = 0
+                for b in dati[i:len(dati) - 2]:
+                    crc = ((crc << 8) & 0xFFFF) ^ _CRC16_FLAC[(crc >> 8) ^ b]
+                if crc == int.from_bytes(dati[len(dati) - 2:], "big"):
+                    campioni, fine = campioni + blocco, len(dati)
+            break
+        campioni, fine, i, testa = campioni + blocco, j, j, seguente
+    return frequenza, campioni, 0, fine, posto
+
+
+def _chiudi_il_flac(percorso):
+    """Chiude sul posto un FLAC che libmpv non ha chiuso, come la parte in
+    corso a un crollo: toglie il fotogramma monco in coda, se c'e', e scrive
+    nell'intestazione i campioni contati, cosi' mutagen e libmpv ne sanno la
+    durata vera e l'unione lo legge fino in fondo. Niente si ricodifica.
+    Vero se il file e' chiuso, o lo era gia'; falso se non ha un fotogramma
+    intero. ValueError se non e' un FLAC, OSError se non si scrive."""
+    with _mappa(percorso) as dati:
+        _frequenza, campioni, dichiarati, fine, posto = _flac(dati)
+        peso = len(dati)
+    if dichiarati:
+        return True
+    if not campioni or campioni > 0xFFFFFFFFF:
+        return False
+    with open(percorso, "r+b") as f:
+        if fine < peso:
+            f.truncate(fine)
+        f.seek(posto)
+        campo = int.from_bytes(f.read(8), "big")
+        f.seek(posto)
+        f.write(((campo & ~0xFFFFFFFFF) | campioni).to_bytes(8, "big"))
+    return True

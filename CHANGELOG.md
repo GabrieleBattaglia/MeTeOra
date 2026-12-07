@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.1] - 2026-12-07
+
+- Una registrazione FLAC interrotta da un crollo o da uno spegnimento a forza non si perde più al recupero dell'avvio: è il rilievo R1, il solo critico, della revisione 1 del codice. Di una parte FLAC che libmpv non ha chiuso l'intestazione dice zero campioni, e libmpv, a cui il recupero chiedeva la durata, rispondeva zero, e allora la parte si cancellava, o la durata dei pochi fotogrammi sondati, un secondo su cinque nelle prove, e allora l'unione la troncava lì e poi cancellava la parte. Per una registrazione mai messa in pausa la parte in corso è la registrazione intera, anche di ore. Ora i campioni si contano dai fotogrammi, come già per MP3, AAC, WAV e Opus, e la parte si chiude sul posto, senza ricodificare: si toglie il fotogramma monco in coda, se c'è, e si scrive il conto nell'intestazione, così la durata è quella vera per mutagen, per libmpv e per l'unione. A 16 e a 24 bit.
+- Due difese in più, perché niente di registrato si perda. Al recupero una parte più pesante di 64 KB non si cancella mai, nemmeno se il suo audio non si sa contare: le parti diventano file separati, lei com'è. E l'unione del FLAC non parte se una parte è rimasta aperta e non si chiude: anche lì le parti diventano file separati.
+- Le prove sono in tests/test_registrazioni.py: il crollo vero, fatto copiando i file di una registrazione in corso, ora gira anche per FLAC e Opus, oltre che per WAV e MP3.
+
 ## [3.31.0] - 2026-12-06
 
 Pubblicata il 6 dicembre 2026, con l'installatore e lo zip: la decima release, che porta agli utenti i file aperti insieme da Windows, con un MeTeOra solo e il ramo File aperti, segnalati da Marco Bernini, con le licenze di GBUtils V327.

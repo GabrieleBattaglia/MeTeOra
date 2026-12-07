@@ -1687,13 +1687,15 @@ def test_il_recupero_toglie_la_parte_vuota_del_crollo(tmp_path):
     assert recuperata.ferma() == rotta.percorso and abs(recuperata.secondi - 2.0) < 0.1
 
 
-@pytest.mark.parametrize("formato", ["wav", "mp3"])
+@pytest.mark.parametrize("formato", ["wav", "mp3", "flac", "opus"])
 def test_il_recupero_di_una_parte_ancora_aperta(tmp_path, formato):
     """Un crollo vero, fatto copiando a meta' i file di una registrazione in
     corso da una radio in locale: con flush_packets la parte aperta cresce a
     ogni pacchetto, e il recupero le rifa' l'intestazione, anche da sola.
     Prima il WAV recuperato diceva 48695 secondi, l'MP3 zero, e una parte MP3
-    piu' giovane di sedici secondi era vuota."""
+    piu' giovane di sedici secondi era vuota. Dalla 3.31.1 anche FLAC e
+    Opus: la parte FLAC aperta prima si perdeva, cancellata o troncata.
+    L'AAC resta fuori, perche' la sua durata mutagen e libmpv la stimano."""
     import mutagen
 
     sorgente = _registrata(tmp_path, f"servita {formato}", 8.0)
@@ -1745,6 +1747,83 @@ def test_il_taglio_della_parte_in_corso_si_stima_al_recupero(tmp_path):
     recuperata.ferma()
     with wave.open(recuperata.percorso, "rb") as f:
         assert f.getnframes() / f.getframerate() == pytest.approx(3.0, abs=0.05)
+
+
+@pytest.mark.parametrize("bit", [16, 24])
+def test_il_flac_non_chiuso_si_conta_dai_fotogrammi(tmp_path, bit):
+    """Di un FLAC che libmpv non ha chiuso l'intestazione dice zero campioni,
+    e libmpv ne dice la durata dei pochi fotogrammi sondati: i campioni si
+    contano dai fotogrammi, e la parte si chiude sul posto, senza il
+    fotogramma monco in coda (3.31.1, rilievo R1 della revisione 1)."""
+    import mutagen.flac
+
+    reg = _registrata(tmp_path, f"flac {bit}", 3.0, formato="flac", bit=bit)
+    with open(reg.percorso, "rb") as f:
+        dati = f.read()
+    veri = mutagen.flac.FLAC(reg.percorso).info.total_samples
+    frequenza, campioni, dichiarati, fine, posto = registrazioni._flac(dati)
+    assert (frequenza, campioni, dichiarati, fine) == (44100, veri, veri, len(dati))
+    # Come dopo un crollo: i campioni dichiarati e l'impronta a zero.
+    campo = int.from_bytes(dati[posto:posto + 8], "big") & ~0xFFFFFFFFF
+    aperto = dati[:posto] + campo.to_bytes(8, "big") + bytes(16) + dati[posto + 24:]
+    assert registrazioni._flac(aperto)[:4] == (44100, veri, 0, len(dati))
+    # L'ultimo fotogramma monco non si conta, e fine dice dove comincia.
+    _f, interi, _d, fine, _p = registrazioni._flac(aperto[:-300])
+    assert 0 < interi < veri and fine < len(aperto) - 300
+    parte = tmp_path / "aperta.flac"
+    parte.write_bytes(aperto[:-300])
+    assert mutagen.flac.FLAC(parte).info.total_samples == 0
+    assert registrazioni._audio_della_parte(str(parte), "flac") == pytest.approx(interi / 44100)
+    assert registrazioni._chiudi_il_flac(str(parte)) and os.path.getsize(parte) == fine
+    assert mutagen.flac.FLAC(parte).info.total_samples == interi and _durata(parte)[0] == pytest.approx(interi / 44100, abs=0.05)
+    # Chiusa, non si tocca piu'.
+    prima = parte.read_bytes()
+    assert registrazioni._chiudi_il_flac(str(parte)) and parte.read_bytes() == prima
+    # Senza un fotogramma intero non si chiude; e un file che non e' un FLAC lo dice.
+    i = 4
+    while True:
+        ultimo, lunghezza = aperto[i] & 0x80, int.from_bytes(aperto[i + 1:i + 4], "big")
+        i += 4 + lunghezza
+        if ultimo:
+            break
+    vuota = tmp_path / "vuota.flac"
+    vuota.write_bytes(aperto[:i + 100])
+    assert not registrazioni._chiudi_il_flac(str(vuota)) and registrazioni._audio_della_parte(str(vuota), "flac") == 0.0
+    altra = tmp_path / "altra.flac"
+    altra.write_bytes(b"RIFF" + bytes(100))
+    with pytest.raises(ValueError):
+        registrazioni._chiudi_il_flac(str(altra))
+
+
+def test_il_recupero_non_butta_una_parte_che_non_si_conta(tmp_path):
+    """Una parte con dei dati di cui non si sa contare l'audio non si
+    cancella: tutte le parti diventano file separati, lei com'e' (3.31.1).
+    Prima si cancellava, come la parte vuota appena aperta, che resta da togliere."""
+    reg = _a_parti(tmp_path, "mp3", [(2.0, 0.0, [])], nome="ignota")
+    base = reg.percorso
+    os.replace(reg._parti[0].file, base + ".parziale1")
+    reg._parti[0].file = base + ".parziale1"
+    reg._annota()
+    with open(base + ".parziale2", "wb") as f:
+        f.write(bytes(registrazioni.PESO_DA_TENERE + 1))
+    with open(base + ".parziale3", "wb") as f:
+        f.write(bytes(1000))
+    recuperata = registrazioni.Registrazione.da_recuperare(base)
+    assert recuperata.recuperate == 2 and recuperata._solo_parti and not os.path.exists(base + ".parziale3")
+    recuperata.ferma()
+    assert len(recuperata.parti_separate) == 2 and os.path.getsize(recuperata.parti_separate[1]) == registrazioni.PESO_DA_TENERE + 1
+    assert not os.path.exists(base + ".parziale2") and not os.path.exists(base + registrazioni.FILE_DELLE_PARTI)
+
+
+def test_un_flac_che_non_si_chiude_non_si_unisce(tmp_path, monkeypatch):
+    """L'unione del FLAC riscrive le parti con libmpv, che di una parte non
+    chiusa legge solo l'inizio e poi dice di aver finito: se la parte non si
+    chiude l'unione non si fa, e le parti diventano file separati (3.31.1)."""
+    reg = _a_parti(tmp_path, "flac", [(1.0, 0.0, []), (1.0, 0.0, [])], nome="aperta")
+    monkeypatch.setattr(registrazioni, "_chiudi_il_flac", lambda percorso: False)
+    reg.stato = "finita"
+    reg.ferma()
+    assert len(reg.parti_separate) == 2 and all(os.path.getsize(percorso) > 0 for percorso in reg.parti_separate)
 
 
 def test_la_giunzione_dell_mp3_tagliato(tmp_path):
