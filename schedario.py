@@ -1,6 +1,6 @@
 # MeTeOra, lo schedario: durata, dimensione e tag dei file, ricordati fra un avvio e l'altro.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco.
+# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco. Nella 3.31.8 un file di un'altra forma fa ripartire dallo schedario vuoto.
 
 """Lo schedario dei file.
 
@@ -350,7 +350,11 @@ class Schedario:
         try:
             with open(self.percorso, encoding="utf-8") as f:
                 dati = json.load(f)
-        except (OSError, ValueError):
+        except (OSError, ValueError, RecursionError):
+            return
+        # Un JSON valido ma di un'altra forma, come una lista in cima (3.31.8):
+        # lo schedario si rifa' da solo, e MeTeOra parte.
+        if not isinstance(dati, dict):
             return
         if dati.get("versione") == VERSIONE_DEL_FILE and isinstance(dati.get("schede"), dict):
             # Dalla 1.62.4 le durate che mutagen non sapeva le legge libmpv, e
@@ -364,9 +368,16 @@ class Schedario:
             # Dalla 1.103.1 si rileggono anche le schede con una durata non
             # credibile, e il file resta senza durata; dalla 1.104.0 anche
             # quelle troppo lunghe per il peso di un file campionato.
-            self.schede = {chiave: scheda for chiave, scheda in dati["schede"].items()
-                if formati.ha_sottobrani(chiave) or (credibile(scheda.get("durata"), chiave, scheda.get("dim")) is not None and formati.estensione(chiave) != ".aac"
-                    and scheda.get("tag_v", 0) >= TAG_DA_RILEGGERE.get(formati.estensione(chiave), 0) and not _senza_capitoli(chiave, scheda))}
+            # Le schede che non sono dizionari si scartano; una scheda con un
+            # dato del tipo sbagliato, come una durata scritta a parole, fa
+            # ripartire dallo schedario vuoto (3.31.8).
+            try:
+                self.schede = {chiave: scheda for chiave, scheda in dati["schede"].items()
+                    if isinstance(scheda, dict) and (formati.ha_sottobrani(chiave) or (credibile(scheda.get("durata"), chiave, scheda.get("dim")) is not None
+                        and formati.estensione(chiave) != ".aac" and scheda.get("tag_v", 0) >= TAG_DA_RILEGGERE.get(formati.estensione(chiave), 0)
+                        and not _senza_capitoli(chiave, scheda)))}
+            except (TypeError, AttributeError, ValueError):
+                self.schede = {}
 
     def salva(self):
         if not self._modificato:

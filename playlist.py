@@ -1,6 +1,6 @@
 # MeTeOra, le playlist: brani, playlist, archivio e coda di riproduzione.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista.
+# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista. Nella 3.31.8 ERRORI_DEL_FILE, e l'archivio che si riempie tutto insieme.
 
 """Il modello dei dati, senza finestre e senza suono.
 
@@ -45,6 +45,11 @@ NOME_DELLE_RADIO = _("Radio ascoltate di recente")
 RADIO_RECENTI = 100
 # Quanti brani tengono gli Indirizzi, dal piu' recente (issue 47, 3.9.0).
 INDIRIZZI_MASSIMI = 100
+# Gli errori del file delle playlist che non si legge (3.31.8): quelli del
+# disco e del JSON scritto male, e quelli di un JSON valido ma di un'altra
+# forma, come una lista in cima, una playlist che non e' un dizionario o un
+# file annidato senza fine. Chi carica l'archivio li prende tutti.
+ERRORI_DEL_FILE = (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError)
 # Le chiavi di una radio di radio-browser in un brano, con il loro tipo.
 _CHIAVI_DELLA_RADIO = {"uuid": str, "paese": str, "codec": str, "bitrate": int, "generi": str}
 
@@ -293,6 +298,9 @@ class Brano:
     @classmethod
     def da_dati(cls, dati):
         sottobrano, titolo = dati.get("sottobrano"), dati.get("titolo")
+        if not isinstance(dati["percorso"], str):
+            # Un percorso che non e' un testo vale come un percorso che manca (3.31.8).
+            raise KeyError("percorso")
         return cls(dati["percorso"], bool(dati.get("saltato", False)), sottobrano if isinstance(sottobrano, int) and sottobrano > 0 else None,
             titolo if isinstance(titolo, str) and titolo else None, _radio(dati.get("radio")), dati.get("diretto") is True)
 
@@ -419,6 +427,9 @@ class Playlist:
     @classmethod
     def da_dati(cls, dati):
         filtro, indirizzo = dati.get("filtro"), dati.get("indirizzo")
+        if not isinstance(dati["nome"], str):
+            # Come il percorso di un brano: un nome che non e' un testo manca (3.31.8).
+            raise KeyError("nome")
         return cls(dati["nome"], [Brano.da_dati(b) for b in dati.get("brani", [])], filtro=filtro if isinstance(filtro, str) else "",
             origine=_origine(dati.get("origine")), indirizzo=indirizzo if formati.e_indirizzo(indirizzo) else None)
 
@@ -446,37 +457,46 @@ class Archivio:
         self.radio = Playlist(NOME_DELLE_RADIO)
 
     def carica(self):
-        """Legge il file; se non c'e' l'archivio resta vuoto."""
+        """Legge il file; se non c'e' l'archivio resta vuoto. Un file che non
+        si legge, o un JSON valido ma di un'altra forma, solleva uno degli
+        ERRORI_DEL_FILE, e l'archivio resta vuoto, tutto: fino alla 3.31.7 si
+        riempiva a pezzi, e un errore negli indirizzi o nelle radio lasciava
+        le playlist gia' caricate mentre l'avviso diceva di partire senza."""
+        self.playlist = []
         self.preferiti = Playlist(NOME_DEI_PREFERITI)
         self.preferiti_in_rete = Playlist(NOME_DEI_PREFERITI_IN_RETE)
         self.indirizzi = Playlist(NOME_DEGLI_INDIRIZZI)
         self.in_rete = []
         self.radio = Playlist(NOME_DELLE_RADIO)
         if not os.path.isfile(self.percorso):
-            self.playlist = []
             return
         with open(self.percorso, encoding="utf-8") as f:
             dati = json.load(f)
-        self.playlist = [Playlist.da_dati(p) for p in dati.get("playlist", [])]
+        # Tutto in variabili sue, e nell'archivio solo alla fine.
+        playlist = [Playlist.da_dati(p) for p in dati.get("playlist", [])]
+        preferiti, preferiti_in_rete = Playlist(NOME_DEI_PREFERITI), Playlist(NOME_DEI_PREFERITI_IN_RETE)
         if isinstance(dati.get("preferiti"), dict):
-            self.preferiti = Playlist.da_dati(dati["preferiti"])
-            self.preferiti.nome = NOME_DEI_PREFERITI
+            preferiti = Playlist.da_dati(dati["preferiti"])
+            preferiti.nome = NOME_DEI_PREFERITI
         if isinstance(dati.get("preferiti_in_rete"), dict):
-            self.preferiti_in_rete = Playlist.da_dati(dati["preferiti_in_rete"])
-            self.preferiti_in_rete.nome = NOME_DEI_PREFERITI_IN_RETE
+            preferiti_in_rete = Playlist.da_dati(dati["preferiti_in_rete"])
+            preferiti_in_rete.nome = NOME_DEI_PREFERITI_IN_RETE
         # Gli indirizzi messi nei Preferiti con la 3.2.0 e la 3.3.0 passano
         # da se' ai Preferiti in rete, in fondo, nel loro ordine.
-        dalla_rete = [b for b in self.preferiti.brani if formati.e_indirizzo(b.percorso)]
+        dalla_rete = [b for b in preferiti.brani if formati.e_indirizzo(b.percorso)]
         if dalla_rete:
-            self.preferiti.brani = [b for b in self.preferiti.brani if not formati.e_indirizzo(b.percorso)]
-            self.preferiti_in_rete.brani.extend(dalla_rete)
+            preferiti.brani = [b for b in preferiti.brani if not formati.e_indirizzo(b.percorso)]
+            preferiti_in_rete.brani.extend(dalla_rete)
+        brani_degli_indirizzi, in_rete, brani_delle_radio = [], [], []
         indirizzi = dati.get("indirizzi")
         if isinstance(indirizzi, dict):
-            self.indirizzi.brani = [Brano.da_dati(b) for b in indirizzi.get("brani", []) if formati.e_indirizzo(b.get("percorso"))][:INDIRIZZI_MASSIMI]
-            self.in_rete = [Playlist.da_dati(p) for p in indirizzi.get("playlist", [])]
+            brani_degli_indirizzi = [Brano.da_dati(b) for b in indirizzi.get("brani", []) if formati.e_indirizzo(b.get("percorso"))][:INDIRIZZI_MASSIMI]
+            in_rete = [Playlist.da_dati(p) for p in indirizzi.get("playlist", [])]
         radio = dati.get("radio")
         if isinstance(radio, dict):
-            self.radio.brani = [b for b in (Brano.da_dati(d) for d in radio.get("brani", []) if formati.e_indirizzo(d.get("percorso"))) if b.radio][:RADIO_RECENTI]
+            brani_delle_radio = [b for b in (Brano.da_dati(d) for d in radio.get("brani", []) if formati.e_indirizzo(d.get("percorso"))) if b.radio][:RADIO_RECENTI]
+        self.playlist, self.preferiti, self.preferiti_in_rete, self.in_rete = playlist, preferiti, preferiti_in_rete, in_rete
+        self.indirizzi.brani, self.radio.brani = brani_degli_indirizzi, brani_delle_radio
 
     def preferiti_per(self, brano):
         """I Preferiti in cui va un brano: quelli in rete per un indirizzo o una radio (3.4.0)."""

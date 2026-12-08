@@ -2,6 +2,14 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.8] - 2026-12-08
+
+- MeTeOra parte, e lo dice, anche se il file delle playlist è un JSON valido ma di un'altra forma: è il rilievo R8 della revisione 1 del codice. Un file rovinato da una modifica a mano può restare JSON e avere una lista in cima, una playlist che non è un dizionario, un valore nullo dove serve un elenco, un nome o un percorso che non sono un testo, o parentesi annidate senza fine. Il caricamento prendeva solo gli errori del disco, del JSON scritto male e della chiave che manca: gli altri uscivano dal costruttore della finestra, prima ancora che MeTeOra potesse parlare, e il programma non partiva più finché il file non si toglieva a mano, senza una riga e senza un suono. Il manuale, nel capitolo Un file che non si legge, promette il contrario.
+- Ora tutti questi casi sono il file che non si legge di sempre: all'avvio la console dice Il file delle playlist non si legge, e parto senza playlist, col motivo, il file resta com'è e le playlist nuove vanno accanto, nel file con .nuovo in fondo.
+- L'archivio si riempie tutto insieme, alla fine della lettura: prima si riempiva a pezzi, e un errore negli indirizzi o nelle radio lasciava le playlist già caricate mentre l'avviso diceva di partire senza.
+- Lo schedario, che si rifà da solo, con un file di un'altra forma riparte vuoto invece di fermare l'avvio: le schede che non sono dizionari si scartano, e una scheda con un dato del tipo sbagliato fa ripartire da capo.
+- Le prove sono in tests/test_file_malformati.py: quattordici file delle playlist e sei schedari malformati, e l'avvio di MeTeOra con quattro di loro.
+
 ## [3.31.7] - 2026-12-08
 
 - Un lavoro in disparte che si rompe non lascia più MeTeOra bloccato fino al riavvio: è il rilievo R7 della revisione 1 del codice. I lavori dei MIDI, delle radio e degli indirizzi girano in un filo a parte, e la finestra ne aspetta l'esito per rimettere a posto il suo stato. Se il lavoro sollevava un'eccezione che non aveva previsto, come una risposta di forma nuova di un sito o uno scaricamento interrotto a metà, il filo moriva senza dare l'esito: da quel momento ogni indirizzo rispondeva Sto già aprendo un indirizzo, ogni MIDI Sto preparando i MIDI, ogni componente Sto già scaricando, il controllo quotidiano di yt-dlp non partiva più, e nel ramo Radio restava per sempre la voce d'attesa.
