@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.45] - 2026-12-08
+
+- Nel codice della finestra principale ogni commento è tornato sopra il suo dato: è il rilievo R46 della revisione 1 del codice. Dopo gli spostamenti di questi mesi, il commento del video stava sopra i dati dei MIDI, quello delle cartelle vuote sopra i marcatori, e due commenti della barra braille e del timer erano finiti in mezzo ad altro; due parlavano di dati che non ci sono più, e si sono tolti.
+- I tre numeri dell'altezza del cruscotto hanno un nome: sei altezze del carattere, che fanno le cinque righe di sempre, almeno due in una finestra bassa, e il margine. Per chi usa MeTeOra non cambia niente. La divisione del costruttore in parti, proposta dal rilievo, aspetta il refactoring di finestra.py, il rilievo R37.
+- La prova è in tests/test_finestra.py: l'altezza del cruscotto segue i suoi numeri. Sul codice di prima falliva.
+
 ## [3.31.44] - 2026-12-08
 
 - Il beep dei livelli della plancia, quando aspetta la fine del suono di un comando, non apre più un filo a ogni cambio di livello: aspetta con un timer della finestra, come gli altri suoni rimandati. È il rilievo R45 della revisione 1 del codice.

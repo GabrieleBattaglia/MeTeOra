@@ -3419,6 +3419,16 @@ def test_cruscotto_al_massimo_un_terzo_della_finestra(finestra, monkeypatch):
     assert finestra.cruscotto.GetMinSize().GetHeight() == riga * 6 + 8
 
 
+def test_altezza_del_cruscotto_dalle_costanti(finestra, monkeypatch):
+    # I numeri della misura hanno un nome, e la misura li usa.
+    finestra.SetSize(wx.Size(1200, 1000))
+    wx.Yield()
+    monkeypatch.setattr(modulo, "ALTEZZE_DEL_CRUSCOTTO", 3)
+    monkeypatch.setattr(modulo, "MARGINE_DEL_CRUSCOTTO", 4)
+    finestra._misura_il_cruscotto()
+    assert finestra.cruscotto.GetMinSize().GetHeight() == finestra.cruscotto.GetCharHeight() * 3 + 4
+
+
 def test_impostazioni_caratteri_e_colori(finestra, monkeypatch):
     di_sistema = wx.SystemSettings.GetFont(wx.SYS_DEFAULT_GUI_FONT).GetPointSize()
     campo, lista = _cambia(finestra, monkeypatch, "caratteri", "12 14 16")
