@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.43] - 2026-12-08
+
+- Nel pacchetto compilato, la riga di un problema interno nella console indica di nuovo il punto di MeTeOra: è il rilievo R44 della revisione 1 del codice. Nel pacchetto anche la libreria di Python e quelle esterne, come mpv, vengono dalla cartella del programma, e la riga poteva indicare uno dei loro file invece di quello di MeTeOra. Ora MeTeOra riconosce i suoi file da un elenco, che una prova tiene in pari coi sorgenti. Il resoconto intero nel registro era già giusto.
+- Dai sorgenti, una cartella accanto a quella di MeTeOra con lo stesso inizio del nome, come MeTeOra-lavori, non si prende più per la sua.
+- La prova è in tests/test_finestra.py: random e mpv caricati dalla cartella del programma non sono di MeTeOra, e la cartella sorella nemmeno. Sul codice di prima falliva.
+
 ## [3.31.42] - 2026-12-08
 
 - Contare le voci selezionate non le mette più in ordine: è il rilievo R42 della revisione 1 del codice. Per sapere soltanto quante erano, o se erano più d'una, MeTeOra le ordinava come nella plancia, elencando tutti i figli di ogni ramo che ne contiene una: a ogni Maiuscolo con freccia per la riga della console, due volte di fila per il cruscotto, fino a tre volte per Invio o F11 su una selezione. Con migliaia di voci selezionate in una cartella grande si sentiva.

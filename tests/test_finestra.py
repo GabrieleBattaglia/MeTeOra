@@ -9,6 +9,7 @@ import html
 import math
 import os
 import re
+import sys
 import threading
 import time
 import types
@@ -2484,6 +2485,25 @@ def test_problemi_riconosciuti_anche_nel_pacchetto():
     avviso = ("Unhandled exception on python-mpv event loop: boom\nTraceback (most recent call last):\n"
         f'  File "{os.path.abspath(modulo.__file__)}", line 12, in _evento\nValueError: boom')
     assert modulo.riga_dell_avviso(avviso) == "Problema interno nel motore: Unhandled exception on python-mpv event loop: boom, in finestra.py alla riga 12, _evento."
+
+
+def test_nel_pacchetto_la_libreria_non_e_nostra(monkeypatch):
+    # Nel pacchetto anche random e mpv vengono dalla cartella del programma.
+    cartella = os.path.dirname(os.path.abspath(modulo.__file__))
+    for nome in ("random", "mpv"):
+        finto = types.ModuleType(nome)
+        finto.__file__ = os.path.join(cartella, nome + ".py")
+        monkeypatch.setitem(sys.modules, "finto_" + nome, finto)
+        assert not modulo._passo_nostro(nome + ".py")
+    # Dai sorgenti una cartella sorella con lo stesso inizio non e' nostra.
+    assert not modulo._passo_nostro(os.path.join(cartella + "-lavori", "finestra.py"))
+    assert modulo._passo_nostro(os.path.join(cartella, "finestra.py"))
+
+
+def test_elenco_dei_moduli_in_pari():
+    cartella = os.path.dirname(os.path.abspath(modulo.__file__))
+    presenti = {os.path.splitext(n)[0] for n in os.listdir(cartella) if n.endswith(".py")}
+    assert presenti == set(modulo.MODULI_DI_METEORA)
 
 
 @pytest.mark.skipif(not os.path.isfile(TURBO_OUTRUN), reason="serve la collezione HVSC")
