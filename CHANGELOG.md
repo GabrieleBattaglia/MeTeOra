@@ -2,6 +2,14 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.9] - 2026-12-08
+
+- MeTeOra parte anche se la ripresa salvata nelle impostazioni è rovinata: è il rilievo R9 della revisione 1 del codice. La ripresa è ciò che suonava alla chiusura, col suo punto, e all'avvio torna in pausa. Era la sola impostazione fatta di più dati senza un controllo suo: bastava che fosse un dizionario. Un percorso che non era un testo, o un punto che non era un numero, facevano cadere MeTeOra a ogni avvio, prima ancora che la finestra entrasse nel suo ciclo, finché la voce non si toglieva a mano dal file.
+- Ora la ripresa si controlla come le altre impostazioni: percorso, tipo e cartella sono testi, numero, sottobrano e indice interi da zero in su, il punto un numero vero, né infinito né fuori misura. Se un dato non è del suo tipo la ripresa si scarta, e MeTeOra parte senza riprendere; il resto delle impostazioni resta. Le riprese salvate dalle versioni di prima, che hanno meno dati, valgono come sempre.
+- Un punto appena sotto lo zero riparte da zero.
+- In più, un guasto che la ripresa dovesse incontrare lo stesso non ferma più l'avvio: va nel registro, la console lo dice come problema interno, e MeTeOra parte.
+- Le prove sono in tests/test_file_malformati.py: ventidue riprese rovinate e nove buone, l'avvio di MeTeOra con quattro delle rovinate, e la ripresa che si guasta dopo il caricamento.
+
 ## [3.31.8] - 2026-12-08
 
 - MeTeOra parte, e lo dice, anche se il file delle playlist è un JSON valido ma di un'altra forma: è il rilievo R8 della revisione 1 del codice. Un file rovinato da una modifica a mano può restare JSON e avere una lista in cima, una playlist che non è un dizionario, un valore nullo dove serve un elenco, un nome o un percorso che non sono un testo, o parentesi annidate senza fine. Il caricamento prendeva solo gli errori del disco, del JSON scritto male e della chiave che manca: gli altri uscivano dal costruttore della finestra, prima ancora che MeTeOra potesse parlare, e il programma non partiva più finché il file non si toglieva a mano, senza una riga e senza un suono. Il manuale, nel capitolo Un file che non si legge, promette il contrario.

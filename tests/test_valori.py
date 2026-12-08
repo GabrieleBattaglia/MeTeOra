@@ -627,7 +627,7 @@ def _caricate(tmp_path, contenuto):
 def test_predefinite_nuove_e_controllate():
     for chiave in ("caratteri", "colori_testo", "colori_sfondo", "scheda_audio"):
         assert PREDEFINITE[chiave] == {}
-    assert set(PREDEFINITE) - set(CONTROLLI) == {"insegui", "casuale", "ripresa", "video", "sottotitoli", "banco_midi", "impressi_scelti", "barra_dei_comandi", "stato_della_selezione"}
+    assert set(PREDEFINITE) - set(CONTROLLI) == {"insegui", "casuale", "video", "sottotitoli", "banco_midi", "impressi_scelti", "barra_dei_comandi", "stato_della_selezione"}
     assert set(CONTROLLI) <= set(PREDEFINITE)
     for chiave, controllo in CONTROLLI.items():
         assert controllo(PREDEFINITE[chiave]), chiave

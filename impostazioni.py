@@ -1,6 +1,6 @@
 # MeTeOra, le impostazioni: i valori che il programma ricorda fra un avvio e l'altro.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.34.0 le righe della console. Nella 1.51.0 caratteri, colori e scheda audio, e i limiti controllati alla lettura del file. Nella 1.51.2 un file con un JSON che non e' un dizionario non ferma l'avvio. Nella 1.55.0 velocita', tono, bande dell'equalizzatore e dissolvenza (tappa 4, issue 15). Nella 1.59.0 la riproduzione casuale (issue 17). Nella 1.61.0 il modello della riproduzione casuale. Nella 1.63.0 video, sottotitoli letti e sintesi (tappa 7). Nella 1.64.0 i percorsi di rete scritti a mano. Nella 1.65.0 il banco dei suoni MIDI. Nella 1.66.36 un file illeggibile non si sovrascrive: si salva accanto, con .nuovo. Nella 1.82.0 destinazione, karaoke e anticipo del karaoke. Nella 1.83.0 celle della barra braille e tempo minimo di lettura. Nella 1.84.0 la versione dell'ultimo avvio. Nella 1.102.2 il volume di partenza e' 100, il livello originale dei file (issue 22). Nella 1.111.0 lo stato della selezione per lo screen reader, acceso di partenza (issue 21). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il segnalibro sugli Indirizzi e il giorno del controllo di yt-dlp. Nella 3.4.0 il segnalibro sui Preferiti in rete. Nella 3.5.0 il formato e la qualita' delle registrazioni. Nella 3.6.0 la scheda degli effetti. Nella 3.7.0 la console letta. Nella 3.13.0 la cartella delle registrazioni. Nella 3.15.0 bit, frequenza e canali delle registrazioni. Nella 3.20.0 la dimensione e il colore della vista del karaoke. Nella 3.31.4 il segnalibro di una radio porta i suoi dati, e quello di un indirizzo diretto il suo segno.
+# 30/09/2026: nasce con la tappa 1. Nella 1.34.0 le righe della console. Nella 1.51.0 caratteri, colori e scheda audio, e i limiti controllati alla lettura del file. Nella 1.51.2 un file con un JSON che non e' un dizionario non ferma l'avvio. Nella 1.55.0 velocita', tono, bande dell'equalizzatore e dissolvenza (tappa 4, issue 15). Nella 1.59.0 la riproduzione casuale (issue 17). Nella 1.61.0 il modello della riproduzione casuale. Nella 1.63.0 video, sottotitoli letti e sintesi (tappa 7). Nella 1.64.0 i percorsi di rete scritti a mano. Nella 1.65.0 il banco dei suoni MIDI. Nella 1.66.36 un file illeggibile non si sovrascrive: si salva accanto, con .nuovo. Nella 1.82.0 destinazione, karaoke e anticipo del karaoke. Nella 1.83.0 celle della barra braille e tempo minimo di lettura. Nella 1.84.0 la versione dell'ultimo avvio. Nella 1.102.2 il volume di partenza e' 100, il livello originale dei file (issue 22). Nella 1.111.0 lo stato della selezione per lo screen reader, acceso di partenza (issue 21). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il segnalibro sugli Indirizzi e il giorno del controllo di yt-dlp. Nella 3.4.0 il segnalibro sui Preferiti in rete. Nella 3.5.0 il formato e la qualita' delle registrazioni. Nella 3.6.0 la scheda degli effetti. Nella 3.7.0 la console letta. Nella 3.13.0 la cartella delle registrazioni. Nella 3.15.0 bit, frequenza e canali delle registrazioni. Nella 3.20.0 la dimensione e il colore della vista del karaoke. Nella 3.31.4 il segnalibro di una radio porta i suoi dati, e quello di un indirizzo diretto il suo segno. Nella 3.31.9 la ripresa salvata ha il suo controllo.
 
 """Le impostazioni, in un file JSON accanto al programma.
 
@@ -262,6 +262,33 @@ def _segnalibro_valido(valore):
         and all(isinstance(valore[chiave], str) for chiave in testi & set(valore)))
 
 
+# Il punto di una ripresa, in secondi: oltre, non e' un punto di un brano.
+# Il confronto, a differenza di math.isfinite, regge anche un intero enorme.
+PUNTO_MASSIMO_DELLA_RIPRESA = 1e9
+
+
+def _ripresa_valida(valore):
+    """Il dizionario vuoto, oppure cio' che suonava alla chiusura, con ogni
+    chiave che c'e' del suo tipo (3.31.9, rilievo R9 della revisione 1).
+    Fino alla 3.31.8 bastava che fosse un dizionario: un percorso che non
+    era un testo, o un punto che non era un numero, facevano cadere MeTeOra
+    a ogni avvio, prima ancora di entrare nel suo ciclo. Le chiavi possono
+    mancare, come nei file delle versioni di prima, e quelle che MeTeOra
+    non conosce si lasciano passare; il punto e' un numero sotto
+    PUNTO_MASSIMO_DELLA_RIPRESA, e cosi' ne' infinito ne' NaN, che la ripresa
+    porta a zero se e' negativo."""
+    if not isinstance(valore, dict):
+        return False
+    intero = _intero_fra(0)
+    testi = ("percorso", "tipo", "cartella")
+    interi = ("numero", "sottobrano", "indice")
+    posizione = valore.get("posizione", 0)
+    return (all(isinstance(valore[chiave], str) for chiave in testi if chiave in valore)
+        and all(valore[chiave] is None or intero(valore[chiave]) for chiave in interi if chiave in valore)
+        and (valore.get("indirizzo") is None or isinstance(valore["indirizzo"], str))
+        and isinstance(posizione, int | float) and not isinstance(posizione, bool) and abs(posizione) < PUNTO_MASSIMO_DELLA_RIPRESA)
+
+
 def _bande_valide(valore):
     """Una lista di sette guadagni interi in dB, da -12 a +12, uno per banda."""
     guadagno_valido = _intero_fra(-GUADAGNO_MASSIMO, GUADAGNO_MASSIMO)
@@ -292,6 +319,7 @@ CONTROLLI = {
     "scheda_audio": _scheda_valida,
     "scheda_effetti": _scheda_valida,
     "segnalibro": _segnalibro_valido,
+    "ripresa": _ripresa_valida,
     "velocita": _numero_fra(VELOCITA_MINIMA, VELOCITA_MASSIMA),
     "tono": _intero_fra(-TONO_MASSIMO, TONO_MASSIMO),
     "bande": _bande_valide,

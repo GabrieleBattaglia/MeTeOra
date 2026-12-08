@@ -7,7 +7,9 @@ valido e avere un'altra forma: una lista in cima, una playlist che non e'
 un dizionario, un valore null dove serve una lista. Fino alla 3.31.7
 l'archivio delle playlist e lo schedario sollevavano eccezioni che nessuno
 prendeva, dentro il costruttore della finestra: MeTeOra non partiva piu',
-senza una parola."""
+senza una parola. Dalla 3.31.9, rilievo R9, c'e' anche la ripresa salvata
+nelle impostazioni: bastava che fosse un dizionario, e un percorso o un
+punto di un altro tipo facevano cadere MeTeOra a ogni avvio."""
 
 import json
 import os
@@ -16,6 +18,7 @@ import re
 import pytest
 
 import schedario as modulo_schedario
+from impostazioni import Impostazioni
 from playlist import ERRORI_DEL_FILE, Archivio
 from schedario import Schedario
 
@@ -123,3 +126,110 @@ def test_meteora_parte_e_lo_dice_con_le_playlist_di_un_altra_forma(caso, app, tm
     finally:
         f.Close(force=True)
         f.Destroy()
+
+
+# La ripresa salvata nelle impostazioni (3.31.9, rilievo R9).
+
+RIPRESA_BUONA = {"percorso": "C:\\m\\a.mp3", "sottobrano": None, "numero": 2, "posizione": 75.5, "tipo": "playlist", "indice": 0}
+RIPRESE_ROVINATE = {
+    "lista": [],
+    "testo": "C:\\m\\a.mp3",
+    "percorso_lista": {**RIPRESA_BUONA, "percorso": ["C:\\m\\a.mp3"]},
+    "percorso_numero": {**RIPRESA_BUONA, "percorso": 7},
+    "percorso_null": {**RIPRESA_BUONA, "percorso": None},
+    "posizione_testo": {**RIPRESA_BUONA, "posizione": "75.5"},
+    "posizione_null": {**RIPRESA_BUONA, "posizione": None},
+    "posizione_lista": {**RIPRESA_BUONA, "posizione": [75.5]},
+    "posizione_vera": {**RIPRESA_BUONA, "posizione": True},
+    "posizione_nan": {**RIPRESA_BUONA, "posizione": float("nan")},
+    "posizione_infinita": {**RIPRESA_BUONA, "posizione": float("inf")},
+    "posizione_enorme": {**RIPRESA_BUONA, "posizione": 10 ** 400},
+    "numero_testo": {**RIPRESA_BUONA, "numero": "2"},
+    "numero_negativo": {**RIPRESA_BUONA, "numero": -1},
+    "numero_vero": {**RIPRESA_BUONA, "numero": True},
+    "sottobrano_con_i_decimali": {**RIPRESA_BUONA, "sottobrano": 1.5},
+    "sottobrano_lista": {**RIPRESA_BUONA, "sottobrano": [1]},
+    "tipo_numero": {**RIPRESA_BUONA, "tipo": 3},
+    "indice_testo": {**RIPRESA_BUONA, "indice": "0"},
+    "cartella_lista": {"percorso": "C:\\m\\a.mp3", "posizione": 1.0, "tipo": "cartella", "cartella": ["C:\\m"]},
+    "cartella_null": {"percorso": "C:\\m\\a.mp3", "posizione": 1.0, "tipo": "ricorsiva", "cartella": None},
+    "indirizzo_numero": {"percorso": "https://x/y", "posizione": 1.0, "tipo": "in_rete", "indirizzo": 5},
+}
+RIPRESE_BUONE = {
+    "vuota": {},
+    "intera": RIPRESA_BUONA,
+    "solo_il_percorso": {"percorso": "x"},
+    "delle_versioni_di_prima": {"percorso": "C:\\m\\a.mp3", "posizione": 12},
+    "da_una_cartella": {"percorso": "C:\\m\\a.mp3", "sottobrano": 3, "numero": None, "posizione": 0, "tipo": "ricorsiva", "cartella": "C:\\m"},
+    "da_un_sito": {"percorso": "https://x/y", "sottobrano": None, "numero": 0, "posizione": 4.25, "tipo": "in_rete", "indirizzo": "https://x"},
+    "preferiti_in_rete": {"percorso": "https://x/y", "posizione": 4.25, "tipo": "in_rete", "indirizzo": None},
+    "sotto_zero": {**RIPRESA_BUONA, "posizione": -0.02},
+    "con_una_chiave_che_non_conosco": {**RIPRESA_BUONA, "di_domani": [1, 2]},
+}
+
+
+def _impostazioni_con(tmp_path, ripresa):
+    percorso = tmp_path / "imp.json"
+    percorso.write_text(json.dumps({"volume": 80, "ripresa": ripresa}), encoding="utf-8")
+    imp = Impostazioni(str(percorso))
+    imp.carica()
+    return imp
+
+
+@pytest.mark.parametrize("caso", sorted(RIPRESE_ROVINATE))
+def test_la_ripresa_rovinata_si_scarta_e_il_resto_resta(caso, tmp_path):
+    imp = _impostazioni_con(tmp_path, RIPRESE_ROVINATE[caso])
+    assert imp["ripresa"] == {} and imp["volume"] == 80
+
+
+@pytest.mark.parametrize("caso", sorted(RIPRESE_BUONE))
+def test_la_ripresa_buona_resta(caso, tmp_path):
+    assert _impostazioni_con(tmp_path, RIPRESE_BUONE[caso])["ripresa"] == RIPRESE_BUONE[caso]
+
+
+@pytest.mark.parametrize("caso", ["percorso_lista", "posizione_testo", "posizione_nan", "cartella_lista"])
+def test_meteora_parte_con_la_ripresa_rovinata(caso, app, tmp_path):
+    import finestra as modulo
+
+    (tmp_path / modulo.FILE_IMPOSTAZIONI).write_text(json.dumps({"ripresa": RIPRESE_ROVINATE[caso]}), encoding="utf-8")
+    f = modulo.Finestra(ao="null", cartella_dati=str(tmp_path))
+    try:
+        assert f.impostazioni["ripresa"] == {}
+        f.riprendi()
+        assert f.coda.corrente is None and not any(riga.startswith("Problema interno") for riga in f._righe)
+    finally:
+        f.Close(force=True)
+        f.Destroy()
+
+
+@pytest.mark.parametrize("caso", ["percorso_lista", "posizione_testo", "cartella_lista", "numero_testo"])
+def test_un_guasto_della_ripresa_non_ferma_l_avvio(caso, finestra, monkeypatch, tmp_path, suoni_annotati):
+    # La ripresa rovinata dopo il caricamento, che e' cio' che il controllo
+    # non vede: riprendi lo dice, lo scrive nel registro e torna.
+    import registro
+
+    brano = tmp_path / "a.mp3"
+    brano.write_bytes(b"")
+    nel_registro = []
+    monkeypatch.setattr(registro, "problema", lambda tipo, valore, traccia: nel_registro.append(tipo))
+    stato = dict(RIPRESE_ROVINATE[caso])
+    if isinstance(stato.get("percorso"), str):
+        stato["percorso"] = str(brano)
+    finestra.impostazioni["ripresa"] = stato
+    finestra.riprendi()
+    if caso == "numero_testo":
+        # Un numero che non e' un intero la ripresa lo reggeva gia': cerca il brano per percorso.
+        assert not nel_registro and finestra.coda.corrente.percorso == str(brano)
+        return
+    assert len(nel_registro) == 1 and suoni_annotati[-1] == "problema"
+    assert finestra._righe[-1].startswith("Problema interno: ")
+
+
+def test_la_ripresa_sotto_zero_parte_da_zero(finestra, monkeypatch, tmp_path):
+    brano = tmp_path / "a.mp3"
+    brano.write_bytes(b"")
+    suonati = []
+    monkeypatch.setattr(finestra.motore, "suona", lambda percorso, sottobrano=None, **altro: suonati.append((percorso, altro)))
+    finestra.impostazioni["ripresa"] = {"percorso": str(brano), "posizione": -0.02}
+    finestra.riprendi()
+    assert suonati == [(str(brano), {"inizio": 0, "in_pausa": True})]
