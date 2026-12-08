@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.20] - 2026-12-08
+
+- Maiuscolo+Canc lascia il file che il motore tiene aperto come fa Rinomina file: è il rilievo R19 della revisione 1 del codice. Prima fermava il brano in corso solo se il nome coincideva lettera per lettera, maiuscole comprese; non scartava il brano seguente già preparato per il passaggio; provava subito a mandare il file nel cestino, mentre mpv lo chiude un attimo dopo, e così poteva dire Non riesco a mandare nel cestino con la musica ormai ferma; e saltava ciò che fa V, per cui per le statistiche il brano restava in corso, e la finestra del video non sapeva dello stop.
+- Ora il brano che suona si ferma come con V, senza sfumare; il seguente preparato e chi esce da una sfumatura lasciano il file; e se il motore lo teneva, il cestino si riprova per qualche istante, come la rinomina. Un file che il motore non teneva non si riprova: l'errore arriva subito, come prima.
+- Le riprove della rinomina e del cestino sono ora un aiuto solo.
+- Le prove sono in tests/test_cestino_del_brano_che_suona.py: il nome con le maiuscole diverse, il seguente preparato, le riprove, il file che nessuno tiene e la selezione con il brano che suona. Sul codice di prima fallivano quattro su cinque; quella del file che nessuno tiene fissa il comportamento di sempre.
+
 ## [3.31.19] - 2026-12-08
 
 - Dopo Rinomina file le voci della plancia restano al passo con il nome nuovo: è il rilievo R18 della revisione 1 del codice. Le voci di Questo PC, della rete, dei Risultati, dei File aperti e delle Registrazioni restavano conosciute sotto il nome vecchio, e i rinfreschi fatti per un solo file non le trovavano più. Così, dopo aver rinominato dalla cartella il file che suonava, al brano seguente la sua voce continuava a dire In riproduzione, e NVDA ne leggeva due; un file rinominato e poi suonato non lo diceva, finché un rinfresco intero non rimetteva a posto.
