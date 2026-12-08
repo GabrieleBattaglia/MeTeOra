@@ -60,7 +60,11 @@ def test_l_impronta_git_e_quella_di_git():
 
 def test_scarica_banco_controlla_dimensione_intestazione_e_impronta(banchi, monkeypatch):
     buono = b"RIFF" + b"\0" * 4 + b"sfbk" + b"dati"
-    monkeypatch.setattr(midi, "_scarica", lambda url, avanza=None: buono if "buono" in url else b"RIFF\0\0\0\0sfbkALTRO")
+    def scarica(url, avanza=None, destinazione=None):
+        with open(destinazione, "wb") as f:
+            f.write(buono if "buono" in url else b"RIFF\0\0\0\0sfbkALTRO")
+
+    monkeypatch.setattr(midi, "_scarica", scarica)
     percorso = midi.scarica_banco("Prova", "prova.sf2", ("https://x/buono",), len(buono), midi.impronta_git(buono))
     assert percorso == str(banchi / "prova.sf2") and (banchi / "prova.sf2").read_bytes() == buono
     with pytest.raises(OSError, match="il file non è Prova"):

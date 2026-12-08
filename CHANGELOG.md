@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.27] - 2026-12-08
+
+- Le connessioni sicure di MeTeOra riconoscono anche i certificati che Windows non ha ancora incontrato: è il rilievo R26 della revisione 1 del codice. Gli scaricamenti di yt-dlp, QuickJS, FluidSynth e dei banchi di suoni, la ricerca dell'ultima versione di yt-dlp, le radio di radio-browser, i sottotitoli e la prova dei flussi di YouTube usavano solo l'archivio dei certificati di Windows; su un PC dove nessun programma Microsoft aveva mai visitato quei siti, la connessione poteva fallire con un errore di certificato. Ora passano da contesto_ssl di GBUtils, che aggiunge i certificati di certifi, come già fa Orologic.
+- Gli scaricamenti dei componenti usano scarica di GBUtils al posto di una sua copia ridotta.
+- I banchi di suoni vanno direttamente sul disco, in un file .parziale controllato prima di prendere il nome vero: FluidR3, 148 MB, prima occupava in memoria circa 300 MB, pesanti su un PC da 8 GB.
+- Le prove sono in tests/test_scaricamenti_sicuri.py: lo scaricamento attraverso scarica di GBUtils, il banco scritto sul file parziale, le connessioni di radio e degli indirizzi con contesto_ssl. Sul codice di prima fallivano tutte e quattro.
+
 ## [3.31.26] - 2026-12-08
 
 - Nei video karaoke, chi torna indietro per risentire una riga la risente: è il rilievo R25 della revisione 1 del codice, con la scelta di Gabriele. MeTeOra ricordava ciò che era sullo schermo e ciò che aveva appena detto legandolo alla posizione nel video, e dopo un salto indietro tutto il tratto già letto risultava appena detto. Col testo trovato su LRCLIB il tratto riletto restava muto; senza, le righe si ridicevano: due comportamenti opposti.

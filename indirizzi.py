@@ -1,6 +1,6 @@
 # MeTeOra, gli indirizzi in rete: le pagine dei siti, aperte con yt-dlp.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto. Nella 3.30.2 i flussi di YouTube provati appena trovati, e richiesti se YouTube li rifiuta. Nella 3.31.7 una risposta di yt-dlp che non e' un dizionario e' un errore detto.
+# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto. Nella 3.30.2 i flussi di YouTube provati appena trovati, e richiesti se YouTube li rifiuta. Nella 3.31.7 una risposta di yt-dlp che non e' un dizionario e' un errore detto. Nella 3.31.27 le connessioni https con contesto_ssl di GBUtils.
 
 """Gli indirizzi in rete (3.2.0, issue 40).
 
@@ -612,9 +612,11 @@ def _scarica_un_file_di_sottotitoli(indirizzo, campi, attesa):
     gli indirizzi dei pezzi di una playlist sono relativi a quello."""
     if urllib.parse.urlsplit(indirizzo).scheme.lower() not in ("http", "https"):
         raise OSError(f"i sottotitoli non sono in rete: {indirizzo}")
+    from GBUtils import contesto_ssl
+
     richiesta = urllib.request.Request(indirizzo, headers=campi)  # noqa: S310 - http o https, controllato sopra
     try:
-        with urllib.request.urlopen(richiesta, timeout=attesa) as risposta:  # noqa: S310 - http o https, dato da yt-dlp o dalla sua playlist
+        with urllib.request.urlopen(richiesta, timeout=attesa, context=contesto_ssl()) as risposta:  # noqa: S310 - http o https, dato da yt-dlp o dalla sua playlist
             dati = risposta.read(PESO_DEI_SOTTOTITOLI + 1)
             vero = risposta.geturl() or indirizzo
     except (http.client.HTTPException, ValueError) as e:
@@ -891,13 +893,15 @@ def _rifiutato(flusso, attesa=ATTESA_DELLA_PROVA_DEL_FLUSSO):
         nome, _due_punti, valore = str(riga).partition(":")
         if nome.strip():
             campi[nome.strip()] = valore.strip()
+    from GBUtils import contesto_ssl
+
     campi["Range"] = "bytes=0-0"
     for indirizzo in (flusso.indirizzo, *flusso.audio):
         if not _da_provare(indirizzo):
             continue
         richiesta = urllib.request.Request(indirizzo, headers=campi)  # noqa: S310 - https, controllato da _da_provare
         try:
-            with urllib.request.urlopen(richiesta, timeout=attesa) as risposta:  # noqa: S310 - https dei server di YouTube
+            with urllib.request.urlopen(richiesta, timeout=attesa, context=contesto_ssl()) as risposta:  # noqa: S310 - https dei server di YouTube
                 risposta.read(1)
         except urllib.error.HTTPError as e:
             e.close()
@@ -961,8 +965,10 @@ def _scarica(url, avanza=None):
 def ultima_versione():
     """Il nome dell'ultima versione di yt-dlp, dall'indirizzo a cui porta la
     sua release ultima: senza le API di GitHub, che hanno un limite."""
+    from GBUtils import contesto_ssl
+
     richiesta = urllib.request.Request(YTDLP_ULTIMA, method="HEAD", headers={"User-Agent": "MeTeOra"})
-    with urllib.request.urlopen(richiesta, timeout=30) as risposta:  # noqa: S310 - indirizzo https fisso
+    with urllib.request.urlopen(richiesta, timeout=30, context=contesto_ssl()) as risposta:  # noqa: S310 - indirizzo https fisso
         versione = risposta.geturl().rstrip("/").rsplit("/", 1)[-1]
     if not re.fullmatch(r"[0-9][0-9.]*", versione):
         raise OSError(_("GitHub non dice l'ultima versione di yt-dlp"))

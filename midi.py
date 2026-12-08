@@ -1,6 +1,6 @@
 # MeTeOra, i MIDI: FluidSynth con un banco di suoni General MIDI, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio.
+# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file.
 
 """I MIDI di MeTeOra (tappa 8, issue 16).
 
@@ -24,7 +24,6 @@ import struct
 import tempfile
 import threading
 import time
-import urllib.request
 import zipfile
 from ctypes import wintypes
 
@@ -190,7 +189,11 @@ VELOCITA_MASSIMA_STIMATA = 100.0
 # I livelli dei messaggi di FluidSynth che si tacciono: avvisi, informazioni
 # e messaggi di debug, che finirebbero sulla console.
 _LIVELLI_TACIUTI = (2, 3, 4)
-_PEZZO_DELLO_SCARICAMENTO = 1 << 20
+# Ogni quanto lo scaricamento dice a che punto e', in secondi: anche quando
+# il server non dice quanto e' lungo il file (3.31.27).
+AVANZAMENTO_DELLO_SCARICAMENTO = 0.25
+# I pezzi con cui si legge un banco scaricato, per controllarne l'impronta.
+_PEZZO_DELL_IMPRONTA = 1 << 20
 
 
 def cartella_fluidsynth():
@@ -207,21 +210,42 @@ def fluidsynth_presente():
     return all(os.path.isfile(os.path.join(cartella_fluidsynth(), dll)) for dll in FLUIDSYNTH_DLL)
 
 
-def _scarica(url, avanza=None):
-    """I byte di un URL, a pezzi: avanza(scaricati, totale) a ogni pezzo,
-    con totale None se il server non lo dice."""
+def _scarica(url, avanza=None, destinazione=None):
+    """I byte di un URL, o con destinazione il file, che si scrive a mano a
+    mano: avanza(scaricati, totale) ogni AVANZAMENTO_DELLO_SCARICAMENTO, con
+    totale None se il server non lo dice. Lo fa scarica di GBUtils, con il suo
+    contesto_ssl, e un guasto della rete o del file solleva la sua eccezione,
+    come prima. Un file arrivato a meta' torna com'e': lo scartano i controlli
+    di chi chiama, sulla dimensione o sull'impronta. Fino alla 3.31.26 era una
+    copia ridotta di scarica, senza contesto_ssl, che teneva in memoria anche
+    i 148 MB di FluidR3 (3.31.27, rilievo R26)."""
+    from GBUtils import scarica
+
     if not url.startswith("https://"):
         raise ValueError(_("solo indirizzi https: {url}").format(url=url))
-    richiesta = urllib.request.Request(url, headers={"User-Agent": "MeTeOra"})  # noqa: S310 - indirizzi https fissi, controllati sopra
-    with urllib.request.urlopen(richiesta, timeout=60) as risposta:  # noqa: S310 - idem
-        totale = int(risposta.headers.get("Content-Length") or 0) or None
-        pezzi, scaricati = [], 0
-        while pezzo := risposta.read(_PEZZO_DELLO_SCARICAMENTO):
-            pezzi.append(pezzo)
-            scaricati += len(pezzo)
-            if avanza is not None:
-                avanza(scaricati, totale)
-    return b"".join(pezzi)
+    esito = scarica(url, destinazione, avanzamento=avanza, timeout=60, intestazioni={"User-Agent": "MeTeOra"}, intervallo=AVANZAMENTO_DELLO_SCARICAMENTO)
+    if esito.motivo in ("rete", "file"):
+        raise esito.errore
+    return esito.dati
+
+
+def _impronta_git_del_file(percorso):
+    """impronta_git del file, letto a pezzi, senza tenerlo tutto in memoria."""
+    impronta = hashlib.sha1(b"blob %d\0" % os.path.getsize(percorso))  # noqa: S324 - e' l'impronta di git, non una protezione
+    with open(percorso, "rb") as f:
+        while pezzo := f.read(_PEZZO_DELL_IMPRONTA):
+            impronta.update(pezzo)
+    return impronta.hexdigest()
+
+
+def _e_il_banco(percorso, dimensione, impronta):
+    """Vero se il file scaricato ha la dimensione, l'intestazione di un banco
+    e, se c'e', l'impronta git attese."""
+    if os.path.getsize(percorso) != dimensione:
+        return False
+    with open(percorso, "rb") as f:
+        testa = f.read(12)
+    return testa[:4] == b"RIFF" and testa[8:12] == b"sfbk" and (not impronta or _impronta_git_del_file(percorso) == impronta)
 
 
 def scarica_fluidsynth(avanza=None):
@@ -262,18 +286,22 @@ def scarica_banco(titolo, nome_file, fonti, dimensione, impronta=None, avanza=No
     os.makedirs(cartella, exist_ok=True)
     destinazione = os.path.join(cartella, nome_file)
     errori = []
+    # Il banco va direttamente sul disco, e i controlli si fanno sul file:
+    # in memoria FluidR3 arrivava a circa 300 MB (3.31.27, rilievo R26).
+    parziale = destinazione + ".parziale"
     for url in fonti:
         try:
-            dati = _scarica(url, avanza)
+            _scarica(url, avanza, parziale)
+            buono = _e_il_banco(parziale, dimensione, impronta)
         except OSError as e:
             errori.append(str(e))
+            buono = None
+        if not buono:
+            if buono is False:
+                errori.append(_("{url}: il file non è {banco}").format(url=url, banco=titolo))
+            with contextlib.suppress(OSError):
+                os.remove(parziale)
             continue
-        if len(dati) != dimensione or dati[:4] != b"RIFF" or dati[8:12] != b"sfbk" or (impronta and impronta_git(dati) != impronta):
-            errori.append(_("{url}: il file non è {banco}").format(url=url, banco=titolo))
-            continue
-        parziale = destinazione + ".parziale"
-        with open(parziale, "wb") as f:
-            f.write(dati)
         os.replace(parziale, destinazione)
         return destinazione
     raise OSError("; ".join(errori) or _("nessuna fonte di {banco} risponde").format(banco=titolo))

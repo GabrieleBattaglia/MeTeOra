@@ -222,7 +222,7 @@ def test_la_prova_del_flusso_chiede_il_primo_byte_a_youtube(monkeypatch):
     audio = "https://rr5.googlevideo.com/videoplayback?itag=251"
     chieste, stati = [], {}
 
-    def apri(richiesta, timeout=None):
+    def apri(richiesta, timeout=None, context=None):
         chieste.append((richiesta.full_url, dict(richiesta.header_items()), timeout))
         stato = stati.get(richiesta.full_url, 206)
         if isinstance(stato, Exception):
@@ -509,7 +509,7 @@ def test_i_sottotitoli_si_scaricano_una_volta_con_le_intestazioni(monkeypatch):
 
     chieste = []
 
-    def apri(richiesta, timeout=None):
+    def apri(richiesta, timeout=None, context=None):
         chieste.append((richiesta.full_url, dict(richiesta.header_items()), timeout))
         return _RispostaFinta("\ufeffWEBVTT\n\n00:01.000 --> 00:02.000\nCiao\n".encode(), richiesta.full_url)
 
@@ -529,7 +529,7 @@ def test_i_sottotitoli_si_scaricano_una_volta_con_le_intestazioni(monkeypatch):
         indirizzi.scarica_i_sottotitoli(indirizzi.Sottotitoli("file:///C:/segreto.vtt"))
     assert len(chieste) == quante
 
-    def rotta(_richiesta, timeout=None):
+    def rotta(_richiesta, timeout=None, context=None):
         raise http.client.IncompleteRead(b"WEB")
 
     monkeypatch.setattr(indirizzi.urllib.request, "urlopen", rotta)
@@ -569,7 +569,7 @@ def test_i_sottotitoli_a_pezzi_di_una_playlist_hls(monkeypatch):
         **{indirizzo: (testo, indirizzo) for indirizzo, testo in PEZZI_DELLA_PLAYLIST.items()}}
     chieste = []
 
-    def apri(richiesta, timeout=None):
+    def apri(richiesta, timeout=None, context=None):
         chieste.append((richiesta.full_url, dict(richiesta.header_items())))
         if richiesta.full_url not in pagine:
             raise OSError("HTTP Error 404: Not Found")

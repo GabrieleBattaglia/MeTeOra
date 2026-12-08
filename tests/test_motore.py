@@ -1955,7 +1955,7 @@ def test_i_sottotitoli_a_pezzi_dei_siti_con_lo_speaker(crea, avvisi, monkeypatch
         def __exit__(self, *_eccezione):
             self.close()
 
-    monkeypatch.setattr(indirizzi.urllib.request, "urlopen", lambda richiesta, timeout=None: Risposta(richiesta.full_url))
+    monkeypatch.setattr(indirizzi.urllib.request, "urlopen", lambda richiesta, timeout=None, context=None: Risposta(richiesta.full_url))
     pagina = "https://www.example.com/video/a-pezzi"
     indirizzi._tieni(pagina, False, indirizzi.Flusso("https://s.example/audio.m4a", sottotitoli=[indirizzi.Sottotitoli("https://s.example/it/prog.m3u8", "it", "Italiano")]))
     detti = []

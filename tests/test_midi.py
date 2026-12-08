@@ -127,11 +127,12 @@ def test_scarica_fluidr3_prova_le_fonti_in_ordine(tmp_path, monkeypatch):
     monkeypatch.setattr(midi, "FLUIDR3_DIMENSIONE", len(buono))
     risposte = {midi.FLUIDR3_URL[0]: OSError("non risponde"), midi.FLUIDR3_URL[1]: buono}
 
-    def scarica(url, avanza=None):
+    def scarica(url, avanza=None, destinazione=None):
         risposta = risposte[url]
         if isinstance(risposta, Exception):
             raise risposta
-        return risposta
+        with open(destinazione, "wb") as f:
+            f.write(risposta)
 
     monkeypatch.setattr(midi, "_scarica", scarica)
     percorso = midi.scarica_fluidr3()

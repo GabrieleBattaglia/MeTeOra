@@ -1,6 +1,6 @@
 # MeTeOra, le radio in rete: le stazioni di radio-browser.info.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 06/11/2026: nasce con la 3.3.0, tappa 19 c del piano, issue 40. Nella 3.10.0 le pagine, per Mostra altre radio. Nella 3.11.3 gli errori di http.client come ErroreRadio. Nella 3.31.7 i paesi e i server reggono le risposte di forma sbagliata.
+# 06/11/2026: nasce con la 3.3.0, tappa 19 c del piano, issue 40. Nella 3.10.0 le pagine, per Mostra altre radio. Nella 3.11.3 gli errori di http.client come ErroreRadio. Nella 3.31.7 i paesi e i server reggono le risposte di forma sbagliata. Nella 3.31.27 le connessioni con contesto_ssl di GBUtils.
 
 """Le radio in rete (3.3.0, issue 40).
 
@@ -57,8 +57,12 @@ def _intestazioni():
 
 
 def _leggi(url):
+    # Con contesto_ssl di GBUtils, che aggiunge i certificati di certifi a
+    # quelli di Windows (3.31.27, rilievo R26).
+    from GBUtils import contesto_ssl
+
     richiesta = urllib.request.Request(url, headers=_intestazioni())  # noqa: S310 - i server di radio-browser, in https
-    with urllib.request.urlopen(richiesta, timeout=ATTESA) as risposta:  # noqa: S310 - i server di radio-browser, in https
+    with urllib.request.urlopen(richiesta, timeout=ATTESA, context=contesto_ssl()) as risposta:  # noqa: S310 - i server di radio-browser, in https
         return json.loads(risposta.read().decode("utf-8", "replace"))
 
 
