@@ -19,6 +19,8 @@ Whisper words of wisdom, let it be"""
 CANDIDATO = {"artistName": "Queen", "trackName": "Bohemian Rhapsody", "plainLyrics": TESTO, "syncedLyrics": ""}
 ALTRO = {"artistName": "Qualcuno", "trackName": "Altra canzone", "plainLyrics": "Tutt'altre parole\nche non c'entrano niente\ncon il video", "syncedLyrics": "[00:01.00]x"}
 YOUTUBE = "https://www.youtube.com/watch?v=abcdefghijk"
+# La vera, presa prima che conftest la sostituisca con quella che non va in rete.
+CHIEDI = kv._chiedi
 
 
 def test_il_titolo_ripulito_e_i_karaoke():
@@ -343,3 +345,45 @@ def test_dopo_il_salto_si_ridice_anche_senza_archivio():
     senza.dopo_il_salto()
     assert con.abbina(29.0, "is this just fantasy", "") == "Is this just fantasy"
     assert senza.abbina(29.0, "may be parted", "MAY BE PARTED") == "MAY BE PARTED"
+
+
+def test_lrclib_con_contesto_ssl_e_voci_strane(monkeypatch):
+    # Rilievo R27 della revisione 1 (3.31.28): la richiesta a LRCLIB non usava
+    # contesto_ssl di GBUtils, e teneva un testo che non era una stringa.
+    import io
+    import json
+    import urllib.request
+
+    import GBUtils
+
+    contesto = object()
+    chieste = []
+    voci = [CANDIDATO, {"plainLyrics": ["non", "testo"]}, {"plainLyrics": ""}, "voce", {"artistName": 7, "trackName": None, "plainLyrics": "Riga vera"}]
+
+    class Risposta(io.BytesIO):
+        def __exit__(self, *errore):
+            self.close()
+
+    def urlopen(richiesta, timeout=None, context=None):
+        chieste.append((richiesta.full_url, timeout, context))
+        return Risposta(json.dumps(voci).encode())
+
+    monkeypatch.setattr(GBUtils, "contesto_ssl", lambda: contesto)
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    trovati = CHIEDI("Queen Bohemian", 7)
+    assert [c for _u, _t, c in chieste] == [contesto] and chieste[0][1] == 7
+    assert trovati == [CANDIDATO, {"plainLyrics": "Riga vera"}]
+    assert kv.nome_del_candidato(trovati[1]) == ""
+
+
+def test_una_risposta_strana_dell_archivio_non_ferma_la_lettura(monkeypatch):
+    # Rilievo R27: la scelta del testo dell'archivio stava fuori dal try del
+    # giro, e un candidato che non si sapeva usare chiudeva il filo della
+    # lettura. Ora vale come un archivio che non risponde: si legge dal video.
+    motore = _MotoreFinto()
+    strano = {"artistName": "Queen", "trackName": "Bohemian Rhapsody", "plainLyrics": ["non", "un", "testo"]}
+    lettura, detti, avvisi, _lette = _lettura(monkeypatch, motore, lambda titolo: [strano])
+    _fino_a(lettura, motore, 16.0)
+    assert detti == ["SING KING", "Is thls the reai life\nIs this just fantasy", "Caught in a landslide\nNo escape frorn reality"]
+    assert [esito for _frase, esito in avvisi] == ["errore"]
+    assert lettura.esito_dell_archivio == "errore" and lettura.archivio_usato == ""

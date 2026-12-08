@@ -1,6 +1,6 @@
 # MeTeOra, il testo dei video karaoke: letto dall'immagine, con le parole esatte dell'archivio dei testi.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore. Nella 3.31.24 i gruppi si uniscono solo in avanti. Nella 3.31.25 la riga che cresce senza archivio dice solo le parole nuove anche alla seconda crescita. Nella 3.31.26 dopo un salto indietro il tratto si ridice.
+# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore. Nella 3.31.24 i gruppi si uniscono solo in avanti. Nella 3.31.25 la riga che cresce senza archivio dice solo le parole nuove anche alla seconda crescita. Nella 3.31.26 dopo un salto indietro il tratto si ridice. Nella 3.31.28 LRCLIB con contesto_ssl, e una sua risposta strana non ferma la lettura.
 
 """Il testo dei video karaoke, come quelli di Sing King, che non hanno
 sottotitoli: le parole sono disegnate nell'immagine.
@@ -143,11 +143,20 @@ def prepara(quadro):
 
 
 def _chiedi(domanda, attesa):
+    """Le voci di LRCLIB con un testo, con contesto_ssl di GBUtils, che
+    aggiunge i certificati di certifi a quelli di Windows. Un testo, un
+    cantante o un titolo che non sono stringhe valgono come mancanti
+    (3.31.28, rilievo R27)."""
+    from GBUtils import contesto_ssl
+
     indirizzo = ARCHIVIO + "?" + urllib.parse.urlencode({"q": domanda})
     richiesta = urllib.request.Request(indirizzo, headers={"User-Agent": f"MeTeOra/{version.VERSION}"})  # noqa: S310 - indirizzo fisso
-    with urllib.request.urlopen(richiesta, timeout=attesa) as risposta:  # noqa: S310 - indirizzo fisso
+    with urllib.request.urlopen(richiesta, timeout=attesa, context=contesto_ssl()) as risposta:  # noqa: S310 - indirizzo fisso
         voci = json.loads(risposta.read().decode("utf-8"))
-    return [v for v in voci if isinstance(v, dict) and v.get("plainLyrics")] if isinstance(voci, list) else []
+    if not isinstance(voci, list):
+        return []
+    return [{chiave: valore for chiave, valore in v.items() if chiave not in ("artistName", "trackName") or isinstance(valore, str)}
+        for v in voci if isinstance(v, dict) and isinstance(v.get("plainLyrics"), str) and v["plainLyrics"]]
 
 
 def cerca_nell_archivio(titolo, attesa=10.0, chiedi=None):
@@ -581,12 +590,23 @@ class LetturaDelKaraoke(_Lettura):
                 risposta_vista = True
                 fine_della_scelta = len(lette) + SCELTA_RIGHE
             if abbinatore is None or (len(lette) <= fine_della_scelta and proposte):
-                archivio, punti = self._scegli_l_archivio(lette)
-                attuale = abbinatore.archivio.nome if abbinatore is not None and abbinatore.archivio is not None else None
-                if abbinatore is None or (archivio.nome if archivio is not None else None) != attuale:
-                    abbinatore = Abbinatore(archivio, self.titolo)
-                    self.archivio_usato = archivio.nome if archivio is not None else ""
-                self._annuncia(archivio, punti, finale=len(lette) >= fine_della_scelta)
+                # La scelta sta nel suo try: una risposta dell'archivio che non
+                # si sa usare vale come un archivio che non risponde, e la
+                # lettura va avanti dal video (3.31.28, rilievo R27).
+                try:
+                    archivio, punti = self._scegli_l_archivio(lette)
+                    attuale = abbinatore.archivio.nome if abbinatore is not None and abbinatore.archivio is not None else None
+                    if abbinatore is None or (archivio.nome if archivio is not None else None) != attuale:
+                        abbinatore = Abbinatore(archivio, self.titolo)
+                        self.archivio_usato = archivio.nome if archivio is not None else ""
+                    self._annuncia(archivio, punti, finale=len(lette) >= fine_della_scelta)
+                except Exception as errore:  # noqa: BLE001 - un archivio guasto non ferma la lettura
+                    self._giro_guasto(errore)
+                    self._candidati, self.esito_dell_archivio = [], "errore"
+                    if abbinatore is None or abbinatore.archivio is not None:
+                        abbinatore = Abbinatore(None, self.titolo)
+                        self.archivio_usato = ""
+                    self._annuncia(None, 0, finale=True)
             self._dici_le_proposte(abbinatore, in_attesa)
             in_attesa.clear()
             if self.righe_dette - salvate >= SALVA_OGNI:

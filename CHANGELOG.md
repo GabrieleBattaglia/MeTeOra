@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.28] - 2026-12-08
+
+- Il testo dei video karaoke si cerca nell'archivio LRCLIB anche sui PC dove Windows non conosce ancora il certificato del sito: è il rilievo R27 della revisione 1 del codice. La richiesta ora passa da contesto_ssl di GBUtils, come gli scaricamenti della 3.31.27; prima, su quei PC, MeTeOra diceva che l'archivio non risponde e leggeva dal video così com'è.
+- Una risposta dell'archivio che MeTeOra non sa usare, come un testo che non è testo, non ferma più la lettura del video: vale come un archivio che non risponde, e le righe si leggono dal video. Prima il filo della lettura si chiudeva, e il karaoke taceva fino al brano dopo.
+- Le prove sono in tests/test_karaoke_dal_video.py: la richiesta con contesto_ssl e le voci strane scartate, e la lettura che va avanti con un testo dell'archivio che non si sa usare. Sul codice di prima fallivano tutte e due.
+
 ## [3.31.27] - 2026-12-08
 
 - Le connessioni sicure di MeTeOra riconoscono anche i certificati che Windows non ha ancora incontrato: è il rilievo R26 della revisione 1 del codice. Gli scaricamenti di yt-dlp, QuickJS, FluidSynth e dei banchi di suoni, la ricerca dell'ultima versione di yt-dlp, le radio di radio-browser, i sottotitoli e la prova dei flussi di YouTube usavano solo l'archivio dei certificati di Windows; su un PC dove nessun programma Microsoft aveva mai visitato quei siti, la connessione poteva fallire con un errore di certificato. Ora passano da contesto_ssl di GBUtils, che aggiunge i certificati di certifi, come già fa Orologic.
