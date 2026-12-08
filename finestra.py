@@ -105,7 +105,7 @@ from dialoghi import (
 from esploratore import Esploratore
 from filtro import COMMENTO, ErroreFiltro, Filtro, modello_della_console
 from impostazioni import PREDEFINITE, Impostazioni
-from lingua import N_, _, ngettext, plurale
+from lingua import N_, _, ngettext, plurale, tradotto
 from marcatori import Marcatori
 from motore import DURATA_SID_PREDEFINITA, VOLUME_MASSIMO, durata_del_sottobrano, sottobrano_risolto
 from playlist import CRITERI, Archivio, Brano, Coda, Playlist, chiave_del_percorso
@@ -470,7 +470,7 @@ SEGNI_COL_MAIUSCOLO = {"?": "'", "|": "\\", ":": ".", ";": ","}
 CIFRE_COL_MAIUSCOLO = {"!": 1, '"': 2, "£": 3, "$": 4, "%": 5, "&": 6, "/": 7, "(": 8, ")": 9, "=": 10}
 # I nomi da leggere dei segni che arrivano come tasti senza comando: la
 # punteggiatura, con la lettura predefinita di NVDA, spesso non si sente.
-# Restano in italiano per le statistiche; la console li traduce con _ (3.31.48).
+# Restano in italiano per le statistiche; la console li traduce con tradotto (3.31.48).
 NOMI_DEI_SEGNI = {
     # Traduttori: i nomi dei segni nella riga di un tasto senza comando, come Il tasto virgola non ha un comando.
     "'": N_("apostrofo"), ",": N_("virgola"), ".": N_("punto"), ";": N_("punto e virgola"), ":": N_("due punti"), "-": N_("trattino"),
@@ -1358,7 +1358,7 @@ OVUNQUE = N_("nelle playlist, nei dischi e in rete")
 def dove_detto(dove):
     """Il posto della ricerca da scrivere: OVUNQUE nella lingua scelta, gli
     altri, come nella playlist Rock, sono gia' tradotti."""
-    return _(dove) if dove == OVUNQUE else dove
+    return tradotto(dove) if dove == OVUNQUE else dove
 
 
 ISTRUZIONI_DELLA_CONSOLE = [
@@ -2914,7 +2914,7 @@ class Finestra(wx.Frame):
         self._statistiche.senza_comando(f"{'Maiuscolo con ' if maiuscolo else ''}{nome}")
         if carattere in NOMI_DEI_SEGNI:
             # Nelle statistiche in italiano, nella console nella lingua scelta.
-            nome = _(nome)
+            nome = tradotto(nome)
         if maiuscolo:
             self._riscontro("non_disponibile", _("Maiuscolo+{tasto} non ha un comando.").format(tasto=nome))
         else:

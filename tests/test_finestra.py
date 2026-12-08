@@ -95,7 +95,7 @@ def test_nuova_playlist_aggiungi_sposta_togli(finestra, suoni_annotati):
 
 def test_nomi_dei_segni_tradotti_nella_console(finestra, monkeypatch):
     # La console traduce il nome del segno; le statistiche lo tengono in italiano.
-    monkeypatch.setattr(modulo, "_", lambda testo: {"o accentata": "o grave"}.get(testo, testo))
+    monkeypatch.setattr(modulo, "tradotto", lambda testo: {"o accentata": "o grave"}.get(testo, testo))
     contati = []
     monkeypatch.setattr(finestra._statistiche, "senza_comando", contati.append)
     assert _premi(finestra, "ò") == "Il tasto o grave non ha un comando."
@@ -104,7 +104,7 @@ def test_nomi_dei_segni_tradotti_nella_console(finestra, monkeypatch):
 
 def test_dove_della_ricerca_tradotto(monkeypatch):
     # OVUNQUE resta il segno italiano dei confronti, e si traduce quando si scrive.
-    monkeypatch.setattr(modulo, "_", lambda testo: {modulo.OVUNQUE: "everywhere"}.get(testo, testo))
+    monkeypatch.setattr(modulo, "tradotto", lambda testo: {modulo.OVUNQUE: "everywhere"}.get(testo, testo))
     assert modulo.dove_detto(modulo.OVUNQUE) == "everywhere"
     assert modulo.dove_detto("nella playlist Rock") == "nella playlist Rock"
 

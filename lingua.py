@@ -56,9 +56,16 @@ def _(testo):
 
 def N_(testo):
     """Segna un testo per il catalogo ma lo lascia in italiano: serve alle
-    tabelle che valgono in due modi, come i nomi dei segni, tradotti con _
-    nella console e in italiano nelle statistiche."""
+    tabelle che valgono in due modi, come i nomi dei segni, tradotti con
+    tradotto nella console e in italiano nelle statistiche."""
     return testo
+
+
+def tradotto(testo):
+    """Un testo segnato con N_, nella lingua di MeTeOra: e' gia' nel
+    catalogo, e _ resta per i testi scritti per intero, che la prova dei
+    testi controlla."""
+    return _gettext(testo)
 
 
 def ngettext(singolare, plurale, n):

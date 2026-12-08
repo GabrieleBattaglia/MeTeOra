@@ -40,7 +40,7 @@ MODELLO = os.path.join(CATALOGHI, "messages.pot")
 DOMINIO = "messages"
 # Le funzioni che pybabel legge: _ e ngettext ci sono gia', plurale e' quella
 # di lingua.py, con singolare e plurale come secondo e terzo argomento, e N_
-# segna i testi che si traducono dopo, con _ (3.31.48, rilievo R47).
+# segna i testi che si traducono dopo, con tradotto (3.31.48, rilievo R47).
 PAROLE_CHIAVE = ["-k", "plurale:2,3", "-k", "N_"]
 # I commenti che cominciano cosi', sopra un testo, vanno ai traduttori.
 COMMENTO_PER_I_TRADUTTORI = "Traduttori:"

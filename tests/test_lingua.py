@@ -58,12 +58,13 @@ def _problemi(percorso):
     usa = False
     for nodo in ast.walk(albero):
         nome = _nome(nodo)
-        if nome not in ("_", "ngettext", "plurale"):
+        # N_ segna un testo per tradurlo dopo, con tradotto: anche lui per intero.
+        if nome not in ("_", "ngettext", "plurale", "N_"):
             continue
         usa = usa or nome in ("_", "ngettext", "plurale")
         dove = f"{file}:{nodo.lineno}"
-        posizioni = {"_": (0,), "ngettext": (0, 1), "plurale": (1, 2)}[nome]
-        if nodo.keywords or len(nodo.args) != {"_": 1, "ngettext": 3, "plurale": 3}[nome]:
+        posizioni = {"_": (0,), "ngettext": (0, 1), "plurale": (1, 2), "N_": (0,)}[nome]
+        if nodo.keywords or len(nodo.args) != {"_": 1, "ngettext": 3, "plurale": 3, "N_": 1}[nome]:
             problemi.append(f"{dove}: {nome} con gli argomenti sbagliati")
             continue
         testi = [_testo(nodo.args[i]) for i in posizioni]
