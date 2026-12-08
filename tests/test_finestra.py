@@ -11353,3 +11353,54 @@ def test_capitolo_fuori_dal_loop(finestra, monkeypatch, suoni_annotati):
     coda.loop_playlist, coda.punto_a, coda.punto_b = pl, pl.brani[0], pl.brani[0]
     _tasto(finestra, "x")
     assert salti == [900.0] and chiamate == [(libro, 900.0)] and suoni_annotati[-1] == "capitolo_successivo"
+
+
+def test_ogni_voce_delle_impostazioni_ha_riga_campo_e_applicazione(finestra):
+    # Rilievo R29 della revisione 1 (3.31.30): ogni voce e' descritta in piu'
+    # posti, legati dal nome. Una voce dimenticata in _campo diventava il
+    # campo delle righe della console, una dimenticata in
+    # _applica_l_impostazione rifaceva aspetto e colori: ora sono errori, e
+    # qui si guardano tutte, applicando a ciascuna il valore di adesso.
+    azioni = finestra._azioni_delle_impostazioni()
+    assert set(azioni) <= set(modulo.VOCI_DELLE_IMPOSTAZIONI)
+    for chiave in modulo.VOCI_DELLE_IMPOSTAZIONI:
+        assert finestra._riga_dell_impostazione(chiave).startswith(modulo.VOCI_DELLE_IMPOSTAZIONI[chiave][0] + ": ")
+        if chiave in azioni:
+            continue
+        leggi, istruzioni, testo = finestra._campo(chiave)
+        assert istruzioni[-1] == modulo.REGOLA_DEL_DOLLARO, chiave
+        valore, _correzioni = leggi(testo)
+        frase = finestra._applica_l_impostazione(chiave, valore)
+        assert isinstance(frase, str) and frase, chiave
+    with pytest.raises(KeyError):
+        finestra._campo("voce_che_non_c_e")
+    with pytest.raises(KeyError):
+        finestra._applica_l_impostazione("voce_che_non_c_e", 1)
+
+
+def test_il_video_acceso_dalle_impostazioni_riapre_la_finestra_nascosta(finestra):
+    # Rilievo R29: come Maiuscolo con F1, il campo Video dimentica la finestra
+    # chiusa con Esc per il brano in corso.
+    finestra._video_nascosto_per = finestra._karaoke_nascosto_per = r"C:\Musica\film.mkv"
+    finestra._applica_l_impostazione("video", True)
+    assert finestra._video_nascosto_per is None and finestra._karaoke_nascosto_per is None
+
+
+@pytest.mark.parametrize(("verso", "chiave"), [("avanti", "passo_avanti"), ("indietro", "passo_indietro")])
+def test_il_passo_di_salto_dal_comando_come_nelle_impostazioni(finestra, monkeypatch, verso, chiave):
+    # Rilievo R29: Ctrl e Maiuscolo con Q ed E rifiutavano sotto 0.1, con una
+    # frase loro; il campo delle impostazioni porta a 0.1 e lo dice. Ora il
+    # comando legge con valori.leggi_secondi, come il campo.
+    nome = modulo.VOCI_DELLE_IMPOSTAZIONI[chiave][0]
+    comando = finestra._comando_passo_avanti if verso == "avanti" else finestra._comando_passo_indietro
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoFinto("0.05"))
+    comando()
+    assert finestra.impostazioni[chiave] == 0.1 and _salvate(finestra)[chiave] == 0.1
+    assert _ultima(finestra) == f"Il salto {verso} ora è di 0.1 secondi. {nome}: 0.05 è sotto il minimo, ho messo 0.1."
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoFinto("tanto"))
+    comando()
+    assert finestra.impostazioni[chiave] == 0.1
+    assert _ultima(finestra) == f"{nome}: tanto non è un numero di secondi; scrivi per esempio 10 o 2.5, oppure minuti e secondi come 1:30."
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoFinto("1:30"))
+    comando()
+    assert finestra.impostazioni[chiave] == 90 and _ultima(finestra) == f"Il salto {verso} ora è di 90 secondi."

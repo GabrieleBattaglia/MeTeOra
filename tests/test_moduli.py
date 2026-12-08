@@ -13,8 +13,9 @@ import formati
 import questo_pc
 import songlengths
 import suoni
-from finestra import durata_lunga, leggi_tempo, secondi_da_leggere, tempo
+from finestra import durata_lunga, secondi_da_leggere, tempo
 from impostazioni import PREDEFINITE, Impostazioni
+from valori import leggi_tempo
 
 HVSC = r"E:\C64Music"
 # Il suona vero, preso all'import: nelle prove una fixture lo sostituisce.

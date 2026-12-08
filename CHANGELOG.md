@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.30] - 2026-12-08
+
+- Il passo dei salti si legge allo stesso modo dal comando e dalle impostazioni: è il rilievo R29 della revisione 1 del codice, con la scelta di Gabriele. Ctrl e Maiuscolo con Q ed E rifiutavano un passo sotto 0,1 secondi, con una frase loro; il campo delle impostazioni lo porta a 0,1 e lo dice. Ora anche il comando lo porta a 0,1 e lo dice, e per un testo sbagliato usa le frasi del campo. La frase che diceva «non è un numero di secondi valido; il passo resta» non c'è più.
+- Riaccendere il video dalle impostazioni riapre la finestra chiusa con Esc per il brano in corso, come fanno Maiuscolo e Ctrl con F1; prima poteva restare nascosta fino al brano dopo.
+- Nel codice, una voce delle impostazioni dimenticata nel campo o nell'applicazione ora è un errore, e una prova le guarda tutte: prima diventava in silenzio il campo delle righe della console, o rifaceva aspetto e colori. Le righe della finestra delle impostazioni si riscrivono tutte con un metodo solo, al posto di sei copie dello stesso blocco.
+- Le prove sono in tests/test_finestra.py: ogni voce con la sua riga, il suo campo e la sua applicazione, il video riacceso dalle impostazioni, il passo di salto dal comando. Sul codice di prima fallivano tutte e quattro.
+
 ## [3.31.29] - 2026-12-08
 
 - Un Invio tenuto giù un attimo di troppo sul comando che apre un dialogo non preme più niente nel dialogo: è il rilievo R28 della revisione 1 del codice. NVDA, nei campi di testo, rimanda il tasto tenuto giù come pressioni nuove, che Windows non segna come ripetizioni: l'invito al caffè, la proposta dell'aggiornamento e le statistiche potevano richiudersi subito, e nelle impostazioni, nella scelta da una lista e nei marcatori l'Invio poteva aprire la prima voce.
