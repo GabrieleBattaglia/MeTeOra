@@ -1,6 +1,6 @@
 # MeTeOra, i MIDI: FluidSynth con un banco di suoni General MIDI, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi.
+# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio.
 
 """I MIDI di MeTeOra (tappa 8, issue 16).
 
@@ -309,6 +309,7 @@ def _fluid():
             "fluid_player_add": (ctypes.c_int, [p, ctypes.c_char_p]),
             "fluid_player_play": (ctypes.c_int, [p]),
             "fluid_player_get_status": (ctypes.c_int, [p]),
+            "fluid_player_get_total_ticks": (ctypes.c_int, [p]),
             "fluid_player_stop": (ctypes.c_int, [p]),
             "fluid_synth_write_s16": (ctypes.c_int, [p, ctypes.c_int, p, ctypes.c_int, ctypes.c_int, p, ctypes.c_int, ctypes.c_int]),
             "delete_fluid_player": (None, [p]),
@@ -395,18 +396,33 @@ class BranoMidi(sid.BranoSid):
         fs = _fluid()
         self._player = fs.new_fluid_player(self._coppia[1])
         if not self._player or fs.fluid_player_add(self._player, percorso.encode("utf-8")) != 0 or fs.fluid_player_play(self._player) != 0:
-            if self._player:
-                fs.delete_fluid_player(self._player)
-            _rendi_il_synth(banco, self._coppia)
-            raise OSError(f"FluidSynth non apre {percorso}")
+            self._lascia_il_player(percorso)
         self.totale = int(secondi * sid.FREQUENZA) * sid.CANALI
         self.dati = np.zeros(self.totale, dtype=np.int16)
-        self.pronti = 0
+        # FluidSynth legge il file solo al primo blocco reso: un MIDI rovinato,
+        # troncato o vuoto passa add e play, e qui risulta gia' finito senza un
+        # tick. Prima della 3.31.22 suonava tutta la durata in silenzio.
+        primo = min(sid.BLOCCO, self.totale)
+        if primo:
+            indirizzo = self.dati.ctypes.data
+            fs.fluid_synth_write_s16(self._coppia[1], primo // sid.CANALI, indirizzo, 0, 2, indirizzo, 1, 2)
+        if fs.fluid_player_get_status(self._player) != _SUONA and fs.fluid_player_get_total_ticks(self._player) <= 0:
+            fs.fluid_player_stop(self._player)
+            self._lascia_il_player(percorso)
+        self.pronti = primo
         self._fermo = False
         self._condizione = threading.Condition()
         self._partenza = time.perf_counter()
         self._filo = threading.Thread(target=self._lavora, name="MeTeOra, resa del MIDI", daemon=True)
         self._filo.start()
+
+    def _lascia_il_player(self, percorso):
+        """Il MIDI non si apre: il player si chiude, il synth torna alla
+        scorta, e OSError, che python-mpv fa diventare un brano non aperto."""
+        if self._player:
+            _fluid().delete_fluid_player(self._player)
+        _rendi_il_synth(self._banco, self._coppia)
+        raise OSError(f"FluidSynth non apre {percorso}")
 
     def _lavora(self):
         fs = _fluid()

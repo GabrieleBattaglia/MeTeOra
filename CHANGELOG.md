@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.22] - 2026-12-08
+
+- Un MIDI rovinato non suona più tre minuti di silenzio: è il rilievo R21 della revisione 1 del codice. FluidSynth legge il file solo quando comincia a renderlo, e un MIDI rovinato, troncato, vuoto, di solo testo o addirittura mancante passava i primi controlli: MeTeOra lo suonava per tutta la durata, quella letta dal file o tre minuti di riserva, senza una parola, sul PC e allo speaker Cast. In una playlist sembrava che MeTeOra si fosse fermato.
+- Ora il primo pezzo si rende subito, e se FluidSynth ha già finito senza aver trovato niente da suonare il brano non si apre: la console dice che non riesce a suonarlo, e la playlist va avanti come con ogni altro file che non si apre.
+- Anche i SID, i MIDI e le musiche delle console che non si aprono arrivano a mpv nel modo che conosce. Prima l'errore si perdeva dentro python-mpv, la libreria che collega MeTeOra a mpv, e l'esito restava affidato al caso.
+- Le prove sono in tests/test_midi_rovinato.py, con il FluidSynth che MeTeOra ha scaricato e un piccolo banco vero: quattro MIDI rovinati, uno mancante, il synth che torna alla scorta e il motore che dice l'errore; un MIDI buono fissa il comportamento di sempre. Sul codice di prima fallivano tutte, tranne quella del MIDI buono.
+
 ## [3.31.21] - 2026-12-08
 
 - Dopo un salto lontano in un SID, scegliere un altro brano non lascia più nel silenzio: è il rilievo R20 della revisione 1 del codice. Il flusso con cui MeTeOra passa a mpv i SID, i MIDI e le musiche delle console non si poteva interrompere: dopo un salto a un punto non ancora reso, mentre la console diceva Il SID si prepara fino a 7:30, circa 22 secondi, quel lettore non eseguiva né stop né il brano nuovo finché la resa non arrivava al punto. Con la dissolvenza spenta si restava nel silenzio fino a mezzo minuto, con la console che aveva già annunciato il brano nuovo; con la dissolvenza accesa il brano nuovo partiva sull'altro lettore, ma il primo restava occupato. La misura del rilievo: 27,5 secondi prima, 0,13 dopo.
