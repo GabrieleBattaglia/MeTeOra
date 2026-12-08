@@ -91,7 +91,7 @@ def test_file_presenti_e_spariti(cartella):
     sparito = cartella / "Musica" / "Sparito.mp3"
     esito = pulizia.controlla([str(presente), str(sparito)])
     assert esito == {"mancanti": {pulizia.norm(sparito)}, "saltate": {}, "nomi_veri": {}, "controllati": 2, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_la_cartella_sparita(cartella):
@@ -108,7 +108,7 @@ def test_una_cartella_diventata_file_lascia_le_voci(cartella):
     _file(cartella / "era una cartella")
     esito = pulizia.controlla([str(cartella / "era una cartella" / "brano.mp3")])
     assert esito == {"mancanti": set(), "saltate": {}, "nomi_veri": {}, "controllati": 0, "contese": {}, "non_riconosciute": {},
-        "dischi": {}}
+        "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_le_maiuscole_vere(cartella):
@@ -133,7 +133,7 @@ def test_i_doppioni_si_guardano_una_volta(cartella, letture):
     percorsi = [str(brano), str(brano), str(sparito), str(sparito), str(secondo)]
     esito = pulizia.controlla(percorsi)
     assert esito == {"mancanti": {pulizia.norm(sparito)}, "saltate": {}, "nomi_veri": {}, "controllati": 3, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
     # Un elenco per cartella: Album e quelle sopra, fino alla radice.
     assert len(letture) == len(set(letture))
     assert os.path.normcase(str(cartella / "Album")) in letture
@@ -152,7 +152,7 @@ def test_le_barre_diritte_sono_un_doppione(cartella):
 def test_voci_che_non_sono_file():
     esito = pulizia.controlla([None, "", 12, "C:\\", "\\\\server\\condivisione", "nul\0lo"], risponde=lambda _r: pytest.fail("nessuna radice da provare"))
     assert esito == {"mancanti": set(), "saltate": {}, "nomi_veri": {}, "controllati": 0, "contese": {}, "non_riconosciute": {},
-        "dischi": {}}
+        "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_la_radice_che_non_risponde(cartella):
@@ -167,7 +167,7 @@ def test_la_radice_che_non_risponde(cartella):
 
     esito = pulizia.controlla([*lontani, str(presente), str(sparito)], risponde=risponde)
     assert esito == {"mancanti": {pulizia.norm(sparito)}, "saltate": {"Q:": 2}, "nomi_veri": {}, "controllati": 2, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
     # Ogni radice si prova una volta, e quella che risponde anche alla fine del giro.
     assert provate == ["Q:", _radice(cartella), _radice(cartella)]
 
@@ -177,7 +177,7 @@ def test_la_radice_che_smette_di_rispondere(cartella):
     risposte = iter([True, False])
     esito = pulizia.controlla([str(resta), str(cartella / "sparito.mp3")], risponde=lambda _r: next(risposte))
     assert esito == {"mancanti": set(), "saltate": {_radice(cartella): 2}, "nomi_veri": {}, "controllati": 0, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_cede_il_passo(cartella, letture):
@@ -202,7 +202,7 @@ def test_fermo_smette_prima_della_cartella_dopo(cartella, letture):
     assert len(letture) == 1
     # La radice lasciata a meta' e quella dopo restano tutte per la prossima volta.
     assert esito == {"mancanti": set(), "saltate": {_radice(cartella): 2, "Q:": 1}, "nomi_veri": {}, "controllati": 0, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_fermo_vale_anche_mentre_si_cede(cartella):
@@ -238,7 +238,7 @@ def test_un_altro_errore_lascia_le_voci(cartella, monkeypatch):
     restano = [str(cartella / nome / "brano.mp3") for nome in errori]
     esito = pulizia.controlla([*restano, str(sparito)])
     assert esito == {"mancanti": {pulizia.norm(sparito)}, "saltate": {}, "nomi_veri": {}, "controllati": 1, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_la_cartella_che_c_e_ma_non_si_legge(cartella, monkeypatch):
@@ -261,7 +261,7 @@ def test_la_cartella_che_c_e_ma_non_si_legge(cartella, monkeypatch):
     spariti = [cartella / "Sparita" / "c.mp3", cartella / "Sparita" / "Sotto" / "d.mp3"]
     esito = pulizia.controlla([*restano, *(str(p) for p in spariti)])
     assert esito == {"mancanti": {pulizia.norm(p) for p in spariti}, "saltate": {}, "nomi_veri": {}, "controllati": 2, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def _lettera_libera():
@@ -328,7 +328,7 @@ def test_la_giunzione_verso_un_disco_staccato(cartella, giunzione_staccata):
     sparito = cartella / "Sparita" / "c.mp3"
     esito = pulizia.controlla([*restano, str(presente), str(sparito)])
     assert esito == {"mancanti": {pulizia.norm(sparito)}, "saltate": {}, "nomi_veri": {}, "controllati": 2, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_i_percorsi_non_assoluti_restano_senza_controllo(cartella, monkeypatch):
@@ -338,11 +338,11 @@ def test_i_percorsi_non_assoluti_restano_senza_controllo(cartella, monkeypatch):
     relativi = ["brano.mp3", "Musica\\brano.mp3", "..\\brano.mp3", "\\brano.mp3", "/brano.mp3", _radice(cartella) + "brano.mp3", Path("brano.mp3")]
     esito = pulizia.controlla(relativi, risponde=lambda _r: pytest.fail("nessuna radice da provare"))
     assert esito == {"mancanti": set(), "saltate": {}, "nomi_veri": {}, "controllati": 0, "contese": {}, "non_riconosciute": {},
-        "dischi": {}}
+        "dischi": {}, "tenute": {}, "liberate": []}
     sparito = cartella / "sparito.mp3"
     esito = pulizia.controlla([*relativi, str(sparito)])
     assert esito == {"mancanti": {pulizia.norm(sparito)}, "saltate": {}, "nomi_veri": {}, "controllati": 1, "contese": {},
-        "non_riconosciute": {}, "dischi": {}}
+        "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def _modi_di_errore():
@@ -481,7 +481,7 @@ def test_la_radice_che_non_si_legge_non_toglie_niente(rete_finta):
     rete_finta["contenuti"] = {os.path.normcase(RETE + "\\"): non_si_trova, os.path.normcase(_in_rete("Musica")): non_si_trova}
     esito = pulizia.controlla([_in_rete("a.mp3"), _in_rete("Musica", "b.mp3")], risponde=lambda _r: True)
     assert esito == {"mancanti": set(), "saltate": {}, "nomi_veri": {}, "controllati": 0, "contese": {}, "non_riconosciute": {},
-        "dischi": {}}
+        "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_la_condivisione_si_chiama_come_la_scrivono_di_piu(rete_finta):
@@ -498,7 +498,7 @@ def test_la_rete_che_tace_si_salta(rete_finta):
     esito = pulizia.controlla([_in_rete("Musica", "a.mp3"), _in_rete("Musica", "b.mp3")], risponde=lambda _r: True, attesa=0.3)
     assert time.monotonic() - inizio < 3
     assert esito == {"mancanti": set(), "saltate": {RETE: 2}, "nomi_veri": {}, "controllati": 0, "contese": {}, "non_riconosciute": {},
-        "dischi": {}}
+        "dischi": {}, "tenute": {}, "liberate": []}
     # La lettura appesa si annulla, e il filo lasciato smette invece di
     # andare avanti con la cartella dopo.
     assert _aspetta(lambda: rete_finta["annullati"])
@@ -560,7 +560,7 @@ def test_la_rete_caduta_a_meta_non_toglie_niente(rete_finta):
     risposte = iter([True, False])
     esito = pulizia.controlla([_in_rete("a.mp3"), _in_rete("b.mp3")], risponde=lambda _r: next(risposte))
     assert esito == {"mancanti": set(), "saltate": {RETE: 2}, "nomi_veri": {}, "controllati": 0, "contese": {}, "non_riconosciute": {},
-        "dischi": {}}
+        "dischi": {}, "tenute": {}, "liberate": []}
 
 
 def test_pulizia_finita(cartella):
@@ -571,7 +571,7 @@ def test_pulizia_finita(cartella):
     assert lavoro.avvia() is lavoro
     lavoro.aspetta(10)
     assert arrivati == [("MeTeOra, pulizia", {"mancanti": {pulizia.norm(sparito)}, "saltate": {}, "nomi_veri": {}, "controllati": 2,
-        "contese": {}, "non_riconosciute": {}, "dischi": {}})]
+        "contese": {}, "non_riconosciute": {}, "dischi": {}, "tenute": {}, "liberate": []})]
 
 
 def test_pulizia_fermata_non_avvisa(cartella):
@@ -678,7 +678,7 @@ def test_il_suo_disco_si_pulisce_anche_se_manca_quasi_tutto(disco_finto):
     _metti(disco_finto, presente)
     esito = _controlla([presente, *spariti], dischi={DISCO: {"disco": PRIMO}}, identita=_chi(PRIMO))
     assert esito == {"mancanti": {pulizia.norm(p) for p in spariti}, "saltate": {}, "contese": {}, "non_riconosciute": {}, "dischi": {},
-        "nomi_veri": {}, "controllati": 4}
+        "nomi_veri": {}, "controllati": 4, "tenute": {}, "liberate": []}
 
 
 def test_un_altro_disco_nella_stessa_lettera_si_salta(disco_finto):
@@ -689,7 +689,7 @@ def test_un_altro_disco_nella_stessa_lettera_si_salta(disco_finto):
     esito = _controlla(percorsi, dischi={DISCO: {"disco": PRIMO}}, identita=_chi(SECONDO))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {DISCO: 3}, "non_riconosciute": {}, "dischi": {DISCO: {"disco": PRIMO,
         "altri": [SECONDO]}},
-        "nomi_veri": {}, "controllati": 0}
+        "nomi_veri": {}, "controllati": 0, "tenute": {}, "liberate": []}
     assert disco_finto["lette"] == []
 
 
@@ -701,7 +701,7 @@ def test_la_lettera_contesa_resta_contesa_anche_con_il_suo_disco(disco_finto):
     contesa = {DISCO: {"disco": PRIMO, "altri": [SECONDO]}}
     esito = _controlla([presente, sparito], dischi=contesa, identita=_chi(PRIMO))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {DISCO: 2}, "non_riconosciute": {}, "dischi": {}, "nomi_veri": {},
-        "controllati": 0}
+        "controllati": 0, "tenute": {}, "liberate": []}
     # Con l'altra il ricordo non cambia; con un terzo disco, si aggiunge.
     assert _controlla([presente], dischi=contesa, identita=_chi(SECONDO))["dischi"] == {}
     esito = _controlla([presente], dischi=contesa, identita=_chi("9F00-0001"))
@@ -717,7 +717,7 @@ def test_la_prima_volta_il_disco_con_i_suoi_file_si_impara(disco_finto):
     _metti(disco_finto, presente)
     esito = _controlla([presente, sparito], identita=_chi(PRIMO))
     assert esito == {"mancanti": {pulizia.norm(sparito)}, "saltate": {}, "contese": {}, "non_riconosciute": {},
-        "dischi": {DISCO: {"disco": PRIMO}}, "nomi_veri": {}, "controllati": 2}
+        "dischi": {DISCO: {"disco": PRIMO}}, "nomi_veri": {}, "controllati": 2, "tenute": {}, "liberate": []}
 
 
 def test_la_prima_volta_con_le_voci_di_un_disco_mai_visto(disco_finto):
@@ -758,7 +758,7 @@ def test_due_chiavette_prima_che_la_pulizia_conosca_la_lettera(disco_finto):
     _metti(disco_finto, *suoi)
     esito = _controlla([*suoi, *_sul_disco("x.mp3")], dischi={DISCO: {"visti": [SECONDO]}}, identita=_chi(PRIMO))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {DISCO: 4}, "non_riconosciute": {},
-        "dischi": {DISCO: {"altri": [SECONDO, PRIMO]}}, "nomi_veri": {}, "controllati": 0}
+        "dischi": {DISCO: {"altri": [SECONDO, PRIMO]}}, "nomi_veri": {}, "controllati": 0, "tenute": {}, "liberate": []}
     assert disco_finto["lette"] == []
     # Cambiata a meta' giro, dopo la chiavetta vista: due dischi anche qui.
     esito = _controlla(suoi, dischi={DISCO: {"visti": [PRIMO]}}, identita=_chi(PRIMO, SECONDO))
@@ -794,7 +794,7 @@ def test_la_prima_volta_un_disco_senza_i_suoi_file_non_si_impara(disco_finto):
     _metti(disco_finto, presente)
     esito = _controlla([presente.upper(), *spariti], identita=_chi(PRIMO))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {DISCO: 3}, "dischi": {DISCO: {"altri": [PRIMO]}},
-        "nomi_veri": {}, "controllati": 0}
+        "nomi_veri": {}, "controllati": 0, "tenute": {}, "liberate": []}
     # Anche con un file solo, sparito: le voci restano.
     esito = _controlla([spariti[0]], identita=_chi(PRIMO))
     assert esito["mancanti"] == set() and esito["non_riconosciute"] == {DISCO: 1} and esito["dischi"] == {DISCO: {"altri": [PRIMO]}}
@@ -815,7 +815,7 @@ def test_la_prima_volta_senza_file_controllati_non_si_impara(disco_finto):
     disco_finto["contenuti"] = {"f:\\": ["Chiusa"], "f:\\chiusa": OSError(0, "Accesso negato", None, 5)}
     esito = _controlla(["F:\\Chiusa\\a.mp3"], identita=_chi(PRIMO))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {}, "dischi": {}, "nomi_veri": {},
-        "controllati": 0}
+        "controllati": 0, "tenute": {}, "liberate": []}
 
 
 def test_un_disco_cambiato_a_meta_giro(disco_finto):
@@ -824,7 +824,7 @@ def test_un_disco_cambiato_a_meta_giro(disco_finto):
     _metti(disco_finto, presente)
     esito = _controlla([presente, sparito], dischi={DISCO: {"disco": PRIMO}}, identita=_chi(PRIMO, SECONDO))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {DISCO: 2}, "non_riconosciute": {},
-        "dischi": {DISCO: {"disco": PRIMO, "altri": [SECONDO]}}, "nomi_veri": {}, "controllati": 0}
+        "dischi": {DISCO: {"disco": PRIMO, "altri": [SECONDO]}}, "nomi_veri": {}, "controllati": 0, "tenute": {}, "liberate": []}
     # La prima volta, nessuno dei due e' il suo disco: due dischi, e la
     # lettera e' usata da dischi diversi.
     esito = _controlla([presente, sparito], identita=_chi(PRIMO, SECONDO))
@@ -837,13 +837,13 @@ def test_chi_risponde_non_si_legge(disco_finto):
     presente, sparito = _sul_disco("a.mp3", "b.mp3")
     esito = _controlla([presente], dischi={DISCO: {"disco": PRIMO}}, identita=_chi(""))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {DISCO: 1}, "dischi": {}, "nomi_veri": {},
-        "controllati": 0}
+        "controllati": 0, "tenute": {}, "liberate": []}
     assert disco_finto["lette"] == []
     # Anche se smette di leggersi alla fine del giro.
     _metti(disco_finto, presente)
     esito = _controlla([presente, sparito], dischi={DISCO: {"disco": PRIMO}}, identita=_chi(PRIMO, ""))
     assert esito == {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {DISCO: 2}, "dischi": {}, "nomi_veri": {},
-        "controllati": 0}
+        "controllati": 0, "tenute": {}, "liberate": []}
 
 
 def test_con_i_dischi_ignoti_ogni_lettera_si_salta(rete_finta):
@@ -1419,10 +1419,84 @@ def test_la_pulizia_porta_i_dischi_a_controlla(monkeypatch):
 
     def controlla(percorsi, **opzioni):
         dati.append((opzioni["dischi"], opzioni["dischi_ignoti"]))
-        return {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {}, "dischi": {}, "nomi_veri": {}, "controllati": 0}
+        return {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {}, "dischi": {}, "nomi_veri": {}, "controllati": 0, "tenute": {}, "liberate": []}
 
     monkeypatch.setattr(pulizia, "controlla", controlla)
     dischi = {DISCO: {"disco": PRIMO}}
     pulizia.Pulizia(["F:\\a.mp3"], lambda _esito: None, dischi=dischi).avvia().aspetta(5)
     pulizia.Pulizia(["F:\\a.mp3"], lambda _esito: None, dischi_ignoti=True).avvia().aspetta(5)
     assert dati == [(dischi, False), ({}, True)]
+
+
+# La soglia che tiene una radice con troppe voci mancanti (3.31.13, rilievo
+# R13 della revisione 1, Gabriele): piu' della meta' delle controllate, e
+# almeno trenta.
+
+def _molti(n, *, cartella="Musica"):
+    return [ntpath.join(DISCO + "\\", cartella, f"{i:03}.mp3") for i in range(n)]
+
+
+def test_il_disco_giusto_ma_quasi_vuoto_si_tiene(disco_finto):
+    # Il disco e' il suo, ma mancano 40 voci su 50: si tiene tutto.
+    percorsi = _molti(50)
+    _metti(disco_finto, *percorsi[:10])
+    esito = _controlla(percorsi, dischi={DISCO: {"disco": PRIMO}}, identita=_chi(PRIMO))
+    assert esito["mancanti"] == set() and esito["tenute"] == {DISCO: (40, 50)} and esito["controllati"] == 0
+    assert esito["liberate"] == [] and esito["dischi"] == {}
+
+
+def test_sotto_le_trenta_voci_si_pulisce_come_prima(disco_finto):
+    # 29 mancanti su 30: piu' della meta', ma non abbastanza per tenere.
+    percorsi = _molti(30)
+    _metti(disco_finto, percorsi[0])
+    esito = _controlla(percorsi, dischi={DISCO: {"disco": PRIMO}}, identita=_chi(PRIMO))
+    assert esito["tenute"] == {} and len(esito["mancanti"]) == 29
+
+
+def test_la_meta_esatta_si_pulisce(disco_finto):
+    # 30 mancanti su 60 sono la meta', non di piu': si tolgono.
+    percorsi = _molti(60)
+    _metti(disco_finto, *percorsi[:30])
+    esito = _controlla(percorsi, dischi={DISCO: {"disco": PRIMO}}, identita=_chi(PRIMO))
+    assert esito["tenute"] == {} and len(esito["mancanti"]) == 30
+
+
+def test_la_condivisione_che_risponde_vuota_si_tiene(rete_finta):
+    # Il caso del rilievo: la condivisione c'e', ma il disco dietro no.
+    percorsi = [_in_rete(f"{i:03}.mp3") for i in range(40)]
+    rete_finta["contenuti"] = {os.path.normcase(RETE + "\\"): []}
+    esito = pulizia.controlla(percorsi, risponde=lambda _r: True, identita=lambda _r: None)
+    assert esito["mancanti"] == set() and esito["tenute"] == {RETE: (40, 40)}
+
+
+def test_la_lettera_chiesta_a_mano_si_pulisce_e_si_dice(disco_finto):
+    lettera = _molti(50)
+    _metti(disco_finto, *lettera[:10])
+    # Scritta in minuscolo: si confronta come Windows.
+    esito = _controlla(lettera, dischi={DISCO: {"disco": PRIMO}}, identita=_chi(PRIMO), da_togliere=["f:"])
+    assert esito["tenute"] == {} and len(esito["mancanti"]) == 40 and esito["liberate"] == [DISCO]
+
+
+def test_la_condivisione_chiesta_a_mano_si_pulisce_e_si_dice(rete_finta):
+    percorsi = [_in_rete(f"{i:03}.mp3") for i in range(40)]
+    rete_finta["contenuti"] = {os.path.normcase(RETE + "\\"): ["000.mp3"]}
+    esito = pulizia.controlla(percorsi, risponde=lambda _r: True, identita=lambda _r: None, da_togliere=[RETE.upper()])
+    assert esito["tenute"] == {} and len(esito["mancanti"]) == 39 and esito["liberate"] == [RETE]
+    # Una chiesta che non ha bisogno della soglia si dice lo stesso: la domanda e' soddisfatta.
+    rete_finta["contenuti"] = {os.path.normcase(RETE + "\\"): [f"{i:03}.mp3" for i in range(40)]}
+    esito = pulizia.controlla(percorsi, risponde=lambda _r: True, identita=lambda _r: None, da_togliere=[RETE])
+    assert esito["mancanti"] == set() and esito["liberate"] == [RETE]
+
+
+def test_una_radice_chiesta_che_non_risponde_non_e_liberata(rete_finta):
+    percorsi = [_in_rete("Musica", f"{i:03}.mp3") for i in range(40)]
+    esito = pulizia.controlla(percorsi, risponde=lambda _r: False, identita=lambda _r: None, da_togliere=[RETE])
+    assert esito["liberate"] == [] and esito["saltate"] == {RETE: 40}
+
+
+def test_la_pulizia_in_disparte_passa_le_radici_da_togliere(monkeypatch):
+    chieste = []
+    monkeypatch.setattr(pulizia, "controlla", lambda percorsi, **opzioni: chieste.append(opzioni["da_togliere"]) or {"mancanti": set()})
+    finite = []
+    pulizia.Pulizia(["C:\\a.mp3"], finite.append, da_togliere=["E:"]).avvia().aspetta()
+    assert chieste == [("E:",)] and finite == [{"mancanti": set()}]

@@ -8321,9 +8321,9 @@ class _PuliziaFinta:
 
     fatte = None
 
-    def __init__(self, percorsi, finita, cedi=None, dischi=None, dischi_ignoti=False):
+    def __init__(self, percorsi, finita, cedi=None, dischi=None, dischi_ignoti=False, da_togliere=()):
         self.percorsi, self.finita, self.cedi, self.dischi, self.fermata = set(percorsi), finita, cedi, dischi, False
-        self.dischi_ignoti = dischi_ignoti
+        self.dischi_ignoti, self.da_togliere = dischi_ignoti, list(da_togliere)
         type(self).fatte.append(self)
 
     def avvia(self):

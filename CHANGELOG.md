@@ -2,6 +2,15 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.13] - 2026-12-08
+
+- La pulizia all'avvio non toglie più in un colpo tutte le voci di un disco o di una cartella di rete che risponde vuota: è il rilievo R13 della revisione 1 del codice, con le scelte di Gabriele. La protezione dai dischi sbagliati valeva per le lettere, che hanno un'identità; una cartella di rete scritta per esteso, come quella dell'Iliadbox, che rispondesse senza il disco dietro, o con un altro disco con lo stesso nome, avrebbe fatto togliere tutti i suoi brani da playlist, Preferiti, marker, punti da riprendere e statistiche. E per una lettera già riconosciuta la regola della metà valeva solo la prima volta.
+- Ora, per tutte le radici, lettere e cartelle di rete: se ne manca più della metà delle voci controllate, e insieme almeno 30, la pulizia la tiene, non toglie niente e lo dice in fondo alla sua riga, per esempio Tenuta E:: mancano 40 delle sue 50 voci, troppe per toglierle da sola, e restano tutte. Per toglierle davvero, Togli le voci mancanti nel menu di E: nella plancia.
+- Togli le voci mancanti è una voce nuova del menu dell'unità in Questo PC, o della cartella di rete, e compare solo se l'ultima pulizia l'ha tenuta. Chiede conferma, con No predefinito: con Sì la pulizia del prossimo avvio toglie le voci mancanti di quella radice anche se sono tante; se intanto la radice non risponde, la richiesta resta per la volta dopo. Il riscontro ha il suono di un'impostazione cambiata.
+- Due righe nuove nelle statistiche, sezione La salute, solo se il loro conto non è zero: le radici tenute dalla pulizia e quelle liberate a mano.
+- Il manuale, nel capitolo della pulizia, ha un paragrafo nuovo.
+- Le prove sono in tests/test_pulizia.py, con la soglia, la metà esatta, la condivisione vuota e le radici chieste a mano, e in tests/test_radici_tenute.py, con la riga, il menu, la domanda, le impostazioni e le statistiche.
+
 ## [3.31.12] - 2026-12-08
 
 - Le playlist fatte dopo un guasto del loro file non si perdono più al secondo avvio: è il rilievo R12 della revisione 1 del codice, con la scelta di Gabriele. Quando MeTeOra - Playlist.json non si legge, MeTeOra parte senza playlist e salva quelle nuove accanto, in MeTeOra - Playlist.json.nuovo. Fino alla 3.31.11 quel file non si rileggeva: alla volta dopo, se il file vero era ancora rovinato, MeTeOra ripartiva di nuovo da vuoto, e il primo salvataggio, che parte anche solo ascoltando una radio, riscriveva il .nuovo con l'archivio quasi vuoto, senza avviso.

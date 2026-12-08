@@ -1,6 +1,6 @@
 # MeTeOra, la pulizia all'avvio: quali dei file che MeTeOra conosce non ci sono piu' sul disco.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/10/2026: nasce con la 1.104.0, perche' schedario, playlist, Preferiti, marker, punti da riprendere e statistiche non si portino dietro per sempre i file spariti. Nella 1.112.0 la protezione dei dischi: la pulizia riconosce il disco di ogni lettera, anche di quelle fatte con subst, e salta una lettera usata da dischi diversi o con un disco che non riconosce, e tutte quando il file dei dischi non si legge; poi Riconosci questo disco, il controllo dei dischi quando MeTeOra usa un file, con la Sentinella, e i dischi di ogni computer tenuti a parte; infine il conto delle voci per la conferma di Riconosci questo disco, e il MachineGuid accanto al nome del computer. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 norm lascia gli indirizzi in rete come sono.
+# 19/10/2026: nasce con la 1.104.0, perche' schedario, playlist, Preferiti, marker, punti da riprendere e statistiche non si portino dietro per sempre i file spariti. Nella 1.112.0 la protezione dei dischi: la pulizia riconosce il disco di ogni lettera, anche di quelle fatte con subst, e salta una lettera usata da dischi diversi o con un disco che non riconosce, e tutte quando il file dei dischi non si legge; poi Riconosci questo disco, il controllo dei dischi quando MeTeOra usa un file, con la Sentinella, e i dischi di ogni computer tenuti a parte; infine il conto delle voci per la conferma di Riconosci questo disco, e il MachineGuid accanto al nome del computer. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 norm lascia gli indirizzi in rete come sono. Nella 3.31.13 la soglia che tiene una radice con troppe voci mancanti.
 
 """La pulizia all'avvio, la parte senza wx.
 
@@ -133,6 +133,15 @@ UNITA_DEL_PC = frozenset({2, 3, 5, 6})
 # Quanta parte dei file controllati deve esserci perche' la pulizia faccia
 # suo il disco di una lettera che incontra la prima volta (1.112.0).
 PARTE_PER_RICONOSCERE = 0.5
+# Quando la pulizia tiene una radice invece di toglierne le voci (3.31.13,
+# rilievo R13 della revisione 1, Gabriele): se ne manca piu' di questa
+# parte, fra quelle controllate, e insieme almeno MANCANTI_PER_TENERE. Vale
+# per tutte le radici, lettere e cartelle di rete scritte per esteso: una
+# condivisione che risponde vuota, o con un altro disco dietro, toglieva in
+# un colpo tutte le sue voci da playlist, Preferiti, marker, punti e
+# statistiche. Le toglie solo Togli le voci mancanti, a mano.
+PARTE_PER_TENERE = 0.5
+MANCANTI_PER_TENERE = 30
 # Come comincia, per QueryDosDeviceW, il bersaglio di una lettera fatta con
 # subst, come \??\E:\Musica; quello di un volume e' come
 # \Device\HarddiskVolume3, e quello di un'unita' di rete porta il numero
@@ -586,7 +595,8 @@ def _esito_della_radice(radice, elenchi):
     return mancanti, veri, controllati
 
 
-def controlla(percorsi, fermo=None, cedi=None, risponde=None, attesa=ricerca.ATTESA_IN_RETE, dischi=None, identita=None, dischi_ignoti=False):
+def controlla(percorsi, fermo=None, cedi=None, risponde=None, attesa=ricerca.ATTESA_IN_RETE, dischi=None, identita=None, dischi_ignoti=False,
+        da_togliere=()):
     r"""Quali percorsi mancano sul disco. Torna un dizionario con:
     - mancanti: l'insieme dei norm dei percorsi che non ci sono piu';
     - saltate: radice -> quante voci sue sono restate senza controllo, per
@@ -610,7 +620,13 @@ def controlla(percorsi, fermo=None, cedi=None, risponde=None, attesa=ricerca.ATT
     - nomi_veri: norm -> il percorso con le maiuscole che ha sul disco, solo
       per i percorsi dati scritti in un altro modo, per esempio con altre
       maiuscole;
-    - controllati: quanti percorsi distinti si sono potuti guardare.
+    - controllati: quanti percorsi distinti si sono potuti guardare;
+    - tenute: radice -> (mancanti, controllati), per le radici di cui manca
+      piu' di PARTE_PER_TENERE delle voci controllate, e almeno
+      MANCANTI_PER_TENERE: le loro voci restano tutte (3.31.13);
+    - liberate: le radici di da_togliere che si sono controllate fino in
+      fondo, con le voci mancanti tolte anche se erano tante; chi le aveva
+      chieste con Togli le voci mancanti non le chiede piu'.
     fermo(), se c'e', si chiede prima di ogni cartella: vero, e si torna
     subito con quello che si sa, con le radici non finite fra le saltate.
     cedi, se c'e', e' un threading.Event: finche' e' alzato si aspetta.
@@ -620,12 +636,15 @@ def controlla(percorsi, fermo=None, cedi=None, risponde=None, attesa=ricerca.ATT
     identita(radice), per le prove, dice chi risponde a una radice, come
     _identita. dischi_ignoti, vero quando il file dei dischi non si e'
     potuto leggere, fa saltare ogni lettera senza impararne il disco: una
-    lettera contesa sembrerebbe nuova."""
+    lettera contesa sembrerebbe nuova. da_togliere sono le radici, come E:
+    o \\server\condivisione, per cui la soglia di tenute non vale."""
     fermo = fermo or _mai
+    liberabili = {os.path.normcase(nome) for nome in da_togliere}
     risponde = risponde or _risponde
     identita = identita or _identita
     dischi = dischi or {}
-    esito = {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {}, "dischi": {}, "nomi_veri": {}, "controllati": 0}
+    esito = {"mancanti": set(), "saltate": {}, "contese": {}, "non_riconosciute": {}, "dischi": {}, "nomi_veri": {}, "controllati": 0, "tenute": {},
+        "liberate": []}
 
     def salta(*radici):
         for radice in radici:
@@ -700,6 +719,13 @@ def controlla(percorsi, fermo=None, cedi=None, risponde=None, attesa=ricerca.ATT
                 contesa(radice, chi)
                 continue
             esito["dischi"][radice.nome] = {"disco": chi}
+        if os.path.normcase(radice.nome) in liberabili:
+            esito["liberate"].append(radice.nome)
+        elif len(mancanti) >= MANCANTI_PER_TENERE and len(mancanti) > controllati * PARTE_PER_TENERE:
+            # Troppe voci mancanti in un colpo: piu' facile un disco staccato
+            # dietro una condivisione che risponde che tanti file cancellati.
+            esito["tenute"][radice.nome] = (len(mancanti), controllati)
+            continue
         esito["mancanti"] |= mancanti
         esito["nomi_veri"].update(veri)
         esito["controllati"] += controllati
@@ -713,15 +739,16 @@ class Pulizia:
     lavoro si guasta. cedi e' l'evento con cui la finestra chiede il passo;
     dischi sono i ricordi delle lettere, come li da' Dischi.per_la_pulizia, e
     dischi_ignoti e' vero quando il loro file non si legge, come per
-    controlla."""
+    controlla, come da_togliere."""
 
-    def __init__(self, percorsi, finita, cedi=None, dischi=None, dischi_ignoti=False):
+    def __init__(self, percorsi, finita, cedi=None, dischi=None, dischi_ignoti=False, da_togliere=()):
         # Una copia: chi la crea puo' cambiare i suoi elenchi mentre si lavora.
         self._percorsi = list(percorsi)
         self._finita = finita
         self._cedi = cedi
         self._dischi = dict(dischi or {})
         self._dischi_ignoti = dischi_ignoti
+        self._da_togliere = tuple(da_togliere)
         self._fermo = threading.Event()
         self._filo = threading.Thread(target=self._lavora, name="MeTeOra, pulizia", daemon=True)
 
@@ -738,7 +765,8 @@ class Pulizia:
 
     def _lavora(self):
         try:
-            esito = controlla(self._percorsi, fermo=self._fermo.is_set, cedi=self._cedi, dischi=self._dischi, dischi_ignoti=self._dischi_ignoti)
+            esito = controlla(self._percorsi, fermo=self._fermo.is_set, cedi=self._cedi, dischi=self._dischi, dischi_ignoti=self._dischi_ignoti,
+                da_togliere=self._da_togliere)
         except Exception as errore:  # noqa: BLE001 - torna a chi aspetta come frase
             traceback.print_exc()
             if isinstance(errore, OSError) and errore.strerror:
