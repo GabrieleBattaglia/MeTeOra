@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.42] - 2026-12-08
+
+- Contare le voci selezionate non le mette più in ordine: è il rilievo R42 della revisione 1 del codice. Per sapere soltanto quante erano, o se erano più d'una, MeTeOra le ordinava come nella plancia, elencando tutti i figli di ogni ramo che ne contiene una: a ogni Maiuscolo con freccia per la riga della console, due volte di fila per il cruscotto, fino a tre volte per Invio o F11 su una selezione. Con migliaia di voci selezionate in una cartella grande si sentiva.
+- Ora il conto prende le voci come sono, e l'ordine si calcola solo dove serve davvero, come per suonare la selezione. Anche Ctrl con le frecce, che tiene la selezione com'è, non la ordina più.
+- La prova è in tests/test_finestra.py: il conto, la riga della console, il cruscotto e Ctrl con freccia giù funzionano senza ordinare la selezione. Sul codice di prima falliva.
+
 ## [3.31.41] - 2026-12-08
 
 - Mandare un file nel cestino con Questo PC molto aperto non costa più un giro di tutta la plancia: è il rilievo R41 della revisione 1 del codice. Dopo ogni file nel cestino, per segnare da ricontare le cartelle che lo contenevano, MeTeOra scorreva tutte le voci di Questo PC e di Questa rete, file compresi, per poi tenere le sole cartelle.

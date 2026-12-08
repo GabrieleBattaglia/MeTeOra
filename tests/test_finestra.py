@@ -11607,3 +11607,29 @@ def test_la_riconta_guarda_solo_le_cartelle(finestra, monkeypatch, tmp_path):
     monkeypatch.setattr(finestra, "_tutte_le_voci", vietata)
     finestra._riconta(str(sotto))
     assert finestra._dati(voce_sotto).get("toccata") and finestra._dati(radice).get("toccata")
+
+
+def test_il_conto_della_selezione_non_la_ordina(finestra, monkeypatch):
+    # Rilievo R42 della revisione 1 (3.31.42): per sapere quante voci sono
+    # selezionate le si metteva in ordine, elencando i figli di ogni ramo
+    # che ne contiene una: a ogni Maiuscolo con freccia, due volte per il
+    # cruscotto, fino a tre per Invio o F11. Ora il conto non le ordina, e
+    # Ctrl con le frecce neppure.
+    nomi = tuple(f"{n:03d}.mp3" for n in range(50))
+    rock, = _playlist_di_prova(finestra, nomi)
+    voci = [_voce_di(finestra, rock, n) for n in nomi[:5]]
+    finestra._seleziona(voci[0])
+    finestra._imposta_la_selezione(voci)
+
+    def vietata(*_argomenti, **_altri):
+        raise AssertionError("la selezione si e' ordinata")
+
+    monkeypatch.setattr(finestra, "_in_ordine", vietata)
+    assert finestra._quante_selezionate() == 5
+    finestra._di_la_selezione()
+    assert _ultima(finestra) == "Selezionata: 000.mp3. 5 voci selezionate."
+    assert finestra.righe_del_cruscotto()[0].startswith("Tasti per 5 voci selezionate")
+    finestra._muovi_il_fuoco(wx.WXK_DOWN, allarga=False)
+    assert finestra._quante_selezionate() == 5 and finestra._voce_corrente() == voci[1]
+    monkeypatch.undo()
+    assert finestra._voci_selezionate() == voci
