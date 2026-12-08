@@ -1,6 +1,6 @@
 # MeTeOra, il testo dei video karaoke: letto dall'immagine, con le parole esatte dell'archivio dei testi.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore.
+# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore. Nella 3.31.24 i gruppi si uniscono solo in avanti.
 
 """Il testo dei video karaoke, come quelli di Sing King, che non hanno
 sottotitoli: le parole sono disegnate nell'immagine.
@@ -266,7 +266,9 @@ def unisci_i_gruppi(gruppi, posizioni):
     posizioni ha, per ogni gruppo, la posizione di ogni testo, o None."""
     uniti = []
     for (istante, testi), dove in zip(gruppi, posizioni, strict=True):
-        if uniti and istante - uniti[-1][2] <= UNIONE:
+        # Solo in avanti: dopo un salto indietro il primo gruppo letto andava
+        # nel gruppo di prima, molto piu' avanti nel brano (3.31.24, rilievo R23).
+        if uniti and 0 <= istante - uniti[-1][2] <= UNIONE:
             uniti[-1][1].extend(zip(dove, testi, strict=True))
             uniti[-1][2] = istante
         else:

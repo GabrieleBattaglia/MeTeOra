@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.24] - 2026-12-08
+
+- Il testo salvato di un video karaoke tiene il tempo giusto anche dopo un salto indietro: è il rilievo R23 della revisione 1 del codice. Le righe lette a meno di un secondo l'una dall'altra si salvano insieme, all'istante della prima; ma il confronto valeva anche all'indietro, e la prima riga letta dopo un salto indietro finiva nel gruppo di prima, molto più avanti nel brano. Nel file del testo quella riga aveva l'istante sbagliato, e il tratto dove stava davvero risultava già letto: ai prossimi ascolti si sentiva nel momento sbagliato, senza correggersi più.
+- Ora le righe si uniscono solo in avanti.
+- La prova è in tests/test_karaoke_dal_video.py; sul codice di prima falliva.
+
 ## [3.31.23] - 2026-12-08
 
 - Uno speaker Cast che non risponde si lascia per davvero: è il rilievo R22 della revisione 1 del codice. Con la versione di pychromecast che MeTeOra usa, la libreria degli speaker Cast, l'attesa scaduta solleva un errore invece di tornare in silenzio, e MeTeOra non lo prendeva: la console diceva in inglese Non riesco a collegarmi a GabryBar: Execution of wait timed out after 20.0 s., invece di GabryBar non risponde, e la connessione restava aperta a riprovare per sempre, una in più a ogni riprova dello speaker atteso. Quando lo speaker tornava, quelle connessioni orfane si collegavano accanto a quella buona.

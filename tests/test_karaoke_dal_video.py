@@ -282,3 +282,10 @@ def test_i_tratti_gia_letti_non_si_rileggono(monkeypatch):
     _fino_a(lettura, motore, 16.0)
     assert lette and min(lette) > 10.0
     assert detti == ["Caught in a landslide\nNo escape from reality"]
+
+
+def test_dopo_un_salto_indietro_i_gruppi_restano_divisi():
+    # 3.31.24, rilievo R23: il primo gruppo letto dopo un salto indietro si
+    # univa al gruppo di prima, molto piu' avanti nel brano.
+    gruppi = [(120.0, ["a"]), (30.0, ["b"]), (30.5, ["c"]), (34.0, ["d"])]
+    assert kv.unisci_i_gruppi(gruppi, [[None]] * 4) == [(120.0, ["a"]), (30.0, ["b", "c"]), (34.0, ["d"])]
