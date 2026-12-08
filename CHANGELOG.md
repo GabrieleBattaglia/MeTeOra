@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.36] - 2026-12-08
+
+- Cancellare, importare o eliminare i marker di molti file non ferma più la finestra: è il rilievo R35 della revisione 1 del codice, l'ultima parte della issue 52 che la revisione aveva trovato. Dopo ogni salvataggio dei marker, MeTeOra rinfrescava nella plancia le voci di un file per volta, e ogni file scorreva tutta la plancia: con la plancia molto aperta e i marker di qualche centinaio di file, il tempo cresceva col prodotto dei due numeri. Succedeva cancellando tutti i marker, importandoli, eliminando quelli scelti, alla pulizia dei file spariti e dopo una rinomina.
+- Ora una passata sola della plancia raccoglie le voci di tutti i file cambiati, e poi si rifanno come prima, col fuoco che ritrova il suo marker o il suo capitolo.
+- La prova è in tests/test_finestra.py: i marker di tre file si rinfrescano con una passata sola, e i rami dei file nascono e spariscono con i loro marker. Sul codice di prima le passate erano tre.
+
 ## [3.31.35] - 2026-12-08
 
 - Il cambio di brano non percorre più tutta la plancia: è il rilievo R34 della revisione 1 del codice, un'altra parte della issue 52. A ogni fine brano, a ogni seguente preparato per la dissolvenza e a ogni passaggio, MeTeOra cercava la voce di ciò che suona passando tutte le voci della plancia, anche quelle dei rami chiusi; con la riproduzione casuale, per ognuna risaliva anche tutti i rami che la contengono. Con la plancia molto aperta era un vuoto che si sentiva a ogni cambio di brano, più lungo col casuale.

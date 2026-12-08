@@ -11539,3 +11539,29 @@ def test_il_brano_che_suona_e_i_candidati_senza_tutta_la_plancia(finestra, monke
     # Un brano che non si vede: None.
     finestra.albero.Collapse(rock)
     assert finestra._voce_che_suona(brano=brano_b) is None
+
+
+def test_i_marker_di_piu_file_in_una_passata(finestra, monkeypatch):
+    # Rilievo R35 della revisione 1 (3.31.36): _salva_i_marker rinfrescava
+    # una chiave per volta, e ognuna scorreva tutta la plancia: cancellando o
+    # importando i marker di centinaia di file, chiavi per voci. Ora una
+    # passata sola raccoglie le voci di tutte le chiavi.
+    nomi = ("a.mp3", "b.mp3", "c.mp3", "d.mp3")
+    rock, = _playlist_di_prova(finestra, nomi)
+    voci = [_voce_di(finestra, rock, n) for n in nomi]
+    chiavi = [finestra._chiave_della_voce(finestra._dati(v)) for v in voci]
+    for voce, k in zip(voci[:3], chiavi[:3], strict=True):
+        finestra.marcatori.aggiungi(k, 10.0, finestra._dati(voce)["brano"].percorso)
+    passate = []
+    vera = finestra._tutte_le_voci
+    monkeypatch.setattr(finestra, "_tutte_le_voci", lambda *a, **k: (passate.append(1), vera(*a, **k))[1])
+    finestra._salva_i_marker(*chiavi[:3])
+    assert len(passate) == 1
+    assert all(finestra.albero.ItemHasChildren(v) for v in voci[:3]) and not finestra.albero.ItemHasChildren(voci[3])
+    # Le voci si rifanno davvero: tolti i marker, i rami spariscono.
+    for k in chiavi[:3]:
+        for marker in list(finestra.marcatori.elenco(k)):
+            finestra.marcatori.togli(k, marker)
+    finestra._salva_i_marker(*chiavi)
+    assert len(passate) == 2
+    assert not any(finestra.albero.ItemHasChildren(v) for v in voci)
