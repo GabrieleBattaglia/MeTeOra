@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.19] - 2026-12-08
+
+- Dopo Rinomina file le voci della plancia restano al passo con il nome nuovo: è il rilievo R18 della revisione 1 del codice. Le voci di Questo PC, della rete, dei Risultati, dei File aperti e delle Registrazioni restavano conosciute sotto il nome vecchio, e i rinfreschi fatti per un solo file non le trovavano più. Così, dopo aver rinominato dalla cartella il file che suonava, al brano seguente la sua voce continuava a dire In riproduzione, e NVDA ne leggeva due; un file rinominato e poi suonato non lo diceva, finché un rinfresco intero non rimetteva a posto.
+- Ora le voci passano al nome nuovo insieme al file, e con loro il ricordo del brano annunciato.
+- Le prove sono in tests/test_rinomina_voci.py: le voci sotto il nome nuovo, l'etichetta rinfrescata per il solo file, il brano annunciato, e la voce tolta che lascia l'indice. Sul codice di prima fallivano le prime tre.
+
 ## [3.31.18] - 2026-12-08
 
 - Canc sulla selezione segue le regole di Canc su una voce sola: è il rilievo R17 della revisione 1 del codice. Prima le differenze erano tre. Le radio di radio-browser, che Canc da sola non toglie, sparivano dalla lista in memoria. Le radio delle Recenti tolte restavano nella plancia, con l'etichetta Recenti ferma al numero di prima, e X su una di loro diceva un posto senza numero. Le playlist dei siti negli Indirizzi venivano ignorate in silenzio.
