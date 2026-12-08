@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.38] - 2026-12-08
+
+- Una prova che a volte falliva senza motivo ora è sicura: è il rilievo R38 della revisione 1 del codice. La prova delle durate nella plancia metteva la scheda di un file direttamente nello schedario, e l'etichetta si rifaceva solo se il filo dello schedario aveva già annotato da sé una variazione per quel file: con la macchina carica non succedeva in tempo, e la suite si fermava su un rosso falso.
+- Ora la prova aspetta il filo dello schedario, lascia che la finestra prenda le sue variazioni, e fa arrivare la scheda dalla strada vera, che la annota. Il programma non cambia.
+- Il controllo: la forma di prima, con il filo dello schedario già finito, fallisce sempre; quella nuova passa ogni volta.
+
 ## [3.31.37] - 2026-12-08
 
 - La release non può più portare agli utenti i dati di chi la compila: è il rilievo R36 della revisione 1 del codice, con la scelta di Gabriele. Le liste di ciò che resta fuori dallo zip e dall'installatore non conoscevano yt-dlp con le sue cartelle di passaggio, QuickJS, le Registrazioni e la lingua scelta: se l'eseguibile si provava dentro dist prima di comprimere, lo zip avrebbe portato registri e registrazioni, e l'aggiornamento automatico avrebbe sostituito a ogni utente il suo yt-dlp aggiornato con uno più vecchio.

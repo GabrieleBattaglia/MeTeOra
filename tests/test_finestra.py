@@ -733,7 +733,15 @@ def test_durate_nella_plancia(finestra):
     nodo = next(finestra._figli(finestra.nodo_playlist))
     finestra.albero.Expand(nodo)
     assert _etichette(finestra, nodo)[0] == "lungo.mp3"
-    finestra.schedario.schede[percorso] = {"dim": 1, "mod": 0, "durata": 125.5, "tag": {}, "sottobrani": None, "durate_sid": None}
+    # Rilievo R38 della revisione 1 (3.31.38): la scheda messa a mano in
+    # schedario.schede arrivava nelle etichette solo se il filo dello
+    # schedario aveva gia' annotato da se' una variazione per il file, e la
+    # prova dipendeva dai suoi tempi. Ora si aspetta il filo, la finestra
+    # prende le sue variazioni, e la scheda arriva dalla strada vera, che la
+    # annota.
+    finestra.schedario.aspetta()
+    finestra._schede_arrivate()
+    finestra.schedario.metti_la_scheda(percorso, {"dim": 1, "mod": 0, "durata": 125.5, "tag": {}, "sottobrani": None, "durate_sid": None})
     finestra._schede_arrivate()
     assert _etichette(finestra, nodo)[0] == "lungo.mp3, 2:05.500"
 
