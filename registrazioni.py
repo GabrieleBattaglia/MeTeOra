@@ -1,6 +1,6 @@
 # MeTeOra, le registrazioni: le radio e gli indirizzi in rete scritti su file.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto. Nella 3.31.2 gli indirizzi che sono una playlist.
+# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto. Nella 3.31.2 gli indirizzi che sono una playlist. Nella 3.31.62 FORMATI ha i campi con il nome, nella namedtuple Formato.
 
 """Le registrazioni (3.5.0, issue 42).
 
@@ -48,6 +48,7 @@ disco appena fatto, flush_packets: dopo un crollo la parte in corso c'e'
 tutta, e il recupero le rifa' l'intestazione.
 """
 
+import collections
 import contextlib
 import datetime
 import functools
@@ -72,14 +73,16 @@ import percorsi
 import valori
 from lingua import _
 
-# Il formato -> (nome da dire, codificatore di FFmpeg, contenitore,
-# estensione, con perdita).
+# Un formato delle registrazioni: il nome da dire, il codificatore di FFmpeg,
+# il contenitore, l'estensione e se e' con perdita. Dalla 3.31.62 i campi si
+# leggono per nome, non per posizione (rilievo R65).
+Formato = collections.namedtuple("Formato", "nome codificatore contenitore estensione con_perdita")
 FORMATI = {
-    "mp3": ("MP3", "libmp3lame", "mp3", ".mp3", True),
-    "opus": ("Opus", "libopus", "ogg", ".opus", True),
-    "aac": ("AAC", "aac", "adts", ".aac", True),
-    "flac": ("FLAC", "flac", "flac", ".flac", False),
-    "wav": ("WAV", "pcm_s16le", "wav", ".wav", False),
+    "mp3": Formato("MP3", "libmp3lame", "mp3", ".mp3", True),
+    "opus": Formato("Opus", "libopus", "ogg", ".opus", True),
+    "aac": Formato("AAC", "aac", "adts", ".aac", True),
+    "flac": Formato("FLAC", "flac", "flac", ".flac", False),
+    "wav": Formato("WAV", "pcm_s16le", "wav", ".wav", False),
 }
 FORMATO_PREDEFINITO = "mp3"
 # I kbps che si possono scegliere, da valori, e quelli di partenza.
@@ -196,7 +199,7 @@ def parametri(formato, kbps, sorgente_kbps=None, canali=None, frequenza=None, sc
     if scelta_canali in ("mono", "stereo"):
         canali = 1 if scelta_canali == "mono" else 2
     canali = 1 if canali == 1 else 2
-    if not FORMATI[formato][4]:
+    if not FORMATI[formato].con_perdita:
         return None, canali, scelta_frequenza or min(frequenza or FREQUENZA, FREQUENZA_SENZA_PERDITA)
     if canali == 1:
         kbps = kbps // 2
@@ -210,7 +213,7 @@ def parametri(formato, kbps, sorgente_kbps=None, canali=None, frequenza=None, sc
 def bit_per(formato, bit):
     """I bit di una registrazione nel formato dato: None per quelli con
     perdita; il FLAC arriva a 24, il WAV anche a 32 in virgola mobile."""
-    if FORMATI[formato][4]:
+    if FORMATI[formato].con_perdita:
         return None
     if formato == "flac":
         return 24 if bit in (24, 32) else 16
@@ -239,7 +242,7 @@ def _codifica(formato, kbps, bit, svuota=True):
     i pacchetti fino a riempire una pagina, un secondo: con svuota le pagine
     sono di un quinto di secondo, e l'unione le rifa' di un secondo. La
     riscrittura dell'unione non ne ha bisogno."""
-    _nome, codificatore, contenitore, _estensione, _perdita = FORMATI[formato]
+    codificatore, contenitore = FORMATI[formato].codificatore, FORMATI[formato].contenitore
     opzioni = {"of": contenitore, "oac": codificatore}
     if svuota:
         opzioni["ofopts"] = "flush_packets=1,page_duration=200000" if formato == "opus" else "flush_packets=1"
@@ -258,7 +261,7 @@ def _codifica(formato, kbps, bit, svuota=True):
 def descrizione(formato, kbps, canali, frequenza, bit=None):
     """Il formato come si dice: MP3 a 128 kbps, stereo, 44.1 kHz, o WAV a 24
     bit, stereo, 48 kHz."""
-    nome = FORMATI[formato][0]
+    nome = FORMATI[formato].nome
     # Traduttori: i canali di una registrazione.
     voci = _("mono") if canali == 1 else _("stereo")
     khz = f"{frequenza / 1000:g}"
@@ -347,10 +350,10 @@ class Registrazione:
         self.sorgente, self.titolo, self.flusso = sorgente, titolo, flusso
         self.formato, self.canali, self.frequenza = formato, canali, frequenza
         # I kbps valgono solo per i formati con perdita.
-        self.kbps = kbps if FORMATI[formato][4] else None
+        self.kbps = kbps if FORMATI[formato].con_perdita else None
         # I bit di FLAC e WAV (3.15.0), None per i formati con perdita.
         self.bit = bit_per(formato, bit)
-        self.percorso = percorso or nome_del_file(titolo, quando or datetime.datetime.now(), FORMATI[formato][3], dove)
+        self.percorso = percorso or nome_del_file(titolo, quando or datetime.datetime.now(), FORMATI[formato].estensione, dove)
         self.stato = "pronta"
         # Una diretta la riconosce anche il motore, da un flusso di rete che
         # non si salta: chi lo sa lo dice con dal_vivo (Gabriele, 15 novembre 2026).

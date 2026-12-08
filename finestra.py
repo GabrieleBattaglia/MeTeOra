@@ -8653,9 +8653,21 @@ class Finestra(wx.Frame):
         """Ctrl e Maiuscolo con M: il volume giu' o su di un passo."""
         attuale = self._volume_attuale()
         if attuale is None:
-            self._riscontro("errore", _("Il volume di {nome} non si legge.").format(nome=self.motore.lontano.nome))
+            self._riscontro("errore", self._volume_illeggibile())
             return
         self._porta_il_volume(attuale + passo, passo)
+
+    def _volume_massimo(self):
+        """Il massimo del volume dell'uscita di adesso: VOLUME_MASSIMO sul PC,
+        VOLUME_MASSIMO_DELLO_SPEAKER su uno speaker Cast, che non amplifica
+        (3.31.62, rilievo R65)."""
+        return VOLUME_MASSIMO if self.motore.lontano is None else valori.VOLUME_MASSIMO_DELLO_SPEAKER
+
+    def _volume_illeggibile(self):
+        """La frase del volume che non si legge, con il nome dello speaker
+        se la musica e' sua (3.31.62, rilievo R65)."""
+        lettore = self.motore.lontano
+        return _("Il volume non si legge.") if lettore is None else _("Il volume di {nome} non si legge.").format(nome=lettore.nome)
 
     def _volume_attuale(self):
         """Il volume di adesso: quello dello speaker Cast, se la musica e'
@@ -8671,10 +8683,10 @@ class Finestra(wx.Frame):
         riferimento del volume 100 (1.116.2). nota, se c'e', va in fondo
         alla frase: per esempio la correzione del volume scritto (3.30.0)."""
         lettore = self.motore.lontano
-        massimo = VOLUME_MASSIMO if lettore is None else 100
+        massimo = self._volume_massimo()
         attuale = self._volume_attuale()
         if attuale is None:
-            self._riscontro("errore", _("Il volume non si legge.") if lettore is None else _("Il volume di {nome} non si legge.").format(nome=lettore.nome))
+            self._riscontro("errore", self._volume_illeggibile())
             return
         nuovo = max(0, min(massimo, nuovo))
         if nuovo == attuale:
@@ -8691,7 +8703,7 @@ class Finestra(wx.Frame):
             # Sullo speaker il 100 e' il suo massimo: lo si dice, perche' sul
             # PC si va fino a 300 (Gabriele, collaudo della 2.6.0).
             if lettore is not None and nuovo == massimo and verso > 0:
-                frase += " " + _("Oltre il 100 si amplifica solo sulle schede del PC.")
+                frase += " " + _("Oltre il {pieno} si amplifica solo sulle schede del PC.").format(pieno=valori.VOLUME_PIENO)
             if nota:
                 frase += " " + nota
             self._riscontro("volume_al_limite", frase, "volume")
@@ -8707,8 +8719,8 @@ class Finestra(wx.Frame):
         # Sullo speaker il volume arriva al piu' a 100: amplificato vale solo sul PC.
         if lettore is not None:
             frase = _("Volume di {nome} {volume}.").format(nome=lettore.nome, volume=nuovo)
-        elif nuovo > 100:
-            frase = _("Volume {volume}, amplificato oltre il 100.").format(volume=nuovo)
+        elif nuovo > valori.VOLUME_PIENO:
+            frase = _("Volume {volume}, amplificato oltre il {pieno}.").format(volume=nuovo, pieno=valori.VOLUME_PIENO)
         else:
             frase = _("Volume {volume}.").format(volume=nuovo)
         if nota:
@@ -8719,17 +8731,18 @@ class Finestra(wx.Frame):
         """M (issue 38): il volume, con i suoi limiti, e quello a cui Ctrl e
         Maiuscolo con M lo riportano, se c'e'."""
         lettore = self.motore.lontano
-        massimo = VOLUME_MASSIMO if lettore is None else 100
+        massimo = self._volume_massimo()
         volume = self._volume_attuale()
         if volume is None:
-            self._riporta(_("Il volume non si legge.") if lettore is None else _("Il volume di {nome} non si legge.").format(nome=lettore.nome), "volume")
+            self._riporta(self._volume_illeggibile(), "volume")
             return
+        pieno = valori.VOLUME_PIENO
         if lettore is None:
-            frase = _("Volume {volume}, amplificato oltre il 100, da 0 a {massimo}.").format(volume=volume, massimo=massimo) if volume > 100 else _(
+            frase = _("Volume {volume}, amplificato oltre il {pieno}, da 0 a {massimo}.").format(volume=volume, pieno=pieno, massimo=massimo) if volume > pieno else _(
                 "Volume {volume}, da 0 a {massimo}.").format(volume=volume, massimo=massimo)
         else:
-            frase = _("Volume di {nome} {volume}, amplificato oltre il 100, da 0 a {massimo}.").format(nome=lettore.nome, volume=volume, massimo=massimo) if volume > 100 else _(
-                "Volume di {nome} {volume}, da 0 a {massimo}.").format(nome=lettore.nome, volume=volume, massimo=massimo)
+            frase = _("Volume di {nome} {volume}, amplificato oltre il {pieno}, da 0 a {massimo}.").format(nome=lettore.nome, volume=volume, pieno=pieno,
+                massimo=massimo) if volume > pieno else _("Volume di {nome} {volume}, da 0 a {massimo}.").format(nome=lettore.nome, volume=volume, massimo=massimo)
         prima = self._volume_di_prima()
         if prima is not None:
             frase += " " + _("Ctrl e Maiuscolo con M lo riportano a {volume}.").format(volume=prima)
@@ -8743,7 +8756,7 @@ class Finestra(wx.Frame):
 
     def _comando_volume_massimo(self):
         """Alt con M: il volume al massimo, 300 sul PC e 100 sullo speaker."""
-        self._volume_estremo(VOLUME_MASSIMO if self.motore.lontano is None else 100, 1)
+        self._volume_estremo(self._volume_massimo(), 1)
 
     def _comando_volume_minimo(self):
         """Ctrl e Alt con M: il volume a zero, che fa da muto (Gabriele, 3
@@ -8755,7 +8768,7 @@ class Finestra(wx.Frame):
         Maiuscolo con M, se non era gia' al massimo o a zero; cosi' dallo
         zero al massimo resta quello da cui si era partiti."""
         attuale = self._volume_attuale()
-        massimo = VOLUME_MASSIMO if self.motore.lontano is None else 100
+        massimo = self._volume_massimo()
         if attuale is not None and 0 < attuale < massimo and attuale != nuovo:
             self._ricorda_il_volume(attuale)
         self._porta_il_volume(nuovo, verso, nota)
@@ -8767,19 +8780,20 @@ class Finestra(wx.Frame):
         massimo vale come Alt con M: tutti e due ricordano il volume di
         prima, per Ctrl e Maiuscolo con M."""
         lettore = self.motore.lontano
-        massimo = VOLUME_MASSIMO if lettore is None else 100
+        massimo = self._volume_massimo()
         attuale = self._volume_attuale()
         if attuale is None:
-            self._riscontro("errore", _("Il volume non si legge.") if lettore is None else _("Il volume di {nome} non si legge.").format(nome=lettore.nome))
+            self._riscontro("errore", self._volume_illeggibile())
             return
         self._domanda()
         if lettore is None:
             # Traduttori: massimo e' 300, volume quello di adesso.
-            domanda = _("Volume, da 0 a {massimo}: oltre il 100 si amplifica, e 0 fa da muto. Adesso è {volume}.").format(massimo=massimo, volume=attuale)
+            domanda = _("Volume, da 0 a {massimo}: oltre il {pieno} si amplifica, e 0 fa da muto. Adesso è {volume}.").format(massimo=massimo, pieno=valori.VOLUME_PIENO,
+                volume=attuale)
             titolo = _("Volume")
         else:
             # Traduttori: nome e' quello dello speaker, come Cucina; volume quello di adesso.
-            domanda = _("Volume di {nome}, da 0 a 100: 0 fa da muto. Adesso è {volume}.").format(nome=lettore.nome, volume=attuale)
+            domanda = _("Volume di {nome}, da 0 a {massimo}: 0 fa da muto. Adesso è {volume}.").format(nome=lettore.nome, massimo=massimo, volume=attuale)
             titolo = _("Volume di {nome}").format(nome=lettore.nome)
         with DialogoTesto(self, domanda, titolo, str(attuale)) as dialogo:
             confermato = dialogo.ShowModal() == wx.ID_OK
@@ -8805,17 +8819,17 @@ class Finestra(wx.Frame):
             if lettore is None:
                 nuovo, correzioni = valori.leggi_volume_musica(testo)
             else:
-                nuovo, correzioni = valori.leggi_intero(testo, 0, 100, titolo)
+                nuovo, correzioni = valori.leggi_intero(testo, 0, massimo, titolo)
         except ErroreValore as e:
             self._riscontro("errore", _("{errore} Volume non cambiato.").format(errore=e))
             return
         # Il volume di adesso, riletto: mentre il campo era aperto puo'
         # essere cambiato, per esempio dal telefono che comanda lo speaker.
         adesso = self._volume_attuale()
-        if lettore is not None and correzioni and nuovo == 100 and adesso != 100:
+        if lettore is not None and correzioni and nuovo == massimo and adesso != massimo:
             # Lo speaker si ferma al 100 (Gabriele, 3.30.0); gia' al 100, la
             # frase la dice _porta_il_volume.
-            correzioni.append(_("Oltre il 100 si amplifica solo sulle schede del PC."))
+            correzioni.append(_("Oltre il {pieno} si amplifica solo sulle schede del PC.").format(pieno=valori.VOLUME_PIENO))
         self._statistiche.conta("volumi_scritti")
         nota = " ".join(correzioni)
         if nuovo in (0, massimo):
@@ -8833,8 +8847,7 @@ class Finestra(wx.Frame):
             # Uno speaker Cast che non dice il volume: fino alla 3.31.58 si
             # diceva resta None, e il volume di prima si perdeva (3.31.59,
             # rilievo R61).
-            lettore = self.motore.lontano
-            self._riscontro("errore", _("Il volume non si legge.") if lettore is None else _("Il volume di {nome} non si legge.").format(nome=lettore.nome))
+            self._riscontro("errore", self._volume_illeggibile())
             return
         if prima is None:
             self._riscontro("volume_al_limite", _("Il volume non è stato portato al massimo o a zero: resta {volume}.").format(volume=attuale), "volume")
@@ -9855,29 +9868,31 @@ class Finestra(wx.Frame):
         # Le righe col dollaro dei campi: "Adesso" dice il valore di adesso.
         if chiave == "volume":
             return valori.leggi_volume_musica, [
-                _("Il volume della musica, da 0 a 300: 100 è il livello originale del file; oltre il 100 amplifica, con un limitatore contro la distorsione, "
-                    "per gli audio registrati troppo bassi."),
+                _("Il volume della musica, da 0 a {massimo}: {pieno} è il livello originale del file; oltre il {pieno} amplifica, con un limitatore contro la "
+                    "distorsione, per gli audio registrati troppo bassi.").format(massimo=valori.VOLUME_MASSIMO, pieno=valori.VOLUME_PIENO),
                 _("Per esempio 80 o 150. Anche Ctrl e Maiuscolo con M lo cambiano, dalla finestra principale."),
                 # Traduttori: valore e' il valore di adesso della voce, come 80.
                 _("Adesso è {valore}.").format(valore=imp["volume"]), REGOLA_DEL_DOLLARO], str(imp["volume"])
         if chiave == "passo_volume":
             return valori.leggi_passo_volume, [
-                _("Di quanto cambiano il volume Ctrl e Maiuscolo con M: un numero intero da 1 a 50."),
+                _("Di quanto cambiano il volume Ctrl e Maiuscolo con M: un numero intero da {minimo} a {massimo}.").format(minimo=valori.PASSO_VOLUME_MINIMO,
+                    massimo=valori.PASSO_VOLUME_MASSIMO),
                 _("Per esempio 5. Anche Ctrl e Maiuscolo con il punto lo cambiano, dalla finestra principale."),
                 _("Adesso è {valore}.").format(valore=imp["passo_volume"]), REGOLA_DEL_DOLLARO], str(imp["passo_volume"])
         if chiave == "volume_effetti":
             percentuale = round(imp["volume_effetti"] * 100)
             return valori.leggi_volume_effetti, [
-                _("Quanto forte suonano gli effetti sonori, in percentuale, da 0 a 100: 0 li zittisce. Il volume della musica non cambia."),
+                _("Quanto forte suonano gli effetti sonori, in percentuale, da 0 a {massimo}: 0 li zittisce. Il volume della musica non cambia.").format(
+                    massimo=valori.PERCENTUALE_MASSIMA),
                 _("Per esempio 50, oppure 35%."),
                 _("Adesso è {percentuale}%.").format(percentuale=percentuale), REGOLA_DEL_DOLLARO], str(percentuale)
         if chiave in ("passo_indietro", "passo_avanti"):
             nome = VOCI_DELLE_IMPOSTAZIONI[chiave][0]
             if chiave == "passo_indietro":
-                spiegazione = [_("Di quanti secondi salta indietro Ctrl con Q: almeno 0.1, anche con i decimali."),
+                spiegazione = [_("Di quanti secondi salta indietro Ctrl con Q: almeno {minimo}, anche con i decimali.").format(minimo=valori.SECONDI_MINIMI),
                     _("Per esempio 10 o 2.5, oppure minuti e secondi come 1:30. Anche Ctrl con E lo cambia, dalla finestra principale.")]
             else:
-                spiegazione = [_("Di quanti secondi salta avanti Maiuscolo con Q: almeno 0.1, anche con i decimali."),
+                spiegazione = [_("Di quanti secondi salta avanti Maiuscolo con Q: almeno {minimo}, anche con i decimali.").format(minimo=valori.SECONDI_MINIMI),
                     _("Per esempio 10 o 2.5, oppure minuti e secondi come 1:30. Anche Maiuscolo con E lo cambia, dalla finestra principale.")]
             attuale = secondi_da_leggere(imp[chiave])
             return (lambda testo: valori.leggi_secondi(testo, nome)), [
@@ -9991,12 +10006,12 @@ class Finestra(wx.Frame):
             nome = VOCI_DELLE_IMPOSTAZIONI[chiave][0]
             if chiave == "colori_testo":
                 # Traduttori: p, c e t sono le lettere delle aree che il campo accetta.
-                spiegazione = [_("Il colore dei caratteri di ogni area: la lettera dell'area, p plancia, c console, t cruscotto, e tre percentuali da 0 a 100 "
-                    "di rosso, verde e blu, separate dal punto."), _("Più aree si separano con lo spazio. Per esempio p31.31.31 è un grigio scuro, c100.100.100 il bianco.")]
+                spiegazione = [_("Il colore dei caratteri di ogni area: la lettera dell'area, p plancia, c console, t cruscotto, e tre percentuali da 0 a {massimo} "
+                    "di rosso, verde e blu, separate dal punto.").format(massimo=valori.PERCENTUALE_MASSIMA), _("Più aree si separano con lo spazio. Per esempio p31.31.31 è un grigio scuro, c100.100.100 il bianco.")]
             else:
                 # Traduttori: p, c e t sono le lettere delle aree che il campo accetta.
-                spiegazione = [_("Il colore dello sfondo di ogni area: la lettera dell'area, p plancia, c console, t cruscotto, e tre percentuali da 0 a 100 "
-                    "di rosso, verde e blu, separate dal punto."), _("Più aree si separano con lo spazio. Per esempio t0.0.0 è il nero, c100.100.80 un giallo chiaro.")]
+                spiegazione = [_("Il colore dello sfondo di ogni area: la lettera dell'area, p plancia, c console, t cruscotto, e tre percentuali da 0 a {massimo} "
+                    "di rosso, verde e blu, separate dal punto.").format(massimo=valori.PERCENTUALE_MASSIMA), _("Più aree si separano con lo spazio. Per esempio t0.0.0 è il nero, c100.100.80 un giallo chiaro.")]
             return (lambda testo: valori.leggi_colori(testo, nome)), [
                 *spiegazione,
                 _("La lettera da sola torna ai colori di Windows; le aree che non scrivi restano come sono."),
@@ -10022,7 +10037,8 @@ class Finestra(wx.Frame):
                 _("Adesso: {valore}%.").format(valore=imp["altezza_karaoke"]), REGOLA_DEL_DOLLARO], str(imp["altezza_karaoke"])
         if chiave == "colore_karaoke":
             return valori.leggi_colore_del_karaoke, [
-                _("Il colore della riga da cantare nella vista del karaoke a tutto schermo: tre percentuali da 0 a 100 di rosso, verde e blu, separate dal punto."),
+                _("Il colore della riga da cantare nella vista del karaoke a tutto schermo: tre percentuali da 0 a {massimo} di rosso, verde e blu, separate "
+                    "dal punto.").format(massimo=valori.PERCENTUALE_MASSIMA),
                 _("Per esempio 100.100.0 è il giallo, 100.100.100 il bianco, 0.0.55 il blu scuro. Le righe prossime e lo sfondo hanno i colori della console."),
                 _("Il campo vuoto torna al colore automatico: sugli sfondi scuri il giallo, o il bianco, su quelli chiari il blu scuro, o il nero, "
                     "quello che risalta più del testo della console."),
@@ -10059,8 +10075,8 @@ class Finestra(wx.Frame):
         imp[chiave] = valore
         if chiave == "volume":
             self.motore.volume = valore
-            if valore > 100:
-                return _("Il volume della musica ora è {volume}, amplificato oltre il 100.").format(volume=valore)
+            if valore > valori.VOLUME_PIENO:
+                return _("Il volume della musica ora è {volume}, amplificato oltre il {pieno}.").format(volume=valore, pieno=valori.VOLUME_PIENO)
             return _("Il volume della musica ora è {volume}.").format(volume=valore)
         if chiave == "passo_volume":
             return _("Ctrl e Maiuscolo con M ora cambiano il volume di {passo}.").format(passo=valore)
@@ -11466,8 +11482,8 @@ class Finestra(wx.Frame):
         sorgente, o WAV a 24 bit, 48 kHz, stereo (3.15.0)."""
         imp = self.impostazioni
         formato = imp["formato_registrazioni"]
-        nome, canali = registrazioni.FORMATI[formato][0], CANALI_DA_LEGGERE[imp["canali_registrazioni"]]
-        if registrazioni.FORMATI[formato][4]:
+        nome, canali = registrazioni.FORMATI[formato].nome, CANALI_DA_LEGGERE[imp["canali_registrazioni"]]
+        if registrazioni.FORMATI[formato].con_perdita:
             # Traduttori: la voce Formato e qualità delle registrazioni con un formato con perdita, come MP3 a 128 kbps, canali della sorgente.
             return _("{formato} a {qualita}, {canali}").format(formato=nome, qualita=QUALITA_DELLE_REGISTRAZIONI[imp["qualita_registrazioni"]], canali=canali)
         bit = registrazioni.nome_dei_bit(registrazioni.bit_per(formato, imp["bit_registrazioni"]))
@@ -11498,8 +11514,8 @@ class Finestra(wx.Frame):
         if formato is None:
             self._annullato(annullato)
             return
-        nome_del_formato = registrazioni.FORMATI[formato][0]
-        if registrazioni.FORMATI[formato][4]:
+        nome_del_formato = registrazioni.FORMATI[formato].nome
+        if registrazioni.FORMATI[formato].con_perdita:
             # Traduttori: i titoli delle liste dei parametri delle registrazioni, come Kbps delle registrazioni in MP3.
             passi = [("qualita_registrazioni", _("Kbps delle registrazioni in {formato}").format(formato=nome_del_formato), QUALITA_DELLE_REGISTRAZIONI, imp["qualita_registrazioni"])]
         else:

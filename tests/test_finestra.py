@@ -166,6 +166,22 @@ def test_senza_niente_in_corso(finestra, suoni_annotati):
     assert _ultima(finestra) == "Non c'è una playlist in riproduzione."
 
 
+def test_limiti_dei_testi_dalle_costanti(finestra, monkeypatch):
+    # Rilievo R65: i testi dicono i limiti di valori.py, non numeri scritti a mano.
+    import registrazioni
+
+    monkeypatch.setattr(modulo.valori, "PASSO_VOLUME_MASSIMO", 60)
+    monkeypatch.setattr(modulo.valori, "SECONDI_MINIMI", 0.2)
+    assert "da 1 a 60." in " ".join(finestra._campo("passo_volume")[1])
+    assert "almeno 0.2," in " ".join(finestra._campo("passo_avanti")[1])
+    assert finestra._volume_massimo() == 300 and finestra._volume_illeggibile() == "Il volume non si legge."
+    speaker = type("Speaker", (), {"nome": "Cucina"})()
+    monkeypatch.setattr(type(finestra.motore), "lontano", property(lambda _motore: speaker))
+    assert finestra._volume_massimo() == 100 and finestra._volume_illeggibile() == "Il volume di Cucina non si legge."
+    flac = registrazioni.FORMATI["flac"]
+    assert flac.nome == "FLAC" and flac.estensione == ".flac" and not flac.con_perdita
+
+
 def test_volume_di_prima_con_il_volume_che_non_si_legge(finestra, monkeypatch):
     # Rilievo R61: con un volume che non si legge, come quello di uno speaker
     # Cast che non risponde, niente resta None, e il volume di prima resta.

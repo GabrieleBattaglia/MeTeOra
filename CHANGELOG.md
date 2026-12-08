@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.62] - 2026-12-08
+
+- I limiti che MeTeOra dice nei suoi testi, come il volume da 0 a 300, il passo del volume da 1 a 50, gli effetti e i colori da 0 a 100, i salti di almeno 0.1 secondi e il 100 oltre il quale si amplifica, vengono dagli stessi valori che il programma controlla, invece di essere scritti a mano nelle frasi: cambiando un limite, le frasi lo seguono da sole. È il rilievo R65 della revisione 1 del codice; le frasi, oggi, sono le stesse di prima.
+- Il massimo del volume di uno speaker Cast, 100, ha un nome solo, invece di cinque copie; la frase del volume che non si legge sta in un posto solo, invece di sei; i formati delle registrazioni si leggono per nome, come l'estensione o se sono con perdita, e non più per posizione.
+- La prova è in tests/test_finestra.py: sul codice di prima le frasi restavano ferme ai vecchi numeri.
+
 ## [3.31.61] - 2026-12-08
 
 - Timer di spegnimento: se, mentre la domanda di Maiuscolo con S è aperta, la musica che sfuma viene fermata da fuori, per esempio dalla barra delle applicazioni o dallo speaker, chiudendo la domanda la sfumatura non riparte più. Prima girava a vuoto sul brano fermo e diceva Timer scaduto una volta di troppo. È il rilievo R64 della revisione 1 del codice.
