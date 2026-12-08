@@ -2,6 +2,15 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.11] - 2026-12-08
+
+- La chiusura di MeTeOra arriva in fondo anche se uno dei suoi passi si guasta: è il rilievo R11 della revisione 1 del codice. Chiudendo, MeTeOra ferma una ventina di cose, dalla barra dei comandi ai lettori di rete, dal contatore allo schedario, prende il punto da riprendere, distrugge la finestra del video e la vista del karaoke, e salva. Tutta la sequenza era senza protezione: un errore in una fermata qualunque la interrompeva lì, la finestra restava aperta ma non rispondeva più a niente, e un secondo Esc la chiudeva senza salvare e senza chiudere il motore. Non ho trovato un caso che lo facesse accadere: mancava la difesa.
+- Ora ogni passo è protetto per conto suo: se si guasta, il guasto va nel registro e la chiusura prosegue col passo dopo. La finestra si chiude comunque.
+- I salvataggi che non aspettano nessun lavoro in disparte, cioè playlist, posizioni dei file lunghi, marker, dischi della pulizia e impostazioni con la ripresa, si fanno subito, prima delle fermate e prima di distruggere le finestre: se wx dovesse cadere distruggendone una, i dati sono già sul disco. Prima le impostazioni, e con loro il punto da riprendere, si salvavano dopo. Lo schedario e le statistiche restano in fondo, perché vengono dopo i loro lavori.
+- Un salvataggio che non riesce per un errore diverso da quelli del disco ora si dice come gli altri, nella finestra MeTeOra non è riuscito a salvare, e non ferma i salvataggi che vengono dopo: prima si prendevano solo gli errori del disco.
+- Un contatore nuovo nelle statistiche salvate, passi_della_chiusura_non_riusciti, conta i passi guasti; non ha ancora una riga nelle pagine delle statistiche.
+- Le prove sono in tests/test_chiusura.py: dodici passi fatti guastare a turno e quattro insieme, le finestre che non si distruggono, l'ordine dei salvataggi, i quattro salvataggi con un errore imprevisto, il suono dell'uscita che non parte. Sul codice di prima fallivano tutte e ventidue.
+
 ## [3.31.10] - 2026-12-08
 
 - La chiusura che aspetta il salvataggio di una registrazione non resta più ferma se il resoconto della registrazione si guasta: è il rilievo R10 della revisione 1 del codice. Con una registrazione aperta MeTeOra rimanda la chiusura, salva in disparte e si chiude da sé appena ha finito. Il passo che lo fa chiudere stava in fondo ai due metodi che raccontano la registrazione finita, dopo il conto, i marker, il ramo Registrazioni e la riga della console: un errore in uno qualunque di quelli lo saltava, e MeTeOra restava aperto, col lettore fermo e Windows che non poteva spegnersi, a dire che si sarebbe chiuso appena salvato tutto. Nessuno riprovava.
