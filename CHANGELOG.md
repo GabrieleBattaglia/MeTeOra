@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.10] - 2026-12-08
+
+- La chiusura che aspetta il salvataggio di una registrazione non resta più ferma se il resoconto della registrazione si guasta: è il rilievo R10 della revisione 1 del codice. Con una registrazione aperta MeTeOra rimanda la chiusura, salva in disparte e si chiude da sé appena ha finito. Il passo che lo fa chiudere stava in fondo ai due metodi che raccontano la registrazione finita, dopo il conto, i marker, il ramo Registrazioni e la riga della console: un errore in uno qualunque di quelli lo saltava, e MeTeOra restava aperto, col lettore fermo e Windows che non poteva spegnersi, a dire che si sarebbe chiuso appena salvato tutto. Nessuno riprovava.
+- Ora quel passo si fa comunque, in un finally: il guasto arriva nella console come problema interno e nel registro, e MeTeOra si chiude. Lo stesso per la riprova dell'attesa finita senza aver scritto niente.
+- Il ramo Registrazioni regge un file che sparisce mentre si mettono in ordine le date, per esempio le parti di una registrazione che si uniscono in disparte: prima la data si chiedeva dopo aver guardato se il file c'era, e fra le due cose il file poteva andarsene. Era uno dei modi di arrivare al guasto di sopra. Il file sparito va in fondo all'elenco.
+- Le prove sono in tests/test_registrazioni.py: il guasto in ognuno dei quattro passi del resoconto, per la registrazione fermata e per quella finita da sé, la riprova fallita, il controllo che senza guasti MeTeOra si chiuda una volta sola, e il file che sparisce. Sul codice di prima ne fallivano dieci su undici.
+
 ## [3.31.9] - 2026-12-08
 
 - MeTeOra parte anche se la ripresa salvata nelle impostazioni è rovinata: è il rilievo R9 della revisione 1 del codice. La ripresa è ciò che suonava alla chiusura, col suo punto, e all'avvio torna in pausa. Era la sola impostazione fatta di più dati senza un controllo suo: bastava che fosse un dizionario. Un percorso che non era un testo, o un punto che non era un numero, facevano cadere MeTeOra a ogni avvio, prima ancora che la finestra entrasse nel suo ciclo, finché la voce non si toglieva a mano dal file.

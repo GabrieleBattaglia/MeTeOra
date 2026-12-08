@@ -2530,3 +2530,100 @@ def test_una_riprova_senza_audio_non_e_una_registrazione(finestra, con_registraz
     righe = len(finestra._righe)
     finestra._registrazione_finita_da_se(terza)
     assert finestra._registrazione is None and len(finestra._righe) == righe and finestra._non_riuscita[0] == RADIO
+
+
+# La chiusura rimandata prosegue anche se il resoconto di una registrazione
+# si guasta (3.31.10, rilievo R10 della revisione 1).
+
+def _chiusura_che_aspetta(finestra, con_registrazioni, monkeypatch):
+    """Una registrazione aperta e la chiusura chiesta: il salvataggio resta
+    in sospeso nei lavori, e Close si annota invece di chiudere."""
+    import finestra as modulo
+
+    lavori, chiuse = [], []
+    monkeypatch.setattr(modulo, "registrazioni_in_disparte", lambda lavoro, al_termine: lavori.append((lavoro, al_termine)))
+    _suona_la_radio(finestra, con_registrazioni)
+    finestra._comando_registra()
+    reg = _Finta.create[-1]
+    finestra.Close()
+    assert finestra._chiusura_chiesta == "normale" and finestra._in_chiusura == [reg] and len(lavori) == 1
+    monkeypatch.setattr(finestra, "Close", lambda force=False: chiuse.append(force))
+    return reg, lavori, chiuse
+
+
+def _si_guasta(*_argomenti, **_chiavi):
+    raise RuntimeError("guasto di prova")
+
+
+@pytest.mark.parametrize("guasto", ["_conta_la_registrazione", "_metti_i_marker_della_registrazione", "_rinfresca_le_registrazioni", "_riscontro_dopo"])
+def test_la_chiusura_prosegue_se_il_resoconto_della_registrazione_fermata_si_guasta(guasto, finestra, con_registrazioni, monkeypatch):
+    from test_finestra import _ultima
+
+    reg, lavori, chiuse = _chiusura_che_aspetta(finestra, con_registrazioni, monkeypatch)
+    monkeypatch.setattr(finestra, guasto, _si_guasta)
+    lavoro, al_termine = lavori.pop()
+    # Il guasto sale, e la finestra lo dice come problema interno; ma prima la chiusura e' andata avanti.
+    with pytest.raises(RuntimeError, match="guasto di prova"):
+        al_termine(lavoro())
+    assert chiuse == [False] and not finestra._da_salvare() and reg.comandi[-1] == "ferma"
+    assert _ultima(finestra) =="Registrazioni salvate: MeTeOra si chiude." and con_registrazioni.bloccati[-1] is None
+
+
+@pytest.mark.parametrize("guasto", ["_conta_la_registrazione", "_metti_i_marker_della_registrazione", "_rinfresca_le_registrazioni", "_riscontro_dopo"])
+def test_la_chiusura_prosegue_se_il_resoconto_della_registrazione_finita_da_se_si_guasta(guasto, finestra, con_registrazioni, monkeypatch):
+    reg, lavori, chiuse = _chiusura_che_aspetta(finestra, con_registrazioni, monkeypatch)
+    reg.ferma()
+    reg.stato = "completa"
+    monkeypatch.setattr(finestra, guasto, _si_guasta)
+    with pytest.raises(RuntimeError, match="guasto di prova"):
+        finestra._registrazione_finita_da_se(reg)
+    assert chiuse == [False] and not finestra._da_salvare()
+    # Il lavoro di chiusura che arriva dopo trova la registrazione gia' detta, e tace.
+    lavoro, al_termine = lavori.pop()
+    al_termine(lavoro())
+    assert chiuse == [False]
+
+
+def test_la_chiusura_prosegue_se_la_riprova_fallita_si_guasta(finestra, con_registrazioni, monkeypatch):
+    _suona_la_radio(finestra, con_registrazioni)
+    finestra._comando_registra()
+    reg = _Finta.create[-1]
+    reg.in_riprova = True
+    chiuse = []
+    monkeypatch.setattr(finestra, "Close", lambda force=False: chiuse.append(force))
+    monkeypatch.setattr(finestra, "_annulla_la_riprova", _si_guasta)
+    finestra._chiusura_chiesta = "normale"
+    with pytest.raises(RuntimeError, match="guasto di prova"):
+        finestra._registrazione_finita_da_se(reg)
+    assert chiuse == [False] and finestra._registrazione is None and reg.detta
+
+
+def test_senza_guasti_la_chiusura_prosegue_una_volta_sola(finestra, con_registrazioni, monkeypatch):
+    reg, lavori, chiuse = _chiusura_che_aspetta(finestra, con_registrazioni, monkeypatch)
+    lavoro, al_termine = lavori.pop()
+    al_termine(lavoro())
+    assert chiuse == [False]
+    # La fine da se' che arriva dopo, a registrazione gia' detta, non chiude un'altra volta.
+    finestra._registrazione_finita_da_se(reg)
+    finestra._registrazione_fermata(reg, reg.percorso)
+    assert chiuse == [False]
+
+
+def test_il_ramo_delle_registrazioni_regge_un_file_che_sparisce(finestra, monkeypatch, tmp_path):
+    cartella = tmp_path / "registrate"
+    cartella.mkdir()
+    for nome, quando in (("vecchia.mp3", 1000), ("nuova.mp3", 3000), ("sparita.mp3", 2000)):
+        (cartella / nome).write_bytes(b"")
+        os.utime(cartella / nome, (quando, quando))
+    finestra.impostazioni["cartella_registrazioni"] = str(cartella)
+    vera = os.path.getmtime
+
+    def data(percorso):
+        # Il file c'era nell'elenco, e alla data non c'e' piu'.
+        if os.path.basename(percorso) == "sparita.mp3":
+            raise FileNotFoundError(percorso)
+        return vera(percorso)
+
+    monkeypatch.setattr(os.path, "getmtime", data)
+    pl = finestra._playlist_delle_registrazioni()
+    assert [b.nome_del_file for b in pl.brani] == ["nuova.mp3", "vecchia.mp3", "sparita.mp3"]
