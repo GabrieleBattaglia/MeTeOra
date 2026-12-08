@@ -38,8 +38,6 @@ Domanda 2: la console dice Lettura di C: interrotta, e il brano continua a suona
 Passo 3: premi X su una cartella dell'Iliadbox che ha molte sottocartelle.
 Domanda 3: la finestra resta viva mentre legge, e alla fine la cartella suona?
 Esito:
-
-
 Prova 6, issue 52 e rilievi da R32 a R35, risolti fra la 3.31.33 e la 3.31.36: memoria e prontezza con la plancia molto aperta.
 Prima: MeTeOra 3.31.37 dai sorgenti, con NVDA acceso; in Gestione attività, scheda Dettagli, la colonna Dimensione commit.
 Passo 1: appena aperto MeTeOra, leggi la Dimensione commit di python.exe, che prima della 3.31.33 superava 1,5 GB.
