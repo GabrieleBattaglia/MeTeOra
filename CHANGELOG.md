@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.35] - 2026-12-08
+
+- Il cambio di brano non percorre più tutta la plancia: è il rilievo R34 della revisione 1 del codice, un'altra parte della issue 52. A ogni fine brano, a ogni seguente preparato per la dissolvenza e a ogni passaggio, MeTeOra cercava la voce di ciò che suona passando tutte le voci della plancia, anche quelle dei rami chiusi; con la riproduzione casuale, per ognuna risaliva anche tutti i rami che la contengono. Con la plancia molto aperta era un vuoto che si sentiva a ogni cambio di brano, più lungo col casuale.
+- Ora la voce di ciò che suona arriva subito dall'indice delle voci per file, quello che già serve a In riproduzione; se lo stesso brano si vede in due voci, vince la prima scendendo, come prima. I candidati del casuale e il conto dei brani da suonare si cercano scendendo come con la freccia giù, che nei rami chiusi non entra.
+- La prova è in tests/test_finestra.py: con una playlist da 200 brani chiusa, la voce che suona e i candidati si trovano senza passare tutta la plancia. Sul codice di prima falliva.
+
 ## [3.31.34] - 2026-12-08
 
 - Maiuscolo e Ctrl con le frecce non percorrono più tutta la plancia a ogni pressione: è il rilievo R33 della revisione 1 del codice, una parte della issue 52. Per capire dov'è l'ancora della selezione, MeTeOra cercava prima tutto in avanti e poi tutto all'indietro: allargando la selezione verso il basso, con l'ancora sopra, ogni pressione scendeva fino all'ultima voce della plancia, e con Questo PC aperto tutto erano decine di migliaia di voci prima che il fuoco si muovesse e NVDA parlasse.

@@ -11507,3 +11507,35 @@ def test_il_cammino_non_attraversa_la_plancia(finestra, monkeypatch):
     tolta = _voce_di(finestra, rock, nomi[-1])
     finestra.albero.Delete(tolta)
     assert finestra._cammino(voci[0], tolta) is None
+
+
+def test_il_brano_che_suona_e_i_candidati_senza_tutta_la_plancia(finestra, monkeypatch):
+    # Rilievo R34 della revisione 1 (3.31.35): a ogni cambio di brano
+    # _voce_che_suona passava tutte le voci della plancia, anche nei rami
+    # chiusi, e col casuale _candidati_in_plancia risaliva gli antenati di
+    # ognuna. Ora la voce viene dall'indice dei file, e i candidati si
+    # cercano scendendo fra le sole voci che si vedono.
+    rock, grande = _playlist_di_prova(finestra, ("a.mp3", "b.mp3", "c.mp3"), tuple(f"{n:03d}.mp3" for n in range(200)))
+    finestra.albero.Collapse(grande)
+    a, b, c = (_voce_di(finestra, rock, n) for n in ("a.mp3", "b.mp3", "c.mp3"))
+    brano_b = finestra._dati(b)["brano"]
+
+    def vietata(*_argomenti, **_altri):
+        raise AssertionError("tutta la plancia")
+
+    monkeypatch.setattr(finestra, "_tutte_le_voci", vietata)
+    assert finestra._voce_che_suona(brano=brano_b) == b
+    contate = []
+    vera = finestra._suonabile_in_plancia
+    monkeypatch.setattr(finestra, "_suonabile_in_plancia", lambda voce: (contate.append(voce), vera(voce))[1])
+    assert finestra._candidati_in_plancia(b) == [a, c]
+    assert len(contate) < 20
+    # Lo stesso brano in due voci che si vedono: vince la prima scendendo,
+    # anche se nell'indice e' arrivata dopo.
+    doppia = finestra._aggiungi_voce(rock, "brano", finestra._dati(b)["playlist"], brano_b, posizione=0)
+    assert finestra._voce_che_suona(brano=brano_b) == doppia
+    finestra.albero.Delete(doppia)
+    assert finestra._voce_che_suona(brano=brano_b) == b
+    # Un brano che non si vede: None.
+    finestra.albero.Collapse(rock)
+    assert finestra._voce_che_suona(brano=brano_b) is None
