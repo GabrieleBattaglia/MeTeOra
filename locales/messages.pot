@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: MeTeOra 3.31.22\n"
+"Project-Id-Version: MeTeOra 3.31.27\n"
 "Report-Msgid-Bugs-To: https://github.com/GabrieleBattaglia/MeTeOra/issues"
 "\n"
-"POT-Creation-Date: 2026-12-08 14:06+0100\n"
+"POT-Creation-Date: 2026-12-08 16:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -9962,41 +9962,41 @@ msgstr ""
 msgid "il sito non dà un flusso da suonare"
 msgstr ""
 
-#: indirizzi.py:922
+#: indirizzi.py:926
 #, python-brace-format
 msgid "YouTube ha rifiutato il flusso {volte} volte di fila; riprova fra poco"
 msgstr ""
 
-#: indirizzi.py:947
+#: indirizzi.py:951
 msgid "è una playlist, non un brano"
 msgstr ""
 
-#: indirizzi.py:968
+#: indirizzi.py:974
 msgid "GitHub non dice l'ultima versione di yt-dlp"
 msgstr ""
 
-#: indirizzi.py:992
+#: indirizzi.py:998
 #, python-brace-format
 msgid "la release {versione} di yt-dlp non ha l'impronta di {nome}"
 msgstr ""
 
-#: indirizzi.py:995
+#: indirizzi.py:1001
 msgid "lo zip di yt-dlp scaricato non è quello atteso"
 msgstr ""
 
-#: indirizzi.py:1003
+#: indirizzi.py:1009
 msgid "nello zip di yt-dlp manca yt-dlp.exe"
 msgstr ""
 
-#: indirizzi.py:1026
+#: indirizzi.py:1032
 msgid "yt-dlp è al lavoro: si toglie fra poco"
 msgstr ""
 
-#: indirizzi.py:1042
+#: indirizzi.py:1048
 msgid "QuickJS scaricato non è quello atteso"
 msgstr ""
 
-#: indirizzi.py:1053
+#: indirizzi.py:1059
 msgid "yt-dlp lo sta usando: si toglie fra poco"
 msgstr ""
 
@@ -10024,28 +10024,28 @@ msgstr ""
 
 #. Traduttori: titolo e' quello del video; canzone e' quella trovata
 #. nell'archivio dei testi, come Adele - Hello.
-#: karaoke_dal_video.py:455
+#: karaoke_dal_video.py:477
 #, python-brace-format
 msgid ""
 "Testo del karaoke di {titolo}: è nell'archivio dei testi, {canzone}; le "
 "righe lette si dicono con le sue parole."
 msgstr ""
 
-#: karaoke_dal_video.py:459
+#: karaoke_dal_video.py:481
 #, python-brace-format
 msgid ""
 "L'archivio dei testi non risponde: il testo di {titolo} si legge dal "
 "video così com'è, con qualche errore possibile."
 msgstr ""
 
-#: karaoke_dal_video.py:462
+#: karaoke_dal_video.py:484
 #, python-brace-format
 msgid ""
 "I testi dell'archivio non sono quello di {titolo}: si legge dal video "
 "così com'è, con qualche errore possibile."
 msgstr ""
 
-#: karaoke_dal_video.py:465
+#: karaoke_dal_video.py:487
 #, python-brace-format
 msgid ""
 "Il testo di {titolo} non è nell'archivio dei testi: si legge dal video "
@@ -10187,36 +10187,36 @@ msgstr ""
 
 #. Traduttori: la dimensione di un banco di suoni in megabyte, con un decimale
 #. dopo il punto.
-#: midi.py:110
+#: midi.py:109
 #, python-brace-format
 msgid "{mega:.1f} MB"
 msgstr ""
 
 #. Traduttori: la dimensione di un banco di suoni in megabyte, senza decimali.
-#: midi.py:112
+#: midi.py:111
 #, python-brace-format
 msgid "{mega} MB"
 msgstr ""
 
-#: midi.py:214
+#: midi.py:225
 #, python-brace-format
 msgid "solo indirizzi https: {url}"
 msgstr ""
 
-#: midi.py:232
+#: midi.py:256
 msgid "lo zip di FluidSynth scaricato non è quello atteso"
 msgstr ""
 
-#: midi.py:241
+#: midi.py:265
 msgid "nello zip di FluidSynth mancano le DLL attese"
 msgstr ""
 
-#: midi.py:272
+#: midi.py:301
 #, python-brace-format
 msgid "{url}: il file non è {banco}"
 msgstr ""
 
-#: midi.py:279
+#: midi.py:307
 #, python-brace-format
 msgid "nessuna fonte di {banco} risponde"
 msgstr ""
@@ -10738,12 +10738,12 @@ msgstr ""
 msgid "{nome} è un nome riservato di Windows."
 msgstr ""
 
-#: radio.py:92
+#: radio.py:96
 #, python-brace-format
 msgid "radio-browser non risponde: {errore}"
 msgstr ""
 
-#: radio.py:92
+#: radio.py:96
 msgid "nessun server"
 msgstr ""
 
@@ -14736,7 +14736,7 @@ msgid "apparecchio {uuid} non trovato"
 msgstr ""
 
 #. Traduttori: nome e' quello di uno speaker Cast.
-#: trasmissione.py:210
+#: trasmissione.py:218
 #, python-brace-format
 msgid "{nome} non risponde"
 msgstr ""
