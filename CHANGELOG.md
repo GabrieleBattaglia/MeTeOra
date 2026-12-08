@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.21] - 2026-12-08
+
+- Dopo un salto lontano in un SID, scegliere un altro brano non lascia più nel silenzio: è il rilievo R20 della revisione 1 del codice. Il flusso con cui MeTeOra passa a mpv i SID, i MIDI e le musiche delle console non si poteva interrompere: dopo un salto a un punto non ancora reso, mentre la console diceva Il SID si prepara fino a 7:30, circa 22 secondi, quel lettore non eseguiva né stop né il brano nuovo finché la resa non arrivava al punto. Con la dissolvenza spenta si restava nel silenzio fino a mezzo minuto, con la console che aveva già annunciato il brano nuovo; con la dissolvenza accesa il brano nuovo partiva sull'altro lettore, ma il primo restava occupato. La misura del rilievo: 27,5 secondi prima, 0,13 dopo.
+- Ora il flusso si lascia interrompere: quando mpv lo lascia, la lettura che aspetta torna subito. Gli altri flussi che leggono la stessa resa, come quello della dissolvenza, continuano ad aspettarla.
+- Le prove sono in tests/test_flusso_annullato.py: la lettura che aspetta e si sveglia, la lettura dopo l'interruzione, l'altro flusso sulla stessa resa e l'intestazione del WAV, che fissa il comportamento di sempre. Sul codice di prima fallivano le prime tre.
+
 ## [3.31.20] - 2026-12-08
 
 - Maiuscolo+Canc lascia il file che il motore tiene aperto come fa Rinomina file: è il rilievo R19 della revisione 1 del codice. Prima fermava il brano in corso solo se il nome coincideva lettera per lettera, maiuscole comprese; non scartava il brano seguente già preparato per il passaggio; provava subito a mandare il file nel cestino, mentre mpv lo chiude un attimo dopo, e così poteva dire Non riesco a mandare nel cestino con la musica ormai ferma; e saltava ciò che fa V, per cui per le statistiche il brano restava in corso, e la finestra del video non sapeva dello stop.

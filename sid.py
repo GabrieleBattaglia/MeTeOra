@@ -1,6 +1,6 @@
 # MeTeOra, i SID: emulazione in tempo reale su sidshim.dll, resa in RAM, senza disco.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa. Nella 3.31.3 il file lo legge Python e sidshim riceve i byte; con una sidshim.dll di prima, il percorso nella pagina ANSI.
+# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa. Nella 3.31.3 il file lo legge Python e sidshim riceve i byte; con una sidshim.dll di prima, il percorso nella pagina ANSI. Nella 3.31.21 il cancel del flusso, per i SID, i MIDI e le console.
 
 """Motore SID in tempo reale su sidshim.dll: rendering a blocchi in RAM, senza disco."""
 import ctypes
@@ -130,10 +130,16 @@ class BranoSid:
         _dll.sid_chiudi(self._h)
         self._h = None
 
-    def aspetta(self, fino_a, attesa=None):
-        """Blocca finche i campioni fino a 'fino_a' sono pronti."""
+    def aspetta(self, fino_a, attesa=None, annullato=None):
+        """Blocca finche i campioni fino a 'fino_a' sono pronti, o finche'
+        annullato(), se c'e', non torna vero (3.31.21)."""
         with self._condizione:
-            return self._condizione.wait_for(lambda: self.pronti >= min(fino_a, self.totale) or self._fermo, attesa)
+            return self._condizione.wait_for(lambda: self.pronti >= min(fino_a, self.totale) or self._fermo or (annullato is not None and annullato()), attesa)
+
+    def sveglia(self):
+        """Sveglia chi aspetta, perche' riguardi le sue condizioni (3.31.21)."""
+        with self._condizione:
+            self._condizione.notify_all()
 
     def ferma(self):
         self._fermo = True
@@ -187,19 +193,22 @@ class FlussoSid:
         self.brano = brano
         self._alla_chiusura = alla_chiusura
         self._chiuso = False
+        self._annullato = False
         self.testa = intestazione_wav(brano.totale * 2)
         self.size = len(self.testa) + brano.totale * 2
         self.pos = 0
 
     def read(self, quanti):
-        if self.pos >= self.size:
+        if self.pos >= self.size or self._annullato:
             return b""
         if self.pos < len(self.testa):
             pezzo = self.testa[self.pos:self.pos + quanti]
         else:
             inizio = (self.pos - len(self.testa)) // 2
             fine = min(inizio + max(1, quanti // 2), self.brano.totale)
-            self.brano.aspetta(fine)
+            self.brano.aspetta(fine, annullato=lambda: self._annullato)
+            if self._annullato:
+                return b""
             pezzo = self.brano.dati[inizio:fine].tobytes()
         self.pos += len(pezzo)
         return pezzo
@@ -207,6 +216,15 @@ class FlussoSid:
     def seek(self, pos):
         self.pos = pos
         return pos
+
+    def cancel(self):
+        """libmpv lascia il flusso, per uno stop o un brano nuovo: una read
+        che aspetta un punto non ancora reso torna subito, vuota. Senza,
+        dopo un salto lontano il lettore restava fermo finche' la resa non
+        arrivava al punto, fino a mezzo minuto (3.31.21, rilievo R20). Gli
+        altri flussi sulla stessa resa continuano ad aspettare."""
+        self._annullato = True
+        self.brano.sveglia()
 
     def close(self):
         if self._chiuso:
