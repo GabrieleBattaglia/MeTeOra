@@ -292,6 +292,11 @@ def test_la_chiamata_vera_di_yt_dlp(monkeypatch):
     Processo.codice, Processo.uscita = 0, b"non json"
     with pytest.raises(indirizzi.ErroreIndirizzo, match="non capisco"):
         indirizzi._esegui([YOUTUBE])
+    # Un JSON valido ma di un'altra forma non arriva a chi ne legge le chiavi (3.31.7, rilievo R7).
+    for risposta in (b"null", b"[1, 2]", b'"testo"'):
+        Processo.uscita = risposta
+        with pytest.raises(indirizzi.ErroreIndirizzo, match="non capisco"):
+            indirizzi._esegui([YOUTUBE])
     Processo.appeso = True
     with pytest.raises(indirizzi.ErroreIndirizzo, match="60 secondi"):
         indirizzi._esegui([YOUTUBE])

@@ -1,6 +1,6 @@
 # MeTeOra, Questa rete: i percorsi di rete salvati in Windows, i computer della rete e le loro cartelle condivise.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la 1.64.0, chiesto da Gabriele.
+# 03/10/2026: nasce con la 1.64.0, chiesto da Gabriele. Nella 3.31.7 in_disparte porta ad al_termine anche l'eccezione del lavoro.
 
 """Cosa mostra il ramo Questa rete della plancia, accanto a Questo PC.
 
@@ -145,5 +145,15 @@ def raggiungibile(percorso, attesa=ATTESA_DELLA_RETE):
 
 def in_disparte(lavoro, al_termine):
     """Fa lavoro() in un filo a parte e passa il risultato ad al_termine, che
-    chi chiama riporta nel suo filo."""
-    threading.Thread(target=lambda: al_termine(lavoro()), name="MeTeOra, ricerca nella rete", daemon=True).start()
+    chi chiama riporta nel suo filo. Un'eccezione del lavoro arriva ad
+    al_termine come esito (3.31.7): prima il filo moriva, e il ramo restava
+    con la sua voce d'attesa."""
+
+    def filo():
+        try:
+            esito = lavoro()
+        except Exception as e:  # noqa: BLE001 - qualunque errore del lavoro deve arrivare ad al_termine
+            esito = e
+        al_termine(esito)
+
+    threading.Thread(target=filo, name="MeTeOra, ricerca nella rete", daemon=True).start()

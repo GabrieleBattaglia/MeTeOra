@@ -2,6 +2,14 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.7] - 2026-12-08
+
+- Un lavoro in disparte che si rompe non lascia più MeTeOra bloccato fino al riavvio: è il rilievo R7 della revisione 1 del codice. I lavori dei MIDI, delle radio e degli indirizzi girano in un filo a parte, e la finestra ne aspetta l'esito per rimettere a posto il suo stato. Se il lavoro sollevava un'eccezione che non aveva previsto, come una risposta di forma nuova di un sito o uno scaricamento interrotto a metà, il filo moriva senza dare l'esito: da quel momento ogni indirizzo rispondeva Sto già aprendo un indirizzo, ogni MIDI Sto preparando i MIDI, ogni componente Sto già scaricando, il controllo quotidiano di yt-dlp non partiva più, e nel ramo Radio restava per sempre la voce d'attesa.
+- Ora i quattro lanciatori, con quello delle registrazioni che lo faceva già dal 15 novembre, passano da uno solo: l'eccezione va nel registro degli errori con la pila, e arriva a chi aspetta come esito. Chi aspetta rimette a posto lo stato e lo dice: con la frase sua, per esempio L'indirizzo non si apre e il motivo, oppure come problema interno dove una frase sua non c'è. Lo stesso per la ricerca dei computer e delle cartelle condivise in Questa rete, il cui ramo restava con la voce Cerco i computer della rete.
+- Gli scaricamenti di FluidSynth, dei componenti e di yt-dlp prendono anche gli errori di http.client, che non sono errori di rete per Python: uno scaricamento interrotto a metà dice FluidSynth non si scarica, col motivo, invece di fermare i MIDI.
+- radio-browser e yt-dlp con risposte di forma sbagliata: l'elenco dei paesi salta le voci che non sono quelle attese, come già generi e lingue; l'elenco dei server ripiega su quelli di riserva anche per gli errori di http.client; una risposta di yt-dlp che è un JSON valido ma non un dizionario dice yt-dlp ha risposto in un modo che non capisco.
+- Le prove sono in tests/test_in_disparte.py, con i lanciatori veri e i loro fili, e in tests/test_indirizzi.py.
+
 ## [3.31.6] - 2026-12-08
 
 - X su una cartella o su un'unità non ferma più la finestra mentre ne legge tutto l'albero: è il rilievo R6 della revisione 1 del codice, l'ultimo dei gravi. La passata su tutte le sottocartelle si faceva nel filo della finestra: su un disco intero, come C: con le sue duecentomila cartelle, MeTeOra restava muto e sordo per mezzo minuto, senza poter dire niente a NVDA, e su una cartella di rete spenta poteva non tornare più. Ora l'albero si legge in un filo a parte. Se la lettura dura più di otto decimi di secondo la console dice Leggo, col nome della cartella, con le sue sottocartelle: ci vuole qualche secondo. V interrompe; poi, ogni dieci secondi e sulla stessa riga, a che punto è, con le cartelle e i brani contati fin lì. Quando la lettura finisce il primo brano parte, come prima.

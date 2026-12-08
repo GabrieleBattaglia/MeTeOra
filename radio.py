@@ -1,6 +1,6 @@
 # MeTeOra, le radio in rete: le stazioni di radio-browser.info.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 06/11/2026: nasce con la 3.3.0, tappa 19 c del piano, issue 40. Nella 3.10.0 le pagine, per Mostra altre radio. Nella 3.11.3 gli errori di http.client come ErroreRadio.
+# 06/11/2026: nasce con la 3.3.0, tappa 19 c del piano, issue 40. Nella 3.10.0 le pagine, per Mostra altre radio. Nella 3.11.3 gli errori di http.client come ErroreRadio. Nella 3.31.7 i paesi e i server reggono le risposte di forma sbagliata.
 
 """Le radio in rete (3.3.0, issue 40).
 
@@ -70,7 +70,9 @@ def server():
             return list(_server)
     try:
         nomi = list(dict.fromkeys(s["name"] for s in _leggi(ELENCO_DEI_SERVER) if isinstance(s, dict) and isinstance(s.get("name"), str)))
-    except (OSError, ValueError):
+    except (OSError, ValueError, http.client.HTTPException, TypeError):
+        # Anche le eccezioni di http.client, che non sono OSError, e un
+        # elenco che non e' una lista (3.31.7): si va con quelli di riserva.
         nomi = []
     with _server_blocco:
         _server[:] = nomi or list(SERVER_DI_RISERVA)
@@ -178,7 +180,7 @@ def stazioni(limite=RADIO_PER_GRUPPO, inizio=0, **filtro):
     risposta = _chiedi("/json/stations/search", hidebroken="true", order="clickcount", reverse="true", limit=limite,
         **({"offset": inizio} if inizio else {}), **filtro)
     pagina = Pagina(_stazioni(risposta))
-    pagina.piena = len(risposta) >= limite
+    pagina.piena = isinstance(risposta, list) and len(risposta) >= limite
     return pagina
 
 
@@ -192,7 +194,11 @@ def paesi():
     cima, poi gli altri in ordine alfabetico, con i nomi di Windows."""
     casa = paese_di_casa()
     elenco = []
-    for dati in _chiedi("/json/countries", hidebroken="true"):
+    risposta = _chiedi("/json/countries", hidebroken="true")
+    for dati in risposta if isinstance(risposta, list) else []:
+        # Come generi e lingue: una voce che non e' un dizionario si salta (3.31.7).
+        if not isinstance(dati, dict):
+            continue
         codice, quante = str(dati.get("iso_3166_1") or "").upper(), _numero(dati.get("stationcount"))
         if len(codice) == 2 and quante:
             elenco.append((codice, nome_del_paese(codice) or str(dati.get("name") or codice), quante))
