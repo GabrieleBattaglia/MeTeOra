@@ -1,6 +1,6 @@
 # MeTeOra, le registrazioni: le radio e gli indirizzi in rete scritti su file.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto.
+# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto. Nella 3.31.2 gli indirizzi che sono una playlist.
 
 """Le registrazioni (3.5.0, issue 42).
 
@@ -559,6 +559,12 @@ class Registrazione:
                 self._riconosci_la_diretta(lettore)
             return
         if identita != mpv.MpvEventID.END_FILE:
+            return
+        if evento.data.reason == mpv.MpvEventEndFile.REDIRECT:
+            # L'indirizzo era una playlist, PLS o M3U con dentro il flusso
+            # vero, come certe radio: libmpv la toglie e apre cio' che
+            # contiene. Non e' la fine del flusso, e il motore non la conta;
+            # qui fermava la registrazione prima del primo byte (3.31.2).
             return
         finita.set()
         if lettore is self._lettore and self.stato == "in_corso":

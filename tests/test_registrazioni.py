@@ -175,6 +175,37 @@ def test_una_registrazione_che_finisce_da_se(tmp_path, formato):
     assert not [f for f in os.listdir(os.path.dirname(reg.percorso)) if ".parziale" in f or f.endswith(registrazioni.FILE_DELLE_PARTI)]
 
 
+@pytest.mark.parametrize("lista", ["m3u", "pls"])
+def test_un_indirizzo_che_e_una_playlist_si_registra(tmp_path, lista):
+    """Di un indirizzo che e' una playlist, PLS o M3U con dentro il flusso
+    vero, come certe radio, libmpv dice subito una fine, con il motivo
+    REDIRECT, e poi apre cio' che la playlist contiene: quella fine non e'
+    la fine del flusso (3.31.2, rilievo R2 della revisione 1). Prima la
+    registrazione finiva li', interrotta, senza un byte, e una diretta cadeva
+    e ricadeva a ogni ricollegamento."""
+    import mutagen
+
+    sorgente = _seno(tmp_path / "dentro.wav", 2.0)
+    elenco = tmp_path / f"radio.{lista}"
+    elenco.write_text(f"#EXTM3U\n{sorgente}\n" if lista == "m3u" else f"[playlist]\nNumberOfEntries=1\nFile1={sorgente}\n", encoding="utf-8")
+    finita = threading.Event()
+    reg = registrazioni.Registrazione(str(elenco), f"Lista {lista}", indirizzi.Flusso(str(elenco)), "mp3", 64, 1, 44100, dove=str(tmp_path / "Registrazioni"),
+        al_termine=lambda _r: finita.set())
+    reg.avvia()
+    assert finita.wait(30)
+    assert reg.stato == "completa" and abs(reg.secondi - 2.0) < 0.2 and abs(mutagen.File(reg.percorso).info.length - 2.0) < 0.2
+    # Una diretta: la caduta arriva una volta sola, alla fine vera, con l'audio registrato.
+    cadute, caduta = [], threading.Event()
+    viva = registrazioni.Registrazione(str(elenco), f"Viva {lista}", indirizzi.Flusso(str(elenco), dal_vivo=True), "mp3", 64, 1, 44100,
+        dove=str(tmp_path / "Registrazioni"), alla_caduta=lambda _r, secondi: (cadute.append(secondi), caduta.set()))
+    viva.avvia()
+    assert caduta.wait(30)
+    time.sleep(0.5)
+    assert len(cadute) == 1 and viva.stato == "in_pausa" and viva.motivo == "rete"
+    percorso = viva.ferma()
+    assert percorso is not None and abs(mutagen.File(percorso).info.length - 2.0) < 0.2
+
+
 def test_le_parti_si_uniscono(tmp_path):
     """Le parti dopo una ripresa si uniscono senza ricodificare, e la durata
     giusta la dicono libmpv e mutagen, che legge lo schedario (15 novembre

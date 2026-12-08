@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.2] - 2026-12-08
+
+- Le radio il cui indirizzo è una playlist, PLS o M3U con dentro l'indirizzo del flusso vero, ora si registrano: è il rilievo R2 della revisione 1 del codice. Di un indirizzo così libmpv dice subito una fine, con il motivo del rinvio, toglie la playlist e apre ciò che contiene; il motore quella fine non la conta, la registrazione sì, e la prendeva per la fine del flusso prima che arrivasse un solo byte. Una puntata finiva interrotta, senza file; una diretta andava in pausa per la rete, si ricollegava e ricadeva allo stesso modo, a vuoto. Capitava con le radio dell'elenco che danno solo l'indirizzo della playlist, con gli indirizzi dei file M3U e PLS importati e con quelli che MeTeOra lascia aprire a libmpv perché portano a una lista. Le m3u8 delle dirette a pezzi non c'entrano: libmpv le legge come un flusso solo, e si registravano già.
+- La prova è in tests/test_registrazioni.py, con una M3U e una PLS locali, per una puntata e per una diretta.
+
 ## [3.31.1] - 2026-12-07
 
 - Una registrazione FLAC interrotta da un crollo o da uno spegnimento a forza non si perde più al recupero dell'avvio: è il rilievo R1, il solo critico, della revisione 1 del codice. Di una parte FLAC che libmpv non ha chiuso l'intestazione dice zero campioni, e libmpv, a cui il recupero chiedeva la durata, rispondeva zero, e allora la parte si cancellava, o la durata dei pochi fotogrammi sondati, un secondo su cinque nelle prove, e allora l'unione la troncava lì e poi cancellava la parte. Per una registrazione mai messa in pausa la parte in corso è la registrazione intera, anche di ore. Ora i campioni si contano dai fotogrammi, come già per MP3, AAC, WAV e Opus, e la parte si chiude sul posto, senza ricodificare: si toglie il fotogramma monco in coda, se c'è, e si scrive il conto nell'intestazione, così la durata è quella vera per mutagen, per libmpv e per l'unione. A 16 e a 24 bit.
