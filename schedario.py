@@ -1,6 +1,6 @@
 # MeTeOra, lo schedario: durata, dimensione e tag dei file, ricordati fra un avvio e l'altro.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco. Nella 3.31.8 un file di un'altra forma fa ripartire dallo schedario vuoto. Nella 3.31.32 il salvataggio con json.dumps e, a coda vuota, in disparte.
+# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco. Nella 3.31.8 un file di un'altra forma fa ripartire dallo schedario vuoto. Nella 3.31.32 il salvataggio con json.dumps e, a coda vuota, in disparte. Nella 3.31.40 solo le cifre da 0 a 9 nell'anno.
 
 """Lo schedario dei file.
 
@@ -87,7 +87,7 @@ def _anno(testo):
     """Il primo anno di quattro cifre in un testo, come numero; None se non c'e'."""
     for i in range(len(testo) - 3):
         pezzo = testo[i:i + 4]
-        if pezzo.isdigit() and 1900 <= int(pezzo) <= 2100:
+        if pezzo.isascii() and pezzo.isdigit() and 1900 <= int(pezzo) <= 2100:
             return int(pezzo)
     return None
 

@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.40] - 2026-12-08
+
+- Le cifre in apice, come ² e ³, non danno più un problema interno: è il rilievo R40 della revisione 1 del codice. Il controllo «è una cifra» di Python vale anche per loro, ma poi la conversione in numero le rifiuta. Con una tastiera che ha un tasto per ², come quella francese, quel tasto dava un problema interno nella console invece di dire che non ha un comando; nelle statistiche dei tasti senza comando sarebbe stato descritto come una delle prime dieci playlist.
+- Lo stesso difetto c'era in altri sei punti, che ho corretto insieme: l'anno letto dai tag, che con un anno scritto in apice fermava la lettura della scheda; il filtro, che con «y>²» dava un problema interno invece della spiegazione; il numero dei marker automatici; l'anno degli indirizzi in rete; le risposte delle radio e le richieste di un pezzo di file allo speaker Cast. Ora conta come cifra solo da 0 a 9.
+- Le prove sono in tests/test_finestra.py, con i tasti ² e ³, e in tests/test_indirizzi.py, con gli altri sei punti e le statistiche. Sul codice di prima fallivano tutte e due.
+
 ## [3.31.39] - 2026-12-08
 
 - Il riconoscimento dei caratteri non usa più un metodo che i pacchetti winrt hanno dichiarato in disuso: è il rilievo R39 della revisione 1 del codice. L'immagine da far leggere a Windows nasceva con create_copy_with_alpha_from_buffer, che oggi è solo un sinonimo tenuto per compatibilità; un aggiornamento di winrt che lo togliesse avrebbe fermato i sottotitoli a immagini e il testo del karaoke dal video.

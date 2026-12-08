@@ -11573,3 +11573,13 @@ def test_i_marker_di_piu_file_in_una_passata(finestra, monkeypatch):
     finestra._salva_i_marker(*chiavi)
     assert len(passate) == 2
     assert not any(finestra.albero.ItemHasChildren(v) for v in voci)
+
+
+def test_il_tasto_esponente_non_ha_un_comando(finestra):
+    # Rilievo R40 della revisione 1 (3.31.40): con una tastiera che ha un
+    # tasto per ², come la francese, isdigit lo prendeva per una cifra e
+    # int dava un problema interno. Ora e' un tasto senza comando.
+    _tasto(finestra, "²")
+    assert _ultima(finestra) == "Il tasto ² non ha un comando."
+    _tasto(finestra, "³", maiuscolo=True)
+    assert _ultima(finestra) == "Maiuscolo+³ non ha un comando."

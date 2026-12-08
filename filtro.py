@@ -1,6 +1,6 @@
 # MeTeOra, il filtro delle playlist: dal testo scritto da chi ascolta a una funzione che dice si' o no a ogni brano.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.8.0, issue 2. Nella 1.34.0 i commenti col dollaro e la grammatica della ricerca nella console. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo e il sito dei brani dei siti, dove cercano i termini.
+# 30/09/2026: nasce con la 1.8.0, issue 2. Nella 1.34.0 i commenti col dollaro e la grammatica della ricerca nella console. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo e il sito dei brani dei siti, dove cercano i termini. Nella 3.31.40 solo le cifre da 0 a 9.
 
 """Il filtro delle playlist.
 
@@ -203,7 +203,8 @@ def _comando(lettera, operatore, valore, testo):
             raise ErroreFiltro(_("In {testo}, {valore} non è una dimensione: si scrive come 700k, 5m o 1.5g.").format(testo=testo, valore=valore))
         return lambda _b, s, _d: _confronta(s.get("dim") if s else None, operatore, soglia)
     if lettera in ("y", "r"):
-        if not valore.isdigit():
+        # Solo cifre da 0 a 9: int rifiuta ² e ³, che isdigit accetta (3.31.40).
+        if not (valore.isascii() and valore.isdigit()):
             raise ErroreFiltro(_("In {testo}, {valore} non è un numero intero.").format(testo=testo, valore=valore))
         soglia = int(valore)
         chiave = "anno" if lettera == "y" else "sottobrani"

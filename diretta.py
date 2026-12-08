@@ -1,6 +1,6 @@
 # MeTeOra, le dirette lette da MeTeOra: le radio HTTP passate a libmpv senza la sua lettura di rete.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 12/11/2026: nasce con la 3.11.0, issue 46, con le correzioni della rilettura di un sottoagente. Nella 3.11.1 il tipo, per lo speaker Cast. Nella 3.11.6 il filtro dei fotogrammi MP3 e AAC per lo speaker. Nella 3.12.0 le liste con il video riconosciute.
+# 12/11/2026: nasce con la 3.11.0, issue 46, con le correzioni della rilettura di un sottoagente. Nella 3.11.1 il tipo, per lo speaker Cast. Nella 3.11.6 il filtro dei fotogrammi MP3 e AAC per lo speaker. Nella 3.12.0 le liste con il video riconosciute. Nella 3.31.40 solo le cifre da 0 a 9 nel codice della risposta.
 
 """Le dirette HTTP lette da MeTeOra (issue 46, 3.11.0).
 
@@ -326,7 +326,7 @@ class _RispostaIcy(http.client.HTTPResponse):
         if riga.startswith("ICY "):
             riga = "HTTP/1.0 " + riga[4:]
         parti = riga.split(None, 2)
-        if len(parti) < 2 or not parti[0].startswith("HTTP/") or not parti[1].isdigit():
+        if len(parti) < 2 or not parti[0].startswith("HTTP/") or not (parti[1].isascii() and parti[1].isdigit()):
             raise http.client.BadStatusLine(riga)
         return parti[0], int(parti[1]), parti[2].strip() if len(parti) > 2 else ""
 

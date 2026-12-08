@@ -1461,3 +1461,39 @@ def test_lo_schedario_in_disparte_dice_il_guasto(tmp_path):
     os.makedirs(cartella)
     schedario.salva()
     assert os.path.isfile(schedario.percorso) and not schedario._modificato
+
+
+def test_solo_le_cifre_da_0_a_9(tmp_path):
+    # Rilievo R40 della revisione 1 (3.31.40): isdigit vale anche per ² e ³
+    # e per le altre cifre in apice, che int rifiuta con ValueError. Dove il
+    # controllo precedeva int, un tag, un filtro o una risposta strana davano
+    # un problema interno invece del ramo previsto.
+    import http.client
+    import io
+
+    import diretta
+    import marcatori
+    import schedario
+    import trasmissione
+
+    assert schedario._anno("rifatto ²⁰²⁶, uscito nel 1999") == 1999
+    with pytest.raises(filtro.ErroreFiltro):
+        filtro.Filtro("y>²")
+    assert trasmissione._intervallo("bytes=²-", 100) is None
+    assert trasmissione._intervallo("bytes=-²", 100) is None
+
+    class Presa:
+        def makefile(self, _modo):
+            return io.BytesIO(b"ICY \xc2\xb200 OK\r\n")
+
+    with pytest.raises(http.client.BadStatusLine):
+        diretta._RispostaIcy(Presa())._read_status()
+    m = marcatori.Marcatori(str(tmp_path / "Marcatori.json"))
+    k = marcatori.chiave(r"C:\m\a.mp3", 100.0)
+    m.aggiungi(k, 1.0, r"C:\m\a.mp3")["nome"] = "M²"
+    assert m.aggiungi(k, 5.0, r"C:\m\a.mp3")["nome"] == "M1"
+    assert "anno" not in indirizzi.scheda_dell_info(dict(INFO_YOUTUBE, release_year="²⁰²⁶"))["tag"]
+    s = statistiche.Statistiche(str(tmp_path / "Statistiche.json"))
+    pagina = statistiche.Pagina(s, "", None, None, {}, {}, {})
+    assert pagina.descrizione_del_tasto("²") == "" and pagina.descrizione_del_tasto("Maiuscolo con ³") == ""
+    assert pagina.descrizione_del_tasto("3") == "una delle prime dieci playlist"
