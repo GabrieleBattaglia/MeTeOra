@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.61] - 2026-12-08
+
+- Timer di spegnimento: se, mentre la domanda di Maiuscolo con S è aperta, la musica che sfuma viene fermata da fuori, per esempio dalla barra delle applicazioni o dallo speaker, chiudendo la domanda la sfumatura non riparte più. Prima girava a vuoto sul brano fermo e diceva Timer scaduto una volta di troppo. È il rilievo R64 della revisione 1 del codice.
+- La prova è in tests/test_finestra.py: sul codice di prima la sfumatura ripartiva.
+
 ## [3.31.60] - 2026-12-08
 
 - La ricerca dei banchi di suoni MIDI nei dischi dice a che punto è ogni dieci secondi, come la lettura di una cartella con le sue sottocartelle: prima lo diceva ogni 2000 cartelle, e su un disco veloce, con la Lettura della console accesa, NVDA balbettava numeri più volte al secondo. È il rilievo R62 della revisione 1 del codice.

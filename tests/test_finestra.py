@@ -7827,6 +7827,27 @@ def test_la_domanda_del_timer_ferma_la_sfumatura_finche_e_aperta(finestra, monke
     assert finestra._inizio_della_sfumatura is not None
 
 
+def test_la_sfumatura_chiusa_durante_la_domanda_non_riparte(finestra, monkeypatch, suoni_annotati):
+    # Rilievo R64: uno stop venuto da fuori, mentre la domanda del timer e'
+    # aperta, chiude la sfumatura; dopo la domanda non riparte.
+    _pl, _suonati, adesso, _attenuazioni = _timer_che_sfuma(finestra, monkeypatch)
+
+    class ConStop(_DialogoAnnullato):
+        def ShowModal(self):
+            finestra._ferma(sfumando=False)
+            return wx.ID_CANCEL
+
+    finestra._scade_il_timer()
+    adesso[0] += 5
+    monkeypatch.setattr(modulo, "DialogoTesto", ConStop())
+    _tasto(finestra, "s", maiuscolo=True)
+    try:
+        assert finestra._inizio_della_sfumatura is None and not finestra._orologio_della_sfumatura.IsRunning()
+        assert _ultima(finestra) == "Timer non cambiato. Adesso non c'è un timer."
+    finally:
+        finestra._togli_il_timer()
+
+
 class _TVITEMW(ctypes.Structure):
     _fields_ = [("mask", ctypes.c_uint), ("hItem", ctypes.c_void_p), ("state", ctypes.c_uint), ("stateMask", ctypes.c_uint),
                 ("pszText", ctypes.c_wchar_p), ("cchTextMax", ctypes.c_int), ("iImage", ctypes.c_int), ("iSelectedImage", ctypes.c_int),
