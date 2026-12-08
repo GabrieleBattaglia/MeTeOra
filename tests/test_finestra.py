@@ -3013,6 +3013,17 @@ def _beep_rimandato(finestra, monkeypatch, ritardi):
     import suoni
 
     monkeypatch.setattr(suoni, "attesa", lambda: ritardi.pop(0) if ritardi else 0.0)
+
+    # Senza il ciclo della finestra i timer di wx non scattano: allo scadere
+    # la funzione arriva con CallAfter, che wx.Yield esegue.
+    def piu_tardi(millesimi, funzione, *argomenti):
+        def scadenza():
+            time.sleep(millesimi / 1000)
+            wx.CallAfter(funzione, *argomenti)
+
+        threading.Thread(target=scadenza, daemon=True).start()
+
+    monkeypatch.setattr(wx, "CallLater", piu_tardi)
     fuoco = [finestra.albero]
     monkeypatch.setattr(wx.Window, "FindFocus", staticmethod(lambda: fuoco[0]))
     return fuoco
@@ -3025,6 +3036,20 @@ def test_beep_del_livello_aspetta_il_suono_del_comando(finestra, monkeypatch, li
     _beep_rimandato(finestra, monkeypatch, [0.1])
     _nell_albero(finestra, wx.WXK_BACK)
     assert livelli_annotati == []
+    assert _aspetta(lambda: livelli_annotati == [2])
+
+
+def test_beep_rimandato_senza_un_filo(finestra, monkeypatch, livelli_annotati):
+    # L'attesa e' quella di _dopo_il_suono, non un filo per ogni cambio.
+    def vietato(*_a, **_k):
+        raise AssertionError("un filo per il beep")
+
+    monkeypatch.setattr(threading, "Timer", vietato)
+    rock, = _playlist_di_prova(finestra, ("a.mp3",))
+    finestra._seleziona(next(finestra._figli(rock)))
+    _beep_rimandato(finestra, monkeypatch, [0.1])
+    with contextlib.suppress(AssertionError):
+        _nell_albero(finestra, wx.WXK_BACK)
     assert _aspetta(lambda: livelli_annotati == [2])
 
 

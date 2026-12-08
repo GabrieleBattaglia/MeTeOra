@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.44] - 2026-12-08
+
+- Il beep dei livelli della plancia, quando aspetta la fine del suono di un comando, non apre più un filo a ogni cambio di livello: aspetta con un timer della finestra, come gli altri suoni rimandati. È il rilievo R45 della revisione 1 del codice.
+- Nello stesso rilievo, pezzi di codice scritti due volte ora sono uno: quello che segue la ricerca per iniziale e le frecce Sinistra e Destra, il nome dei tasti con Ctrl, Alt e Maiuscolo nelle statistiche, l'inizio e la fine dei salti fra i capitoli e la lettura dei capitoli dalla scheda. Per chi usa MeTeOra non cambia niente, ma una correzione futura vale per tutti i punti insieme.
+- La prova è in tests/test_finestra.py: il beep rimandato arriva senza aprire un filo. Sul codice di prima falliva.
+
 ## [3.31.43] - 2026-12-08
 
 - Nel pacchetto compilato, la riga di un problema interno nella console indica di nuovo il punto di MeTeOra: è il rilievo R44 della revisione 1 del codice. Nel pacchetto anche la libreria di Python e quelle esterne, come mpv, vengono dalla cartella del programma, e la riga poteva indicare uno dei loro file invece di quello di MeTeOra. Ora MeTeOra riconosce i suoi file da un elenco, che una prova tiene in pari coi sorgenti. Il resoconto intero nel registro era già giusto.
