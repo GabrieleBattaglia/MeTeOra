@@ -28,16 +28,14 @@ from ctypes import wintypes
 import formati
 import questa_rete
 from lingua import _, ngettext
-from ricerca import in_rete
+from ricerca import UNITA_DI_RETE, in_rete
 
 # Traduttori: i nomi dei mesi, nelle date come «4 ottobre 2026 alle 9:05».
 MESI = (_("gennaio"), _("febbraio"), _("marzo"), _("aprile"), _("maggio"), _("giugno"), _("luglio"), _("agosto"), _("settembre"), _("ottobre"),
     _("novembre"), _("dicembre"))
 _NASCOSTO_O_DI_SISTEMA = stat.FILE_ATTRIBUTE_HIDDEN | stat.FILE_ATTRIBUTE_SYSTEM
-# Il codice DRIVE_REMOTE di GetDriveTypeW, quello delle unita' di rete
-# (3.31.58, rilievo R60).
-UNITA_DI_RETE = 4
-# Il nome dei tipi di unita' di GetDriveTypeW.
+# Il nome dei tipi di unita' di GetDriveTypeW; UNITA_DI_RETE, quello delle
+# unita' di rete, viene da ricerca (3.31.58, rilievo R60).
 TIPI_DI_UNITA = {2: _("unità rimovibile"), 3: _("disco locale"), UNITA_DI_RETE: _("unità di rete"), 5: _("unità CD o DVD"), 6: _("disco in memoria")}
 
 
