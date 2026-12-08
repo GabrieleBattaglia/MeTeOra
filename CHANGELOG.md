@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.50] - 2026-12-08
+
+- Nel sottomenu Aggiungi alla playlist il nome di una playlist si legge com'è: è il rilievo R51 della revisione 1 del codice. Per i menu di Windows la e commerciale segna la lettera di scelta rapida, e così Rock & Blues compariva, e NVDA lo leggeva, come Rock Blues, e AC&DC come ACDC; una tabulazione nel nome ne tagliava il resto.
+- Ora vale per tutte le voci dei menu che vengono dai dati, playlist e tag compresi: i tag lo facevano già, ognuno per conto suo, e ora lo fa un punto solo.
+- La prova è in tests/test_finestra.py: Rock & Blues e AC&DC si leggono interi nel sottomenu. Sul codice di prima falliva.
+
 ## [3.31.49] - 2026-12-08
 
 - F4 su una selezione non mette più due volte lo stesso file nei Preferiti: è il rilievo R50 della revisione 1 del codice. Se la selezione prendeva lo stesso file da due playlist diverse, entrava due volte, mentre F4 su una voce sola lo rifiuta perché è già nei Preferiti. Ora entra una volta, e la riga lo conta fra quelli che c'erano già.

@@ -1613,7 +1613,11 @@ def test_i_tag_con_f11_e_il_sottomenu(finestra, monkeypatch, suoni_annotati, tmp
     assert _ultima(finestra) == "Titolo di canzone.wav: Ballata & co." and suoni_annotati[-2:] == ["domanda", "tag_cambiato"]
     assert finestra.schedario.scheda(canzone)["tag"]["titolo"] == "Ballata & co"
     voci = dict(finestra._voci_del_menu(finestra._dati(prima)))
-    assert voci["Tag"][0][0] == "Titolo: Ballata && co"
+    assert voci["Tag"][0][0] == "Titolo: Ballata & co"
+    menu = wx.Menu()
+    finestra._riempi_menu(menu, voci["Tag"][:1])
+    assert menu.GetMenuItems()[0].GetItemLabelText() == "Titolo: Ballata & co"
+    menu.Destroy()
     # Un anno scritto male non si scrive; lo stesso valore e Esc non cambiano niente.
     anno = next(azione for etichetta, azione in voci["Tag"] if etichetta.startswith("Anno"))
     monkeypatch.setattr(modulo, "DialogoTesto", _DialogoFinto("99"))
@@ -2242,6 +2246,18 @@ def test_x_su_cio_che_suona_riparte_da_capo(finestra, monkeypatch, suoni_annotat
     monkeypatch.setattr(finestra.motore, "pausa", lambda valore=None, sfumando=False: False)
     _tasto(finestra, "x")
     assert _ultima(finestra).startswith("Riprende")
+
+
+def test_nomi_delle_playlist_nel_menu_come_sono(finestra):
+    # La e commerciale e la tabulazione di un nome sono testo, non comandi di wx.
+    _playlist_di_prova(finestra, ("a.mp3",))
+    finestra.archivio.playlist[0].nome = "Rock & Blues"
+    finestra.archivio.nuova("AC&DC\tlive")
+    menu = wx.Menu()
+    finestra._riempi_menu(menu, [("Aggiungi alla playlist", finestra._menu_aggiungi(lambda: []))])
+    sottomenu = menu.GetMenuItems()[0].GetSubMenu()
+    assert [v.GetItemLabelText() for v in sottomenu.GetMenuItems()][:2] == ["Rock & Blues", "AC&DC live"]
+    menu.Destroy()
 
 
 def test_f4_sulla_selezione_senza_doppioni(finestra):
