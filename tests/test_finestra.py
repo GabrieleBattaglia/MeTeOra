@@ -10779,6 +10779,30 @@ def test_il_testo_salvato_del_video(finestra, monkeypatch, suoni_annotati):
     assert _ultima(finestra) == "Testo del karaoke dal video, dalla cartella Testi; il riconoscimento legge i tratti che mancano."
 
 
+def test_il_testo_salvato_con_la_durata_di_un_altro_brano_si_ripara(finestra, monkeypatch):
+    # Rilievo R5 della revisione 1 (3.31.5): fino alla 3.31.4 nell'indice dei
+    # testi poteva finire la durata del brano seguente. Un video da 240
+    # secondi letto fino a 175, con la durata 180 del seguente, risultava
+    # completo, e il riconoscimento non ripartiva piu'. Ora completo si conta
+    # sulla durata vera, che il motore e lo schedario sanno.
+    import testi_dei_video
+
+    stato, chiamate, _video_letto = _karaoke_finto(finestra, monkeypatch, "Adele - Hello (Karaoke Version)")
+    testi_dei_video.salva(stato["in_corso"], "Adele - Hello", 180.0, [(5.0, ["Hello"])], [(0.0, 175.0)])
+    assert testi_dei_video.voce(stato["in_corso"])["completo"]
+    monkeypatch.setattr(type(finestra.motore), "durata", property(lambda _self: 240.0))
+    stato["tracce"] = _tracce(sottotitoli=1)
+    stato["tracce"]["sub"][0]["title"] = "Testo del karaoke, dal video"
+    finestra._aggiorna_il_video()
+    assert chiamate[-1] == ("sid", "1") and finestra._lettura is not None and finestra._lettura.tipo == "karaoke"
+    assert finestra._lettura.coperti == [(0.0, 175.0)]
+    # A video spento l'immagine del sito si chiede lo stesso: lo schedario sa la durata vera.
+    finestra.impostazioni["video"] = False
+    assert not finestra._video_negli_indirizzi(finestra.coda.corrente)
+    finestra.schedario.metti_la_scheda(stato["in_corso"], {"durata": 240.0})
+    assert finestra._video_negli_indirizzi(finestra.coda.corrente)
+
+
 def test_i_video_karaoke_dei_siti_si_chiedono_con_l_immagine(finestra, monkeypatch):
     # 3.28.2, dal collaudo di Gabriele: con il video spento i siti davano solo
     # l'audio, e il testo del karaoke dal video non aveva niente da leggere.

@@ -210,6 +210,47 @@ def test_la_lettura_con_l_archivio_salva_il_testo(monkeypatch):
     assert [r.strofa for r in righe] == [True, False, True, False] and righe[0].inizio == pytest.approx(4.4, abs=0.01)
 
 
+@pytest.mark.parametrize("seguente", [12.0, 600.0, None])
+def test_il_cambio_di_brano_non_cambia_la_durata_del_testo(monkeypatch, seguente):
+    # Rilievo R5 della revisione 1 (3.31.5). Quando la coda avanza, la finestra
+    # ferma la lettura a brano nuovo gia' partito: il salvataggio finale
+    # chiedeva la durata al motore, che rispondeva con quella del brano
+    # seguente. Con uno piu' corto il testo risultava completo senza esserlo,
+    # e il riconoscimento non ripartiva piu'; con uno piu' lungo, mai completo.
+    motore = _MotoreFinto(durata=60.0)
+    lettura, _detti, _avvisi, _lette = _lettura(monkeypatch, motore, lambda titolo: [CANDIDATO])
+    lettura.avvia()
+    for _volta in range(4000):
+        if motore._posizione >= 20.0:
+            break
+        lettura._fermo.wait(0.005)
+    motore.in_corso, motore.durata = "https://www.youtube.com/watch?v=seguente000", seguente
+    lettura._fermo.wait(0.05)
+    lettura.ferma()
+    lettura.aspetta(5)
+    voce = testi_dei_video.voce(YOUTUBE)
+    assert voce["durata"] == 60.0 and not voce["completo"] and voce["righe"] == 4
+    assert lettura.salvataggi[-1][0]["completato"] is False
+
+
+def test_la_durata_che_arriva_dopo_si_ricorda(monkeypatch):
+    # La durata di un indirizzo puo' arrivare a lettura cominciata: vale
+    # l'ultima vista mentre il video e' quello della lettura (3.31.5).
+    motore = _MotoreFinto(durata=None)
+    lettura, _detti, _avvisi, _lette = _lettura(monkeypatch, motore, lambda titolo: [CANDIDATO])
+    lettura.avvia()
+    for _volta in range(4000):
+        if motore._posizione >= 12.0:
+            motore.durata = 60.0
+        if motore._posizione >= 20.0:
+            break
+        lettura._fermo.wait(0.005)
+    motore.in_corso, motore.durata = None, None
+    lettura.ferma()
+    lettura.aspetta(5)
+    assert testi_dei_video.voce(YOUTUBE)["durata"] == 60.0
+
+
 def test_senza_archivio_si_dice_l_ocr(monkeypatch):
     motore = _MotoreFinto()
 

@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.5] - 2026-12-08
+
+- Il testo di un video karaoke, letto dall'immagine e tenuto nella cartella Testi, non prende più la durata del brano seguente: è il rilievo R5 della revisione 1 del codice. Quando la coda avanza, la lettura si ferma a brano nuovo già partito, e il salvataggio finale chiedeva la durata al motore, che rispondeva con quella del brano nuovo. Finiva nell'indice dei testi, e su quella si decide se un testo è completo. Con un brano seguente più corto il testo risultava completo senza esserlo, il riconoscimento restava spento e le righe mancanti non si leggevano più; con uno più lungo non diventava mai completo, e il riconoscimento ripartiva a ogni ascolto. Capitava a ogni avanzamento della coda, senza nessun avviso. Ora la lettura ricorda la durata che vede mentre suona il suo video, e salva quella. Se alla fermata il motore non aveva ancora un brano, la durata non si perde più.
+- I testi già salvati con la durata di un altro brano si riparano da soli: quando il video suona di nuovo, completo si conta sulla durata vera, che il motore sa, e per decidere se chiedere al sito anche l'immagine su quella che lo schedario sa. Se mancano dei tratti il riconoscimento riparte, e il salvataggio scrive la durata giusta.
+- Nel giro di lettura il punto e la durata valgono solo se, dopo averli chiesti, il video in corso è ancora quello della lettura: fra una domanda e l'altra il brano può cambiare.
+- Le prove sono in tests/test_karaoke_dal_video.py, col motore finto che cambia brano prima della fermata, in tests/test_testi_dei_video.py e in tests/test_finestra.py.
+
 ## [3.31.4] - 2026-12-08
 
 - Maiuscolo con H ora torna anche al segnalibro messo su un indirizzo in rete o su una radio: è il rilievo R4 della revisione 1 del codice. Il comando chiedeva al disco se il percorso del segnalibro era un file, e per un indirizzo la risposta è sempre no: Ctrl e Maiuscolo con H dicevano Segnalibro su, e poi Maiuscolo con H rispondeva ogni volta che il file del segnalibro non c'era più, leggendo l'indirizzo per intero. Il resto era già pronto: il segnalibro ritrova il brano negli Indirizzi, nei Preferiti in rete o nella playlist del sito, e se da lì è stato tolto lo suona da solo, dal punto segnato.

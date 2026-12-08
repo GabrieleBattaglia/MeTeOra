@@ -1,6 +1,6 @@
 # MeTeOra, il testo dei video karaoke: letto dall'immagine, con le parole esatte dell'archivio dei testi.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele.
+# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore.
 
 """Il testo dei video karaoke, come quelli di Sing King, che non hanno
 sottotitoli: le parole sono disegnate nell'immagine.
@@ -411,6 +411,8 @@ class LetturaDelKaraoke(_Lettura):
         self._candidati = None
         self._risposta = threading.Event()
         self._annunciato = None
+        # La durata del video, vista mentre e' lui che suona (3.31.5).
+        self._durata = 0
 
     def _chiedi_all_archivio(self):
         try:
@@ -476,13 +478,19 @@ class LetturaDelKaraoke(_Lettura):
     def salva_ora(self):
         """Il testo letto fin qui nella cartella Testi; mai un errore. Senza
         righe dette non si salva niente, nemmeno i tratti: chi passa dalla
-        scelta con D per arrivare agli impressi non lascia segni."""
+        scelta con D per arrivare agli impressi non lascia segni.
+        La durata e' quella vista nei giri, mentre suonava questo video, e
+        non si chiede qui al motore (3.31.5, rilievo R5 della revisione 1):
+        quando la coda avanza la finestra ferma la lettura a brano nuovo
+        gia' partito, e il motore direbbe la durata di quello. Finiva
+        nell'indice dei testi, e un brano seguente piu' corto faceva
+        risultare completo un testo che non lo era."""
         tratti = [(a, b + INTERVALLO) for a, b in self.tratti if b > a]
         if not self.gruppi:
             return
         try:
             gruppi = unisci_i_gruppi(self.gruppi, self._posizioni)
-            esito = self._salva(self.percorso, self.titolo, self._motore.durata or 0, gruppi, tratti, self.archivio_usato)
+            esito = self._salva(self.percorso, self.titolo, self._durata, gruppi, tratti, self.archivio_usato)
         except Exception as errore:  # noqa: BLE001 - un testo che non si salva non ferma la lettura
             self._giro_guasto(errore)
             return
@@ -518,9 +526,14 @@ class LetturaDelKaraoke(_Lettura):
             motore = self._motore
             if motore.in_pausa or motore.in_corso != self.percorso:
                 continue
-            posizione = motore.posizione
-            if posizione is None:
+            posizione, durata = motore.posizione, motore.durata
+            # Punto e durata valgono solo se, dopo averli letti, il video in
+            # corso e' ancora questo: fra una domanda e l'altra il brano
+            # puo' cambiare, e sarebbero quelli del seguente (3.31.5).
+            if posizione is None or motore.in_corso != self.percorso:
                 continue
+            if durata:
+                self._durata = durata
             if testi_dei_video.coperto(self._coperti_prima, posizione):
                 tratto = None
                 continue

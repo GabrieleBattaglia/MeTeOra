@@ -52,6 +52,12 @@ def test_salva_unisce_e_diventa_karaoke():
     voce = testi_dei_video.voce(URL)
     assert voce["coperti"] == [(0.0, 200.0)] and voce["completo"] and voce["durata"] == 200.0 and voce["archivio"] == "Rick - Song"
     assert testi_dei_video.salva(URL, "x", 1, [], []) is None
+    # La durata vera, se chi chiama la sa, vale al posto di quella dell'indice
+    # (3.31.5, rilievo R5): fino alla 3.31.4 li' poteva finire la durata del
+    # brano seguente, e un testo letto a meta' risultava completo.
+    lungo = testi_dei_video.voce(URL, 400.0)
+    assert lungo["durata"] == 400.0 and not lungo["completo"] and lungo["coperti"] == [(0.0, 200.0)]
+    assert testi_dei_video.voce(URL, 205.0)["completo"] and testi_dei_video.voce(URL, None)["durata"] == 200.0 and testi_dei_video.voce(URL, 0)["completo"]
 
 
 def test_un_gruppo_completato_sostituisce_quello_salvato_a_meta():

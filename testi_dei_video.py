@@ -1,6 +1,6 @@
 # MeTeOra, la cartella Testi: i testi del karaoke letti dai video, tenuti per la volta dopo.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026.
+# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa.
 
 """I testi del karaoke che karaoke_dal_video legge da un video, salvati.
 
@@ -121,9 +121,13 @@ def coperto(tratti, istante):
     return any(inizio <= istante <= fine for inizio, fine in tratti)
 
 
-def voce(percorso):
+def voce(percorso, durata=None):
     """Quello che l'indice sa del video: un dizionario con coperti, durata,
-    righe, archivio e completo; None se il video non ha un testo salvato."""
+    righe, archivio e completo; None se il video non ha un testo salvato.
+    durata e' quella vera del video, se chi chiama la sa: vale al posto di
+    quella dell'indice, e completo si conta su di lei (3.31.5). Fino alla
+    3.31.4 nell'indice poteva finire la durata del brano seguente, e un
+    testo letto a meta' risultava completo: cosi' si ripara da solo."""
     nome = chiave(percorso)
     if nome is None:
         return None
@@ -132,7 +136,7 @@ def voce(percorso):
     if not isinstance(dati, dict) or not os.path.isfile(os.path.join(cartella(), nome + ".lrc")):
         return None
     tratti = unisci(dati.get("coperti") or [])
-    durata = float(dati.get("durata") or 0)
+    durata = float(durata or dati.get("durata") or 0)
     return {"coperti": tratti, "durata": durata, "righe": int(dati.get("righe") or 0), "archivio": dati.get("archivio") or "",
             "completo": _completo(tratti, durata)}
 
