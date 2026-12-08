@@ -149,6 +149,37 @@ def test_la_resa_di_un_vgm(tmp_path):
         brano.ferma()
 
 
+def test_un_percorso_con_lettere_fuori_dalla_pagina_ansi(tmp_path):
+    """libgme apre i file con le funzioni a caratteri stretti, e un percorso
+    con una lettera accentata, passato in UTF-8, non si apriva: il file ora
+    lo legge MeTeOra, e a libgme vanno i byte (3.31.3, rilievo R3 della
+    revisione 1). Vale per il file, per il .m3u accanto e per un VGZ, a cui
+    gzip si toglie qui; e anche per le lettere che la pagina 1252 non ha."""
+    import gzip
+
+    import numpy as np
+
+    cartella = tmp_path / "città Łódź 日本"
+    cartella.mkdir()
+    percorso = vgm_di_prova(cartella / "perché.vgm", 2)
+    assert chip.info(percorso)["durate"] == [2 + chip.CODA]
+    brano = chip.BranoChip(percorso, 1, 2 + chip.CODA)
+    try:
+        assert brano.aspetta(brano.totale, 10) and np.abs(brano.dati[:chip.sid.FREQUENZA * 2].astype(np.float64)).max() > 1000
+    finally:
+        brano.ferma()
+    gioco = nsf_di_prova(cartella / "giòco.nsf")
+    (cartella / "giòco.m3u").write_text("giòco.nsf::NSF,2,Il secondo,0:42,,3\n", encoding="cp1252")
+    assert chip.info(gioco)["titoli"] == ["Il secondo"]
+    compresso = cartella / "compresso.vgz"
+    with open(percorso, "rb") as f:
+        compresso.write_bytes(gzip.compress(f.read()))
+    assert chip.info(str(compresso))["durate"] == [2 + chip.CODA]
+    # Un file che non c'è si dice con OSError, come quando libgme non lo apre.
+    with pytest.raises(OSError):
+        chip._apri(str(cartella / "manca.vgm"), chip.sid.FREQUENZA)
+
+
 def test_un_brano_che_gira_in_tondo_sfuma(tmp_path):
     import numpy as np
 

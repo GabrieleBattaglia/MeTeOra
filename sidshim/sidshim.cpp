@@ -19,18 +19,41 @@ struct Lettore {
 
 extern "C" {
 
-__declspec(dllexport) Lettore *sid_apri(const char *percorso, unsigned int frequenza, int stereo) {
+static Lettore *nuovo_lettore(unsigned int frequenza, int stereo) {
     Lettore *l = new (std::nothrow) Lettore();
     if (!l) return nullptr;
     l->frequenza = frequenza;
     l->stereo = stereo != 0;
     l->costruttore.create(l->motore.info().maxsids());
     l->costruttore.filter(true);
-    l->brano = new SidTune(percorso);
+    return l;
+}
+
+static Lettore *con_il_brano(Lettore *l, SidTune *brano) {
+    l->brano = brano;
     if (!l->brano->getStatus()) {
         strncpy(l->errore, l->brano->statusString(), sizeof(l->errore) - 1);
     }
     return l;
+}
+
+// Apre il file dal percorso, che SidTune legge con le funzioni a caratteri
+// stretti: su Windows il nome va nella pagina di codici ANSI, e le lettere
+// che la pagina non ha non passano. Resta per il riscaldamento, col percorso
+// vuoto, e per chi ha ancora la sidshim.dll di prima.
+__declspec(dllexport) Lettore *sid_apri(const char *percorso, unsigned int frequenza, int stereo) {
+    Lettore *l = nuovo_lettore(frequenza, stereo);
+    if (!l) return nullptr;
+    return con_il_brano(l, new SidTune(percorso));
+}
+
+// Apre il brano dai byte del file, che legge chi chiama: cosi' il nome del
+// file non passa di qui, con qualunque lettera sia scritto (MeTeOra 3.31.3).
+// SidTune copia i byte: chi chiama li puo' lasciare subito.
+__declspec(dllexport) Lettore *sid_apri_da_memoria(const unsigned char *dati, unsigned int lunghezza, unsigned int frequenza, int stereo) {
+    Lettore *l = nuovo_lettore(frequenza, stereo);
+    if (!l) return nullptr;
+    return con_il_brano(l, new SidTune(dati, lunghezza));
 }
 
 __declspec(dllexport) const char *sid_errore(Lettore *l) {

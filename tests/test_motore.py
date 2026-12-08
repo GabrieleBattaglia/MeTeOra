@@ -1277,6 +1277,35 @@ def test_un_salto_durante_la_discesa_mette_subito_la_pausa(crea, tmp_path):
 TURBO_OUTRUN = r"E:\C64Music\MUSICIANS\T\Tel_Jeroen\Turbo_Outrun.sid"
 
 
+def _sid_di_prova(percorso):
+    """Un PSID con un brano muto: init e play sono un RTS."""
+    import struct
+
+    testa = b"PSID" + struct.pack(">HHHHHHHI", 2, 0x7C, 0, 0x1000, 0x1003, 1, 1, 0) + b"Prova".ljust(32, b"\0") + b"ClaudIA".ljust(32, b"\0") + b"2026".ljust(
+        32, b"\0") + bytes(6)
+    percorso.write_bytes(testa + b"\x00\x10" + b"\x60\xea\xea\x60")
+    return str(percorso)
+
+
+def test_un_sid_in_una_cartella_con_lettere_accentate(tmp_path):
+    """sidshim apriva il file dal percorso, in UTF-8, e libsidplayfp lo
+    leggeva nella pagina di codici ANSI: un SID in una cartella con una
+    lettera accentata non suonava. Ora il file lo legge MeTeOra, e a sidshim
+    vanno i byte (3.31.3, rilievo R3 della revisione 1). Con una sidshim.dll
+    di prima il percorso va nella pagina ANSI, e passano le lettere che ha."""
+    cartelle = ["città è perché"] + (["Łódź 日本"] if modulo.sid._DA_MEMORIA else [])
+    for nome in cartelle:
+        cartella = tmp_path / nome
+        cartella.mkdir()
+        brano = modulo.sid.BranoSid(_sid_di_prova(cartella / "prova.sid"), 1, 0.5)
+        try:
+            assert brano.aspetta(brano.totale, 10)
+        finally:
+            brano.ferma()
+    with pytest.raises(OSError):
+        modulo.sid.BranoSid(str(tmp_path / "manca.sid"), 1, 0.5)
+
+
 @pytest.mark.skipif(not os.path.isfile(TURBO_OUTRUN), reason="serve la collezione HVSC")
 def test_attesa_del_sid(crea, tmp_path):
     import shutil

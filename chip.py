@@ -1,6 +1,6 @@
 # MeTeOra, la musica delle console: libgme, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8. Nella 1.113.1 le informazioni di un file di cui libgme non legge nessun brano hanno titolo, autore e copyright vuoti, e lo schedario non cade piu' (issue 24).
+# 03/10/2026: nasce con la tappa 8. Nella 1.113.1 le informazioni di un file di cui libgme non legge nessun brano hanno titolo, autore e copyright vuoti, e lo schedario non cade piu' (issue 24). Nella 3.31.3 il file lo legge Python e libgme riceve i byte, cosi' si aprono anche le cartelle con lettere accentate.
 
 """La musica delle console con libgme, Game Music Emu (tappa 8).
 
@@ -21,10 +21,12 @@ file .m3u accanto, con lo stesso nome, li ordina, li nomina e ne dice le
 durate; MeTeOra lo carica quando nomina proprio quel file.
 """
 
+import contextlib
 import ctypes
 import os
 import threading
 import time
+import zlib
 
 import numpy as np
 
@@ -35,6 +37,9 @@ import sid
 # che finiscono da soli.
 DISSOLVENZA = 8.0
 CODA = 1.0
+# Il file piu' pesante che si legge per darlo a libgme, anche dopo aver
+# tolto gzip: i file delle console pesano da pochi KB a qualche MB.
+PESO_MASSIMO = 64 << 20
 # libgme apre un file solo per leggerne le informazioni con questa frequenza.
 _SOLO_INFORMAZIONI = -1
 
@@ -63,8 +68,11 @@ def _gme():
         dll = ctypes.CDLL(os.path.join(librerie.LIB, "libgme.dll"))
         p = ctypes.c_void_p
         firme = {
-            "gme_open_file": (ctypes.c_char_p, [ctypes.c_char_p, ctypes.POINTER(p), ctypes.c_int]),
-            "gme_load_m3u": (ctypes.c_char_p, [p, ctypes.c_char_p]),
+            "gme_identify_header": (ctypes.c_char_p, [ctypes.c_char_p]),
+            "gme_identify_extension": (p, [ctypes.c_char_p]),
+            "gme_new_emu": (p, [p, ctypes.c_int]),
+            "gme_load_data": (ctypes.c_char_p, [p, ctypes.c_char_p, ctypes.c_long]),
+            "gme_load_m3u_data": (ctypes.c_char_p, [p, ctypes.c_char_p, ctypes.c_long]),
             "gme_track_count": (ctypes.c_int, [p]),
             "gme_track_info": (ctypes.c_char_p, [p, ctypes.POINTER(ctypes.POINTER(_Info)), ctypes.c_int]),
             "gme_free_info": (None, [ctypes.POINTER(_Info)]),
@@ -85,19 +93,55 @@ def _testo(byte):
     return byte.decode("cp1252", "replace").strip() if byte else ""
 
 
+def _leggi(percorso):
+    """I byte di un file delle console, senza la compressione di gzip, come
+    quella dei VGZ, che libgme toglieva da se' leggendo il file. OSError se
+    non si legge, o pesa piu' di PESO_MASSIMO."""
+    with open(percorso, "rb") as f:
+        dati = f.read(PESO_MASSIMO + 1)
+    if dati[:2] == b"\x1f\x8b":
+        try:
+            sciolto = zlib.decompressobj(wbits=31)
+            dati = sciolto.decompress(dati, PESO_MASSIMO + 1)
+        except zlib.error as e:
+            raise OSError(str(e)) from e
+    if len(dati) > PESO_MASSIMO:
+        raise OSError("il file è troppo grande")
+    return dati
+
+
 def _apri(percorso, frequenza):
-    """L'emulatore di libgme per il file, con il suo .m3u se c'e'. OSError
-    se libgme non lo apre."""
+    """L'emulatore di libgme per il file, con il suo .m3u se c'e', e i byte
+    che gli sono stati dati, da tenere finche' l'emulatore vive. OSError se
+    il file non si legge o libgme non lo apre.
+    Dalla 3.31.3 il file lo legge MeTeOra, e a libgme vanno i byte: libgme
+    apre i file con le funzioni a caratteri stretti, che su Windows vogliono
+    il nome nella pagina di codici ANSI, e un percorso con una lettera
+    accentata, passato in UTF-8, non si apriva (rilievo R3 della revisione
+    1). Il tipo si riconosce dai primi byte e, se non basta, dall'estensione,
+    come fa gme_open_file."""
     gme = _gme()
-    emu = ctypes.c_void_p()
-    errore = gme.gme_open_file(os.fsencode(percorso), ctypes.byref(emu), frequenza)
+    dati = _leggi(percorso)
+    estensione = os.path.splitext(percorso)[1][1:].encode("ascii", "replace")
+    tipo = gme.gme_identify_extension(gme.gme_identify_header(dati.ljust(4, b"\0"))) or gme.gme_identify_extension(estensione)
+    if not tipo:
+        raise OSError(f"libgme non apre {percorso}: tipo di file sconosciuto")
+    emu = ctypes.c_void_p(gme.gme_new_emu(tipo, frequenza))
+    if not emu:
+        raise OSError(f"libgme non apre {percorso}: manca la memoria")
+    errore = gme.gme_load_data(emu, dati, len(dati))
     if errore:
+        gme.gme_delete(emu)
         raise OSError(f"libgme non apre {percorso}: {_testo(errore)}")
+    lista = b""
     m3u = _m3u_del_file(percorso)
     if m3u:
-        # Un .m3u sbagliato non ferma niente: restano i brani del file.
-        gme.gme_load_m3u(emu, os.fsencode(m3u))
-    return emu
+        # Un .m3u sbagliato, o che non si legge, non ferma niente: restano i brani del file.
+        with contextlib.suppress(OSError):
+            with open(m3u, "rb") as f:
+                lista = f.read(PESO_MASSIMO)
+            gme.gme_load_m3u_data(emu, lista, len(lista))
+    return emu, (dati, lista)
 
 
 def _m3u_del_file(percorso):
@@ -147,7 +191,7 @@ def info(percorso):
     if presente():
         gme = _gme()
         try:
-            emu = _apri(percorso, _SOLO_INFORMAZIONI)
+            emu, _byte = _apri(percorso, _SOLO_INFORMAZIONI)
         except OSError:
             emu = None
         if emu is not None:
@@ -187,7 +231,7 @@ class BranoChip(sid.BranoSid):
 
     def __init__(self, percorso, traccia, secondi):
         gme = _gme()
-        self._emu = _apri(percorso, sid.FREQUENZA)
+        self._emu, self._byte = _apri(percorso, sid.FREQUENZA)
         errore = gme.gme_start_track(self._emu, traccia - 1)
         puntatore = ctypes.POINTER(_Info)()
         if errore or gme.gme_track_info(self._emu, ctypes.byref(puntatore), traccia - 1):

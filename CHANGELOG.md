@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.3] - 2026-12-08
+
+- I SID e la musica delle console ora si aprono anche quando la cartella o il nome del file hanno una lettera accentata, o di un altro alfabeto: è il rilievo R3 della revisione 1 del codice. Le due librerie, libsidplayfp dentro sidshim.dll e libgme, aprono i file con le funzioni di Windows a caratteri stretti, che vogliono il nome nella pagina di codici ANSI, la 1252 sulle macchine italiane; MeTeOra lo passava in UTF-8, e ogni lettera non ASCII arrivava storpiata. Un SID in una cartella Città, Università o sotto un nome utente accentato non suonava, e la console diceva solo che non riusciva a suonarlo; un file delle console perdeva anche i sottobrani. Ora il file lo legge MeTeOra, e alle librerie vanno i byte: il nome non passa più di lì, con qualunque lettera sia scritto, polacco, cirillico e giapponese compresi.
+- Per le console libgme riconosce il formato dai primi byte, e dall'estensione dove l'intestazione non basta; MeTeOra apre da sé i file compressi con gzip, come i VGZ, e la lista M3U che sta accanto al file con lo stesso nome, come quella di un NSF, anche lei letta e passata in byte. Un file oltre i 64 MB non si legge, e si dice come un file che non si apre.
+- Per i SID sidshim.dll ha una funzione nuova, sid_apri_da_memoria, e va ricompilata: chi lavora dai sorgenti rilanci strumenti/prepara_ambiente.py --solo-sid. Con una sidshim.dll di prima MeTeOra passa il percorso nella pagina ANSI, che copre le lettere accentate dell'italiano ma non quelle che la pagina non ha.
+- Le prove sono in tests/test_chip.py e tests/test_motore.py, con cartelle dal nome accentato, polacco e giapponese: fin qui non lo vedevano perché la cartella delle prove ha sempre un nome ASCII.
+
 ## [3.31.2] - 2026-12-08
 
 - Le radio il cui indirizzo è una playlist, PLS o M3U con dentro l'indirizzo del flusso vero, ora si registrano: è il rilievo R2 della revisione 1 del codice. Di un indirizzo così libmpv dice subito una fine, con il motivo del rinvio, toglie la playlist e apre ciò che contiene; il motore quella fine non la conta, la registrazione sì, e la prendeva per la fine del flusso prima che arrivasse un solo byte. Una puntata finiva interrotta, senza file; una diretta andava in pausa per la rete, si ricollegava e ricadeva allo stesso modo, a vuoto. Capitava con le radio dell'elenco che danno solo l'indirizzo della playlist, con gli indirizzi dei file M3U e PLS importati e con quelli che MeTeOra lascia aprire a libmpv perché portano a una lista. Le m3u8 delle dirette a pezzi non c'entrano: libmpv le legge come un flusso solo, e si registravano già.

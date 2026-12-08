@@ -1,6 +1,6 @@
 # MeTeOra, i SID: emulazione in tempo reale su sidshim.dll, resa in RAM, senza disco.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa.
+# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa. Nella 3.31.3 il file lo legge Python e sidshim riceve i byte; con una sidshim.dll di prima, il percorso nella pagina ANSI.
 
 """Motore SID in tempo reale su sidshim.dll: rendering a blocchi in RAM, senza disco."""
 import ctypes
@@ -22,6 +22,14 @@ _dll.sid_info.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_int), ctypes.
 _dll.sid_scegli.argtypes = [ctypes.c_void_p, ctypes.c_int]
 _dll.sid_rendi.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_short), ctypes.c_int]
 _dll.sid_chiudi.argtypes = [ctypes.c_void_p]
+# Dalla 3.31.3 sidshim.dll apre il brano anche dai byte del file; una
+# sidshim.dll compilata prima non lo sa fare, e allora resta il percorso.
+_DA_MEMORIA = hasattr(_dll, "sid_apri_da_memoria")
+if _DA_MEMORIA:
+    _dll.sid_apri_da_memoria.restype = ctypes.c_void_p
+    _dll.sid_apri_da_memoria.argtypes = [ctypes.c_char_p, ctypes.c_uint, ctypes.c_uint, ctypes.c_int]
+# Il SID piu' pesante che si legge: la memoria del Commodore 64 sono 64 KB.
+PESO_MASSIMO = 1 << 20
 FREQUENZA = 48000
 CANALI = 2
 BLOCCO = FREQUENZA // 50 * CANALI  # 20 ms di campioni interlacciati
@@ -58,6 +66,22 @@ def riscalda():
     threading.Thread(target=lavora, name="MeTeOra, riscaldamento dei SID", daemon=True).start()
 
 
+def _apri(percorso):
+    """La maniglia di sidshim per il file. Il file lo legge MeTeOra, e a
+    sidshim vanno i byte (3.31.3, rilievo R3 della revisione 1): SidTune apre
+    i file con le funzioni a caratteri stretti, che su Windows vogliono il
+    nome nella pagina di codici ANSI, e con il percorso in UTF-8, come prima,
+    un SID in una cartella con una lettera accentata non si apriva. Con una
+    sidshim.dll di prima, che i byte non li prende, il percorso va nella
+    pagina ANSI: passano le lettere accentate dell'italiano, non quelle che
+    la pagina non ha. OSError se il file non si legge."""
+    if _DA_MEMORIA:
+        with open(percorso, "rb") as f:
+            dati = f.read(PESO_MASSIMO)
+        return _dll.sid_apri_da_memoria(dati, len(dati), FREQUENZA, 1)
+    return _dll.sid_apri(os.fspath(percorso).encode("mbcs", "replace"), FREQUENZA, 1)
+
+
 class BranoSid:
     """Un sottobrano reso in memoria da un filo di esecuzione che corre in anticipo."""
 
@@ -66,7 +90,7 @@ class BranoSid:
     VELOCITA_MASSIMA_STIMATA = VELOCITA_MASSIMA_STIMATA
 
     def __init__(self, percorso, sottobrano, secondi):
-        self._h = _dll.sid_apri(os.fsencode(percorso), FREQUENZA, 1)
+        self._h = _apri(percorso)
         errore = _dll.sid_errore(self._h)
         if errore:
             _dll.sid_chiudi(self._h)
