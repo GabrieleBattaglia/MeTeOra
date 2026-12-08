@@ -1,6 +1,6 @@
 Collaudo di MeTeOra 3.31.0, revisione 1 del codice: tre prove che confermano o smentiscono tre rilievi di analisi_codice_revisione_1.txt e che posso fare solo con te, perché vogliono NVDA, Esplora risorse e l'Iliadbox veri. Dalla prova 4 in poi, le correzioni già fatte che vogliono la rete vera. Cancella le righe che vanno bene, e su quelle che non vanno scrivi il commento dopo i due punti.
-Prova 1, rilievo R28: l'Invio tenuto giù sui dialoghi di sola lettura.
-Prima: MeTeOra 3.31.0 aperto, con NVDA acceso.
+Prova 1, rilievo R28, risolto nella 3.31.29: l'Invio tenuto giù sui dialoghi, che ora lo ignorano per un attimo dopo l'apertura.
+Prima: MeTeOra 3.31.32 dai sorgenti, con NVDA acceso.
 Passo 1: porta il fuoco sulla voce Statistiche della plancia e premi Invio tenendolo giù un attimo più del solito, circa mezzo secondo; ripeti due o tre volte.
 Domanda 1: la finestra delle statistiche resta aperta ogni volta, oppure qualche volta si richiude da sola e sembra che il comando non abbia fatto niente?
 Passo 2: fai lo stesso sulla voce di menu dell'invito al caffè.
