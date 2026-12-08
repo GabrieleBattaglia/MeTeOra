@@ -832,6 +832,22 @@ def test_le_temporanee_si_sfoltiscono(finestra, tmp_path):
     assert finestra._temporanea(cartelle["tre"], [tre.brani[0].percorso.upper()]) is tre
 
 
+def test_le_unita_di_rete_fuori_dal_totale_dal_codice(finestra, monkeypatch):
+    # Rilievo R60: l'unita' di rete si riconosce dal codice di Windows, non
+    # dal nome tradotto, che potrebbe coincidere con quello di un disco.
+    import dettagli
+
+    giga = 1024 ** 3
+    # 4 e' DRIVE_REMOTE di Windows.
+    unita = {"C:\\": (3, "disco", 1), "Z:\\": (4, "disco", 2)}
+    monkeypatch.setattr(modulo.questo_pc, "unita", lambda: [(r, r.rstrip("\\")) for r in unita])
+    monkeypatch.setattr(dettagli, "dati_dell_unita", lambda radice: {"radice": radice, "tipo": unita[radice][1], "codice_del_tipo": unita[radice][0],
+        "pronta": True, "totale": 100 * giga, "libero": 40 * giga, "occupato": 60 * giga, "nome": "", "file_system": "NTFS", "volume": unita[radice][2]})
+    righe = finestra._dettagli_di_questo_pc()
+    assert any("100" in riga and "40" in riga for riga in righe[:3]), righe
+    assert not any("200" in riga for riga in righe), righe
+
+
 def test_aiuti_dei_percorsi():
     # Le cartelle si confrontano come fa Windows, senza barre scritte a mano.
     assert modulo.sta_sotto(r"E:\Musica\Rock", "e:\\musica\\") and modulo.sta_sotto(r"E:\musica", r"E:\Musica")

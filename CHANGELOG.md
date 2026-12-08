@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.58] - 2026-12-08
+
+- Nei dettagli di Questo PC le unità di rete restano fuori dal totale dei dischi perché Windows dice che sono di rete, e non più perché il loro tipo, nella lingua di MeTeOra, si chiama unità di rete: in una traduzione in cui due tipi avessero lo stesso nome, il totale sarebbe venuto sbagliato. È il rilievo R60 della revisione 1 del codice; oggi, in italiano, per chi usa MeTeOra non cambia niente.
+- La prova è in tests/test_finestra.py: un disco e un'unità di rete con lo stesso nome di tipo. Sul codice di prima il totale le contava tutte e due.
+
 ## [3.31.57] - 2026-12-08
 
 - MeTeOra non tiene più in memoria, per tutta la sessione, una lista per ogni cartella che ha percorso: X su un'unità intera ne lasciava una per ogni cartella del disco, anche dopo aver cambiato musica. Ora, a ogni nuova passata in una cartella con le sue sottocartelle, si tolgono le liste che nessuno usa più: restano quelle della plancia, quella che suona, quella del loop e quella che sta per suonare. Il brano che suona resta riconosciuto anche aprendo la sua cartella. È il rilievo R58 della revisione 1 del codice.

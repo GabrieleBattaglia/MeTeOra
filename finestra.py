@@ -5346,7 +5346,7 @@ class Finestra(wx.Frame):
                 # Traduttori: nome e' l'unita', con la lettera; tipo il suo tipo, come disco locale o unita' di rete.
                 righe.append(_("{nome}: {tipo}, non risponde o non ha un disco.").format(nome=nome, tipo=d["tipo"]))
                 continue
-            if d["tipo"] != dettagli.TIPI_DI_UNITA[4] and d["volume"] not in visti:
+            if d["codice_del_tipo"] != dettagli.UNITA_DI_RETE and d["volume"] not in visti:
                 visti.add(d["volume"])
                 totale, libero = totale + d["totale"], libero + d["libero"]
             # Traduttori: lo spazio libero dell'unita', come in C:, disco locale, liberi 120 GB di 500 GB, 24.0% del totale.

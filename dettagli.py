@@ -1,6 +1,6 @@
 # MeTeOra, i dettagli dei contenitori: cartelle, unita', Questo PC e playlist, che F11 scrive nella console.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.77.0, chiesto da Gabriele: tutti i dati possibili del contenitore su cui si e'. Nella 1.104.1 lo 0.0% come le statistiche. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 04/10/2026: nasce con la 1.77.0, chiesto da Gabriele: tutti i dati possibili del contenitore su cui si e'. Nella 1.104.1 lo 0.0% come le statistiche. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.58 dati_dell_unita da' anche codice_del_tipo, e UNITA_DI_RETE ha un nome.
 
 """I dettagli di un contenitore, raccolti fuori dal filo della finestra.
 
@@ -34,8 +34,11 @@ from ricerca import in_rete
 MESI = (_("gennaio"), _("febbraio"), _("marzo"), _("aprile"), _("maggio"), _("giugno"), _("luglio"), _("agosto"), _("settembre"), _("ottobre"),
     _("novembre"), _("dicembre"))
 _NASCOSTO_O_DI_SISTEMA = stat.FILE_ATTRIBUTE_HIDDEN | stat.FILE_ATTRIBUTE_SYSTEM
+# Il codice DRIVE_REMOTE di GetDriveTypeW, quello delle unita' di rete
+# (3.31.58, rilievo R60).
+UNITA_DI_RETE = 4
 # Il nome dei tipi di unita' di GetDriveTypeW.
-TIPI_DI_UNITA = {2: _("unità rimovibile"), 3: _("disco locale"), 4: _("unità di rete"), 5: _("unità CD o DVD"), 6: _("disco in memoria")}
+TIPI_DI_UNITA = {2: _("unità rimovibile"), 3: _("disco locale"), UNITA_DI_RETE: _("unità di rete"), 5: _("unità CD o DVD"), 6: _("disco in memoria")}
 
 
 def quando(secondi):
@@ -162,10 +165,11 @@ def _volume(radice):
 def dati_dell_unita(radice):
     """Capacita', spazio libero e occupato, nome del volume, file system e
     tipo di un'unita' come E:\\. pronta e' falso per un lettore senza disco
-    o una rete che non risponde."""
+    o una rete che non risponde. tipo e' il nome da dire, codice_del_tipo
+    quello di Windows, per i confronti (3.31.58, rilievo R60)."""
     tipo = ctypes.windll.kernel32.GetDriveTypeW(wintypes.LPCWSTR(radice))
     # Traduttori: un'unita' di cui Windows non dice il tipo.
-    esito = {"radice": radice, "tipo": TIPI_DI_UNITA.get(tipo, _("unità")), "pronta": False}
+    esito = {"radice": radice, "tipo": TIPI_DI_UNITA.get(tipo, _("unità")), "codice_del_tipo": tipo, "pronta": False}
     with contextlib.suppress(OSError):
         uso = shutil.disk_usage(radice)
         esito.update(pronta=True, totale=uso.total, libero=uso.free, occupato=uso.used)
