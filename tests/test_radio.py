@@ -1,6 +1,6 @@
 # MeTeOra, le prove delle radio in rete: radio-browser finto, niente rete.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 06/11/2026: nasce con la 3.3.0, tappa 19 c del piano, issue 40. Nella 3.8.2 il sottoramo Recenti. Nella 3.10.0 Mostra altre radio. Nella 3.11.0 le dirette con il protocollo diretta://.
+# 06/11/2026: nasce con la 3.3.0, tappa 19 c del piano, issue 40. Nella 3.8.2 il sottoramo Recenti. Nella 3.10.0 Mostra altre radio. Nella 3.11.0 le dirette con il protocollo diretta://. Nella 3.31.4 il segnalibro su una radio.
 
 import datetime
 import json
@@ -367,6 +367,52 @@ def test_mostra_altre_radio_in_fondo_alla_ricerca(finestra, con_le_radio, monkey
     finestra._altre_radio(finestra._dati(list(finestra._figli(voce))[-1]))
     assert len(chieste) == 3 and "si usa sulla sua voce" in finestra._righe[-1]
     assert finestra._statistiche.dati["conti"]["radio_altre"] == 2
+
+
+def test_il_segnalibro_su_una_radio_torna_alla_radio(finestra, con_le_radio, monkeypatch, suoni_annotati):
+    # Rilievo R4 della revisione 1 (3.31.4): Maiuscolo con H su una radio
+    # diceva che il file non c'era piu'. Una radio e' una diretta: il
+    # segnalibro non ne tiene il punto, e la ritrova come radio anche dopo
+    # la riapertura, quando gli indirizzi non la ricordano piu'.
+    from impostazioni import Impostazioni
+
+    dati = {"uuid": "uuid-rai3", "paese": "IT", "codec": "MP3", "bitrate": 320}
+    brano = Brano("http://icestreaming.rai.it/3", titolo="Rai Radio 3", radio=dict(dati))
+    gruppo = Playlist("Radio, Italia", [brano], cartella="")
+    gruppo.radio_gruppo = True
+    finestra._suona(gruppo, brano)
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: brano.percorso))
+    monkeypatch.setattr(type(finestra.motore), "dal_vivo", property(lambda self: True))
+    monkeypatch.setattr(type(finestra.motore), "posizione", property(lambda self: 1875.0))
+    finestra._comando_metti_il_segnalibro()
+    segno = finestra.impostazioni["segnalibro"]
+    assert segno == {"percorso": brano.percorso, "posizione": 0.0, "durata": None, "sottobrano": None, "lista": "disco", "nome": "", "indice": -1,
+        "titolo": "Rai Radio 3", "radio": dati}
+    assert finestra._righe[-1].rsplit(" ", 1)[0] == "Segnalibro su Rai Radio 3. Maiuscolo con H ci torna." and suoni_annotati[-1] == "segnalibro_messo"
+    salvate = Impostazioni(finestra.impostazioni.percorso)
+    salvate.carica()
+    assert salvate["segnalibro"] == segno
+    # Dopo altro, e con gli indirizzi che non la ricordano, come alla riapertura.
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: None))
+    monkeypatch.setattr(type(finestra.motore), "dal_vivo", property(lambda self: False))
+    monkeypatch.setattr(indirizzi, "_diretti", {})
+    del con_le_radio[:]
+    righe = len(finestra._righe)
+    finestra._comando_vai_al_segnalibro()
+    tornata = finestra.coda.corrente
+    assert con_le_radio == [(brano.percorso, 0.0, False)] and tornata is not brano and tornata.radio == dati and tornata.titolo == "Rai Radio 3"
+    assert indirizzi.e_una_radio(brano.percorso) and "al_segnalibro" in suoni_annotati
+    assert not any("Dal segnalibro" in r or "non c'è più" in r for r in finestra._righe[righe:])
+    # Dai Preferiti in rete torna nella sua lista, e la frase lo dice.
+    finestra._ai_preferiti(brano)
+    preferita = finestra.archivio.preferiti_in_rete.brani[0]
+    finestra._suona(finestra.archivio.preferiti_in_rete, preferita)
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: brano.percorso))
+    monkeypatch.setattr(type(finestra.motore), "dal_vivo", property(lambda self: True))
+    finestra._comando_metti_il_segnalibro()
+    assert finestra._righe[-1].rsplit(" ", 1)[0] == "Segnalibro riscritto su Rai Radio 3, nei Preferiti in rete."
+    finestra._comando_vai_al_segnalibro()
+    assert finestra.coda.corrente is preferita and finestra.coda.playlist is finestra.archivio.preferiti_in_rete and con_le_radio[-1] == (brano.percorso, 0.0, False)
 
 
 def test_una_radio_entra_fra_le_recenti_dopo_un_minuto(finestra, con_le_radio, monkeypatch, suoni_annotati):

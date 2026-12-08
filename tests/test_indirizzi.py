@@ -1,6 +1,6 @@
 # MeTeOra, le prove degli indirizzi in rete: yt-dlp finto, niente rete.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026, 3.5.1: gli appunti con un indirizzo senza https://. Nella 3.9.0 la ricerca dei contenuti, i dieci secondi e i cento Indirizzi. Nella 3.10.0 la ricerca a pagine e Mostra altri risultati. Nella 3.26.9 il pezzo dei formati. Nella 3.26.14 i blocchi del WebVTT, lo scaricamento dei sottotitoli, anche a pezzi, e i capitoli senza segnaposto. Nella 3.30.2 il flusso rifiutato da YouTube, provato e richiesto. Nella 3.30.3 la ripresa di un indirizzo che non si apre, in pausa.
+# 10/11/2026, 3.5.1: gli appunti con un indirizzo senza https://. Nella 3.9.0 la ricerca dei contenuti, i dieci secondi e i cento Indirizzi. Nella 3.10.0 la ricerca a pagine e Mostra altri risultati. Nella 3.26.9 il pezzo dei formati. Nella 3.26.14 i blocchi del WebVTT, lo scaricamento dei sottotitoli, anche a pezzi, e i capitoli senza segnaposto. Nella 3.30.2 il flusso rifiutato da YouTube, provato e richiesto. Nella 3.30.3 la ripresa di un indirizzo che non si apre, in pausa. Nella 3.31.4 Maiuscolo con H sul segnalibro di un indirizzo.
 # 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.4.0 le prove dei Preferiti in rete (issue 41).
 
 import datetime
@@ -422,6 +422,11 @@ def test_il_segnalibro_e_la_data_del_controllo_nelle_impostazioni(tmp_path):
     assert impostazioni._segnalibro_valido(segno) and impostazioni._segnalibro_valido({**segno, "lista": "indirizzi", "nome": ""})
     assert not impostazioni._segnalibro_valido({**segno, "nome": ""}) and not impostazioni._segnalibro_valido({**segno, "titolo": 3})
     assert not impostazioni._segnalibro_valido({**segno, "altro": 1})
+    # La radio e l'indirizzo che si apre senza yt-dlp (3.31.4, rilievo R4).
+    assert impostazioni._segnalibro_valido({**segno, "radio": {"uuid": "uuid-rai3", "paese": "IT", "bitrate": 320}, "diretto": True})
+    for sbagliata in ({}, "uuid-rai3", {"uuid": True}, {"uuid": ["x"]}, {3: "x"}):
+        assert not impostazioni._segnalibro_valido({**segno, "radio": sbagliata}), sbagliata
+    assert not impostazioni._segnalibro_valido({**segno, "diretto": False}) and not impostazioni._segnalibro_valido({**segno, "diretto": 1})
     controllo = impostazioni.CONTROLLI["ytdlp_controllato"]
     assert controllo("") and controllo("2026-11-05") and not controllo("5 novembre") and not controllo("2026-1105xx")
 
@@ -886,6 +891,40 @@ def test_il_segnalibro_e_la_ripresa_di_un_indirizzo(finestra, con_ytdlp, monkeyp
     finestra.impostazioni["ripresa"] = {**stato, "posizione": 7.0}
     finestra.riprendi()
     assert con_ytdlp[-1] == (YOUTUBE, 7.0, True) and finestra.coda.corrente is brano
+
+
+def test_maiuscolo_h_torna_al_segnalibro_di_un_indirizzo(finestra, con_ytdlp, monkeypatch, suoni_annotati):
+    # Rilievo R4 della revisione 1 (3.31.4): Maiuscolo con H chiedeva al disco
+    # se l'indirizzo era un file, e rispondeva sempre che il file non c'era piu'.
+    _risposte(monkeypatch, {YOUTUBE: INFO_YOUTUBE})
+    finestra._apri_l_indirizzo(YOUTUBE)
+    brano = finestra.archivio.indirizzi.brani[0]
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: YOUTUBE))
+    monkeypatch.setattr(type(finestra.motore), "posizione", property(lambda self: 7.0))
+    finestra._comando_metti_il_segnalibro()
+    assert "radio" not in finestra.impostazioni["segnalibro"] and "diretto" not in finestra.impostazioni["segnalibro"]
+    del con_ytdlp[:]
+    finestra._comando_vai_al_segnalibro()
+    assert con_ytdlp == [(YOUTUBE, 7.0, False)] and finestra.coda.corrente is brano and finestra.coda.playlist is finestra.archivio.indirizzi
+    assert "al_segnalibro" in suoni_annotati and finestra._righe[-1].rsplit(" ", 1)[0] == "Dal segnalibro, a 0:07."
+    # Tolto dagli Indirizzi, suona da solo, col titolo che il segnalibro tiene.
+    finestra.archivio.indirizzi.brani.clear()
+    finestra._comando_vai_al_segnalibro()
+    assert con_ytdlp[-1] == (YOUTUBE, 7.0, False) and finestra.coda.corrente is not brano
+    assert (finestra.coda.corrente.percorso, finestra.coda.corrente.titolo, finestra.coda.playlist.nome) == (YOUTUBE, "Me at the zoo", "Me at the zoo")
+    # Fuori dalle sue liste non ha una cartella da dire.
+    finestra.impostazioni["segnalibro"].update(lista="disco", nome="", indice=-1)
+    finestra._comando_segnalibro()
+    assert finestra._righe[-1].rsplit(" ", 1)[0].startswith("Segnalibro su Me at the zoo, a 0:07") and "cartella" not in finestra._righe[-1]
+    # Un indirizzo che si apre senza yt-dlp, come quelli di un M3U, resta tale.
+    diretto = Brano("https://podcast.example/puntata", titolo="Puntata 12", diretto=True)
+    finestra._suona(Playlist("file aperto", [diretto], cartella=""), diretto)
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: diretto.percorso))
+    finestra._comando_metti_il_segnalibro()
+    assert finestra.impostazioni["segnalibro"]["diretto"] is True and impostazioni._segnalibro_valido(finestra.impostazioni["segnalibro"])
+    monkeypatch.setattr(indirizzi, "_diretti", {})
+    finestra._comando_vai_al_segnalibro()
+    assert con_ytdlp[-1] == (diretto.percorso, 7.0, False) and finestra.coda.corrente.diretto and finestra.coda.corrente.titolo == "Puntata 12"
 
 
 def test_la_ripresa_di_un_indirizzo_che_non_si_apre_resta_in_pausa(finestra, con_ytdlp, monkeypatch):

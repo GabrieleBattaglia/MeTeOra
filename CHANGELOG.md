@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.4] - 2026-12-08
+
+- Maiuscolo con H ora torna anche al segnalibro messo su un indirizzo in rete o su una radio: è il rilievo R4 della revisione 1 del codice. Il comando chiedeva al disco se il percorso del segnalibro era un file, e per un indirizzo la risposta è sempre no: Ctrl e Maiuscolo con H dicevano Segnalibro su, e poi Maiuscolo con H rispondeva ogni volta che il file del segnalibro non c'era più, leggendo l'indirizzo per intero. Il resto era già pronto: il segnalibro ritrova il brano negli Indirizzi, nei Preferiti in rete o nella playlist del sito, e se da lì è stato tolto lo suona da solo, dal punto segnato.
+- Una radio è una diretta, e non ha un punto a cui tornare. Il segnalibro messo su una radio ora ne ricorda la stazione e non il tempo: H dice per esempio Segnalibro su Rai Radio 3, e Maiuscolo con H la riapre da dov'è in quel momento, senza cercare un punto. Lo stesso per un'altra diretta, come una diretta di YouTube, che si segna dall'inizio. Un segnalibro messo su una radio con una versione di prima, che il tempo lo teneva, si riapre allo stesso modo.
+- Il segnalibro tiene con sé i dati della radio, e il segno di un indirizzo che si apre senza yt-dlp, come quelli di un file M3U: così anche dopo aver chiuso MeTeOra una radio dei gruppi di radio-browser, che non sta in nessuna lista, torna come radio e non passa da yt-dlp. Un indirizzo fuori dalle sue liste non dice più una cartella che non ha.
+- Il manuale lo racconta nel capitolo del segnalibro. Le prove sono in tests/test_indirizzi.py e tests/test_radio.py: fin qui Maiuscolo con H si provava solo sui file del disco.
+
 ## [3.31.3] - 2026-12-08
 
 - I SID e la musica delle console ora si aprono anche quando la cartella o il nome del file hanno una lettera accentata, o di un altro alfabeto: è il rilievo R3 della revisione 1 del codice. Le due librerie, libsidplayfp dentro sidshim.dll e libgme, aprono i file con le funzioni di Windows a caratteri stretti, che vogliono il nome nella pagina di codici ANSI, la 1252 sulle macchine italiane; MeTeOra lo passava in UTF-8, e ogni lettera non ASCII arrivava storpiata. Un SID in una cartella Città, Università o sotto un nome utente accentato non suonava, e la console diceva solo che non riusciva a suonarlo; un file delle console perdeva anche i sottobrani. Ora il file lo legge MeTeOra, e alle librerie vanno i byte: il nome non passa più di lì, con qualunque lettera sia scritto, polacco, cirillico e giapponese compresi.
