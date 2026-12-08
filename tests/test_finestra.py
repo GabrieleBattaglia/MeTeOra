@@ -783,6 +783,14 @@ def _finto_motore(finestra, monkeypatch):
     return suonati
 
 
+def test_valori_lunghi_dei_tag_nel_menu(finestra, monkeypatch):
+    # Al piu' 83 caratteri con i puntini, come fa accorcia di GBUtils.
+    lunghi = [{"nome": "Titolo", "valore": "a" * 81, "testo": True}, {"nome": "Album", "valore": "b" * 90, "testo": True}]
+    monkeypatch.setattr(modulo.tag, "leggi_insieme", lambda _percorsi: (lunghi, []))
+    voci = finestra._sottomenu_dei_tag(["x.mp3"])
+    assert [etichetta for etichetta, _azione in voci] == ["Titolo: " + "a" * 81, "Album: " + "b" * 80 + "..."]
+
+
 def test_suona_file_di_una_cartella_sparita(finestra, monkeypatch, suoni_annotati):
     # Una cartella che non si legge piu' vale come vuota, come in _temporanea.
     def sparita(_cartella):

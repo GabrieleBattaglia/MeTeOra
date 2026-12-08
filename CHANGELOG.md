@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.54] - 2026-12-08
+
+- Nel sottomenu Tag il valore lungo di un tag si accorcia con lo strumento comune di GBUtils, come vuole la regola del parco software: è il rilievo R56 della revisione 1 del codice. La voce resta di ottantatré caratteri al più, i tre puntini compresi; un valore che ci sta tutto, fino a ottantatré caratteri, ora si legge intero, mentre prima si tagliava già oltre gli ottanta.
+- La prova è in tests/test_finestra.py: un valore di 81 caratteri intero e uno di 90 accorciato. Sul codice di prima falliva.
+
 ## [3.31.53] - 2026-12-08
 
 - Una funzione che MeTeOra non usa, e che serve solo alle prove e al banco di prova per far partire un file, ora lo dice nel suo commento, e su una cartella che non si legge più non solleva un errore: dice che il file non c'è più, come fa il resto del programma. È il rilievo R55 della revisione 1 del codice. Per chi usa MeTeOra non cambia niente.
