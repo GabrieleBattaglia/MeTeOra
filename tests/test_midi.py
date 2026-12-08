@@ -94,6 +94,18 @@ def test_cerca_banchi(tmp_path, monkeypatch):
     assert midi.cerca_banchi([str(tmp_path)], fermo=lambda: True) == []
 
 
+def test_la_ricerca_dei_banchi_avvisa_a_tempo(tmp_path, monkeypatch):
+    # Rilievo R62: l'avanzamento arriva a tempo, non ogni 2000 cartelle.
+    for nome in ("a", "b", "c"):
+        (tmp_path / nome).mkdir()
+    orologio = iter(range(0, 1000, 6))
+    monkeypatch.setattr(midi.time, "monotonic", lambda: next(orologio))
+    avvisi = []
+    midi.cerca_banchi([str(tmp_path)], avvisa=avvisi.append)
+    # L'orologio va avanti di 6 secondi a ogni lettura: un avviso ogni due cartelle, al piu' uno ogni dieci secondi.
+    assert avvisi == [2, 4]
+
+
 def test_durata_di_un_midi(tmp_path):
     assert midi.durata(midi_di_prova(tmp_path / "otto.mid")) == pytest.approx(4.0, abs=0.01)
     (tmp_path / "rotto.mid").write_bytes(b"MThd rotto")

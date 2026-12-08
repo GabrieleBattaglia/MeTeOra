@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.60] - 2026-12-08
+
+- La ricerca dei banchi di suoni MIDI nei dischi dice a che punto è ogni dieci secondi, come la lettura di una cartella con le sue sottocartelle: prima lo diceva ogni 2000 cartelle, e su un disco veloce, con la Lettura della console accesa, NVDA balbettava numeri più volte al secondo. È il rilievo R62 della revisione 1 del codice.
+- Chiudendo MeTeOra a ricerca in corso, la ricerca si ferma, invece di andare avanti per minuti in un programma che si sta chiudendo, e i suoi avvisi non arrivano più alla finestra chiusa.
+- Le prove sono in tests/test_midi.py e in tests/test_in_disparte.py: sul codice di prima fallivano tutte e due.
+
 ## [3.31.59] - 2026-12-08
 
 - Ctrl e Maiuscolo con M, il volume di prima, con uno speaker Cast che non dice il suo volume: NVDA leggeva la parola None, e il volume di prima si perdeva senza che niente cambiasse. Ora dice che il volume dello speaker non si legge, con la frase che usano già gli altri comandi del volume, e il volume di prima resta per la prossima volta. È il rilievo R61 della revisione 1 del codice.

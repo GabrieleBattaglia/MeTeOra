@@ -11333,17 +11333,23 @@ class Finestra(wx.Frame):
             return
         self._midi_in_preparazione = True
 
+        def nella_finestra(funzione, *argomenti):
+            # Dal filo del lavoro, solo se la finestra c'e' ancora (3.31.60,
+            # rilievo R62): la ricerca puo' finire dopo la chiusura.
+            wx.CallAfter(lambda: funzione(*argomenti) if self and not self._chiusa else None)
+
         def lavoro():
             if serve_fluidsynth:
-                wx.CallAfter(self._riscontro, "scaricamento_avviato", _("Scarico FluidSynth."))
+                nella_finestra(self._riscontro, "scaricamento_avviato", _("Scarico FluidSynth."))
                 try:
                     midi.scarica_fluidsynth()
                 except (OSError, ValueError, http.client.HTTPException) as e:
                     return ("errore", _("FluidSynth non si scarica: {errore}").format(errore=e))
-                wx.CallAfter(self._riscontro, "scaricamento_finito", _("FluidSynth pronto."))
-            wx.CallAfter(self._riscontro_dopo, "ricerca_avviata", _("Cerco i banchi di suoni nei dischi."))
-            return ("trovati", midi.cerca_banchi(avvisa=lambda quante: wx.CallAfter(self.scrivi, plurale(quante, "Cerco i banchi: {n} cartella vista.",
-                "Cerco i banchi: {n} cartelle viste."), "banchi")))
+                nella_finestra(self._riscontro, "scaricamento_finito", _("FluidSynth pronto."))
+            nella_finestra(self._riscontro_dopo, "ricerca_avviata", _("Cerco i banchi di suoni nei dischi."))
+            # La chiusura ferma la ricerca, che su dischi grandi dura minuti.
+            return ("trovati", midi.cerca_banchi(avvisa=lambda quante: nella_finestra(self.scrivi, plurale(quante, "Cerco i banchi: {n} cartella vista.",
+                "Cerco i banchi: {n} cartelle viste."), "banchi"), fermo=lambda: self._chiusa))
 
         midi_in_disparte(lavoro, lambda esito: wx.CallAfter(self._banchi_cercati, esito, dopo, genitore))
 

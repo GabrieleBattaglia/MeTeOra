@@ -104,7 +104,7 @@ def test_i_midi_che_si_rompono_non_restano_in_preparazione(finestra, subito, mon
     # Un guasto che il lavoro non prende: lo stato torna a posto, e la console lo dice come problema interno.
     monkeypatch.setattr(midi, "scarica_fluidsynth", lambda: None)
 
-    def cerca(avvisa=None):
+    def cerca(avvisa=None, fermo=None):
         raise RuntimeError("ricerca rotta")
 
     monkeypatch.setattr(midi, "cerca_banchi", cerca)
@@ -113,6 +113,30 @@ def test_i_midi_che_si_rompono_non_restano_in_preparazione(finestra, subito, mon
     assert _ultima(finestra).startswith("Problema interno: RuntimeError, ricerca rotta")
     finestra._prepara_i_midi()
     assert "Sto preparando i MIDI" not in _ultima(finestra)
+
+
+def test_la_ricerca_dei_banchi_si_ferma_alla_chiusura(finestra, subito, monkeypatch):
+    # Rilievo R62: la ricerca riceve fermo, che diventa vero alla chiusura, e
+    # i suoi avvisi non arrivano a una finestra chiusa.
+    monkeypatch.setattr(finestra, "_conferma", lambda domanda, titolo, genitore=None: True)
+    monkeypatch.setattr(midi, "fluidsynth_presente", lambda: True)
+    fermi, scritte = [], []
+
+    def cerca(radici=None, avvisa=None, fermo=None):
+        fermi.append(fermo)
+        finestra._chiusa = True
+        avvisa(5000)
+        return []
+
+    monkeypatch.setattr(midi, "cerca_banchi", cerca)
+    monkeypatch.setattr(finestra, "scrivi", lambda testo, *_a, **_k: scritte.append(testo))
+    monkeypatch.setattr(finestra, "_banchi_cercati", lambda *_a, **_k: None)
+    try:
+        finestra._prepara_i_midi()
+        assert fermi[0] is not None and fermi[0]()
+        assert not any("5000" in s for s in scritte), scritte
+    finally:
+        finestra._chiusa = False
 
 
 def test_gli_arrivi_che_spacchettano_reggono_un_guasto(finestra):

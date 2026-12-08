@@ -1,6 +1,6 @@
 # MeTeOra, i MIDI: FluidSynth con un banco di suoni General MIDI, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file.
+# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file. Nella 3.31.60 la ricerca dei banchi avvisa a tempo, ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI secondi.
 
 """I MIDI di MeTeOra (tappa 8, issue 16).
 
@@ -111,6 +111,13 @@ def dimensione_da_leggere(byte):
     return _("{mega} MB").format(mega=round(mega))
 
 
+# Ogni quanti secondi, al piu', la ricerca dei banchi dice a che punto e':
+# come la lettura delle cartelle, ogni dieci. Fino alla 3.31.59 lo diceva
+# ogni 2000 cartelle, e su un disco veloce la console letta da sola
+# balbettava numeri piu' volte al secondo (3.31.60, rilievo R62).
+INTERVALLO_DELLA_RICERCA_DEI_BANCHI = 10.0
+
+
 def dischi_fissi():
     """Le radici dei dischi fissi del computer, per esempio C:\\ ed E:\\."""
     kernel32 = ctypes.windll.kernel32
@@ -128,19 +135,22 @@ def cerca_banchi(radici=None, avvisa=None, fermo=None):
     lista di (percorso, dimensione in byte), in ordine di nome. I banchi di
     pochi strumenti, che suonerebbero un MIDI con strumenti sbagliati o
     mancanti, restano fuori (Gabriele, 3 ottobre 2026).
-    avvisa(cartelle) arriva ogni tanto con le cartelle visitate fin li';
-    fermo(), se c'e' e torna vero, interrompe la ricerca. Le cartelle di
-    sistema, nascoste o illeggibili si saltano, e anche quella dei file
-    temporanei, dove i banchi sono di passaggio."""
+    avvisa(cartelle) arriva al piu' ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI
+    secondi con le cartelle visitate fin li'; fermo(), se c'e' e torna vero,
+    interrompe la ricerca. Le cartelle di sistema, nascoste o illeggibili si
+    saltano, e anche quella dei file temporanei, dove i banchi sono di
+    passaggio."""
     trovati = []
     visitate = 0
+    avvisato = time.monotonic()
     temporanei = os.path.normcase(tempfile.gettempdir())
     for radice in radici if radici is not None else dischi_fissi():
         for cartella, sottocartelle, files in os.walk(radice, onerror=lambda _errore: None):
             if fermo is not None and fermo():
                 return sorted(trovati, key=lambda t: os.path.basename(t[0]).casefold())
             visitate += 1
-            if avvisa is not None and visitate % 2000 == 0:
+            if avvisa is not None and time.monotonic() - avvisato >= INTERVALLO_DELLA_RICERCA_DEI_BANCHI:
+                avvisato = time.monotonic()
                 avvisa(visitate)
             sottocartelle[:] = [s for s in sottocartelle if s.casefold() not in CARTELLE_DA_SALTARE and not s.startswith("$")
                 and os.path.normcase(os.path.join(cartella, s)) != temporanei]
