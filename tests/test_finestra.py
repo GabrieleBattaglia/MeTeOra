@@ -804,6 +804,34 @@ def test_doppioni_della_finestra_in_un_posto_solo(finestra, monkeypatch, tmp_pat
     assert modulo.oggetto_della_voce({"tipo": "sottobrano", "playlist": pl}) is None and modulo.oggetto_della_voce({}) is None
 
 
+def test_le_temporanee_si_sfoltiscono(finestra, tmp_path):
+    # Rilievo R58: dopo una passata ricorsiva restano solo le temporanee che
+    # servono, quelle della coda, della lista che sta per suonare e della plancia.
+    from alberi import Albero
+
+    cartelle = {}
+    for nome in ("uno", "due", "tre"):
+        cartella = tmp_path / "radice" / nome
+        cartella.mkdir(parents=True)
+        (cartella / f"{nome}.mp3").write_bytes(b"")
+        cartelle[nome] = str(cartella)
+    uno = finestra._temporanea(cartelle["uno"])
+    finestra._temporanea(cartelle["due"])
+    finestra.coda.imposta(uno, uno.brani[0])
+    ricorsiva = finestra._playlist_ricorsiva(Albero(cartelle["tre"]).leggi())
+    tenute = set(finestra._temporanee)
+    assert modulo.pulizia.norm(cartelle["uno"]) in tenute and modulo.pulizia.norm(cartelle["tre"]) in tenute
+    assert modulo.pulizia.norm(cartelle["due"]) not in tenute
+    # Il brano che suona dalla ricorsiva resta lo stesso nella sua cartella.
+    finestra.coda.imposta(ricorsiva, ricorsiva.brani[0])
+    finestra._playlist_ricorsiva(Albero(cartelle["due"]).leggi())
+    assert finestra._temporanea(cartelle["tre"]).brani[0] is ricorsiva.brani[0]
+    assert modulo.pulizia.norm(cartelle["uno"]) not in finestra._temporanee
+    # Gli stessi file con le maiuscole cambiate restano la stessa lista.
+    tre = finestra._temporanea(cartelle["tre"])
+    assert finestra._temporanea(cartelle["tre"], [tre.brani[0].percorso.upper()]) is tre
+
+
 def test_aiuti_dei_percorsi():
     # Le cartelle si confrontano come fa Windows, senza barre scritte a mano.
     assert modulo.sta_sotto(r"E:\Musica\Rock", "e:\\musica\\") and modulo.sta_sotto(r"E:\musica", r"E:\Musica")

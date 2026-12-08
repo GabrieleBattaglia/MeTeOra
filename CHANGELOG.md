@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.57] - 2026-12-08
+
+- MeTeOra non tiene più in memoria, per tutta la sessione, una lista per ogni cartella che ha percorso: X su un'unità intera ne lasciava una per ogni cartella del disco, anche dopo aver cambiato musica. Ora, a ogni nuova passata in una cartella con le sue sottocartelle, si tolgono le liste che nessuno usa più: restano quelle della plancia, quella che suona, quella del loop e quella che sta per suonare. Il brano che suona resta riconosciuto anche aprendo la sua cartella. È il rilievo R58 della revisione 1 del codice.
+- Aprendo una cartella, i suoi file si confrontano con quelli di prima prima di tutto così come sono, e solo se differiscono senza badare alle maiuscole: prima ogni percorso si ricalcolava a ogni apertura.
+- La prova è in tests/test_finestra.py: sul codice di prima falliva.
+
 ## [3.31.56] - 2026-12-08
 
 - Nel codice della finestra i pezzi scritti due o più volte sono diventati aiuti, uno per pezzo: è il rilievo R57 della revisione 1 del codice. Per chi usa MeTeOra non cambia niente, ma una correzione futura si fa in un posto solo.
