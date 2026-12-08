@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.17] - 2026-12-08
+
+- Nelle statistiche, sotto La salute, due righe nuove, che compaiono solo quando hanno un conto: le cartelle lette con le sottocartelle, con quante di quelle letture sono state interrotte con V, e i passi della chiusura non riusciti. I conti si raccolgono già dalla 3.31.6 e dalla 3.31.11, nate dai rilievi R6 e R11 della revisione 1 del codice; mancava la riga che li dicesse.
+- La prova è in tests/test_statistiche.py.
+
 ## [3.31.16] - 2026-12-08
 
 - Maiuscolo+Canc non prova più a mandare nel cestino un indirizzo in rete: è il rilievo R16 della revisione 1 del codice. Su una radio, un brano di un sito o un contenuto in rete chiedeva di mandare nel cestino di Windows il file https://..., con Sì fermava il flusso che suonava e poi diceva che non riusciva a mandarlo nel cestino.

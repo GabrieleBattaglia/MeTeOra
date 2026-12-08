@@ -686,3 +686,16 @@ def test_le_statistiche_sanno_se_sono_cambiate(tmp_path):
         assert not s.modificate
         cambia()
         assert s.modificate
+
+
+def test_le_righe_delle_letture_e_della_chiusura(tmp_path):
+    # 3.31.17: le cartelle lette con le sottocartelle e i passi della chiusura non riusciti, solo con un conto.
+    s, _o = _nuove(tmp_path)
+    assert not any(r.startswith(("Cartelle lette", "Passi della chiusura")) for r in _pagina(s).la_salute())
+    s.conta("letture_di_alberi", 3)
+    assert "Cartelle lette con le sottocartelle: 3, di cui interrotte con V: 0." in _pagina(s).la_salute()
+    s.conta("letture_di_alberi_interrotte")
+    s.conta("passi_della_chiusura_non_riusciti", 2)
+    righe = _pagina(s).la_salute()
+    assert "Cartelle lette con le sottocartelle: 3, di cui interrotte con V: 1." in righe
+    assert "Passi della chiusura non riusciti: 2." in righe
