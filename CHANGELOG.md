@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.32] - 2026-12-08
+
+- Lo schedario si salva senza fermare la finestra: è il rilievo R31 della revisione 1 del codice, con la scelta di Gabriele. A ogni coda vuota, per esempio dopo una cartella nuova aperta in Questo PC o un file cambiato e riletto, MeTeOra riscriveva tutto lo schedario nel filo della finestra: con le 125 mila schede di Gabriele, 30 MB, la finestra e NVDA restavano fermi per quasi un secondo sul Gigante, e di più sulle macchine più lente.
+- Ora il testo si prepara con il codificatore in C di Python, che ci mette un terzo del tempo, e la scrittura la fa un filo a parte, come per le statistiche. Si salva ancora a ogni coda vuota; se la scrittura di prima non ha finito, quella nuova si salta, e lo schedario resta da salvare per la volta dopo o per l'uscita, che aspetta il filo e scrive. Il file è lo stesso di prima.
+- Se il disco rifiuta la scrittura, la console lo dice come prima, e lo schedario resta da salvare.
+- Le prove sono in tests/test_indirizzi.py: la scrittura in un filo a parte, quella che non si accavalla alla precedente, e il guasto del disco. Sul codice di prima fallivano tutte e tre.
+
 ## [3.31.31] - 2026-12-08
 
 - Con la cartella delle registrazioni o il banco dei suoni su un disco di rete spento, o su un disco esterno staccato, MeTeOra non si ferma più: è il rilievo R30 della revisione 1 del codice, con la scelta di Gabriele. Aprire le impostazioni controllava i due percorsi nel filo della finestra, che restava fermo per il tempo di attesa di Windows, decine di secondi in cui NVDA non diceva niente e i tasti non rispondevano.

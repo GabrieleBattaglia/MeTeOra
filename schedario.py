@@ -1,6 +1,6 @@
 # MeTeOra, lo schedario: durata, dimensione e tag dei file, ricordati fra un avvio e l'altro.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco. Nella 3.31.8 un file di un'altra forma fa ripartire dallo schedario vuoto.
+# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco. Nella 3.31.8 un file di un'altra forma fa ripartire dallo schedario vuoto. Nella 3.31.32 il salvataggio con json.dumps e, a coda vuota, in disparte.
 
 """Lo schedario dei file.
 
@@ -304,6 +304,9 @@ class Schedario:
         self._tolti_in_coda = set()
         self._lucchetto = threading.Lock()
         self._modificato = False
+        # La scrittura in disparte, e il lucchetto del file (3.31.32).
+        self._scrittura = None
+        self._lucchetto_della_scrittura = threading.Lock()
         self._fermo = False
         self._filo = None
         # Le durate cambiate, (numero, percorso, vecchia, nuova), per chi tiene
@@ -379,16 +382,63 @@ class Schedario:
             except (TypeError, AttributeError, ValueError):
                 self.schede = {}
 
-    def salva(self):
-        if not self._modificato:
-            return
+    # Il salvataggio (3.31.32, rilievo R31 della revisione 1): lo schedario di
+    # Gabriele pesa 30 MB, con 125 mila schede. json.dump, che scrive a pezzi
+    # con il codificatore in Python, ci metteva 0,72 secondi nel filo della
+    # finestra, a ogni coda vuota; json.dumps, con quello in C, 0,21, e la
+    # scrittura in disparte toglie anche quelli alla finestra. Le schede non
+    # si cambiano mai sul posto, si sostituiscono: la copia del dizionario,
+    # presa sotto il lucchetto, basta al filo che scrive.
+
+    def _da_scrivere(self):
+        """Con il lucchetto: i dati da scrivere; lo schedario risulta salvato."""
         with self._lucchetto:
             dati = {"versione": VERSIONE_DEL_FILE, "schede": dict(self.schede)}
             self._modificato = False
-        provvisorio = self.percorso + ".tmp"
-        with open(provvisorio, "w", encoding="utf-8") as f:
-            json.dump(dati, f, ensure_ascii=False, separators=(",", ":"))
-        os.replace(provvisorio, self.percorso)
+        return dati
+
+    def _scrivi(self, dati):
+        """Scrive i dati nel file, attraverso il provvisorio; se non riesce,
+        lo schedario torna da salvare, e l'errore sale."""
+        try:
+            testo = json.dumps(dati, ensure_ascii=False, separators=(",", ":"))
+            with self._lucchetto_della_scrittura:
+                provvisorio = self.percorso + ".tmp"
+                with open(provvisorio, "w", encoding="utf-8") as f:
+                    f.write(testo)
+                os.replace(provvisorio, self.percorso)
+        except OSError:
+            with self._lucchetto:
+                self._modificato = True
+            raise
+
+    def salva(self):
+        """Scrive adesso, nel filo di chi chiama, dopo la scrittura in
+        disparte, se c'e': e' quella dell'uscita."""
+        scrittura = self._scrittura
+        if scrittura is not None:
+            scrittura.join()
+        if self._modificato:
+            self._scrivi(self._da_scrivere())
+
+    def salva_in_disparte(self, al_guasto=None):
+        """La copia si prende qui, la scrittura la fa un filo a parte. Se
+        quella di prima non ha finito, questa si salta: lo schedario resta da
+        salvare, per la volta dopo o per l'uscita. al_guasto(errore) arriva
+        dal filo, con l'errore del disco."""
+        if not self._modificato or (self._scrittura is not None and self._scrittura.is_alive()):
+            return
+        dati = self._da_scrivere()
+
+        def scrivi():
+            try:
+                self._scrivi(dati)
+            except OSError as e:
+                if al_guasto is not None:
+                    al_guasto(e)
+
+        self._scrittura = threading.Thread(target=scrivi, name="MeTeOra, salvataggio dello schedario", daemon=True)
+        self._scrittura.start()
 
     def durata(self, brano):
         """La durata di un brano in secondi, dalla scheda; None se non si sa.

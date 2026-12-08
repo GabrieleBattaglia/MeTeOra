@@ -1,6 +1,6 @@
 # MeTeOra, le prove degli indirizzi in rete: yt-dlp finto, niente rete.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026, 3.5.1: gli appunti con un indirizzo senza https://. Nella 3.9.0 la ricerca dei contenuti, i dieci secondi e i cento Indirizzi. Nella 3.10.0 la ricerca a pagine e Mostra altri risultati. Nella 3.26.9 il pezzo dei formati. Nella 3.26.14 i blocchi del WebVTT, lo scaricamento dei sottotitoli, anche a pezzi, e i capitoli senza segnaposto. Nella 3.30.2 il flusso rifiutato da YouTube, provato e richiesto. Nella 3.30.3 la ripresa di un indirizzo che non si apre, in pausa. Nella 3.31.4 Maiuscolo con H sul segnalibro di un indirizzo.
+# 10/11/2026, 3.5.1: gli appunti con un indirizzo senza https://. Nella 3.9.0 la ricerca dei contenuti, i dieci secondi e i cento Indirizzi. Nella 3.10.0 la ricerca a pagine e Mostra altri risultati. Nella 3.26.9 il pezzo dei formati. Nella 3.26.14 i blocchi del WebVTT, lo scaricamento dei sottotitoli, anche a pezzi, e i capitoli senza segnaposto. Nella 3.30.2 il flusso rifiutato da YouTube, provato e richiesto. Nella 3.30.3 la ripresa di un indirizzo che non si apre, in pausa. Nella 3.31.4 Maiuscolo con H sul segnalibro di un indirizzo. Nella 3.31.32 il salvataggio dello schedario in disparte.
 # 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.4.0 le prove dei Preferiti in rete (issue 41).
 
 import datetime
@@ -1384,3 +1384,80 @@ def test_gli_indirizzi_sono_al_piu_cento():
     archivio.metti_l_indirizzo(Brano("https://x.it/50", titolo="di nuovo"))
     assert len(archivio.indirizzi.brani) == INDIRIZZI_MASSIMI and archivio.indirizzi.brani[0].titolo == "di nuovo"
     assert archivio.indirizzi.brani[1].titolo == str(INDIRIZZI_MASSIMI + 2)
+
+
+def test_lo_schedario_si_salva_in_disparte(tmp_path, monkeypatch):
+    # Rilievo R31 della revisione 1 (3.31.32): lo schedario si salvava con
+    # json.dump nel filo della finestra, a ogni coda vuota; con 125 mila
+    # schede, 0,72 secondi fermi. Ora json.dumps, e la scrittura in un filo a
+    # parte; il file resta quello di prima.
+    import threading
+
+    schedario = Schedario(str(tmp_path / "Schedario.json"))
+    schedario.metti_la_scheda(YOUTUBE, indirizzi.scheda_dell_info(INFO_YOUTUBE))
+    fili = []
+    vera = schedario._scrivi
+
+    def annota(dati):
+        fili.append(threading.current_thread())
+        vera(dati)
+
+    monkeypatch.setattr(schedario, "_scrivi", annota)
+    schedario.salva_in_disparte()
+    schedario._scrittura.join()
+    assert fili and fili[0] is not threading.main_thread()
+    with open(schedario.percorso, encoding="utf-8") as f:
+        letto = json.load(f)
+    assert letto["schede"][YOUTUBE] == schedario.scheda(YOUTUBE)
+    di_nuovo = Schedario(schedario.percorso)
+    di_nuovo.carica()
+    assert di_nuovo.scheda(YOUTUBE) == schedario.scheda(YOUTUBE)
+
+
+def test_lo_schedario_in_disparte_non_si_accavalla(tmp_path, monkeypatch):
+    # Con la scrittura di prima ancora in corso, quella nuova si salta: lo
+    # schedario resta da salvare, e salva(), all'uscita, aspetta e scrive.
+    import threading
+
+    schedario = Schedario(str(tmp_path / "Schedario.json"))
+    schedario.metti_la_scheda(YOUTUBE, indirizzi.scheda_dell_info(INFO_YOUTUBE))
+    via = threading.Event()
+    vera = schedario._scrivi
+    scritture = []
+
+    def lenta(dati):
+        via.wait(10)
+        scritture.append(sorted(dati["schede"]))
+        vera(dati)
+
+    monkeypatch.setattr(schedario, "_scrivi", lenta)
+    schedario.salva_in_disparte()
+    prima = schedario._scrittura
+    schedario.metti_la_scheda("https://x.it/altro", indirizzi.scheda_dell_info(INFO_YOUTUBE))
+    schedario.salva_in_disparte()
+    assert schedario._scrittura is prima and schedario._modificato
+    via.set()
+    schedario.salva()
+    assert not prima.is_alive() and not schedario._modificato
+    assert scritture == [[YOUTUBE], sorted([YOUTUBE, "https://x.it/altro"])]
+    di_nuovo = Schedario(schedario.percorso)
+    di_nuovo.carica()
+    assert di_nuovo.scheda("https://x.it/altro") is not None
+
+
+def test_lo_schedario_in_disparte_dice_il_guasto(tmp_path):
+    # Il disco che rifiuta: l'errore arriva a chi l'ha chiesto, e lo
+    # schedario resta da salvare.
+    cartella = tmp_path / "non_c_e"
+    schedario = Schedario(str(cartella / "Schedario.json"))
+    schedario.metti_la_scheda(YOUTUBE, indirizzi.scheda_dell_info(INFO_YOUTUBE))
+    guasti = []
+    schedario.salva_in_disparte(guasti.append)
+    schedario._scrittura.join()
+    assert len(guasti) == 1 and isinstance(guasti[0], OSError) and schedario._modificato
+    with pytest.raises(OSError):
+        schedario.salva()
+    assert schedario._modificato
+    os.makedirs(cartella)
+    schedario.salva()
+    assert os.path.isfile(schedario.percorso) and not schedario._modificato

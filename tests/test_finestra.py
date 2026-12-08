@@ -632,6 +632,8 @@ def test_durate_delle_playlist(finestra):
     finestra._schede_arrivate()
     nodo = next(finestra._figli(finestra.nodo_playlist))
     assert finestra.albero.GetItemText(nodo) == "Playlist, brani: 2 (8:34), totali: 2 (8:34)"
+    # Il salvataggio va in disparte (3.31.32).
+    finestra.schedario._scrittura.join()
     assert os.path.isfile(finestra.schedario.percorso)
 
 
