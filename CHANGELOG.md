@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.14] - 2026-12-08
+
+- Il loop A-B non resta più bloccato quando la lista del punto A sparisce: è il rilievo R14 della revisione 1 del codice. Il punto A messo da solo restava anche se la sua lista non si poteva più raggiungere: una playlist eliminata, la lista di una cartella rifatta perché i suoi file erano cambiati, i Risultati sostituiti da una ricerca nuova. Da lì Maiuscolo con X rispondeva su ogni brano Il punto A sta in quella lista: il punto B va su un brano della stessa lista, ma di quella lista non c'era più una voce, e il loop non si poteva né mettere né togliere fino al riavvio; per una cartella riletta la frase nominava proprio la cartella in cui si era.
+- Ora, se il punto A da solo non ha più un posto, Maiuscolo con X lo lascia e mette il punto A sul brano scelto, con la frase di sempre. Se la lista del punto A c'è ancora, la frase che chiede il punto B nella stessa lista resta com'era.
+- Eliminare una playlist, da sola o con la selezione, toglie anche il suo loop.
+- Le prove sono in tests/test_loop.py: la playlist eliminata nei due modi, la cartella rifatta, i Risultati sostituiti, e le due liste che si raggiungono ancora, dall'archivio o da una voce della plancia. Sul codice di prima ne fallivano quattro su sei, le due che fissano il comportamento di sempre passavano.
+
 ## [3.31.13] - 2026-12-08
 
 - La pulizia all'avvio non toglie più in un colpo tutte le voci di un disco o di una cartella di rete che risponde vuota: è il rilievo R13 della revisione 1 del codice, con le scelte di Gabriele. La protezione dai dischi sbagliati valeva per le lettere, che hanno un'identità; una cartella di rete scritta per esteso, come quella dell'Iliadbox, che rispondesse senza il disco dietro, o con un altro disco con lo stesso nome, avrebbe fatto togliere tutti i suoi brani da playlist, Preferiti, marker, punti da riprendere e statistiche. E per una lettera già riconosciuta la regola della metà valeva solo la prima volta.
