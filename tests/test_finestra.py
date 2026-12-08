@@ -783,6 +783,16 @@ def _finto_motore(finestra, monkeypatch):
     return suonati
 
 
+def test_suona_file_di_una_cartella_sparita(finestra, monkeypatch, suoni_annotati):
+    # Una cartella che non si legge piu' vale come vuota, come in _temporanea.
+    def sparita(_cartella):
+        raise FileNotFoundError(2, "Impossibile trovare il percorso")
+
+    monkeypatch.setattr(modulo.questo_pc, "contenuto", sparita)
+    finestra._suona_file(os.path.join(r"C:\sparita", "a.mp3"), r"C:\sparita")
+    assert _ultima(finestra) == "a.mp3 non c'è più." and suoni_annotati[-1] == "errore"
+
+
 def test_rinomina_che_non_riesce_fa_ripartire_il_brano(finestra, monkeypatch, tmp_path):
     suonati = _finto_motore(finestra, monkeypatch)
     monkeypatch.setattr(finestra.motore, "lascia_il_file", lambda _percorso: None)

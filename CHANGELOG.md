@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.53] - 2026-12-08
+
+- Una funzione che MeTeOra non usa, e che serve solo alle prove e al banco di prova per far partire un file, ora lo dice nel suo commento, e su una cartella che non si legge più non solleva un errore: dice che il file non c'è più, come fa il resto del programma. È il rilievo R55 della revisione 1 del codice. Per chi usa MeTeOra non cambia niente.
+- La prova è in tests/test_finestra.py: un file di una cartella sparita. Sul codice di prima falliva.
+
 ## [3.31.52] - 2026-12-08
 
 - Se Rinomina file non riesce, il brano che suonava riparte sempre: è il rilievo R54 della revisione 1 del codice. Per rinominare un file che suona, MeTeOra ferma il brano e lo fa ripartire con il nome nuovo, o con quello di prima se la rinomina non riesce; ma lo faceva ripartire solo quando mancava il permesso. Con un altro errore, come il disco tolto o un file con il nome nuovo comparso nel frattempo, la musica restava ferma, con il solo messaggio dell'errore.
