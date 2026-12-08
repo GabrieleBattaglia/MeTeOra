@@ -102,12 +102,19 @@ def test_nomi_dei_segni_tradotti_nella_console(finestra, monkeypatch):
     assert contati == ["o accentata"]
 
 
+def test_dove_della_ricerca_tradotto(monkeypatch):
+    # OVUNQUE resta il segno italiano dei confronti, e si traduce quando si scrive.
+    monkeypatch.setattr(modulo, "_", lambda testo: {modulo.OVUNQUE: "everywhere"}.get(testo, testo))
+    assert modulo.dove_detto(modulo.OVUNQUE) == "everywhere"
+    assert modulo.dove_detto("nella playlist Rock") == "nella playlist Rock"
+
+
 def test_segni_nel_catalogo():
     # pybabel legge N_: i nomi dei segni arrivano ai traduttori.
     modello = os.path.join(os.path.dirname(os.path.abspath(modulo.__file__)), "locales", "messages.pot")
     with open(modello, encoding="utf-8") as f:
         testo = f.read()
-    assert all(f'msgid "{nome}"' in testo for nome in modulo.NOMI_DEI_SEGNI.values())
+    assert all(f'msgid "{nome}"' in testo for nome in [*modulo.NOMI_DEI_SEGNI.values(), modulo.OVUNQUE])
 
 
 def test_tasti_liberi_e_numpad(finestra, suoni_annotati):
@@ -2270,6 +2277,19 @@ def test_f4_sulla_selezione_senza_doppioni(finestra):
     _tasto(finestra, codice=wx.WXK_F4)
     assert _ultima(finestra) == "Aggiunti ai Preferiti 2 brani; 1 c'era già."
     assert sorted(b.nome_del_file for b in finestra.archivio.preferiti.brani) == ["a.mp3", "b.mp3"]
+
+
+def test_canc_sulla_selezione_alza_solo_la_prima_lettera(finestra, monkeypatch):
+    # capitalize abbasserebbe le maiuscole dentro la frase, come in tedesco.
+    rock, jazz = _playlist_di_prova(finestra, ("a.mp3", "b.mp3"), ("x.mp3",))
+    tradotte = {"tolto {n} brano": "{n} Lied entfernt"}
+    originale = modulo.ngettext
+    monkeypatch.setattr(modulo, "ngettext", lambda s, p, n: tradotte.get(s, originale(s, p, n)))
+    monkeypatch.setattr(finestra, "_conferma", lambda *_a: True)
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    finestra._aggiungi_alla_selezione(_voce_di(finestra, jazz, "x.mp3"))
+    finestra._cancella_selezione()
+    assert _ultima(finestra) == "2 Lied entfernt."
 
 
 def test_canc_maiuscolo_canc_f4_e_crea_sulla_selezione(finestra, monkeypatch):

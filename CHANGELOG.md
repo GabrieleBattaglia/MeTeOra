@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.51] - 2026-12-08
+
+- Due righe pronte per le traduzioni: è il rilievo R52 della revisione 1 del codice. La riga che apre una ricerca in tutto MeTeOra, Cerco rock nelle playlist, nei dischi e in rete, avrebbe tenuto in italiano il posto della ricerca anche in un'altra lingua: ora il posto passa dal catalogo dei testi da tradurre.
+- E la riga di Canc su una selezione, come Tolti 2 brani, eliminata 1 playlist, alza solo la prima lettera: prima abbassava anche tutte le altre, e in una lingua con maiuscole dentro la frase, come i nomi in tedesco, le avrebbe perse. In italiano non cambia niente.
+- La prova è in tests/test_finestra.py: il posto della ricerca tradotto, il catalogo che lo contiene, e una riga di Canc con una maiuscola dentro. Sul codice di prima falliva.
+
 ## [3.31.50] - 2026-12-08
 
 - Nel sottomenu Aggiungi alla playlist il nome di una playlist si legge com'è: è il rilievo R51 della revisione 1 del codice. Per i menu di Windows la e commerciale segna la lettera di scelta rapida, e così Rock & Blues compariva, e NVDA lo leggeva, come Rock Blues, e AC&DC come ACDC; una tabulazione nel nome ne tagliava il resto.
