@@ -1145,9 +1145,6 @@ RIGHE_DEL_CHANGELOG = 50
 CHANGELOG_SU_GITHUB = "https://github.com/GabrieleBattaglia/MeTeOra/blob/main/CHANGELOG.md"
 
 
-# Gli eventi con cui un brano parte da solo, senza che chi ascolta l'abbia
-# scelto: l'avanzamento e il ritorno al punto A del loop (rilievo R57).
-EVENTI_DELL_AVANZAMENTO = ("brano_seguente_da_solo", "ritorno_al_punto_a")
 
 # Oltre quanti secondi di un capitolo la virgola torna al suo inizio, invece
 # che al capitolo prima, come nei lettori (1.93.0).
@@ -7016,14 +7013,14 @@ class Finestra(wx.Frame):
         # dopo i rinvii dei MIDI e dei flussi: un brano che non parte, come
         # un indirizzo che non si apre o il No ai MIDI, non la toglie e non
         # la lascia in sospeso. Ctrl con X la rimette qui sotto.
-        if solo_questo or brano is not self._solo_questo or evento not in EVENTI_DELL_AVANZAMENTO:
+        if solo_questo or brano is not self._solo_questo or evento not in EVENTI_DEL_SEGUENTE_DA_SOLO:
             self._solo_questo = None
-        if evento not in EVENTI_DELL_AVANZAMENTO:
+        if evento not in EVENTI_DEL_SEGUENTE_DA_SOLO:
             self._indirizzi_riprovati.discard(brano.percorso)
         self._uscente = self._preparato = self._avanzamento_dopo_errore = None
         self._fermo_del_timer = False
         sveglio = False
-        if evento not in EVENTI_DELL_AVANZAMENTO:
+        if evento not in EVENTI_DEL_SEGUENTE_DA_SOLO:
             # Un brano scelto da chi ascolta chiude la catena degli errori, e
             # dice che e' sveglio: la sfumatura del timer scaduto si ferma, e
             # il motore porta il brano nuovo a volume pieno.
