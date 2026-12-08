@@ -1,6 +1,6 @@
 # MeTeOra, i dialoghi: il campo da una riga, la domanda con Si' e No, la finestra delle impostazioni, la scelta da una lista, la finestra dei marcatori, l'invito a offrire un caffe' e le statistiche.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 01/10/2026: nasce con la 1.51.0, per la finestra delle impostazioni (tappa 3, issue 14, piano 5.8); DialogoTesto arriva da finestra.py. Nella 1.66.36 la domanda con Sì e No, che si chiude con Esc. Nella 1.75.0 l'invito a offrire un caffe', come in Tornello. Nella 1.81.0 il filtro delle impostazioni. Nella 1.84.0 la proposta dell'aggiornamento. Nella 1.103.0 la finestra delle statistiche. Nella 1.119.0 la scelta da una lista con il filtro, per le destinazioni. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 01/10/2026: nasce con la 1.51.0, per la finestra delle impostazioni (tappa 3, issue 14, piano 5.8); DialogoTesto arriva da finestra.py. Nella 1.66.36 la domanda con Sì e No, che si chiude con Esc. Nella 1.75.0 l'invito a offrire un caffe', come in Tornello. Nella 1.81.0 il filtro delle impostazioni. Nella 1.84.0 la proposta dell'aggiornamento. Nella 1.103.0 la finestra delle statistiche. Nella 1.119.0 la scelta da una lista con il filtro, per le destinazioni. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.29 GuardiaInvio di GBwx in tutti i dialoghi, per l'Invio tenuto giù.
 
 """I dialoghi di MeTeOra, fuori dalla finestra principale.
 
@@ -44,7 +44,20 @@ def _lettera(etichetta):
 
 class DialogoTesto(wx.TextEntryDialog):
     """Un campo da una riga con il testo di prima gia' selezionato: scrivendo
-    lo si sostituisce, con le frecce lo si corregge."""
+    lo si sostituisce, con le frecce lo si corregge. Un Invio tenuto giu' dal
+    comando che l'ha aperto non conferma niente (3.31.29)."""
+
+    def __init__(self, *argomenti, **opzioni):
+        from GBwx import GuardiaInvio
+
+        super().__init__(*argomenti, **opzioni)
+        self.guardia = GuardiaInvio()
+        self.Bind(wx.EVT_CHAR_HOOK, self._tasto)
+
+    def _tasto(self, evento):
+        if _premuto_invio(evento) and not self.guardia.vale(evento):
+            return
+        evento.Skip()
 
     def ShowModal(self):
         campo = next((c for c in self.GetChildren() if isinstance(c, wx.TextCtrl)), None)
@@ -60,7 +73,7 @@ class DialogoConferma(wx.Dialog):
     soli Si' e No non si chiude con Esc (tappa 9, 1.66.36)."""
 
     def __init__(self, genitore, domanda, titolo):
-        from GBwx import STILE_ADATTABILE, adatta_finestra, pannello_scorrevole
+        from GBwx import STILE_ADATTABILE, GuardiaInvio, adatta_finestra, pannello_scorrevole
 
         super().__init__(genitore, title=titolo, style=STILE_ADATTABILE)
         pannello = pannello_scorrevole(self)
@@ -91,8 +104,12 @@ class DialogoConferma(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, lambda evento: self.EndModal(evento.GetId()))
         self.Bind(wx.EVT_CHAR_HOOK, self._tasto)
         self.no.SetFocus()
+        self.guardia = GuardiaInvio()
 
     def _tasto(self, evento):
+        # Invio resta del pulsante col fuoco, ma non quello tenuto giu'.
+        if _premuto_invio(evento) and not self.guardia.vale(evento):
+            return
         codice = evento.GetUnicodeKey()
         lettera = chr(codice).lower() if codice != wx.WXK_NONE and evento.GetModifiers() == wx.MOD_NONE else ""
         if lettera in self._risposte:
@@ -109,7 +126,7 @@ class DialogoDonazione(wx.Dialog):
     si e' aperto PayPal, wx.ID_NO altrimenti (1.75.0)."""
 
     def __init__(self, genitore, testo):
-        from GBwx import STILE_ADATTABILE, adatta_finestra, pannello_scorrevole
+        from GBwx import STILE_ADATTABILE, GuardiaInvio, adatta_finestra, pannello_scorrevole
 
         super().__init__(genitore, title=_("Offri un caffè"), style=STILE_ADATTABILE)
         pannello = pannello_scorrevole(self)
@@ -131,13 +148,17 @@ class DialogoDonazione(wx.Dialog):
         self.chiudi.Bind(wx.EVT_BUTTON, lambda _evento: self.EndModal(wx.ID_NO))
         self.Bind(wx.EVT_CHAR_HOOK, self._tasto)
         self.testo.SetFocus()
+        self.guardia = GuardiaInvio()
 
     def _tasto(self, evento):
         """Invio nel testo, un campo su piu' righe che se lo terrebbe, preme
         Chiudi, come nelle finestre di messaggio; sui pulsanti Invio resta
-        loro. Un Invio tenuto giu' non preme niente."""
+        loro. Un Invio tenuto giu' non preme niente: lo dice GuardiaInvio di
+        GBwx, anche quando NVDA lo rimanda come pressioni nuove (3.31.29)."""
+        if _premuto_invio(evento) and not self.guardia.vale(evento):
+            return
         nel_testo = evento.GetEventObject() is self.testo
-        if _premuto_invio(evento) and not evento.IsAutoRepeat() and nel_testo:
+        if _premuto_invio(evento) and nel_testo:
             self.EndModal(wx.ID_NO)
             return
         evento.Skip()
@@ -162,7 +183,7 @@ class FinestraAggiornamento(wx.Dialog):
     altrimenti."""
 
     def __init__(self, genitore, attuale, nuova, novita, attesa=None):
-        from GBwx import STILE_ADATTABILE, adatta_finestra, pannello_scorrevole
+        from GBwx import STILE_ADATTABILE, GuardiaInvio, adatta_finestra, pannello_scorrevole
 
         super().__init__(genitore, title=_("Aggiornamento di MeTeOra"), style=STILE_ADATTABILE)
         pannello = pannello_scorrevole(self)
@@ -192,13 +213,16 @@ class FinestraAggiornamento(wx.Dialog):
         self.non_adesso.Bind(wx.EVT_BUTTON, lambda _evento: self.EndModal(wx.ID_NO))
         self.Bind(wx.EVT_CHAR_HOOK, self._tasto)
         self.testo.SetFocus()
+        self.guardia = GuardiaInvio()
         if attesa:
             wx.CallLater(round(attesa * 1000), self._scaduta)
 
     def _tasto(self, evento):
         """Invio nel testo vale Non adesso, come nelle finestre di messaggio;
-        sui pulsanti Invio resta loro."""
-        if evento.GetEventObject() is self.testo and _premuto_invio(evento) and not evento.IsAutoRepeat():
+        sui pulsanti Invio resta loro. Quello tenuto giu' non preme niente."""
+        if _premuto_invio(evento) and not self.guardia.vale(evento):
+            return
+        if evento.GetEventObject() is self.testo and _premuto_invio(evento):
             self.EndModal(wx.ID_NO)
             return
         evento.Skip()
@@ -224,7 +248,7 @@ class FinestraStatistiche(wx.Dialog):
       suono(evento) e riscontro(evento, testo), per la ricerca."""
 
     def __init__(self, genitore, testo, azioni):
-        from GBwx import STILE_ADATTABILE, adatta_finestra, pannello_scorrevole
+        from GBwx import STILE_ADATTABILE, GuardiaInvio, adatta_finestra, pannello_scorrevole
 
         super().__init__(genitore, title=_("Statistiche di MeTeOra"), style=STILE_ADATTABILE)
         self._azioni = azioni
@@ -253,18 +277,26 @@ class FinestraStatistiche(wx.Dialog):
         self.Bind(wx.EVT_CHAR_HOOK, self._tasto)
         self.testo.SetFocus()
         self.testo.SetInsertionPoint(0)
+        self.guardia = GuardiaInvio()
 
     def _tasto(self, evento):
+        # GuardiaInvio vede ogni Invio. Quello che chiude rispetta la sua
+        # grazia; quello che passa all'occorrenza seguente scarta solo la
+        # ripetizione di Windows, perche' si puo' premere di fila (3.31.29).
+        vale = self.guardia.vale(evento) if _premuto_invio(evento) else True
         if evento.GetEventObject() is self.testo:
-            if _premuto_invio(evento) and not evento.IsAutoRepeat():
+            if _premuto_invio(evento):
                 if self._modello is None:
-                    self.EndModal(wx.ID_CANCEL)
-                else:
+                    if vale:
+                        self.EndModal(wx.ID_CANCEL)
+                elif not evento.IsAutoRepeat():
                     self._seguente()
                 return
             if evento.GetUnicodeKey() == ord("\\") and evento.GetModifiers() == wx.MOD_NONE:
                 self._cerca()
                 return
+        if not vale:
+            return
         evento.Skip()
 
     # Le posizioni: il controllo conta come Windows, e i caratteri fuori dal
@@ -343,7 +375,7 @@ class FinestraImpostazioni(wx.Dialog):
     plancia. Invio nel filtro torna alla lista."""
 
     def __init__(self, genitore, voci, al_cambio):
-        from GBwx import STILE_ADATTABILE, adatta_finestra, pannello_scorrevole
+        from GBwx import STILE_ADATTABILE, GuardiaInvio, adatta_finestra, pannello_scorrevole
 
         super().__init__(genitore, title=_("Impostazioni"), style=STILE_ADATTABILE)
         self._chiavi = [chiave for chiave, _testo in voci]
@@ -386,8 +418,12 @@ class FinestraImpostazioni(wx.Dialog):
         if voci:
             self.lista.SetSelection(0)
         self.lista.SetFocus()
+        self.guardia = GuardiaInvio()
 
     def _tasto(self, evento):
+        # L'Invio tenuto giu' non apre la voce (3.31.29, rilievo R28).
+        if _premuto_invio(evento) and not self.guardia.vale(evento):
+            return
         if evento.GetEventObject() is self.lista and _premuto_invio(evento):
             self._cambia()
             return
@@ -454,7 +490,7 @@ class FinestraScelta(wx.Dialog):
     nessuna."""
 
     def __init__(self, genitore, titolo, voci, scelta=0, con_filtro=False):
-        from GBwx import STILE_ADATTABILE, adatta_finestra, pannello_scorrevole
+        from GBwx import STILE_ADATTABILE, GuardiaInvio, adatta_finestra, pannello_scorrevole
 
         super().__init__(genitore, title=titolo, style=STILE_ADATTABILE)
         self._voci = list(voci)
@@ -502,8 +538,12 @@ class FinestraScelta(wx.Dialog):
         self._scelta = self.lista.GetSelection()
         self.lista.Bind(wx.EVT_LISTBOX, lambda _evento: self._ricorda_la_scelta())
         self.lista.SetFocus()
+        self.guardia = GuardiaInvio()
 
     def _tasto(self, evento):
+        # L'Invio tenuto giu' non sceglie la prima voce (3.31.29, rilievo R28).
+        if _premuto_invio(evento) and not self.guardia.vale(evento):
+            return
         if evento.GetEventObject() is self.lista and _premuto_invio(evento):
             if self.GetSelection() >= 0:
                 self.EndModal(wx.ID_OK)
@@ -573,7 +613,7 @@ class FinestraMarcatori(wx.Dialog):
     Dopo ogni azione la lista si rifa' con rinfresca."""
 
     def __init__(self, genitore, marcatori, azioni):
-        from GBwx import STILE_ADATTABILE, adatta_finestra, pannello_scorrevole
+        from GBwx import STILE_ADATTABILE, GuardiaInvio, adatta_finestra, pannello_scorrevole
 
         super().__init__(genitore, title=_("Marcatori"), style=STILE_ADATTABILE)
         self._marcatori = marcatori
@@ -604,6 +644,7 @@ class FinestraMarcatori(wx.Dialog):
         cancella.Bind(wx.EVT_BUTTON, lambda _evento: self._cancella_tutto())
         esporta.Bind(wx.EVT_BUTTON, lambda _evento: self._esporta())
         self.lista.SetFocus()
+        self.guardia = GuardiaInvio()
 
     # La lista.
 
@@ -660,6 +701,9 @@ class FinestraMarcatori(wx.Dialog):
     # I tasti e i pulsanti.
 
     def _tasto(self, evento):
+        # L'Invio tenuto giu' non apre la rinomina (3.31.29, rilievo R28).
+        if _premuto_invio(evento) and not self.guardia.vale(evento):
+            return
         if evento.GetEventObject() is self.lista:
             if _premuto_invio(evento):
                 self._rinomina()

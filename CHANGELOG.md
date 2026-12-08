@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.29] - 2026-12-08
+
+- Un Invio tenuto giù un attimo di troppo sul comando che apre un dialogo non preme più niente nel dialogo: è il rilievo R28 della revisione 1 del codice. NVDA, nei campi di testo, rimanda il tasto tenuto giù come pressioni nuove, che Windows non segna come ripetizioni: l'invito al caffè, la proposta dell'aggiornamento e le statistiche potevano richiudersi subito, e nelle impostazioni, nella scelta da una lista e nei marcatori l'Invio poteva aprire la prima voce.
+- Ora tutti i dialoghi di MeTeOra usano GuardiaInvio di GBwx, come Orologic: un Invio vale se arriva dopo una breve grazia, che dipende dalla ripetizione dei tasti impostata in Windows, contata dall'apertura del dialogo e dall'Invio precedente. Valgono anche la domanda con Sì e No e il campo di testo da una riga.
+- Nelle statistiche, durante una ricerca, Invio passa all'occorrenza seguente anche premuto più volte di fila, come prima.
+- Le prove sono in tests/test_guardia_invio.py. Sul codice di prima fallivano tutte, tranne quella della ricerca nelle statistiche, che controlla il comportamento rimasto uguale.
+
 ## [3.31.28] - 2026-12-08
 
 - Il testo dei video karaoke si cerca nell'archivio LRCLIB anche sui PC dove Windows non conosce ancora il certificato del sito: è il rilievo R27 della revisione 1 del codice. La richiesta ora passa da contesto_ssl di GBUtils, come gli scaricamenti della 3.31.27; prima, su quei PC, MeTeOra diceva che l'archivio non risponde e leggeva dal video così com'è.

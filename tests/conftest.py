@@ -1,6 +1,6 @@
 # MeTeOra, le prove: desktop nascosto, suoni muti, cartelle temporanee.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1, sul modello di tests/conftest.py di Tornello.
+# 30/09/2026: nasce con la tappa 1, sul modello di tests/conftest.py di Tornello. Nella 3.31.29 GuardiaInvio senza grazia.
 # 10/11/2026, 3.5.0: la cartella delle registrazioni nella cartella della prova.
 # 03/10/2026, 1.72.0: os.startfile vietato, perche' F1 apre il manuale nel browser.
 # 04/10/2026, 1.75.0: il browser vietato e Donazione muta, per l'invito a offrire un caffe'.
@@ -162,6 +162,16 @@ def indirizzi_senza_rete(monkeypatch, tmp_path):
     # La finestra della prova, chiudendosi, chiude gli indirizzi: la prova
     # dopo li ritrova aperti.
     monkeypatch.setattr(indirizzi, "_chiuso", False)
+
+
+@pytest.fixture(autouse=True)
+def invio_senza_grazia(monkeypatch):
+    """GuardiaInvio di GBwx (3.31.29) senza la grazia di Windows: le prove
+    mandano gli Invio uno dopo l'altro, subito dopo aver costruito il
+    dialogo. Le prove della guardia mettono la loro."""
+    import GBwx
+
+    monkeypatch.setattr(GBwx, "_grazia_invio", lambda: 0.0)
 
 
 @pytest.fixture(autouse=True)
