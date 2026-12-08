@@ -11583,3 +11583,27 @@ def test_il_tasto_esponente_non_ha_un_comando(finestra):
     assert _ultima(finestra) == "Il tasto ² non ha un comando."
     _tasto(finestra, "³", maiuscolo=True)
     assert _ultima(finestra) == "Maiuscolo+³ non ha un comando."
+
+
+def test_la_riconta_guarda_solo_le_cartelle(finestra, monkeypatch, tmp_path):
+    # Rilievo R41 della revisione 1 (3.31.41): dopo un file nel cestino
+    # _riconta scorreva tutte le voci di Questo PC e di Questa rete, file
+    # compresi, per tenere solo le cartelle. Ora le prende da
+    # _cartelle_della_plancia, che nei file non entra.
+    sotto = tmp_path / "sotto"
+    sotto.mkdir()
+    for nome in ("a.mp3", "b.mp3"):
+        (sotto / nome).write_bytes(b"")
+    (tmp_path / "c.mp3").write_bytes(b"")
+    radice = finestra.albero.AppendItem(finestra.nodo_pc, "prova", data={"tipo": "cartella", "percorso": str(tmp_path), "caricato": False})
+    finestra.albero.SetItemHasChildren(radice, True)
+    finestra.albero.Expand(radice)
+    voce_sotto = next(v for v in finestra._figli(radice) if finestra._dati(v)["tipo"] == "cartella")
+    finestra.albero.Expand(voce_sotto)
+
+    def vietata(*_argomenti, **_altri):
+        raise AssertionError("tutte le voci, file compresi")
+
+    monkeypatch.setattr(finestra, "_tutte_le_voci", vietata)
+    finestra._riconta(str(sotto))
+    assert finestra._dati(voce_sotto).get("toccata") and finestra._dati(radice).get("toccata")

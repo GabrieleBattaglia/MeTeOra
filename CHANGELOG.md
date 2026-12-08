@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.41] - 2026-12-08
+
+- Mandare un file nel cestino con Questo PC molto aperto non costa più un giro di tutta la plancia: è il rilievo R41 della revisione 1 del codice. Dopo ogni file nel cestino, per segnare da ricontare le cartelle che lo contenevano, MeTeOra scorreva tutte le voci di Questo PC e di Questa rete, file compresi, per poi tenere le sole cartelle.
+- Ora le cartelle arrivano dal giro che già serve ai conti delle etichette, e che nei file non entra.
+- La prova è in tests/test_finestra.py: le cartelle da ricontare si segnano senza scorrere i file. Sul codice di prima falliva.
+
 ## [3.31.40] - 2026-12-08
 
 - Le cifre in apice, come ² e ³, non danno più un problema interno: è il rilievo R40 della revisione 1 del codice. Il controllo «è una cifra» di Python vale anche per loro, ma poi la conversione in numero le rifiuta. Con una tastiera che ha un tasto per ², come quella francese, quel tasto dava un problema interno nella console invece di dire che non ha un comando; nelle statistiche dei tasti senza comando sarebbe stato descritto come una delle prime dieci playlist.
