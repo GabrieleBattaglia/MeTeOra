@@ -1,6 +1,6 @@
 # MeTeOra, il testo dei video karaoke: letto dall'immagine, con le parole esatte dell'archivio dei testi.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore. Nella 3.31.24 i gruppi si uniscono solo in avanti. Nella 3.31.25 la riga che cresce senza archivio dice solo le parole nuove anche alla seconda crescita.
+# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore. Nella 3.31.24 i gruppi si uniscono solo in avanti. Nella 3.31.25 la riga che cresce senza archivio dice solo le parole nuove anche alla seconda crescita. Nella 3.31.26 dopo un salto indietro il tratto si ridice.
 
 """Il testo dei video karaoke, come quelli di Sing King, che non hanno
 sottotitoli: le parole sono disegnate nell'immagine.
@@ -88,6 +88,10 @@ ESITI = ("archivio", "assente", "errore", "diverso")
 # Un passo della posizione piu' lungo di cosi' e' un salto: il tratto letto
 # si chiude e ne comincia un altro.
 SALTO = 2.0
+# Una posizione che torna indietro di piu' di cosi' e' un salto indietro,
+# come per _tratto: lo schermo e le righe dette si dimenticano, e il tratto si
+# ridice (Gabriele, 8 dicembre 2026, rilievo R25).
+RITORNO = 0.5
 ARCHIVIO = "https://lrclib.net/api/search"
 RISULTATI = 10
 # Le parole che i canali karaoke aggiungono al titolo della canzone.
@@ -317,6 +321,12 @@ class Righe:
         self._prima = [n for n, _r in righe]
         return proposte
 
+    def dopo_il_salto(self):
+        """Dopo un salto indietro lo schermo e' un altro: cio' che vi stava
+        non vale piu', e le righe si ripropongono (3.31.26, rilievo R25)."""
+        self._prima = []
+        self._schermo = []
+
 
 class Abbinatore:
     """Le proposte di Righe fatte testo da dire: con l'archivio, il pezzo
@@ -355,6 +365,14 @@ class Abbinatore:
         self._dette.append((istante, inizio, fine))
         self.posizione = inizio
         return self.archivio.testo(inizio, fine)
+
+    def dopo_il_salto(self):
+        """Dopo un salto indietro il tratto si ridice, con l'archivio e senza:
+        fino alla 3.31.25 col testo dell'archivio restava muto, perche' le
+        righe risultavano appena dette, e senza si ridiceva (Gabriele, 8
+        dicembre 2026, rilievo R25)."""
+        self._dette = []
+        self._ultima = {}
 
     def _dall_inizio_della_riga(self, istante, inizio):
         """La prima parola di una riga cambia colore appena comincia il canto,
@@ -525,7 +543,7 @@ class LetturaDelKaraoke(_Lettura):
         abbinatore, in_attesa, lette, partenza = None, [], [], time.monotonic()
         # La scelta fra i testi dell'archivio resta aperta per SCELTA_RIGHE
         # righe lette, e si riapre se l'archivio risponde tardi.
-        fine_della_scelta, risposta_vista, salvate, tratto = SCELTA_RIGHE, False, 0, None
+        fine_della_scelta, risposta_vista, salvate, tratto, ultima = SCELTA_RIGHE, False, 0, None, None
         while not self._fermo.wait(INTERVALLO):
             motore = self._motore
             if motore.in_pausa or motore.in_corso != self.percorso:
@@ -538,6 +556,11 @@ class LetturaDelKaraoke(_Lettura):
                 continue
             if durata:
                 self._durata = durata
+            if ultima is not None and posizione < ultima - RITORNO:
+                righe.dopo_il_salto()
+                if abbinatore is not None:
+                    abbinatore.dopo_il_salto()
+            ultima = posizione
             if testi_dei_video.coperto(self._coperti_prima, posizione):
                 tratto = None
                 continue

@@ -297,3 +297,49 @@ def test_senza_archivio_la_riga_cresce_piu_volte():
     senza = kv.Abbinatore(None, "Video qualunque")
     detti = [senza.abbina(30.0 + i * 0.4, kv.norm(r), r) for i, r in enumerate(("MAY BE", "MAY BE PARTED", "MAY BE PARTED FOR", "MAY BE PARTED FOR YEARS"))]
     assert detti == ["MAY BE", "PARTED", "FOR", "YEARS"]
+
+
+class _MotoreCheTornaIndietro(_MotoreFinto):
+    """Il video finto che, arrivato a da, salta indietro ad a, una volta."""
+
+    def __init__(self, da, a, **altri):
+        super().__init__(**altri)
+        self._salto = (da, a)
+
+    @property
+    def posizione(self):
+        self._posizione = round(self._posizione + 0.4, 1)
+        if self._salto is not None and self._posizione >= self._salto[0]:
+            self._posizione, self._salto = self._salto[1], None
+        return self._posizione
+
+
+def test_dopo_un_salto_indietro_il_tratto_si_ridice(monkeypatch):
+    # 3.31.26, rilievo R25, scelta di Gabriele dell'8 dicembre 2026: chi torna
+    # indietro per risentire una riga la risente. Col testo dell'archivio
+    # restava muto, perche' le righe risultavano appena dette.
+    motore = _MotoreCheTornaIndietro(14.0, 4.0, durata=60.0)
+    lettura, detti, _avvisi, _lette = _lettura(monkeypatch, motore, lambda titolo: [CANDIDATO])
+    _fino_a(lettura, motore, 16.0)
+    strofa = ["Is this the real life\nIs this just fantasy", "Caught in a landslide\nNo escape from reality"]
+    assert detti == strofa + strofa
+
+
+def test_dopo_il_salto_le_righe_si_ripropongono():
+    righe = kv.Righe()
+    righe.nuove(100.0, ["Hello world line"])
+    assert righe.nuove(100.4, ["Hello world line"]) == [(100.4, "hello world line", "Hello world line")]
+    righe.dopo_il_salto()
+    assert righe.nuove(50.0, ["Hello world line"]) == []
+    assert righe.nuove(50.4, ["Hello world line"]) == [(50.4, "hello world line", "Hello world line")]
+
+
+def test_dopo_il_salto_si_ridice_anche_senza_archivio():
+    con = kv.Abbinatore(kv.Archivio(TESTO, "Queen - Bohemian Rhapsody"), "Video")
+    senza = kv.Abbinatore(None, "Video")
+    assert con.abbina(30.0, "is this just fantasy", "") == "Is this just fantasy"
+    assert senza.abbina(30.0, "may be", "MAY BE") == "MAY BE"
+    con.dopo_il_salto()
+    senza.dopo_il_salto()
+    assert con.abbina(29.0, "is this just fantasy", "") == "Is this just fantasy"
+    assert senza.abbina(29.0, "may be parted", "MAY BE PARTED") == "MAY BE PARTED"

@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.26] - 2026-12-08
+
+- Nei video karaoke, chi torna indietro per risentire una riga la risente: è il rilievo R25 della revisione 1 del codice, con la scelta di Gabriele. MeTeOra ricordava ciò che era sullo schermo e ciò che aveva appena detto legandolo alla posizione nel video, e dopo un salto indietro tutto il tratto già letto risultava appena detto. Col testo trovato su LRCLIB il tratto riletto restava muto; senza, le righe si ridicevano: due comportamenti opposti.
+- Ora, quando il video torna indietro di più di mezzo secondo, lo schermo e le righe dette si dimenticano, e il tratto si ridice in tutti e due i casi.
+- Le prove sono in tests/test_karaoke_dal_video.py: la lettura intera con il salto indietro e il testo dell'archivio, le righe sullo schermo e i testi da dire con l'archivio e senza. Sul codice di prima fallivano tutte e tre.
+
 ## [3.31.25] - 2026-12-08
 
 - Nei video karaoke che scrivono il testo una parola alla volta, quando LRCLIB non ha la canzone, la voce non ripete più le parole già dette: è il rilievo R24 della revisione 1 del codice. Di una riga che cresce si dicono solo le parole nuove, ma dalla seconda crescita in poi MeTeOra confrontava la riga con il primo pezzo detto, non con l'ultimo: MAY BE, poi PARTED, poi PARTED FOR, poi PARTED FOR YEARS.
