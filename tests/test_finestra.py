@@ -2487,6 +2487,35 @@ def test_problemi_riconosciuti_anche_nel_pacchetto():
     assert modulo.riga_dell_avviso(avviso) == "Problema interno nel motore: Unhandled exception on python-mpv event loop: boom, in finestra.py alla riga 12, _evento."
 
 
+def test_un_calcolo_per_voce_per_playlist_e_per_selezione(finestra, monkeypatch):
+    nodo, = _playlist_di_prova(finestra, ("a.mp3", "b.mp3", "c.mp3"))
+    pl = finestra.archivio.playlist[0]
+    chiamate = {}
+
+    def conta(nome):
+        originale = getattr(finestra, nome)
+
+        def contata(*argomenti, **chiavi):
+            chiamate[nome] = chiamate.get(nome, 0) + 1
+            return originale(*argomenti, **chiavi)
+
+        monkeypatch.setattr(finestra, nome, contata)
+
+    for nome in ("_ha_sottobrani", "_marker_della_voce", "_conto", "_colore_della_selezione"):
+        conta(nome)
+    # Una voce nuova guarda sottobrani e marker una volta sola.
+    finestra._aggiungi_voce(nodo, "brano", pl, pl.brani[0])
+    assert chiamate == {"_ha_sottobrani": 1, "_marker_della_voce": 1}
+    # Una playlist senza filtro conta i brani una volta sola.
+    chiamate.clear()
+    finestra._etichetta_della_playlist(pl)
+    assert chiamate == {"_conto": 1}
+    # Il colore della selezione si calcola una volta per tutte le voci.
+    chiamate.clear()
+    finestra._imposta_la_selezione(list(finestra._figli(nodo)))
+    assert chiamate == {"_colore_della_selezione": 1}
+
+
 def test_nel_pacchetto_la_libreria_non_e_nostra(monkeypatch):
     # Nel pacchetto anche random e mpv vengono dalla cartella del programma.
     cartella = os.path.dirname(os.path.abspath(modulo.__file__))

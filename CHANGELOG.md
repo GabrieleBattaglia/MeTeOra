@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.46] - 2026-12-08
+
+- La plancia rifà meno conti sullo stesso dato: è il rilievo R48 della revisione 1 del codice. Per ogni voce aggiunta MeTeOra guardava tre volte se il file ha sottobrani e due volte i suoi marker; ora una volta sola. Le playlist senza filtro contavano due volte gli stessi brani, a ogni arrivo di schede, e ora una. Il colore di sfondo della selezione multipla si calcolava per ogni voce, e ora una volta per tutte.
+- Da soli sono piccoli risparmi, che si sommano nelle aperture di rami con decine di migliaia di voci, quelle della issue 52; il guadagno vero lo dirà la prova 6 del collaudo, già in elenco.
+- La prova è in tests/test_finestra.py: una voce nuova, l'etichetta di una playlist senza filtro e una selezione di tre voci fanno ciascuna il suo calcolo una volta. Sul codice di prima falliva.
+
 ## [3.31.45] - 2026-12-08
 
 - Nel codice della finestra principale ogni commento è tornato sopra il suo dato: è il rilievo R46 della revisione 1 del codice. Dopo gli spostamenti di questi mesi, il commento del video stava sopra i dati dei MIDI, quello delle cartelle vuote sopra i marcatori, e due commenti della barra braille e del timer erano finiti in mezzo ad altro; due parlavano di dati che non ci sono più, e si sono tolti.
