@@ -233,3 +233,86 @@ def test_la_ripresa_sotto_zero_parte_da_zero(finestra, monkeypatch, tmp_path):
     finestra.impostazioni["ripresa"] = {"percorso": str(brano), "posizione": -0.02}
     finestra.riprendi()
     assert suonati == [(str(brano), {"inizio": 0, "in_pausa": True})]
+
+
+# Il .nuovo delle playlist si rilegge finche' il file vero resta illeggibile
+# (3.31.12, rilievo R12 della revisione 1).
+
+ROVINATO = '{"playlist": [{"nome": "Rock", "brani": ['
+
+
+def test_al_primo_guasto_le_playlist_nuove_vanno_nel_nuovo(tmp_path):
+    percorso = tmp_path / "Playlist.json"
+    percorso.write_text(ROVINATO, encoding="utf-8")
+    archivio = Archivio(str(percorso))
+    archivio.apri()
+    assert archivio.errore and not archivio.da_nuovo and archivio.playlist == []
+    assert archivio.percorso == str(percorso) + ".nuovo"
+
+
+def test_alla_volta_dopo_si_riparte_dal_nuovo(tmp_path):
+    percorso = tmp_path / "Playlist.json"
+    percorso.write_text(ROVINATO, encoding="utf-8")
+    (tmp_path / "Playlist.json.nuovo").write_text(json.dumps({"playlist": [BUONA], "preferiti": {"nome": "x", "brani": [{"percorso": "C:\\m\\b.mp3"}]}}),
+        encoding="utf-8")
+    archivio = Archivio(str(percorso))
+    archivio.apri()
+    assert archivio.errore and archivio.da_nuovo and archivio.percorso == str(percorso) + ".nuovo"
+    assert [pl.nome for pl in archivio.playlist] == ["Rock"] and [b.percorso for b in archivio.preferiti.brani] == ["C:\\m\\b.mp3"]
+    # Il file vero resta com'e'.
+    assert percorso.read_text(encoding="utf-8") == ROVINATO
+
+
+def test_un_nuovo_rovinato_fa_partire_senza_playlist(tmp_path):
+    percorso = tmp_path / "Playlist.json"
+    percorso.write_text(ROVINATO, encoding="utf-8")
+    (tmp_path / "Playlist.json.nuovo").write_text("[]", encoding="utf-8")
+    archivio = Archivio(str(percorso))
+    archivio.apri()
+    assert archivio.errore and not archivio.da_nuovo and archivio.playlist == [] and archivio.percorso == str(percorso) + ".nuovo"
+
+
+def test_riparato_il_file_vero_vale_quello(tmp_path):
+    percorso = tmp_path / "Playlist.json"
+    percorso.write_text(json.dumps({"playlist": [BUONA]}), encoding="utf-8")
+    (tmp_path / "Playlist.json.nuovo").write_text(json.dumps({"playlist": []}), encoding="utf-8")
+    archivio = Archivio(str(percorso))
+    archivio.apri()
+    assert archivio.errore is None and not archivio.da_nuovo and archivio.percorso == str(percorso)
+    assert [pl.nome for pl in archivio.playlist] == ["Rock"]
+
+
+def test_le_playlist_fatte_dopo_il_guasto_restano_ai_riavvii(app, tmp_path):
+    # Fino alla 3.31.11 il secondo avvio ripartiva da vuoti, e il primo
+    # salvataggio riscriveva il .nuovo: la playlist fatta dopo il guasto spariva.
+    import finestra as modulo
+
+    percorso = tmp_path / modulo.FILE_PLAYLIST
+    percorso.write_text(ROVINATO, encoding="utf-8")
+
+    def avvisi(f):
+        return [re.sub(r" \d\d:\d\d$", "", riga) for riga in f._righe if riga.startswith("Il file delle playlist non si legge")]
+
+    prima = modulo.Finestra(ao="null", cartella_dati=str(tmp_path))
+    try:
+        righe = avvisi(prima)
+        assert len(righe) == 1 and righe[0].endswith(". Le playlist nuove vanno in MeTeOra - Playlist.json.nuovo.")
+        assert righe[0].startswith("Il file delle playlist non si legge, e parto senza playlist: ")
+        prima._aggiungi(None, ["C:\\m\\a.mp3"], nome="Dopo il guasto")
+    finally:
+        prima.Close(force=True)
+        prima.Destroy()
+    for _volta in range(2):
+        dopo = modulo.Finestra(ao="null", cartella_dati=str(tmp_path))
+        try:
+            righe = avvisi(dopo)
+            assert len(righe) == 1 and righe[0].endswith(". Riparto da quelle salvate in MeTeOra - Playlist.json.nuovo.")
+            assert [pl.nome for pl in dopo.archivio.playlist] == ["Dopo il guasto"]
+            # Una radio, o un indirizzo, salvano l'archivio: il .nuovo tiene la playlist.
+            dopo.archivio.salva()
+        finally:
+            dopo.Close(force=True)
+            dopo.Destroy()
+    assert percorso.read_text(encoding="utf-8") == ROVINATO
+    nuovo = json.loads((tmp_path / (modulo.FILE_PLAYLIST + ".nuovo")).read_text(encoding="utf-8"))
+    assert [pl["nome"] for pl in nuovo["playlist"]] == ["Dopo il guasto"]

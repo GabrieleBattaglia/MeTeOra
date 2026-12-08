@@ -1,6 +1,6 @@
 # MeTeOra, le playlist: brani, playlist, archivio e coda di riproduzione.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista. Nella 3.31.8 ERRORI_DEL_FILE, e l'archivio che si riempie tutto insieme.
+# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista. Nella 3.31.8 ERRORI_DEL_FILE, e l'archivio che si riempie tutto insieme. Nella 3.31.12 Archivio.apri, che rilegge il .nuovo.
 
 """Il modello dei dati, senza finestre e senza suono.
 
@@ -455,6 +455,32 @@ class Archivio:
         self.in_rete = []
         # Le radio ascoltate di recente, dalla piu' recente (3.3.0).
         self.radio = Playlist(NOME_DELLE_RADIO)
+        # Se il file non si legge, apri dice qui il perche', e se le playlist
+        # vengono dal .nuovo salvato la volta prima (3.31.12).
+        self.errore = None
+        self.da_nuovo = False
+
+    def apri(self):
+        """All'avvio: legge il file, e se non si legge non lo sovrascrive.
+        errore dice perche', e le playlist nuove vanno accanto, con .nuovo;
+        alla volta dopo, se il file vero e' ancora illeggibile, si riparte da
+        quel .nuovo, e da_nuovo lo dice, come per impostazioni, marker e
+        statistiche (3.31.12, rilievo R12 della revisione 1). Fino alla
+        3.31.11 il .nuovo non si rileggeva: al secondo avvio si ripartiva da
+        vuoti, e il primo salvataggio, che basta una radio ascoltata a far
+        partire, lo riscriveva con l'archivio quasi vuoto della sessione,
+        perdendo le playlist fatte dopo il guasto."""
+        try:
+            self.carica()
+        except ERRORI_DEL_FILE as e:
+            self.errore = str(e) or type(e).__name__
+            self.percorso += ".nuovo"
+            self.da_nuovo = os.path.isfile(self.percorso)
+            try:
+                self.carica()
+            except ERRORI_DEL_FILE:
+                # Anche il .nuovo non si legge: si parte senza playlist.
+                self.da_nuovo = False
 
     def carica(self):
         """Legge il file; se non c'e' l'archivio resta vuoto. Un file che non

@@ -1956,7 +1956,7 @@ kbd {
 <h3 id="file-illeggibili">Un file che non si legge</h3>
 <p>Un file delle playlist, delle impostazioni, dei marker, delle statistiche o dei dischi della pulizia rovinato, per esempio da una modifica a mano sbagliata, non si sovrascrive: all'avvio la console lo dice, con il suono dell'errore e il motivo, e il file resta com'è, da riparare.</p>
 <ul>
-<li>Le playlist: MeTeOra parte senza playlist, e quelle nuove vanno in MeTeOra - Playlist.json.nuovo. Questo file MeTeOra non lo rilegge: alla volta dopo, se il file vero è ancora illeggibile, riparte di nuovo senza playlist. Per riavere le playlist del .nuovo, a MeTeOra chiuso lo si rinomina al posto del file vero.</li>
+<li>Le playlist: MeTeOra parte senza playlist, e quelle nuove vanno in MeTeOra - Playlist.json.nuovo, che rilegge le volte dopo finché il file vero resta illeggibile, e la console lo dice. Riparato il file vero, vale quello: le playlist fatte intanto restano nel .nuovo, e per tenere quelle, a MeTeOra chiuso, lo si rinomina al posto del file vero.</li>
 <li>Le impostazioni: MeTeOra parte con quelle predefinite, e quelle nuove vanno in MeTeOra - Impostazioni.json.nuovo, che rilegge le volte dopo finché il file vero resta illeggibile, e la console lo dice.</li>
 <li>I marker: i marker nuovi vanno in MeTeOra - Marcatori.json.nuovo, che MeTeOra rilegge le volte dopo finché il file vero resta illeggibile.</li>
 <li>Le statistiche: ripartono da zero, e quelle nuove vanno in MeTeOra - Statistiche.json.nuovo, che MeTeOra rilegge le volte dopo finché il file vero resta illeggibile, e la console lo dice.</li>

@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.12] - 2026-12-08
+
+- Le playlist fatte dopo un guasto del loro file non si perdono più al secondo avvio: è il rilievo R12 della revisione 1 del codice, con la scelta di Gabriele. Quando MeTeOra - Playlist.json non si legge, MeTeOra parte senza playlist e salva quelle nuove accanto, in MeTeOra - Playlist.json.nuovo. Fino alla 3.31.11 quel file non si rileggeva: alla volta dopo, se il file vero era ancora rovinato, MeTeOra ripartiva di nuovo da vuoto, e il primo salvataggio, che parte anche solo ascoltando una radio, riscriveva il .nuovo con l'archivio quasi vuoto, senza avviso.
+- Ora il .nuovo si rilegge finché il file vero resta illeggibile, come già succedeva per impostazioni, marker e statistiche, e la console lo dice: Il file delle playlist non si legge, col motivo, e Riparto da quelle salvate in MeTeOra - Playlist.json.nuovo. Al primo guasto la riga di sempre dice in più dove vanno le playlist nuove. Riparato il file vero, vale quello. Il manuale, nel capitolo Un file che non si legge, è aggiornato.
+- Le prove sono in tests/test_file_malformati.py: il primo guasto, il .nuovo riletto, il .nuovo rovinato a sua volta, il file vero riparato, e tre avvii di MeTeOra di fila con il file rovinato, in cui la playlist fatta dopo il guasto resta.
+
 ## [3.31.11] - 2026-12-08
 
 - La chiusura di MeTeOra arriva in fondo anche se uno dei suoi passi si guasta: è il rilievo R11 della revisione 1 del codice. Chiudendo, MeTeOra ferma una ventina di cose, dalla barra dei comandi ai lettori di rete, dal contatore allo schedario, prende il punto da riprendere, distrugge la finestra del video e la vista del karaoke, e salva. Tutta la sequenza era senza protezione: un errore in una fermata qualunque la interrompeva lì, la finestra restava aperta ma non rispondeva più a niente, e un secondo Esc la chiudeva senza salvare e senza chiudere il motore. Non ho trovato un caso che lo facesse accadere: mancava la difesa.
