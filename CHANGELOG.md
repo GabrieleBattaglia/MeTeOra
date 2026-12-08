@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.16] - 2026-12-08
+
+- Maiuscolo+Canc non prova più a mandare nel cestino un indirizzo in rete: è il rilievo R16 della revisione 1 del codice. Su una radio, un brano di un sito o un contenuto in rete chiedeva di mandare nel cestino di Windows il file https://..., con Sì fermava il flusso che suonava e poi diceva che non riusciva a mandarlo nel cestino.
+- Ora risponde subito che l'indirizzo non è un file e non va nel cestino, e che Canc lo toglie dalla lista; niente domanda, e quello che suona continua.
+- Con la selezione gli indirizzi restano fuori: la domanda conta soltanto i file, e la riga finale dice quanti indirizzi sono rimasti. Se la selezione ha soltanto indirizzi, lo dice senza chiedere niente.
+- Le prove sono in tests/test_indirizzi_nel_cestino.py: l'indirizzo da solo mentre suona, la selezione di soli indirizzi, quella mista e quella di soli file, che fissa il comportamento di sempre. Sul codice di prima fallivano le prime tre.
+
 ## [3.31.15] - 2026-12-08
 
 - Il loop A-B segue i brani che escono dalla lista, da qualunque strada escano: è il rilievo R15 della revisione 1 del codice. Canc su un brano guardava il loop, ma il cestino su un file di cartella e il cestino sulla selezione no: se il brano cestinato era il punto A, il Maiuscolo con X seguente nella stessa lista finiva in un problema interno nella console invece di mettere il punto B; se erano già messi tutti e due, il loop restava acceso per Maiuscolo con X ma non limitava più niente e le etichette non lo mostravano.
