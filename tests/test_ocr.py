@@ -266,3 +266,19 @@ def test_la_passata_che_non_puo_scrivere_non_parte(monkeypatch, tmp_path):
     video = str(tmp_path / "manca" / "Film.mkv")
     sottotitoli_ocr.PassataDegliImpressi(video, "it-IT", lambda p: None, esiti.append, crea_lettore=lambda v: creati.append(v)).avvia().aspetta(5)
     assert not creati and esiti[0].startswith("La passata dei sottotitoli impressi non parte: nella cartella di Film.mkv non posso scrivere")
+
+
+@pytest.mark.skipif(ocr._winrt() is None, reason="servono i pacchetti winrt")
+def test_la_bitmap_senza_metodi_deprecati():
+    # Rilievo R39 della revisione 1 (3.31.39): create_copy_with_alpha_from_buffer
+    # e' deprecato, e un winrt futuro potrebbe toglierlo. La bitmap nasce
+    # con create_copy_from_buffer, con lo stesso alfa premoltiplicato.
+    import warnings
+
+    immagine = Image.new("RGBA", (4, 2), (255, 0, 0, 128))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        bitmap = ocr._bitmap(immagine)
+    _language, alfa, formato, _software_bitmap, _engine, _scrittore = ocr._winrt()
+    assert (bitmap.pixel_width, bitmap.pixel_height) == (4, 2)
+    assert bitmap.bitmap_pixel_format == formato.BGRA8 and bitmap.bitmap_alpha_mode == alfa.PREMULTIPLIED

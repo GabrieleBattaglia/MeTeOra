@@ -1,6 +1,6 @@
 # MeTeOra, il riconoscimento dei caratteri: i sottotitoli a immagini e quelli impressi nel video, letti con Windows.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), dopo il banco su Roma. Nella 3.27.1 un ciclo asyncio per filo, non uno per lettura (issue 50).
+# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), dopo il banco su Roma. Nella 3.27.1 un ciclo asyncio per filo, non uno per lettura (issue 50). Nella 3.31.39 la bitmap con create_copy_from_buffer.
 
 """Il riconoscimento dei caratteri di Windows (Windows.Media.Ocr), dai pacchetti
 winrt di PyPI: legge le scritte in un'immagine, nelle lingue installate in
@@ -118,7 +118,9 @@ def _bitmap(immagine):
     r, g, b, a = immagine.convert("RGBA").split()
     dati = scrittore()
     dati.write_bytes(Image.merge("RGBA", (b, g, r, a)).tobytes())
-    return software_bitmap.create_copy_with_alpha_from_buffer(dati.detach_buffer(), formato.BGRA8, immagine.width, immagine.height, alfa.PREMULTIPLIED)
+    # create_copy_from_buffer con l'alfa: create_copy_with_alpha_from_buffer
+    # e' l'alias della v3 di pywinrt, deprecato (3.31.39, rilievo R39).
+    return software_bitmap.create_copy_from_buffer(dati.detach_buffer(), formato.BGRA8, immagine.width, immagine.height, alfa.PREMULTIPLIED)
 
 
 def leggi(immagine, lingua):

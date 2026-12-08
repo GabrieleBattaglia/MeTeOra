@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.39] - 2026-12-08
+
+- Il riconoscimento dei caratteri non usa più un metodo che i pacchetti winrt hanno dichiarato in disuso: è il rilievo R39 della revisione 1 del codice. L'immagine da far leggere a Windows nasceva con create_copy_with_alpha_from_buffer, che oggi è solo un sinonimo tenuto per compatibilità; un aggiornamento di winrt che lo togliesse avrebbe fermato i sottotitoli a immagini e il testo del karaoke dal video.
+- Ora l'immagine nasce con create_copy_from_buffer, con lo stesso formato e lo stesso alfa premoltiplicato.
+- La prova è in tests/test_ocr.py: l'immagine nasce senza avvisi di disuso, con formato e alfa giusti, e il riconoscimento vero di una scritta passa anche con gli avvisi trattati come errori. Sul codice di prima falliva.
+
 ## [3.31.38] - 2026-12-08
 
 - Una prova che a volte falliva senza motivo ora è sicura: è il rilievo R38 della revisione 1 del codice. La prova delle durate nella plancia metteva la scheda di un file direttamente nello schedario, e l'etichetta si rifaceva solo se il filo dello schedario aveva già annotato da sé una variazione per quel file: con la macchina carica non succedeva in tempo, e la suite si fermava su un rosso falso.
