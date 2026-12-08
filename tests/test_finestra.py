@@ -783,6 +783,27 @@ def _finto_motore(finestra, monkeypatch):
     return suonati
 
 
+def test_doppioni_della_finestra_in_un_posto_solo(finestra, monkeypatch, tmp_path):
+    # Rilievo R57: gli aiuti che prendono il posto dei pezzi ripetuti.
+    finestra._timer_a_fine_brano = True
+    assert finestra._togli_il_timer() is True and finestra._togli_il_timer() is False
+    monkeypatch.setattr(type(finestra.motore), "sottobrani", property(lambda _m: 0), raising=False)
+    assert finestra._sottobrano_in_corso() is None
+    a, b = str(tmp_path / "a.mp3"), str(tmp_path / "b.mp3")
+    finestra._aggiungi(None, [a, b])
+    pl = finestra.archivio.playlist[0]
+    voci = finestra._voci_del_brano_nella_playlist(pl, pl.brani[0])
+    assert [v[0] for v in voci] == ["Riproduci", "Sposta su", "Sposta giù", "Sposta in cima", "Sposta in fondo", "Saltato", "Togli dalla playlist"]
+    nodo, = _playlist_di_prova(finestra)
+    finestra.albero.Expand(nodo)
+    seconda = _voce_di(finestra, nodo, "b.mp3")
+    assert finestra._voce_del_brano(nodo, pl.brani[1], None) == seconda
+    assert finestra._voce_del_brano(nodo, "nuova_playlist", "altro") == "altro"
+    assert modulo.oggetto_della_voce({"tipo": "brano", "brano": pl.brani[0], "playlist": pl}) is pl.brani[0]
+    assert modulo.oggetto_della_voce({"tipo": "playlist", "playlist": pl}) is pl
+    assert modulo.oggetto_della_voce({"tipo": "sottobrano", "playlist": pl}) is None and modulo.oggetto_della_voce({}) is None
+
+
 def test_aiuti_dei_percorsi():
     # Le cartelle si confrontano come fa Windows, senza barre scritte a mano.
     assert modulo.sta_sotto(r"E:\Musica\Rock", "e:\\musica\\") and modulo.sta_sotto(r"E:\musica", r"E:\Musica")

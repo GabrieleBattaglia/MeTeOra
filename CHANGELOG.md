@@ -2,6 +2,15 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.56] - 2026-12-08
+
+- Nel codice della finestra i pezzi scritti due o più volte sono diventati aiuti, uno per pezzo: è il rilievo R57 della revisione 1 del codice. Per chi usa MeTeOra non cambia niente, ma una correzione futura si fa in un posto solo.
+- Le prime sette voci del menu di un brano, Riproduci, gli spostamenti, Saltato e Togli dalla playlist, sono le stesse per un file e per un brano di un sito; il menu che si apre sotto la voce della plancia, quello di Applicazioni e quello di Maiuscolo+F11, si apre in un modo solo.
+- Maiuscolo+Canc su un file di una lista temporanea o su una cartella vuota passa il fuoco alla voce vicina con lo stesso calcolo delle altre voci che spariscono, che sale fino al ramo che la contiene quando non resta niente accanto.
+- La ricostruzione delle playlist ritrova il brano o la playlist selezionata, e riapre le playlist che erano aperte, con due aiuti al posto di tre copie; il timer dice da sé se c'era; il sottobrano che suona, e gli eventi con cui un brano parte da solo, hanno un nome solo.
+- I lavori in disparte erano già una funzione sola dalla 3.31.7, che chiama al_termine anche quando il lavoro non riesce; la prova se un percorso sta sotto una cartella è arrivata con la 3.31.55.
+- La prova è in tests/test_finestra.py: sul codice di prima falliva.
+
 ## [3.31.55] - 2026-12-08
 
 - Nel codice della finestra i percorsi delle cartelle si confrontano e si accorciano al loro nome con gli strumenti di os.path, e non più con barre rovesciate scritte a mano: è il rilievo R59 della revisione 1 del codice, che segue la regola di Gabriele. Tre piccoli aiuti fanno il lavoro per tutti: il nome di una cartella, il percorso come lo confronta Windows, e se un percorso sta dentro una cartella. Per chi usa MeTeOra non cambia niente.
