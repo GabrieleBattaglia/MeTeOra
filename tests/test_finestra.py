@@ -783,6 +783,33 @@ def _finto_motore(finestra, monkeypatch):
     return suonati
 
 
+def test_rinomina_che_non_riesce_fa_ripartire_il_brano(finestra, monkeypatch, tmp_path):
+    suonati = _finto_motore(finestra, monkeypatch)
+    monkeypatch.setattr(finestra.motore, "lascia_il_file", lambda _percorso: None)
+    vecchio, nuovo = str(tmp_path / "a.mp3"), str(tmp_path / "b.mp3")
+    errori = [PermissionError(32, "Il file è in uso"), FileExistsError(17, "Il file esiste")]
+    tentativi = []
+
+    def rename(_vecchio, _nuovo):
+        tentativi.append(1)
+        raise errori[min(len(tentativi), len(errori)) - 1]
+
+    monkeypatch.setattr(modulo.os, "rename", rename)
+    # Il brano suonava: un errore che non e' di permesso lo fa ripartire comunque.
+    finestra.motore._in_corso = vecchio
+    with pytest.raises(FileExistsError):
+        finestra._rinomina_sul_disco(vecchio, nuovo)
+    assert suonati == [("a.mp3", None)] and len(tentativi) == 2
+    # Il file non suonava: il permesso manca davvero, e non si aspetta.
+    finestra.motore._in_corso = None
+    errori[:] = [PermissionError(5, "Accesso negato")]
+    tentativi.clear()
+    inizio = time.monotonic()
+    with pytest.raises(PermissionError):
+        finestra._rinomina_sul_disco(vecchio, nuovo)
+    assert time.monotonic() - inizio < modulo.SECONDI_PER_LASCIARE_IL_FILE / 2 and len(tentativi) == 2
+
+
 def _motore_del_segnalibro(finestra, monkeypatch, posizione=75.0, durata=600.0):
     """Il motore finto per il segnalibro: annota anche il punto di partenza,
     e dice il punto e la durata che gli si danno."""

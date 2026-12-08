@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.52] - 2026-12-08
+
+- Se Rinomina file non riesce, il brano che suonava riparte sempre: è il rilievo R54 della revisione 1 del codice. Per rinominare un file che suona, MeTeOra ferma il brano e lo fa ripartire con il nome nuovo, o con quello di prima se la rinomina non riesce; ma lo faceva ripartire solo quando mancava il permesso. Con un altro errore, come il disco tolto o un file con il nome nuovo comparso nel frattempo, la musica restava ferma, con il solo messaggio dell'errore.
+- E quando il permesso manca davvero, come in una cartella di sola lettura, e il file non suonava, MeTeOra non tiene più ferma la finestra per tre secondi di tentativi: lo dice subito.
+- La prova è in tests/test_finestra.py: il brano riparte dopo un errore che non è di permesso, e senza un file che suona non si aspetta. Sul codice di prima falliva.
+
 ## [3.31.51] - 2026-12-08
 
 - Due righe pronte per le traduzioni: è il rilievo R52 della revisione 1 del codice. La riga che apre una ricerca in tutto MeTeOra, Cerco rock nelle playlist, nei dischi e in rete, avrebbe tenuto in italiano il posto della ricerca anche in un'altra lingua: ora il posto passa dal catalogo dei testi da tradurre.
