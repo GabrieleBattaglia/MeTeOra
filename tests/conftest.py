@@ -311,6 +311,11 @@ def finestra(app, tmp_path):
     # Senza la precedenza ai tasti (2.7.1): le prove premono tasti in fila e
     # aspettano subito il lavoro in disparte. La prova sua la rimette.
     f._precedenza_ai_tasti = 0.0
+    # Gli alberi delle cartelle si leggono subito, nel filo della prova
+    # (3.31.6): X su una cartella suona prima che il comando torni, come
+    # quando la lettura stava nel filo della finestra. Le prove della lettura
+    # in disparte rimettono un lavoro che aspetta.
+    f._alberi_in_disparte = lambda lavoro, al_termine: al_termine(lavoro())
     yield f
     if not f._chiusa:
         f.Close(force=True)

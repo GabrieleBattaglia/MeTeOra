@@ -29,3 +29,12 @@ Domanda 1: il video riparte dal punto segnato, e la console dice Dal segnalibro 
 Passo 2: suona una radio da un gruppo del ramo Radio, per esempio Per paese, premi Ctrl e Maiuscolo con H, chiudi MeTeOra, riaprilo e premi Maiuscolo con H.
 Domanda 2: la radio riparte subito, in diretta, senza la riga Apro seguita dal nome del sito, che è quella di yt-dlp?
 Esito:
+Prova 5, rilievo R6, risolto nella 3.31.6: X su un disco intero e su una cartella di rete.
+Prima: MeTeOra 3.31.6 dai sorgenti, con NVDA acceso e la plancia su Questo PC.
+Passo 1: premi X sull'unità C:, e mentre legge muoviti nella plancia con le frecce per una ventina di secondi.
+Domanda 1: NVDA continua a leggere le voci, e la console dice Leggo, e poi ogni dieci secondi i conti delle cartelle e dei brani, sempre sulla stessa riga?
+Passo 2: fai suonare un brano, premi di nuovo X su C: e, mentre legge, premi V una volta.
+Domanda 2: la console dice Lettura di C: interrotta, e il brano continua a suonare?
+Passo 3: premi X su una cartella dell'Iliadbox che ha molte sottocartelle.
+Domanda 3: la finestra resta viva mentre legge, e alla fine la cartella suona?
+Esito:

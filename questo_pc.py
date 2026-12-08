@@ -1,6 +1,6 @@
 # MeTeOra, Questo PC: unita', cartelle e file supportati.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.4.0 il cestino, nella 1.5.0 le cartelle ricorsive. Nella 1.67.0 i nomi validi e i file compagni, per Rinomina file. Nella 1.104.0 il nome del volume si legge senza la finestra di errore solo nel suo filo. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 30/09/2026: nasce con la tappa 1. Nella 1.4.0 il cestino, nella 1.5.0 le cartelle ricorsive. Nella 1.67.0 i nomi validi e i file compagni, per Rinomina file. Nella 1.104.0 il nome del volume si legge senza la finestra di errore solo nel suo filo. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.6 le cartelle ricorsive passano ad alberi.py, che le legge fuori dal filo della finestra.
 
 """Cosa mostra il ramo Questo PC della plancia.
 
@@ -139,26 +139,6 @@ def contenuto_dalle_voci(cartella, voci):
         elif segni & lettore.FILE and formati.supportato(nome):
             files.append(os.path.join(cartella, nome))
     return _in_ordine(cartelle), _in_ordine(files)
-
-
-def contenuti_ricorsivi(cartella):
-    """Le cartelle sotto una cartella, lei compresa, ciascuna con i suoi file
-    supportati: lista di (cartella, file), in ordine alfabetico, con i file
-    di una cartella prima delle sue sottocartelle. Le cartelle che non si
-    possono leggere si saltano."""
-    try:
-        cartelle, files = contenuto(cartella)
-    except OSError:
-        return []
-    elenco = [(cartella, files)]
-    for sotto in cartelle:
-        elenco.extend(contenuti_ricorsivi(sotto))
-    return elenco
-
-
-def file_ricorsivi(cartella):
-    """Tutti i file supportati sotto una cartella, nell'ordine di contenuti_ricorsivi."""
-    return [f for _cartella, files in contenuti_ricorsivi(cartella) for f in files]
 
 
 class _SHFILEOPSTRUCTW(ctypes.Structure):

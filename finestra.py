@@ -1,6 +1,6 @@
 # MeTeOra, la finestra principale: plancia dei comandi, console e cruscotto.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 i sottobrani dei SID, nella 1.3.0 il loop A-B, nella 1.4.0 il cestino, Nella 1.102.2 la voce del volume dice del livello originale e del limitatore. Nella 1.102.3 rubberband nei crediti. Nella 1.102.4 l'invito a offrire un caffe' non compare piu' alla chiusura: resta la voce delle impostazioni. Nella 1.103.0 le statistiche, con la loro voce nella plancia e Maiuscolo con F7. Nella 1.104.0 la pulizia all'avvio, le statistiche salvate subito, il file del crash svuotato ogni minuto e Rinomina file che porta con se' anche il punto da riprendere e lo storico. Nella 1.104.2 la stessa cartella con le maiuscole diverse e' una cartella sola. Nella 1.105.0 Dove sono, sull'apostrofo: tempo, brano e lista di cio' che suona, nella console e alla sintesi e al braille dei sottotitoli, dove la riga nuova prende il posto di quella di prima. Nella 1.105.1 la riga In riproduzione chiama la lista come Dove sono: Risultati e Preferiti, non piu' cartella Risultati e playlist Preferiti. Nella 1.109.0 Ordina e Mescola nel menu della playlist e dei Preferiti, e il ramo Playlist ricostruito tiene aperti anche i brani e i sottobrani che lo erano. Nella 1.110.0 la durata residua, su Maiuscolo con l'apostrofo: trascorso, mancante e totale di cio' che suonera' la plancia, con la percentuale ascoltata e l'ora di fine, nella console e alla sintesi e al braille dei sottotitoli. Nella 1.111.0 lo stato della selezione detto a NVDA nella plancia, con la sua voce delle impostazioni (issue 21). Nella 1.112.0 la pulizia all'avvio riconosce il disco di ogni lettera, e salta quelle usate da dischi diversi o con un disco che non riconosce, e tutte se il file dei dischi non si legge; Riconosci questo disco nel menu delle unita' contese, indicato dalla riga della pulizia, e il disco di una lettera guardato ogni volta che MeTeOra ne usa un file; le voci di una lettera diventata contesa, o riconosciuta a mano, mentre la pulizia lavorava restano; infine Riconosci questo disco chiede conferma con il conto delle voci, la Sentinella dice subito, con il suo suono, la lettera che rende contesa, e la riga della pulizia suggerisce Riconosci questo disco solo per le lettere usate da dischi diversi. Nella 1.113.0 l'importazione delle playlist M3U, M3U8 e PLS di altri programmi, con il comando Importa playlist, da Apri file e da Windows. Nella 1.113.1 l'etichetta di un file con piu' sottobrani somma solo le durate note e dice quanti sono senza durata, invece di cadere in errore (issue 24). Nella 1.113.3 la voce Barra dei comandi per il mouse dice il suo nome nell'errore, non quello dell'Inseguimento della plancia, e l'Inseguimento passa il suo (issue 26). Nella 1.113.5 le statistiche si scrivono solo se sono cambiate davvero, al piu' ogni mezz'ora, oltre che all'avvio e all'uscita. Nella 1.116.0 le schede audio che arrivano e se ne vanno, come le cuffie Bluetooth: PortAudio riletto, la scheda scelta lasciata e ritrovata, e il brano che riparte quando la sua uscita si perde. Nella 1.116.1 il tempo delle statistiche va alla scheda che suona davvero, non a quella scelta che manca.. Nella 1.116.2 il suono di piu' e meno fatto al volo, che dice il volume con la sua frequenza. Nella 1.116.3 i comandi che si muovono nel brano rispondono anche da fermi, ricaricandolo in pausa all'inizio (issue 39). Nella 1.119.0 gli speaker Cast fra le destinazioni, con la lista unica e il filtro, e le statistiche delle uscite (tappa 15 b, issue 31). Nella 2.0.6 il rinfresco dei Preferiti non porta piu' il fuoco su Playlist (issue 29). Nella 2.1.0 le voci Entra al PUB e Chiedi aiuto al PUB (issue 30). Nella 2.2.0 il segnalibro, su H (issue 37). Nella 2.4.0 i registri degli errori in Chiedi aiuto al PUB e i sostenitori nei crediti. Nella 2.7.0 le aperture in blocco in disparte, senza limiti e anche su Questo PC e Questa rete, con i comandi tutti su F9 (tappa 17). Nella 2.7.1 la precedenza ai tasti sul lavoro in disparte. Nella 2.7.2 i lettori di rete chiusi all'uscita. Nella 2.7.3 i tasti funzione nelle tabelle COMANDI_DEI_TASTI_FUNZIONE e INTERRUTTORI, lette dalla prova della guida rapida, e le righe del cruscotto nell'ordine della regola. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 la voce Componenti aggiuntivi delle impostazioni, e gli altri banchi liberi da scaricare. Nella 3.2.0 gli indirizzi in rete: Ctrl con V, Apri un indirizzo, il ramo Indirizzi, il flusso chiesto prima di suonare e in anticipo per il seguente, e yt-dlp aggiornato ogni giorno. Nella 3.3.0 il ramo Radio, con la ricerca delle radio, il titolo in onda, le dirette che non si saltano e i contatori di radio, componenti e lingua. Nella 3.3.1 la voce Lingua con la sua lista anche con una lingua sola. Nella 3.4.0 i Preferiti in rete, un ramo in cima ai Preferiti, con F4 che sceglie la categoria (issue 41). Nella 3.5.0 le registrazioni, con la famiglia di R e il ramo Registrazioni, e i comandi dei marker su T (issue 42). Nella 3.6.0 la scheda degli effetti, con Ctrl e Maiuscolo con Z (issue 43). Nella 3.7.0 la console letta da sola, con la famiglia di F10 (issue 44). Nella 3.8.0 D per i titoli in onda e i capitoli, e il capitolo nuovo detto suonando (issue 45). Nella 3.8.1 anche i caratteri di console e cruscotto hanno lo sfondo scelto, che NVDA legge. Nella 3.8.2 le radio ascoltate di recente nel sottoramo Recenti. Nella 3.9.0 Cerca contenuti negli Indirizzi, i risultati man mano e i dieci secondi per entrare negli Indirizzi (issue 47). Nella 3.9.1 l'avviso dei dieci secondi. Nella 3.9.2 formato, sorgente e primati delle registrazioni per le statistiche. Nella 3.10.0 Mostra altri risultati dei contenuti e Mostra altre radio. Nella 3.10.1 un minuto per entrare negli Indirizzi. Nella 3.10.2 un minuto anche per le radio Recenti. Nella 3.10.3 il suono della sorgente tenuta. Nella 3.11.2 il controllo di yt-dlp detto anche senza novità. Nella 3.11.3 le correzioni delle due verifiche delle novita' dalla 3.6.0 alla 3.11.1. Nella 3.11.4 la radio delle Recenti e il brano degli Indirizzi salgono subito in cima, con la coda che ricorda l'ordine di prima. Nella 3.11.5 le sorgenti Radio e Ricerca dei contenuti nelle statistiche. Nella 3.11.6 i conti del ripetitore dello speaker. Nella 3.12.0 il convertitore dal vivo per lo speaker. Nella 3.13.0 la voce Cartella delle registrazioni. Nella 3.13.2 l'attesa di Alt con R anche al passaggio, e le parti non unite dette. Nella 3.14.0 la voce Vai alla cartella delle registrazioni. Nella 3.15.0 la voce Formato e qualità delle registrazioni, a due passi. Nella 3.16.0 YouTube Music di riserva nella ricerca dei contenuti. Nella 3.16.1 le anteprime di SoundCloud tolte dai risultati. Nella 3.16.2 l'etichetta degli Indirizzi segue i brani entrati dopo il minuto di ascolto. Nella 3.17.0 le righe del karaoke dette con lo speaker, contate. Nella 3.17.1 la console che segue il fondo senza spostare il cursore. Nella 3.17.2 i sottotitoli e il karaoke nella console senza l'ora. Nella 3.18.0 la vista del karaoke a tutto schermo, con il video acceso. Nella 3.19.0 le righe con lo speaker contate tutte. Nella 3.19.1 i sottotitoli che scorrono senza la riga ridetta. Nella 3.20.0 le voci Dimensione del karaoke a tutto schermo e Colore della riga da cantare. Nella 3.26.0 Alt con R interruttore dell'attesa, che segue la sorgente senza i silenzi e riprova quelle non riuscite, i ricollegamenti, i marker e gli avvisi delle registrazioni, la chiusura che aspetta il salvataggio, l'aggiornamento che non la interrompe, lo spegnimento di Windows e il recupero all'avvio in disparte. Nella 3.26.4 Alt e Maiuscolo con R che ricontrolla dopo la domanda, e R che non aspetta l'unione. Nella 3.26.14 le lingue di due lettere, il suono del capitolo precedente su X e la riga della virgola. Nella 3.26.24 le riprove dell'attesa che tacciono fino all'audio, R durante il ricollegamento, la chiusura che lascia perdere gli avvii in sospeso, e i capitoli con il nome del loro marker. Nella 3.26.25 la lettura interrotta che riparte dal punto. Nella 3.27.0 la console letta anche solo alla sintesi (issue 49). Nella 3.29.0 Ctrl con X, che suona solo il brano selezionato e poi si ferma. Nella 3.30.0 Alt e Maiuscolo con M, che chiedono il volume in un campo. Nella 3.30.1 i capitoli fuori dal loop A-B, che non si suonano. Nella 3.30.2 i flussi rifiutati da YouTube contati. Nella 3.30.3 la ripresa all'avvio di un brano di un sito che non si apre, richiesta in pausa, e poi ferma. Nella 3.31.0 il ramo File aperti, la playlist temporanea dei file aperti insieme da Windows. Nella 3.31.4 Maiuscolo con H torna anche al segnalibro di un indirizzo in rete e di una radio, che non ne tiene il punto. Nella 3.31.5 il testo salvato di un video si dice completo sulla durata vera del video.
+# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 i sottobrani dei SID, nella 1.3.0 il loop A-B, nella 1.4.0 il cestino, Nella 1.102.2 la voce del volume dice del livello originale e del limitatore. Nella 1.102.3 rubberband nei crediti. Nella 1.102.4 l'invito a offrire un caffe' non compare piu' alla chiusura: resta la voce delle impostazioni. Nella 1.103.0 le statistiche, con la loro voce nella plancia e Maiuscolo con F7. Nella 1.104.0 la pulizia all'avvio, le statistiche salvate subito, il file del crash svuotato ogni minuto e Rinomina file che porta con se' anche il punto da riprendere e lo storico. Nella 1.104.2 la stessa cartella con le maiuscole diverse e' una cartella sola. Nella 1.105.0 Dove sono, sull'apostrofo: tempo, brano e lista di cio' che suona, nella console e alla sintesi e al braille dei sottotitoli, dove la riga nuova prende il posto di quella di prima. Nella 1.105.1 la riga In riproduzione chiama la lista come Dove sono: Risultati e Preferiti, non piu' cartella Risultati e playlist Preferiti. Nella 1.109.0 Ordina e Mescola nel menu della playlist e dei Preferiti, e il ramo Playlist ricostruito tiene aperti anche i brani e i sottobrani che lo erano. Nella 1.110.0 la durata residua, su Maiuscolo con l'apostrofo: trascorso, mancante e totale di cio' che suonera' la plancia, con la percentuale ascoltata e l'ora di fine, nella console e alla sintesi e al braille dei sottotitoli. Nella 1.111.0 lo stato della selezione detto a NVDA nella plancia, con la sua voce delle impostazioni (issue 21). Nella 1.112.0 la pulizia all'avvio riconosce il disco di ogni lettera, e salta quelle usate da dischi diversi o con un disco che non riconosce, e tutte se il file dei dischi non si legge; Riconosci questo disco nel menu delle unita' contese, indicato dalla riga della pulizia, e il disco di una lettera guardato ogni volta che MeTeOra ne usa un file; le voci di una lettera diventata contesa, o riconosciuta a mano, mentre la pulizia lavorava restano; infine Riconosci questo disco chiede conferma con il conto delle voci, la Sentinella dice subito, con il suo suono, la lettera che rende contesa, e la riga della pulizia suggerisce Riconosci questo disco solo per le lettere usate da dischi diversi. Nella 1.113.0 l'importazione delle playlist M3U, M3U8 e PLS di altri programmi, con il comando Importa playlist, da Apri file e da Windows. Nella 1.113.1 l'etichetta di un file con piu' sottobrani somma solo le durate note e dice quanti sono senza durata, invece di cadere in errore (issue 24). Nella 1.113.3 la voce Barra dei comandi per il mouse dice il suo nome nell'errore, non quello dell'Inseguimento della plancia, e l'Inseguimento passa il suo (issue 26). Nella 1.113.5 le statistiche si scrivono solo se sono cambiate davvero, al piu' ogni mezz'ora, oltre che all'avvio e all'uscita. Nella 1.116.0 le schede audio che arrivano e se ne vanno, come le cuffie Bluetooth: PortAudio riletto, la scheda scelta lasciata e ritrovata, e il brano che riparte quando la sua uscita si perde. Nella 1.116.1 il tempo delle statistiche va alla scheda che suona davvero, non a quella scelta che manca.. Nella 1.116.2 il suono di piu' e meno fatto al volo, che dice il volume con la sua frequenza. Nella 1.116.3 i comandi che si muovono nel brano rispondono anche da fermi, ricaricandolo in pausa all'inizio (issue 39). Nella 1.119.0 gli speaker Cast fra le destinazioni, con la lista unica e il filtro, e le statistiche delle uscite (tappa 15 b, issue 31). Nella 2.0.6 il rinfresco dei Preferiti non porta piu' il fuoco su Playlist (issue 29). Nella 2.1.0 le voci Entra al PUB e Chiedi aiuto al PUB (issue 30). Nella 2.2.0 il segnalibro, su H (issue 37). Nella 2.4.0 i registri degli errori in Chiedi aiuto al PUB e i sostenitori nei crediti. Nella 2.7.0 le aperture in blocco in disparte, senza limiti e anche su Questo PC e Questa rete, con i comandi tutti su F9 (tappa 17). Nella 2.7.1 la precedenza ai tasti sul lavoro in disparte. Nella 2.7.2 i lettori di rete chiusi all'uscita. Nella 2.7.3 i tasti funzione nelle tabelle COMANDI_DEI_TASTI_FUNZIONE e INTERRUTTORI, lette dalla prova della guida rapida, e le righe del cruscotto nell'ordine della regola. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 la voce Componenti aggiuntivi delle impostazioni, e gli altri banchi liberi da scaricare. Nella 3.2.0 gli indirizzi in rete: Ctrl con V, Apri un indirizzo, il ramo Indirizzi, il flusso chiesto prima di suonare e in anticipo per il seguente, e yt-dlp aggiornato ogni giorno. Nella 3.3.0 il ramo Radio, con la ricerca delle radio, il titolo in onda, le dirette che non si saltano e i contatori di radio, componenti e lingua. Nella 3.3.1 la voce Lingua con la sua lista anche con una lingua sola. Nella 3.4.0 i Preferiti in rete, un ramo in cima ai Preferiti, con F4 che sceglie la categoria (issue 41). Nella 3.5.0 le registrazioni, con la famiglia di R e il ramo Registrazioni, e i comandi dei marker su T (issue 42). Nella 3.6.0 la scheda degli effetti, con Ctrl e Maiuscolo con Z (issue 43). Nella 3.7.0 la console letta da sola, con la famiglia di F10 (issue 44). Nella 3.8.0 D per i titoli in onda e i capitoli, e il capitolo nuovo detto suonando (issue 45). Nella 3.8.1 anche i caratteri di console e cruscotto hanno lo sfondo scelto, che NVDA legge. Nella 3.8.2 le radio ascoltate di recente nel sottoramo Recenti. Nella 3.9.0 Cerca contenuti negli Indirizzi, i risultati man mano e i dieci secondi per entrare negli Indirizzi (issue 47). Nella 3.9.1 l'avviso dei dieci secondi. Nella 3.9.2 formato, sorgente e primati delle registrazioni per le statistiche. Nella 3.10.0 Mostra altri risultati dei contenuti e Mostra altre radio. Nella 3.10.1 un minuto per entrare negli Indirizzi. Nella 3.10.2 un minuto anche per le radio Recenti. Nella 3.10.3 il suono della sorgente tenuta. Nella 3.11.2 il controllo di yt-dlp detto anche senza novità. Nella 3.11.3 le correzioni delle due verifiche delle novita' dalla 3.6.0 alla 3.11.1. Nella 3.11.4 la radio delle Recenti e il brano degli Indirizzi salgono subito in cima, con la coda che ricorda l'ordine di prima. Nella 3.11.5 le sorgenti Radio e Ricerca dei contenuti nelle statistiche. Nella 3.11.6 i conti del ripetitore dello speaker. Nella 3.12.0 il convertitore dal vivo per lo speaker. Nella 3.13.0 la voce Cartella delle registrazioni. Nella 3.13.2 l'attesa di Alt con R anche al passaggio, e le parti non unite dette. Nella 3.14.0 la voce Vai alla cartella delle registrazioni. Nella 3.15.0 la voce Formato e qualità delle registrazioni, a due passi. Nella 3.16.0 YouTube Music di riserva nella ricerca dei contenuti. Nella 3.16.1 le anteprime di SoundCloud tolte dai risultati. Nella 3.16.2 l'etichetta degli Indirizzi segue i brani entrati dopo il minuto di ascolto. Nella 3.17.0 le righe del karaoke dette con lo speaker, contate. Nella 3.17.1 la console che segue il fondo senza spostare il cursore. Nella 3.17.2 i sottotitoli e il karaoke nella console senza l'ora. Nella 3.18.0 la vista del karaoke a tutto schermo, con il video acceso. Nella 3.19.0 le righe con lo speaker contate tutte. Nella 3.19.1 i sottotitoli che scorrono senza la riga ridetta. Nella 3.20.0 le voci Dimensione del karaoke a tutto schermo e Colore della riga da cantare. Nella 3.26.0 Alt con R interruttore dell'attesa, che segue la sorgente senza i silenzi e riprova quelle non riuscite, i ricollegamenti, i marker e gli avvisi delle registrazioni, la chiusura che aspetta il salvataggio, l'aggiornamento che non la interrompe, lo spegnimento di Windows e il recupero all'avvio in disparte. Nella 3.26.4 Alt e Maiuscolo con R che ricontrolla dopo la domanda, e R che non aspetta l'unione. Nella 3.26.14 le lingue di due lettere, il suono del capitolo precedente su X e la riga della virgola. Nella 3.26.24 le riprove dell'attesa che tacciono fino all'audio, R durante il ricollegamento, la chiusura che lascia perdere gli avvii in sospeso, e i capitoli con il nome del loro marker. Nella 3.26.25 la lettura interrotta che riparte dal punto. Nella 3.27.0 la console letta anche solo alla sintesi (issue 49). Nella 3.29.0 Ctrl con X, che suona solo il brano selezionato e poi si ferma. Nella 3.30.0 Alt e Maiuscolo con M, che chiedono il volume in un campo. Nella 3.30.1 i capitoli fuori dal loop A-B, che non si suonano. Nella 3.30.2 i flussi rifiutati da YouTube contati. Nella 3.30.3 la ripresa all'avvio di un brano di un sito che non si apre, richiesta in pausa, e poi ferma. Nella 3.31.0 il ramo File aperti, la playlist temporanea dei file aperti insieme da Windows. Nella 3.31.4 Maiuscolo con H torna anche al segnalibro di un indirizzo in rete e di una radio, che non ne tiene il punto. Nella 3.31.5 il testo salvato di un video si dice completo sulla durata vera del video. Nella 3.31.6 gli alberi delle cartelle si leggono in disparte, con alberi.py: X su una cartella non ferma piu' la finestra, e V interrompe.
 # nella 1.5.0 le cartelle suonate con le sottocartelle, nella 1.6.0 i Preferiti, nella 1.7.0 conti e durate delle playlist, nella 1.8.0 il filtro,
 # nella 1.12.0 durate nella plancia, riga della console riscritta, F9 e F10, Maiuscolo+C;
 # nella 1.13.0 l'avanzamento automatico che segue la plancia, nella 1.14.0 l'inseguimento con Maiuscolo+F8,
@@ -88,6 +88,7 @@ import testi_dei_video
 import trasmissione
 import valori
 import version
+from alberi import Lettura
 from barra import BarraDeiComandi
 from contatore import Contatore
 from dialoghi import (
@@ -684,6 +685,12 @@ MIDI_DA_PREPARARE = _("I MIDI restano da preparare: si può fare anche dalle imp
 # Da quanti secondi d'attesa in su la console dice che il SID, il MIDI o il
 # brano della console si prepara.
 ATTESA_DA_DIRE = 1.5
+# La lettura dell'albero di una cartella, in disparte dalla 3.31.6: dopo
+# quanti millesimi la console dice che si legge, e ogni quanti, poi, a che
+# punto e'. E gli eventi del brano che parte da solo, che non la fermano.
+ATTESA_DEGLI_ALBERI = 800
+AVANZAMENTO_DEGLI_ALBERI = 10000
+EVENTI_DEL_SEGUENTE_DA_SOLO = ("brano_seguente_da_solo", "ritorno_al_punto_a")
 # Quanto si aspetta, al piu', che il motore riapra in pausa il brano fermo per
 # un comando che si muove nel brano (issue 39, 1.116.3).
 ATTESA_DEL_RISVEGLIO = 3.0
@@ -1593,6 +1600,11 @@ class Finestra(wx.Frame):
         # chiedono in anticipo, e quelli gia' riprovati dopo un errore.
         self._indirizzo_in_apertura = None
         self._flusso_atteso = None
+        # L'albero di una cartella che si sta leggendo in disparte (3.31.6):
+        # la lettura attesa, una alla volta, e la lista della cartella con
+        # cui si e' ripreso all'avvio, in attesa dell'albero intero.
+        self._alberi_attesi = None
+        self._ricorsiva_attesa = None
         self._flussi_in_anticipo = set()
         self._indirizzi_riprovati = set()
         # La ripresa all'avvio di un brano di un sito, data al motore e non
@@ -2260,9 +2272,13 @@ class Finestra(wx.Frame):
 
     def _apri_i_percorsi(self):
         self._apertura_esterna_pianificata = False
-        percorsi, self._da_aprire = list(dict.fromkeys(self._da_aprire)), []
+        # Cio' che arriva mentre le cartelle arrivate prima si stanno ancora
+        # leggendo si apre insieme a loro (3.31.6): la lettura riparte.
+        in_lettura = self._alberi_attesi.da_windows if self._alberi_attesi is not None else ()
+        percorsi, self._da_aprire = list(dict.fromkeys([*in_lettura, *self._da_aprire])), []
         if self._chiusa or not percorsi:
             return
+        arrivati = list(percorsi)
         # Le playlist M3U e PLS di altri programmi si importano, una per una,
         # e la prima suona se non arriva altro da suonare (1.113.0). Quelle
         # dentro una cartella non si guardano.
@@ -2274,11 +2290,23 @@ class Finestra(wx.Frame):
             # Una cartella sola suona come X su di lei nella plancia.
             self._importa_le_playlist(liste)
             self._riproduci_cartella(cartelle[0])
+            if self._alberi_attesi is not None:
+                self._alberi_attesi.da_windows = cartelle
             return
+        # Gli alberi delle cartelle si leggono in disparte (3.31.6); l'ora
+        # dell'arrivo e' quella di adesso, non quella della lettura finita.
+        ora = time.monotonic()
+        self._leggi_gli_alberi(cartelle, lambda alberi: self._apri_i_percorsi_letti(percorsi, liste, alberi, ora), per_suonare=True)
+        if cartelle and self._alberi_attesi is not None:
+            self._alberi_attesi.da_windows = arrivati
+
+    def _apri_i_percorsi_letti(self, percorsi, liste, alberi, ora):
+        """Il seguito di _apri_i_percorsi, con gli alberi delle cartelle letti."""
+        per_cartella = {pulizia.norm(albero.cartella): albero for albero in alberi}
         brani, scartati = [], []
         for percorso in percorsi:
-            if os.path.isdir(percorso):
-                brani += [Brano(f) for _sotto, files in questo_pc.contenuti_ricorsivi(percorso) for f in files]
+            if pulizia.norm(percorso) in per_cartella:
+                brani += [Brano(f) for f in per_cartella[pulizia.norm(percorso)].files]
             elif os.path.isfile(percorso) and formati.supportato(percorso):
                 brani.append(Brano(percorso))
             else:
@@ -2292,7 +2320,6 @@ class Finestra(wx.Frame):
             return
         # Cio' che arriva entro ACCODA_I_FILE_DA_WINDOWS secondi dall'arrivo
         # precedente e' il resto della stessa selezione (3.31.0).
-        ora = time.monotonic()
         di_seguito = ora - self._ultimo_arrivo_da_windows <= ACCODA_I_FILE_DA_WINDOWS
         self._ultimo_arrivo_da_windows = ora
         solo, self._file_solo_da_windows = self._file_solo_da_windows, None
@@ -4545,13 +4572,37 @@ class Finestra(wx.Frame):
                 voce = menu.Append(wx.ID_ANY, etichetta)
                 menu.Bind(wx.EVT_MENU, lambda _e, f=azione: f(), voce)
 
-    def _menu_aggiungi(self, brani_da_aggiungere):
+    def _menu_aggiungi(self, brani_da_aggiungere=None, con_i_brani=None):
         """Il sottomenu Aggiungi alla playlist: le playlist dell'archivio e una
         nuova. brani_da_aggiungere e' una funzione che da' i brani, chiamata
-        solo quando la voce viene scelta."""
-        voci = [(pl.nome, lambda pl=pl: self._aggiungi(pl, brani_da_aggiungere())) for pl in self.archivio.playlist]
-        voci.append((_("Nuova playlist"), lambda: self._aggiungi(None, brani_da_aggiungere())))
+        solo quando la voce viene scelta. Se i brani vanno prima letti dal
+        disco, come quelli di una cartella con le sue sottocartelle, al suo
+        posto c'e' con_i_brani (3.31.6): una funzione che li procura in
+        disparte e poi chiama quella che riceve, con i brani."""
+        if con_i_brani is None:
+            con_i_brani = lambda poi: poi(brani_da_aggiungere())  # noqa: E731
+
+        def aggiungi(pl):
+            def arrivati(brani):
+                # Una playlist eliminata mentre si leggeva non torna in vita.
+                if pl is None or pl in self.archivio.playlist:
+                    self._aggiungi(pl, brani)
+
+            con_i_brani(arrivati)
+
+        voci = [(pl.nome, lambda pl=pl: aggiungi(pl)) for pl in self.archivio.playlist]
+        voci.append((_("Nuova playlist"), lambda: aggiungi(None)))
         return voci
+
+    def _con_i_brani_di(self, cartella):
+        """Per _menu_aggiungi: i brani di una cartella con tutto il suo
+        albero, letto in disparte. Di una cartella di rete che tace ha gia'
+        detto la lettura, e non si aggiunge niente."""
+
+        def procura(poi):
+            self._leggi_gli_alberi([cartella], lambda alberi: None if alberi[0].muta else poi([Brano(p) for p in alberi[0].files]))
+
+        return procura
 
     def _voci_del_menu(self, dati):
         tipo = dati["tipo"]
@@ -4633,7 +4684,7 @@ class Finestra(wx.Frame):
             cartella = dati["percorso"]
             nome = dati.get("etichetta", "").split("\\", 1)[-1] if tipo == "unita" else dati.get("nome") or os.path.basename(cartella)
             voci = [(_("Riproduci"), lambda: self._riproduci_cartella(cartella)), (_("Crea playlist da qui"), lambda: self._crea_da_qui(cartella, nome)),
-                (_("Aggiungi alla playlist"), self._menu_aggiungi(lambda: [Brano(p) for p in questo_pc.file_ricorsivi(cartella)])),
+                (_("Aggiungi alla playlist"), self._menu_aggiungi(con_i_brani=self._con_i_brani_di(cartella))),
                 (_("Aggiorna"), lambda: self._aggiorna_cartella(cartella))]
             if dati.get("a_mano"):
                 voci.append((_("Togli il percorso"), lambda: self._togli_percorso_di_rete(cartella)))
@@ -4823,16 +4874,20 @@ class Finestra(wx.Frame):
     # del menu, o Maiuscolo+F11, li modifica uno alla volta, anche su piu'
     # file insieme (Gabriele, 3 ottobre 2026).
 
-    def _file_dei_tag(self):
-        """I file dei brani selezionati, o della voce di lavoro, di cui MeTeOra
-        sa scrivere i tag, senza doppioni: un ramo selezionato vale per i
-        suoi brani."""
+    def _con_i_file_dei_tag(self, poi):
+        """Chiama poi(percorsi) con i file dei brani selezionati, o della voce
+        di lavoro, di cui MeTeOra sa scrivere i tag, senza doppioni: un ramo
+        selezionato vale per i suoi brani. Subito, o quando gli alberi delle
+        cartelle selezionate sono letti, in disparte (3.31.6)."""
+
+        def scelti(percorsi):
+            poi(list({os.path.normcase(p): p for p in percorsi if tag.modificabile(p)}.values()))
+
         if len(self._voci_selezionate()) > 1:
-            percorsi = [brano.percorso for _pl, brano, _sottobrano in self._brani_della_selezione()]
+            self._con_la_selezione(lambda terne: scelti([brano.percorso for _pl, brano, _sottobrano in terne]))
         else:
             dati = self._dati(self._voce_di_lavoro()) or {}
-            percorsi = [dati["brano"].percorso] if dati.get("tipo") in ("brano", "file") else []
-        return list({os.path.normcase(p): p for p in percorsi if tag.modificabile(p)}.values())
+            scelti([dati["brano"].percorso] if dati.get("tipo") in ("brano", "file") else [])
 
     def _di_chi(self, percorsi):
         return os.path.basename(percorsi[0]) if len(percorsi) == 1 else plurale(len(percorsi), "{n} file", "{n} file")
@@ -4873,15 +4928,17 @@ class Finestra(wx.Frame):
                 return
         # I dettagli chiesti prima, se arrivano, non portano via il fuoco ai tag.
         self._dettagli_attesi = None
-        with wx.BusyCursor():
-            percorsi = self._file_dei_tag()
-        if not percorsi:
-            self._riscontro("non_disponibile", _("F11 legge i tag di un brano o di un file audio o video, e i dettagli di una cartella, di un'unità o di una playlist: scegline uno nella plancia. "
-                "I SID, i MIDI, i tracker e MKV non hanno tag che MeTeOra sappia leggere."))
-            return
-        if self._troppi_per_i_tag(percorsi):
-            return
-        self._leggi_i_tag(percorsi)
+
+        def trovati(percorsi):
+            if not percorsi:
+                self._riscontro("non_disponibile", _("F11 legge i tag di un brano o di un file audio o video, e i dettagli di una cartella, di un'unità o di una playlist: scegline uno nella plancia. "
+                    "I SID, i MIDI, i tracker e MKV non hanno tag che MeTeOra sappia leggere."))
+                return
+            if self._troppi_per_i_tag(percorsi):
+                return
+            self._leggi_i_tag(percorsi)
+
+        self._con_i_file_dei_tag(trovati)
 
     # I dettagli dei contenitori (Gabriele, 4 ottobre 2026, 1.77.0).
 
@@ -5112,21 +5169,24 @@ class Finestra(wx.Frame):
 
     def _comando_modifica_i_tag(self):
         """Maiuscolo+F11: il sottomenu Tag del brano selezionato, o dei file
-        selezionati, aperto subito."""
-        with wx.BusyCursor():
-            percorsi = self._file_dei_tag()
-        if not percorsi:
-            self._riscontro("non_disponibile", _("Maiuscolo+F11 modifica i tag di un brano o di un file audio o video: scegline uno nella plancia."))
-            return
-        if self._troppi_per_i_tag(percorsi):
-            return
-        menu = wx.Menu()
-        self._riempi_menu(menu, self._sottomenu_dei_tag(percorsi))
-        self._suono("menu")
-        voce = self._voce_di_lavoro()
-        rettangolo = self.albero.GetBoundingRect(voce, textOnly=True) if voce.IsOk() else None
-        self.albero.PopupMenu(menu, rettangolo.GetBottomLeft() if rettangolo else wx.DefaultPosition)
-        menu.Destroy()
+        selezionati, aperto subito, o appena gli alberi delle cartelle
+        selezionate sono letti (3.31.6)."""
+
+        def trovati(percorsi):
+            if not percorsi:
+                self._riscontro("non_disponibile", _("Maiuscolo+F11 modifica i tag di un brano o di un file audio o video: scegline uno nella plancia."))
+                return
+            if self._troppi_per_i_tag(percorsi):
+                return
+            menu = wx.Menu()
+            self._riempi_menu(menu, self._sottomenu_dei_tag(percorsi))
+            self._suono("menu")
+            voce = self._voce_di_lavoro()
+            rettangolo = self.albero.GetBoundingRect(voce, textOnly=True) if voce.IsOk() else None
+            self.albero.PopupMenu(menu, rettangolo.GetBottomLeft() if rettangolo else wx.DefaultPosition)
+            menu.Destroy()
+
+        self._con_i_file_dei_tag(trovati)
 
     def _cambia_tag(self, percorsi, t):
         """Chiede il valore nuovo del tag e lo scrive in tutti i file; un
@@ -5298,10 +5358,11 @@ class Finestra(wx.Frame):
 
     # La selezione multipla.
 
-    def _brani_della_voce(self, voce):
-        """Cosa contiene una voce, come terne (playlist, brano, sottobrano):
-        un ramo vale per tutto cio' che ha dentro, anche se e' chiuso."""
-        dati = self._dati(voce) or {}
+    def _brani_della_voce(self, dati, alberi):
+        """Cosa contiene una voce, dai suoi dati, come terne (playlist, brano,
+        sottobrano): un ramo vale per tutto cio' che ha dentro, anche se e'
+        chiuso. alberi sono quelli delle cartelle e delle unita', gia'
+        letti, ciascuno con la chiave del suo percorso (3.31.6)."""
         tipo = dati.get("tipo")
         if tipo in ("brano", "file"):
             return [(dati["playlist"], dati["brano"], None)]
@@ -5313,12 +5374,12 @@ class Finestra(wx.Frame):
         if tipo == "radice_playlist":
             return [(pl, b, None) for pl in self.archivio.playlist for b in pl.brani if self._ammesso(pl, b)]
         if tipo in ("cartella", "unita"):
-            with wx.BusyCursor():
-                contenuti = questo_pc.contenuti_ricorsivi(dati["percorso"])
+            albero = alberi.get(pulizia.norm(dati["percorso"]))
             terne = []
-            for cartella, files in contenuti:
-                pl = self._temporanea(cartella, files)
-                terne.extend((pl, b, None) for b in pl.brani)
+            for cartella, files in albero.contenuti if albero is not None else []:
+                if files:
+                    pl = self._temporanea(cartella, files)
+                    terne.extend((pl, b, None) for b in pl.brani)
             return terne
         if tipo == "file_aperti":
             return [(dati["playlist"], b, None) for b in dati["playlist"].brani]
@@ -5326,29 +5387,41 @@ class Finestra(wx.Frame):
             return [(self.risultati, b, None) for b in self._brani_del_gruppo(dati["gruppo"])]
         return []
 
-    def _brani_della_selezione(self):
-        """I brani di tutte le voci selezionate, nell'ordine della plancia e
-        senza doppioni: una voce dentro un ramo selezionato conta una volta."""
-        visti = set()
-        terne = []
-        for voce in self._voci_selezionate():
-            for pl, brano, sottobrano in self._brani_della_voce(voce):
-                chiave = (id(brano), sottobrano)
-                if chiave not in visti:
-                    visti.add(chiave)
-                    terne.append((pl, brano, sottobrano))
-        return terne
+    def _con_la_selezione(self, poi, per_suonare=False):
+        """Chiama poi(terne) con i brani di tutte le voci selezionate,
+        nell'ordine della plancia e senza doppioni: una voce dentro un ramo
+        selezionato conta una volta. Subito, se fra le voci non ci sono
+        cartelle ne' unita'; altrimenti quando i loro alberi sono letti, in
+        disparte (3.31.6). Le voci sono quelle di adesso: la selezione,
+        intanto, puo' cambiare."""
+        elenco = [self._dati(voce) or {} for voce in self._voci_selezionate()]
 
-    def _copie_della_selezione(self):
-        """I brani della selezione come brani nuovi, per playlist e Preferiti."""
-        return [b.copia(n) for _pl, b, n in self._brani_della_selezione()]
+        def letti(alberi):
+            per_cartella = {pulizia.norm(albero.cartella): albero for albero in alberi}
+            visti = set()
+            terne = []
+            for dati in elenco:
+                for pl, brano, sottobrano in self._brani_della_voce(dati, per_cartella):
+                    chiave = (id(brano), sottobrano)
+                    if chiave not in visti:
+                        visti.add(chiave)
+                        terne.append((pl, brano, sottobrano))
+            poi(terne)
+
+        self._leggi_gli_alberi([dati["percorso"] for dati in elenco if dati.get("tipo") in ("cartella", "unita")], letti, per_suonare=per_suonare)
+
+    def _con_le_copie_della_selezione(self, poi):
+        """poi(brani) con i brani della selezione come brani nuovi, per playlist e Preferiti."""
+        self._con_la_selezione(lambda terne: poi([b.copia(n) for _pl, b, n in terne]))
 
     def _suona_selezione(self):
         """X su piu' voci: la selezione diventa una playlist invisibile, che
         vive finche' non si preme V. I brani sono quelli della plancia, cosi'
         l'indicazione in riproduzione e F8 funzionano; un sottobrano diventa
         un brano a se'."""
-        terne = self._brani_della_selezione()
+        self._con_la_selezione(self._suona_le_terne, per_suonare=True)
+
+    def _suona_le_terne(self, terne):
         brani = []
         for _pl, b, n in terne:
             if n is None:
@@ -5373,14 +5446,16 @@ class Finestra(wx.Frame):
         n = len(self._voci_selezionate())
         return [(ngettext("Riproduci {n} voce selezionata", "Riproduci le {n} voci selezionate", n).format(n=n), self._suona_selezione),
             (_("Crea playlist dalla selezione"), self._crea_dalla_selezione),
-            (_("Aggiungi alla playlist"), self._menu_aggiungi(self._copie_della_selezione)), (_("Aggiungi ai preferiti"), self._selezione_ai_preferiti),
+            (_("Aggiungi alla playlist"), self._menu_aggiungi(con_i_brani=self._con_le_copie_della_selezione)), (_("Aggiungi ai preferiti"), self._selezione_ai_preferiti),
             (_("Togli dalle playlist, ed elimina le playlist e i marker selezionati"), self._cancella_selezione), (_("Manda nel cestino"), self._cestina_selezione),
             # I file e i loro tag si leggono solo alla scelta: aprire il menu
             # di una selezione con un'unita' intera non deve fermare tutto.
             (_("Leggi i tag"), self._comando_leggi_i_tag), (_("Modifica i tag"), self._comando_modifica_i_tag)]
 
     def _crea_dalla_selezione(self):
-        brani = self._copie_della_selezione()
+        self._con_le_copie_della_selezione(self._crea_dai_brani)
+
+    def _crea_dai_brani(self, brani):
         if not brani:
             self._riscontro("niente_da_suonare", _("Nella selezione non c'è niente da mettere in una playlist."))
             return
@@ -5399,8 +5474,11 @@ class Finestra(wx.Frame):
             self._ai_preferiti(self._preferito_selezionato())
 
     def _selezione_ai_preferiti(self):
-        nuovi = [b for b in self._copie_della_selezione() if not self.archivio.nei_preferiti(b)]
-        gia = len(self._brani_della_selezione()) - len(nuovi)
+        self._con_la_selezione(self._terne_ai_preferiti)
+
+    def _terne_ai_preferiti(self, terne):
+        nuovi = [copia for copia in (b.copia(n) for _pl, b, n in terne) if not self.archivio.nei_preferiti(copia)]
+        gia = len(terne) - len(nuovi)
         if not nuovi:
             self._riscontro("gia_nei_preferiti", _("I brani selezionati sono già tutti nei Preferiti."))
             return
@@ -6250,8 +6328,16 @@ class Finestra(wx.Frame):
         self._aggiungi(None, [b.copia() for b in brani], nome=nome)
 
     def _crea_da_qui(self, cartella, nome):
-        with wx.BusyCursor():
-            files = questo_pc.file_ricorsivi(cartella)
+        """Crea playlist da qui: l'albero della cartella si legge in disparte (3.31.6)."""
+
+        def letto(alberi):
+            # Di una cartella di rete che tace ha gia' detto la lettura.
+            if not alberi[0].muta:
+                self._crea_dai_file(cartella, nome, alberi[0].files)
+
+        self._leggi_gli_alberi([cartella], letto)
+
+    def _crea_dai_file(self, cartella, nome, files):
         if not files:
             self._riscontro("niente_da_suonare", _("In {cartella} non c'è niente da suonare.").format(cartella=cartella))
             return
@@ -6589,6 +6675,11 @@ class Finestra(wx.Frame):
         self._risvegliato = None
         # Un brano scelto, o il seguente, chiude la ripresa all'avvio (3.30.3).
         self._ripresa_da_rifare = None
+        if self._alberi_attesi is not None and self._alberi_attesi.per_suonare and evento not in EVENTI_DEL_SEGUENTE_DA_SOLO:
+            # La cartella che si stava leggendo per suonarla non parte piu':
+            # vince il brano scelto intanto (3.31.6). Il brano che arriva da
+            # solo, invece, la lascia leggere.
+            self._lascia_gli_alberi()
         if formati.e_midi(brano.percorso) and not self._midi_pronti():
             self._prepara_i_midi(lambda: self._suona(pl, brano, evento, sottobrano, inizio, sfuma_lo_stesso, solo_questo))
             return
@@ -6710,30 +6801,119 @@ class Finestra(wx.Frame):
         """Suona una cartella con tutto l'albero che le sta sotto: i suoi file,
         poi quelli delle sottocartelle. Z, B e N girano su tutti. I brani sono
         quelli delle playlist temporanee di ciascuna cartella, cosi' nella
-        plancia il brano che suona si riconosce anche dentro le sottocartelle."""
-        pl = self._playlist_ricorsiva(cartella)
-        if pl is None:
-            return
-        brano = self.coda.primo(pl)
-        if brano is None:
-            self._riscontro("niente_da_suonare", _("Né in questa cartella né nelle sue sottocartelle ci sono file da suonare."))
-            return
-        self._suona(pl, brano)
+        plancia il brano che suona si riconosce anche dentro le sottocartelle.
+        L'albero si legge in disparte (3.31.6): la finestra resta viva, e il
+        primo brano parte quando la lettura finisce, se intanto V non l'ha
+        fermata e non si e' scelto altro."""
 
-    def _playlist_ricorsiva(self, cartella):
+        def letto(alberi):
+            pl = self._playlist_ricorsiva(alberi[0])
+            if pl is None:
+                return
+            brano = self.coda.primo(pl)
+            if brano is None:
+                self._riscontro("niente_da_suonare", _("Né in questa cartella né nelle sue sottocartelle ci sono file da suonare."))
+                return
+            self._suona(pl, brano)
+
+        self._leggi_gli_alberi([cartella], letto, per_suonare=True)
+
+    def _playlist_ricorsiva(self, albero, in_silenzio=False):
         """La playlist temporanea di una cartella con tutto l'albero che le sta
-        sotto, o None, detto nella console, se la cartella non si legge. La
-        usano X su una cartella e il segnalibro (issue 37)."""
-        with wx.BusyCursor():
-            contenuti = questo_pc.contenuti_ricorsivi(cartella)
-        if not contenuti:
-            self._riscontro("errore", _("Non riesco a leggere {cartella}.").format(cartella=cartella))
+        sotto, dall'albero gia' letto, o None, detto nella console, se la
+        cartella non si e' letta. La usano X su una cartella, il segnalibro
+        (issue 37) e la ripresa all'avvio, che fino alla 3.31.5 ne aveva una
+        copia sua. Le cartelle senza file non hanno una lista: su un disco
+        intero sono centinaia di migliaia."""
+        if not albero.letta:
+            # Di una cartella di rete che tace ha gia' detto la lettura.
+            if not albero.muta and not in_silenzio:
+                self._riscontro("errore", _("Non riesco a leggere {cartella}.").format(cartella=albero.cartella))
             return None
-        brani = [b for sotto, files in contenuti for b in self._temporanea(sotto, files).brani]
-        nome = os.path.basename(cartella.rstrip("\\")) or cartella
-        pl = Playlist(nome, brani, cartella=cartella)
+        brani = [b for sotto, files in albero.contenuti if files for b in self._temporanea(sotto, files).brani]
+        pl = Playlist(albero.nome, brani, cartella=albero.cartella)
         pl.ricorsiva = True
         return pl
+
+    # La lettura degli alberi in disparte (3.31.6, rilievo R6 della revisione
+    # 1). Fino alla 3.31.5 X su una cartella o su un'unita', Crea playlist da
+    # qui, Aggiungi alla playlist e ogni comando su una selezione con una
+    # cartella percorrevano l'albero nel filo della finestra: su un disco
+    # intero restava ferma mezzo minuto, e su una cartella di rete spenta
+    # per sempre.
+
+    def _alberi_in_disparte(self, lavoro, al_termine):
+        """Il filo delle letture degli alberi: un guasto arriva ad al_termine
+        com'e'. Le prove lo sostituiscono per fare tutto subito."""
+        self._in_disparte(lavoro, al_termine, nome="MeTeOra, lettura delle cartelle", guasto=lambda errore: errore)
+
+    def _lascia_gli_alberi(self):
+        """Lascia perdere la lettura attesa, se c'e', e la restituisce: il
+        suo filo se ne accorge alla prossima cartella."""
+        lettura, self._alberi_attesi = self._alberi_attesi, None
+        if lettura is not None and lettura.orologio is not None:
+            lettura.orologio.Stop()
+        return lettura
+
+    def _leggi_gli_alberi(self, cartelle, poi, per_suonare=False, in_silenzio=False):
+        """Legge in disparte le cartelle con tutto cio' che hanno sotto, e
+        poi chiama poi(alberi), nel filo della finestra, con un Albero per
+        cartella, nell'ordine e senza doppioni; senza cartelle lo chiama
+        subito, con la lista vuota. Se la lettura tarda la console lo dice, e
+        ogni dieci secondi dice a che punto e', sulla stessa riga. Una
+        lettura nuova prende il posto di quella di prima, e V la ferma: poi
+        allora non si chiama. Con per_suonare la ferma anche un brano scelto
+        intanto; in_silenzio e' per la ripresa all'avvio."""
+        cartelle = list({pulizia.norm(c): c for c in cartelle}.values())
+        if not cartelle:
+            poi([])
+            return
+        precedente = self._lascia_gli_alberi()
+        if precedente is not None and precedente.in_silenzio:
+            # L'albero della ripresa all'avvio non arriva piu'.
+            self._ricorsiva_attesa = None
+        lettura = self._alberi_attesi = Lettura(cartelle, per_suonare, in_silenzio)
+        self._statistiche.conta("letture_di_alberi")
+
+        def fermo():
+            return lettura is not self._alberi_attesi or self._chiusa
+
+        def a_che_punto():
+            if fermo():
+                return
+            if lettura.detta:
+                # Traduttori: cartelle e brani sono numeri con la loro parola, come 12 cartelle e 3 brani.
+                self.scrivi(_("Leggo {nome}: {cartelle}, {brani} fin qui. V interrompe.").format(nome=lettura.attuale.nome,
+                    cartelle=plurale(lettura.cartelle, "{n} cartella", "{n} cartelle"), brani=plurale(lettura.brani, "{n} brano", "{n} brani")), "alberi")
+            else:
+                self.scrivi(_("Leggo {nome} con le sue sottocartelle: ci vuole qualche secondo. V interrompe.").format(nome=lettura.attuale.nome), "alberi")
+                lettura.detta = True
+            lettura.orologio = wx.CallLater(AVANZAMENTO_DEGLI_ALBERI, a_che_punto)
+
+        if not in_silenzio:
+            lettura.orologio = wx.CallLater(ATTESA_DEGLI_ALBERI, a_che_punto)
+        self._alberi_in_disparte(lambda: lettura.leggi(fermo), lambda esito: self._alberi_letti(lettura, esito, poi))
+
+    def _alberi_letti(self, lettura, esito, poi):
+        """Gli alberi arrivati, nel filo della finestra: se la lettura e'
+        ancora quella attesa, la console dice delle cartelle di rete che non
+        hanno risposto, e il lavoro va avanti."""
+        if lettura is not self._alberi_attesi or self._chiusa:
+            return
+        self._lascia_gli_alberi()
+        if isinstance(esito, Exception):
+            if not lettura.in_silenzio:
+                self._riscontro("errore", _("Non riesco a leggere {cartella}.").format(cartella=lettura.attuale.cartella))
+            return
+        if not lettura.in_silenzio:
+            for albero in esito:
+                if albero.muta:
+                    self._riscontro("errore", _("{percorso} non risponde: la rete o il disco sono spenti, o lontani.").format(percorso=albero.cartella))
+            mute = sum(len(albero.mute) for albero in esito)
+            if mute:
+                self.scrivi(ngettext("In rete una cartella non ha risposto, e la lettura è andata avanti senza.",
+                    "In rete {n} cartelle non hanno risposto, e la lettura è andata avanti senza.", mute).format(n=mute))
+        poi(esito)
 
     def _apri_fino_al_risultato(self, brano):
         """Apre i rami dei Risultati fino a quello del brano, con le pagine
@@ -7620,6 +7800,13 @@ class Finestra(wx.Frame):
         return _("Riprende da {tempo}.").format(tempo=tempo(posizione)) if posizione is not None else _("Riprende.")
 
     def _comando_stop(self):
+        if self._alberi_attesi is not None and not self._alberi_attesi.in_silenzio:
+            # L'albero di una cartella che si sta leggendo (3.31.6): V lascia
+            # perdere la lettura, e basta; cio' che suona lo ferma il V dopo.
+            lettura = self._lascia_gli_alberi()
+            self._statistiche.conta("letture_di_alberi_interrotte")
+            self._riscontro("stop", _("Lettura di {nome} interrotta.").format(nome=lettura.attuale.nome), "alberi")
+            return
         # V toglie la fermata di Ctrl con X qualunque strada prenda (3.29.0),
         # e chiude la ripresa all'avvio (3.30.3).
         self._solo_questo = None
@@ -14401,7 +14588,17 @@ class Finestra(wx.Frame):
         if not formati.e_indirizzo(segno["percorso"]) and not os.path.isfile(segno["percorso"]):
             self._riscontro("errore", _("Il file del segnalibro non c'è più: {percorso}.").format(percorso=segno["percorso"]))
             return
-        pl, brano, voce = self._dove_sta_il_segnalibro(segno)
+        if segno["lista"] == "cartella":
+            # Suonava da una cartella con le sue sottocartelle: l'albero si
+            # legge in disparte, e il brano parte quando arriva (3.31.6).
+            self._leggi_gli_alberi([segno["nome"]], lambda alberi: self._torna_al_segnalibro(segno, alberi[0]), per_suonare=True)
+            return
+        self._torna_al_segnalibro(segno)
+
+    def _torna_al_segnalibro(self, segno, albero=None):
+        """Il seguito di Maiuscolo con H; albero e' quello della cartella da
+        cui il brano suonava con le sue sottocartelle, gia' letto."""
+        pl, brano, voce = self._dove_sta_il_segnalibro(segno, albero)
         if brano is None:
             self._riscontro("errore", _("Non ritrovo {file} nella sua cartella.").format(file=os.path.basename(segno["percorso"])))
             return
@@ -14420,7 +14617,7 @@ class Finestra(wx.Frame):
         if punto:
             self.scrivi(_("Dal segnalibro, a {tempo}.").format(tempo=tempo(punto)))
 
-    def _dove_sta_il_segnalibro(self, segno):
+    def _dove_sta_il_segnalibro(self, segno, albero=None):
         """(playlist, brano, voce della plancia) del segnalibro: nella sua
         playlist o nei Preferiti, se ci sono ancora e lo contengono; altrimenti
         dalla cartella del file, aperta nella plancia, e con le sottocartelle
@@ -14468,8 +14665,8 @@ class Finestra(wx.Frame):
         if nodo is not None:
             voce = next((v for v in self._figli(nodo) if (dati := self._dati(v) or {}).get("brano") is not None
                 and pulizia.norm(dati["brano"].percorso) == chiave), None)
-        if segno["lista"] == "cartella":
-            pl = self._playlist_ricorsiva(segno["nome"])
+        if segno["lista"] == "cartella" and albero is not None:
+            pl = self._playlist_ricorsiva(albero)
             brano = next((b for b in pl.brani if pulizia.norm(b.percorso) == chiave), None) if pl is not None else None
             if brano is not None:
                 return pl, brano, voce
@@ -15908,6 +16105,10 @@ class Finestra(wx.Frame):
             stato.update(tipo="in_rete", indirizzo=pl.indirizzo)
         elif pl in self.archivio.playlist:
             stato.update(tipo="playlist", indice=self.archivio.playlist.index(pl))
+        elif self._ricorsiva_attesa is not None and self._ricorsiva_attesa[0] is pl:
+            # L'albero della ripresa all'avvio non e' ancora arrivato (3.31.6):
+            # la lista resta quella della cartella con le sue sottocartelle.
+            stato.update(tipo="ricorsiva", cartella=self._ricorsiva_attesa[1])
         elif pl.cartella:
             stato.update(tipo="ricorsiva" if getattr(pl, "ricorsiva", False) else "cartella", cartella=pl.cartella)
         else:
@@ -15929,12 +16130,35 @@ class Finestra(wx.Frame):
         if tipo == "cartella" and os.path.isdir(stato.get("cartella", "")):
             return self._temporanea(stato["cartella"])
         if tipo == "ricorsiva" and os.path.isdir(stato.get("cartella", "")):
-            contenuti = questo_pc.contenuti_ricorsivi(stato["cartella"])
-            brani = [b for sotto, files in contenuti for b in self._temporanea(sotto, files).brani]
-            pl = Playlist(os.path.basename(stato["cartella"].rstrip("\\")) or stato["cartella"], brani, cartella=stato["cartella"])
-            pl.ricorsiva = True
-            return pl
+            # Fino alla 3.31.5 qui si leggeva tutto l'albero, prima ancora di
+            # mostrare la finestra: su un disco intero, mezzo minuto. Si
+            # riprende con la lista della cartella del file, e l'albero
+            # arriva dopo, in disparte (_aspetta_la_ricorsiva).
+            return self._temporanea(os.path.dirname(stato["percorso"]))
         return None
+
+    def _aspetta_la_ricorsiva(self, provvisoria, cartella):
+        """La ripresa all'avvio di cio' che suonava da una cartella con le
+        sue sottocartelle (3.31.6): l'albero si legge in disparte e in
+        silenzio, e quando arriva la coda passa dalla lista della cartella
+        del file, la provvisoria, a quella di tutto l'albero, se la
+        provvisoria e' ancora la lista che suona. I brani sono gli stessi,
+        quelli delle liste temporanee, e cio' che suona non se ne accorge:
+        cambiano solo Z, B e N, che tornano a girare su tutto."""
+        self._ricorsiva_attesa = (provvisoria, cartella)
+
+        def letto(alberi):
+            self._ricorsiva_attesa = None
+            if self.coda.playlist is not provvisoria:
+                return
+            pl = self._playlist_ricorsiva(alberi[0], in_silenzio=True)
+            corrente = self.coda.corrente
+            if pl is None or not any(b is corrente for b in pl.brani):
+                return
+            self.coda.imposta(pl, corrente)
+            self._aggiorna_etichette()
+
+        self._leggi_gli_alberi([cartella], letto, in_silenzio=True)
 
     def riprendi(self):
         """All'avvio: rimette in pausa, al suo punto, cio' che suonava
@@ -15954,12 +16178,15 @@ class Finestra(wx.Frame):
                 brano = pl.brani[numero]
             else:
                 brano = next((b for b in pl.brani if b.percorso == percorso), None)
+        ricorsiva = stato.get("tipo") == "ricorsiva" and brano is not None
         if brano is None:
             # Traduttori: il nome della lista di un file aperto da solo.
             pl = Playlist(_("file aperto"), [Brano(percorso)], cartella="")
             brano = pl.brani[0]
         posizione = stato.get("posizione") or 0
         self.coda.imposta(pl, brano)
+        if ricorsiva:
+            self._aspetta_la_ricorsiva(pl, stato["cartella"])
         sottobrano = stato.get("sottobrano") if isinstance(stato.get("sottobrano"), int) else None
         if formati.e_indirizzo(percorso):
             # Un indirizzo in rete (3.2.0): il flusso si chiede in disparte, e

@@ -1118,7 +1118,7 @@ def test_i_preferiti_in_rete_nella_plancia(finestra, con_ytdlp, monkeypatch, suo
     finestra._cancella(figli[0])
     assert finestra._righe[-1].startswith("I Preferiti non si eliminano") and finestra.archivio.preferiti_in_rete.brani
     # X sui Preferiti suona i brani dei file; quelli in rete li suona il loro ramo.
-    assert [b.percorso for _pl, b, _n in finestra._brani_della_voce(finestra.nodo_preferiti)] == [r"C:\musica\a.mp3"]
+    assert [b.percorso for _pl, b, _n in finestra._brani_della_voce(finestra._dati(finestra.nodo_preferiti), {})] ==[r"C:\musica\a.mp3"]
     finestra._riproduci_playlist(finestra.archivio.preferiti_in_rete)
     assert con_ytdlp[-1][0] == YOUTUBE and finestra.coda.playlist is finestra.archivio.preferiti_in_rete
     assert finestra._nome_della_lista(finestra.archivio.preferiti_in_rete) == "Preferiti in rete"

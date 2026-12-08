@@ -8,6 +8,7 @@ import os
 
 import pytest
 
+import alberi
 import formati
 import questo_pc
 import songlengths
@@ -48,7 +49,8 @@ def test_contenuto_filtra_e_ordina(tmp_path):
     cartelle, files = questo_pc.contenuto(str(tmp_path))
     assert [os.path.basename(c) for c in cartelle] == ["Sotto"]
     assert [os.path.basename(f) for f in files] == ["A.flac", "b.mp3"]
-    assert [os.path.basename(f) for f in questo_pc.file_ricorsivi(str(tmp_path))] == ["A.flac", "b.mp3", "c.sid"]
+    # L'albero intero lo legge alberi.py (3.31.6), con questa lettura cartella per cartella.
+    assert [os.path.basename(f) for f in alberi.Albero(str(tmp_path)).leggi().files] == ["A.flac", "b.mp3", "c.sid"]
 
 
 def test_unita_hanno_lettera_e_nome():
