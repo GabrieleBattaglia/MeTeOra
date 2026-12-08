@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.34] - 2026-12-08
+
+- Maiuscolo e Ctrl con le frecce non percorrono più tutta la plancia a ogni pressione: è il rilievo R33 della revisione 1 del codice, una parte della issue 52. Per capire dov'è l'ancora della selezione, MeTeOra cercava prima tutto in avanti e poi tutto all'indietro: allargando la selezione verso il basso, con l'ancora sopra, ogni pressione scendeva fino all'ultima voce della plancia, e con Questo PC aperto tutto erano decine di migliaia di voci prima che il fuoco si muovesse e NVDA parlasse.
+- Ora le due direzioni avanzano un passo per volta, alternate, e la ricerca si ferma appena trova l'ancora: i passi sono la distanza fra le due voci, non la misura della plancia. Lo stesso vale per il clic con Maiuscolo.
+- La prova è in tests/test_finestra.py: su una playlist di 300 brani, un cammino di due voci verso l'alto faceva 310 passi, e ora ne fa al massimo 4.
+
 ## [3.31.33] - 2026-12-08
 
 - MeTeOra impegna molta meno memoria: è il rilievo R32 della revisione 1 del codice, con la scelta di Gabriele di misurare su una copia. La causa dei 1,6-2,3 GB visti all'avvio era OpenBLAS, la libreria di calcolo che sta dentro numpy e dentro scipy: appena si carica prepara un buffer per ogni filo del processore. Sul Gigante, con 32 fili, erano 757 MB per numpy e altri 800 per scipy, quando GBUtils carica i filtri dei suoni; memoria impegnata e mai usata, perché né MeTeOra né GBUtils fanno i prodotti fra matrici che OpenBLAS accelera.

@@ -11482,3 +11482,28 @@ def test_il_ramo_delle_registrazioni_in_rete_che_non_risponde(finestra, monkeypa
     # Ctrl e Maiuscolo con R conta zero file, senza fermarsi.
     finestra._comando_vai_alle_registrazioni()
     assert _ultima(finestra) == "Registrazioni: ancora nessuna." and len(lette) == 2
+
+
+def test_il_cammino_non_attraversa_la_plancia(finestra, monkeypatch):
+    # Rilievo R33 della revisione 1 (3.31.34): _cammino cercava prima tutto
+    # in avanti e poi tutto all'indietro, e con l'ancora sopra la voce col
+    # fuoco ogni Maiuscolo con freccia scendeva fino in fondo alla plancia.
+    # Ora le due direzioni avanzano alternate, e i passi sono la distanza.
+    nomi = tuple(f"{n:03d}.mp3" for n in range(300))
+    rock, = _playlist_di_prova(finestra, nomi)
+    voci = [_voce_di(finestra, rock, n) for n in nomi[:3]]
+    passi = []
+    for nome in ("_dopo", "_prima"):
+        vera = getattr(finestra, nome)
+        monkeypatch.setattr(finestra, nome, lambda voce, vera=vera: (passi.append(voce), vera(voce))[1])
+    assert finestra._cammino(voci[2], voci[0]) == [voci[2], voci[1], voci[0]]
+    assert len(passi) <= 4
+    passi.clear()
+    assert finestra._cammino(voci[0], voci[2]) == voci
+    assert len(passi) <= 4
+    assert finestra._intervallo(voci[2], voci[0]) == voci
+    assert finestra._cammino(voci[1], voci[1]) == [voci[1]]
+    # Una voce che non c'e' piu': le due direzioni arrivano in fondo, e None.
+    tolta = _voce_di(finestra, rock, nomi[-1])
+    finestra.albero.Delete(tolta)
+    assert finestra._cammino(voci[0], tolta) is None
