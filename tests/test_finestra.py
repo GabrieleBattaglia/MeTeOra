@@ -93,6 +93,23 @@ def test_nuova_playlist_aggiungi_sposta_togli(finestra, suoni_annotati):
     assert "brano_tolto" in suoni_annotati
 
 
+def test_nomi_dei_segni_tradotti_nella_console(finestra, monkeypatch):
+    # La console traduce il nome del segno; le statistiche lo tengono in italiano.
+    monkeypatch.setattr(modulo, "_", lambda testo: {"o accentata": "o grave"}.get(testo, testo))
+    contati = []
+    monkeypatch.setattr(finestra._statistiche, "senza_comando", contati.append)
+    assert _premi(finestra, "ò") == "Il tasto o grave non ha un comando."
+    assert contati == ["o accentata"]
+
+
+def test_segni_nel_catalogo():
+    # pybabel legge N_: i nomi dei segni arrivano ai traduttori.
+    modello = os.path.join(os.path.dirname(os.path.abspath(modulo.__file__)), "locales", "messages.pot")
+    with open(modello, encoding="utf-8") as f:
+        testo = f.read()
+    assert all(f'msgid "{nome}"' in testo for nome in modulo.NOMI_DEI_SEGNI.values())
+
+
 def test_tasti_liberi_e_numpad(finestra, suoni_annotati):
     # Un tasto senza comando lo dice, con il suo suono, e non arriva
     # all'albero (tappa 9); il tastierino resta a NVDA, in silenzio.

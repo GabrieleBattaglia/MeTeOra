@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.48] - 2026-12-08
+
+- I nomi dei segni nella riga di un tasto senza comando, come virgola, chiocciola o o accentata, ora si possono tradurre: è il rilievo R47 della revisione 1 del codice. Prima restavano sempre in italiano, e con la prima traduzione la riga Il tasto virgola non ha un comando sarebbe uscita mezza tradotta e mezza in italiano. Nelle statistiche i nomi restano in italiano, come voluto.
+- I trenta nomi sono entrati nel catalogo dei testi da tradurre.
+- La prova è in tests/test_finestra.py: la console usa il nome tradotto, le statistiche quello italiano, e il catalogo li contiene tutti. Sul codice di prima falliva.
+
 ## [3.31.47] - 2026-12-08
 
 - La ricerca nella console non si confonde più quando la console si accorcia: è il rilievo R49 della revisione 1 del codice. Quando le righe più vecchie si tolgono dalla cima, MeTeOra spostava il cursore ma non il ricordo dell'ultima occorrenza trovata; dopo un taglio fra due Invio, una ricerca con un jolly in testa poteva ritrovare un pezzo della stessa occorrenza invece della seguente. Ora anche l'occorrenza si sposta, e se la sua riga è stata tolta si scorda.

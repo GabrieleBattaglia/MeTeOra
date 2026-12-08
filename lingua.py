@@ -1,6 +1,6 @@
 # MeTeOra, la lingua: i testi per l'utente passano da qui, per tradurli con gettext.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 05/11/2026: nasce con la 3.0.0, la localizzazione.
+# 05/11/2026: nasce con la 3.0.0, la localizzazione. Nella 3.31.48 N_, per i testi che si traducono dopo.
 
 """La lingua di MeTeOra.
 
@@ -52,6 +52,13 @@ prossima = None
 def _(testo):
     """Il testo nella lingua di MeTeOra."""
     return _gettext(testo)
+
+
+def N_(testo):
+    """Segna un testo per il catalogo ma lo lascia in italiano: serve alle
+    tabelle che valgono in due modi, come i nomi dei segni, tradotti con _
+    nella console e in italiano nelle statistiche."""
+    return testo
 
 
 def ngettext(singolare, plurale, n):

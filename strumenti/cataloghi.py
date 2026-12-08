@@ -1,6 +1,6 @@
 # MeTeOra, sviluppo: il catalogo dei testi e le traduzioni (3.0.0).
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 05/11/2026: nasce con la 3.0.0, la localizzazione, sul modello degli strumenti di Orologic.
+# 05/11/2026: nasce con la 3.0.0, la localizzazione, sul modello degli strumenti di Orologic. Nella 3.31.48 pybabel legge anche N_.
 
 """Il catalogo dei testi di MeTeOra e i cataloghi delle traduzioni.
 
@@ -39,15 +39,16 @@ CATALOGHI = os.path.join(RADICE, "locales")
 MODELLO = os.path.join(CATALOGHI, "messages.pot")
 DOMINIO = "messages"
 # Le funzioni che pybabel legge: _ e ngettext ci sono gia', plurale e' quella
-# di lingua.py, con singolare e plurale come secondo e terzo argomento.
-PAROLE_CHIAVE = ["-k", "plurale:2,3"]
+# di lingua.py, con singolare e plurale come secondo e terzo argomento, e N_
+# segna i testi che si traducono dopo, con _ (3.31.48, rilievo R47).
+PAROLE_CHIAVE = ["-k", "plurale:2,3", "-k", "N_"]
 # I commenti che cominciano cosi', sopra un testo, vanno ai traduttori.
 COMMENTO_PER_I_TRADUTTORI = "Traduttori:"
 SEPARATORI = re.compile(r"[-=_]{4,}")
 # Le chiamate i cui testi non si traducono: il registro degli errori resta in
 # italiano, perche' lo legge l'autore.
 CHIAMATE_SENZA_TRADUZIONE = {("registro", "scrivi")}
-FUNZIONI_DI_TRADUZIONE = {"_", "ngettext", "plurale"}
+FUNZIONI_DI_TRADUZIONE = {"_", "ngettext", "plurale", "N_"}
 FUORI_DAL_CATALOGO = {"setup_maker.py", "zip_maker.py"}
 # La lingua di prova del collaudo: il codice, che e' anche il nome della
 # cartella, e il segno davanti a ogni testo tradotto.
