@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.15] - 2026-12-08
+
+- Il loop A-B segue i brani che escono dalla lista, da qualunque strada escano: è il rilievo R15 della revisione 1 del codice. Canc su un brano guardava il loop, ma il cestino su un file di cartella e il cestino sulla selezione no: se il brano cestinato era il punto A, il Maiuscolo con X seguente nella stessa lista finiva in un problema interno nella console invece di mettere il punto B; se erano già messi tutti e due, il loop restava acceso per Maiuscolo con X ma non limitava più niente e le etichette non lo mostravano.
+- Ora Canc, Canc sulla selezione, il cestino, il cestino sulla selezione e la pulizia dei brani spariti passano tutti da un solo controllo: se esce il punto A il loop si toglie, se esce il punto B resta il punto A, pronto per un punto B nuovo. Canc sulla selezione, prima, toglieva tutto il loop anche quando usciva soltanto il punto B: ora fa come Canc su un brano.
+- Se un loop si trovasse comunque senza il suo punto A, Maiuscolo con X lo rifà dal brano scelto, con la frase di sempre del punto A.
+- Le prove sono in tests/test_loop.py: il punto A e il punto B nel cestino, la selezione nel cestino, Canc sulla selezione e il loop rimasto senza punto A. Sul codice di prima fallivano tutte e cinque.
+
 ## [3.31.14] - 2026-12-08
 
 - Il loop A-B non resta più bloccato quando la lista del punto A sparisce: è il rilievo R14 della revisione 1 del codice. Il punto A messo da solo restava anche se la sua lista non si poteva più raggiungere: una playlist eliminata, la lista di una cartella rifatta perché i suoi file erano cambiati, i Risultati sostituiti da una ricerca nuova. Da lì Maiuscolo con X rispondeva su ogni brano Il punto A sta in quella lista: il punto B va su un brano della stessa lista, ma di quella lista non c'era più una voce, e il loop non si poteva né mettere né togliere fino al riavvio; per una cartella riletta la frase nominava proprio la cartella in cui si era.

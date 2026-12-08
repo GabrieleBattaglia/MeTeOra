@@ -102,3 +102,72 @@ def test_una_lista_che_c_e_solo_nella_plancia_e_raggiungibile(finestra, monkeypa
     altra = Playlist("Altra", [Brano("https://radio/c")], cartella="")
     _scelto(finestra, monkeypatch, altra, altra.brani[0])
     assert _loop(finestra) == "Il punto A sta in Radio, rock: il punto B va su un brano della stessa lista."
+
+
+# I punti del loop che escono dalla loro lista per ogni strada (3.31.15,
+# rilievo R15 della revisione 1).
+
+def _cartella_con_loop(finestra, monkeypatch, tmp_path, a, b=None):
+    """Una cartella con tre file, il loop sui suoi brani a e b (indici), e il
+    cestino finto, che toglie il file senza toccare il cestino vero."""
+    import questo_pc
+
+    for nome in ("a.mp3", "b.mp3", "c.mp3"):
+        (tmp_path / nome).write_bytes(b"")
+    pl = finestra._temporanea(str(tmp_path))
+    coda = finestra.coda
+    coda.loop_playlist, coda.punto_a, coda.punto_b = pl, pl.brani[a], (pl.brani[b] if b is not None else None)
+    monkeypatch.setattr(questo_pc, "ha_il_cestino", lambda _percorso: True)
+    monkeypatch.setattr(questo_pc, "nel_cestino", lambda percorso: os.remove(percorso) or True)
+    monkeypatch.setattr(finestra, "_conferma", lambda domanda, titolo, genitore=None: True)
+    voci = [finestra._aggiungi_voce(finestra.nodo_pc, "file", pl, brano) for brano in pl.brani]
+    return pl, voci
+
+
+def test_il_punto_a_nel_cestino_toglie_il_loop(finestra, monkeypatch, tmp_path):
+    pl, voci = _cartella_con_loop(finestra, monkeypatch, tmp_path, 0)
+    finestra._al_cestino(voci[0])
+    assert finestra.coda.loop_playlist is None
+    # Prima il Maiuscolo con X seguente, su un altro brano della lista, cadeva con un TypeError.
+    _scelto(finestra, monkeypatch, pl, pl.brani[1])
+    assert _loop(finestra).startswith("Punto A del loop su c.mp3.")
+
+
+def test_il_punto_b_nel_cestino_lascia_il_punto_a(finestra, monkeypatch, tmp_path):
+    pl, voci = _cartella_con_loop(finestra, monkeypatch, tmp_path, 0, 2)
+    finestra._al_cestino(voci[2])
+    assert finestra.coda.loop_playlist is pl and finestra.coda.punto_a is pl.brani[0] and finestra.coda.punto_b is None
+    # Il punto B si rimette, e il loop torna vero.
+    _scelto(finestra, monkeypatch, pl, pl.brani[1])
+    assert _loop(finestra) == "Loop fra a.mp3 e b.mp3: 2 brani. Maiuscolo+X lo toglie."
+
+
+def test_la_selezione_nel_cestino_guarda_il_loop(finestra, monkeypatch, tmp_path):
+    pl, voci = _cartella_con_loop(finestra, monkeypatch, tmp_path, 0, 2)
+    monkeypatch.setattr(finestra, "_voci_selezionate", lambda: [voci[1], voci[2]])
+    finestra._cestina_selezione()
+    assert finestra.coda.punto_a is pl.brani[0] and finestra.coda.punto_b is None and finestra.coda.intervallo(pl) is None
+
+
+def test_canc_sulla_selezione_come_canc_su_un_brano(finestra, monkeypatch):
+    # Il solo punto B tolto lascia il punto A, come Canc su un brano; prima
+    # la selezione toglieva tutto il loop.
+    rock = _playlist(finestra, "Rock", "a.mp3", "b.mp3", "c.mp3")
+    coda = finestra.coda
+    coda.loop_playlist, coda.punto_a, coda.punto_b = rock, rock.brani[0], rock.brani[2]
+    finestra.albero.Expand(next(v for v in finestra._figli(finestra.nodo_playlist) if (finestra._dati(v) or {}).get("playlist") is rock))
+    voce = next(v for v in finestra._tutte_le_voci(finestra.nodo_playlist) if (finestra._dati(v) or {}).get("brano") is rock.brani[2])
+    monkeypatch.setattr(finestra, "_voci_selezionate", lambda: [voce])
+    finestra._cancella_selezione()
+    assert coda.loop_playlist is rock and coda.punto_a is rock.brani[0] and coda.punto_b is None
+
+
+def test_il_loop_senza_il_punto_a_si_rifa(finestra, monkeypatch):
+    # L'ultima difesa: se il punto A non e' nella lista quando arriva il B, il loop si rifa' da qui.
+    rock = _playlist(finestra, "Rock", "a.mp3", "b.mp3")
+    coda = finestra.coda
+    coda.loop_playlist, coda.punto_a, coda.punto_b = rock, Brano("C:\\m\\via.mp3"), None
+    monkeypatch.setattr(finestra, "_punto_a_raggiungibile", lambda: True)
+    _scelto(finestra, monkeypatch, rock, rock.brani[1])
+    assert _loop(finestra).startswith("Punto A del loop su b.mp3.")
+    assert coda.punto_a is rock.brani[1] and coda.punto_b is None
