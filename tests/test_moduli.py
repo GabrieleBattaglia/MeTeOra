@@ -1,6 +1,6 @@
 # MeTeOra, le prove dei moduli senza finestre: formati, Questo PC, suoni, impostazioni, songlengths.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026, 3.5.0: i segnaposto dei suoni non portano la firma di MeTeOra.
+# 10/11/2026, 3.5.0: i segnaposto dei suoni non portano la firma di MeTeOra. Nella 3.31.33 OpenBLAS a un filo.
 
 import ctypes
 import json
@@ -589,3 +589,27 @@ def test_contatore_e_schedario_cedono_il_passo(tmp_path):
     contatore.cedi.clear()
     contatore.aspetta()
     assert contatore.files(str(tmp_path)) == [str(tmp_path / "a.mp3")]
+
+
+def test_openblas_a_un_filo_prima_di_numpy(monkeypatch):
+    # Rilievo R32 della revisione 1 (3.31.33): OpenBLAS, in numpy e in
+    # scipy, impegnava un buffer per filo del processore, 1,5 GB sul Gigante
+    # con 32 fili, per prodotti fra matrici che MeTeOra non fa. meteora.py lo
+    # limita a un filo prima di ogni import, ma chi lo ha gia' deciso
+    # nell'ambiente tiene il suo.
+    import importlib
+    import re
+    import sys
+
+    monkeypatch.delenv("OPENBLAS_NUM_THREADS", raising=False)
+    sys.modules.pop("meteora", None)
+    import meteora
+
+    assert os.environ["OPENBLAS_NUM_THREADS"] == "1"
+    monkeypatch.setenv("OPENBLAS_NUM_THREADS", "4")
+    importlib.reload(meteora)
+    assert os.environ["OPENBLAS_NUM_THREADS"] == "4"
+    with open(meteora.__file__, encoding="utf-8") as f:
+        sorgente = f.read()
+    prima = sorgente[:sorgente.index('os.environ.setdefault("OPENBLAS_NUM_THREADS"')]
+    assert set(re.findall(r"^\s*(?:import|from)\s+(\w+)", prima, re.MULTILINE)) <= {"os", "sys"}

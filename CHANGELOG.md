@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.33] - 2026-12-08
+
+- MeTeOra impegna molta meno memoria: è il rilievo R32 della revisione 1 del codice, con la scelta di Gabriele di misurare su una copia. La causa dei 1,6-2,3 GB visti all'avvio era OpenBLAS, la libreria di calcolo che sta dentro numpy e dentro scipy: appena si carica prepara un buffer per ogni filo del processore. Sul Gigante, con 32 fili, erano 757 MB per numpy e altri 800 per scipy, quando GBUtils carica i filtri dei suoni; memoria impegnata e mai usata, perché né MeTeOra né GBUtils fanno i prodotti fra matrici che OpenBLAS accelera.
+- Ora meteora.py limita OpenBLAS a un filo prima di ogni altro import, e numpy più scipy impegnano 111 MB. Misurato su una copia del programma e dei dati di Gabriele, sul desktop nascosto e a volume zero: con le stesse impostazioni e la ripresa di un video di YouTube, la memoria privata a regime scende da 1319 a 552 MB, e all'avvio, prima del video, è di 330 MB. Chi ha già scelto un numero di fili nel suo ambiente, con la variabile OPENBLAS_NUM_THREADS, tiene il suo.
+- Il resto delle misure conferma la lettura del codice: lo schedario carico occupa circa 120 MB, la pulizia dell'avvio una cinquantina, che restituisce quando finisce.
+- La prova è in tests/test_moduli.py: il limite messo prima di ogni import, e quello dell'ambiente rispettato. Sul codice di prima falliva.
+
 ## [3.31.32] - 2026-12-08
 
 - Lo schedario si salva senza fermare la finestra: è il rilievo R31 della revisione 1 del codice, con la scelta di Gabriele. A ogni coda vuota, per esempio dopo una cartella nuova aperta in Questo PC o un file cambiato e riletto, MeTeOra riscriveva tutto lo schedario nel filo della finestra: con le 125 mila schede di Gabriele, 30 MB, la finestra e NVDA restavano fermi per quasi un secondo sul Gigante, e di più sulle macchine più lente.
