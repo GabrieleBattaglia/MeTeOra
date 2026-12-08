@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.49] - 2026-12-08
+
+- F4 su una selezione non mette più due volte lo stesso file nei Preferiti: è il rilievo R50 della revisione 1 del codice. Se la selezione prendeva lo stesso file da due playlist diverse, entrava due volte, mentre F4 su una voce sola lo rifiuta perché è già nei Preferiti. Ora entra una volta, e la riga lo conta fra quelli che c'erano già.
+- I Preferiti, poi, si guardano una volta sola per tutta la selezione, e non una volta per ogni brano. L'altra metà del rilievo, la selezione letta due volte, era già risolta dalla 3.31.6, che legge la selezione una volta sola.
+- La prova è in tests/test_finestra.py: lo stesso file da due liste entra una volta. Sul codice di prima falliva.
+
 ## [3.31.48] - 2026-12-08
 
 - I nomi dei segni nella riga di un tasto senza comando, come virgola, chiocciola o o accentata, ora si possono tradurre: è il rilievo R47 della revisione 1 del codice. Prima restavano sempre in italiano, e con la prima traduzione la riga Il tasto virgola non ha un comando sarebbe uscita mezza tradotta e mezza in italiano. Nelle statistiche i nomi restano in italiano, come voluto.

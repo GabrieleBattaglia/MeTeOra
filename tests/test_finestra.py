@@ -2244,6 +2244,18 @@ def test_x_su_cio_che_suona_riparte_da_capo(finestra, monkeypatch, suoni_annotat
     assert _ultima(finestra).startswith("Riprende")
 
 
+def test_f4_sulla_selezione_senza_doppioni(finestra):
+    # Lo stesso file da due liste entra nei Preferiti una volta, come con F4
+    # su una voce sola.
+    rock, jazz = _playlist_di_prova(finestra, ("a.mp3", "b.mp3"), ("a.mp3",))
+    finestra._seleziona(_voce_di(finestra, rock, "a.mp3"))
+    finestra._aggiungi_alla_selezione(_voce_di(finestra, rock, "b.mp3"))
+    finestra._aggiungi_alla_selezione(jazz)
+    _tasto(finestra, codice=wx.WXK_F4)
+    assert _ultima(finestra) == "Aggiunti ai Preferiti 2 brani; 1 c'era già."
+    assert sorted(b.nome_del_file for b in finestra.archivio.preferiti.brani) == ["a.mp3", "b.mp3"]
+
+
 def test_canc_maiuscolo_canc_f4_e_crea_sulla_selezione(finestra, monkeypatch):
     import questo_pc
 
