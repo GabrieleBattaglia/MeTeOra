@@ -70,8 +70,10 @@ Type: filesandordirs; Name: "{app}\_internal_vecchio"
 
 [Files]
 ; Il pacchetto a cartella di PyInstaller, senza i dati che una prova avesse
-; lasciato in dist, come fa zip_maker.py.
-Source: "dist\MeTeOra\*"; DestDir: "{app}"; Excludes: "MeTeOra - *,MeTeOra-V*.txt,*.log,\copie\*,\fluidsynth\*,\banchi\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+; lasciato in dist, come fa zip_maker.py. Dalla 3.31.37 anche yt-dlp con le
+; sue cartelle di passaggio, QuickJS, le Registrazioni e la lingua scelta,
+; solo accanto all'eseguibile: licenze\quickjs resta (rilievo R36).
+Source: "dist\MeTeOra\*"; DestDir: "{app}"; Excludes: "MeTeOra - *,MeTeOra-V*.txt,*.log,\copie\*,\fluidsynth\*,\banchi\*,\yt-dlp,\yt-dlp.nuova,\yt-dlp.vecchia,\quickjs,\Registrazioni,\selected_language.json"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\MeTeOra"; Filename: "{app}\MeTeOra.exe"

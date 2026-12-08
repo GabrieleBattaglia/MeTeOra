@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.37] - 2026-12-08
+
+- La release non può più portare agli utenti i dati di chi la compila: è il rilievo R36 della revisione 1 del codice, con la scelta di Gabriele. Le liste di ciò che resta fuori dallo zip e dall'installatore non conoscevano yt-dlp con le sue cartelle di passaggio, QuickJS, le Registrazioni e la lingua scelta: se l'eseguibile si provava dentro dist prima di comprimere, lo zip avrebbe portato registri e registrazioni, e l'aggiornamento automatico avrebbe sostituito a ogni utente il suo yt-dlp aggiornato con uno più vecchio.
+- Ora zip_maker.py, se accanto all'eseguibile trova dati di una prova, non crea l'archivio e dice quali sono, da togliere o da rifare con una compilazione nuova. Escluderli soltanto non bastava: GBUtils toglie le cartelle con quel nome a qualunque profondità, e con QuickJS sarebbe sparita dalla release anche la sua licenza, in licenze\quickjs. Fra le esclusioni di serie entrano tutti i file che cominciano con «MeTeOra - », non più i soli .json.
+- MeTeOra.iss esclude le stesse cartelle e la lingua scelta, solo accanto all'eseguibile: la licenza resta.
+- Le prove sono nel file nuovo tests/test_esclusioni.py: ogni cartella che il codice scrive accanto all'eseguibile sta nelle liste di zip_maker e dell'installatore, e zip_maker si ferma davanti a una dist sporca senza scambiare la licenza per un dato. Sul codice di prima fallivano tutte e due.
+
 ## [3.31.36] - 2026-12-08
 
 - Cancellare, importare o eliminare i marker di molti file non ferma più la finestra: è il rilievo R35 della revisione 1 del codice, l'ultima parte della issue 52 che la revisione aveva trovato. Dopo ogni salvataggio dei marker, MeTeOra rinfrescava nella plancia le voci di un file per volta, e ogni file scorreva tutta la plancia: con la plancia molto aperta e i marker di qualche centinaio di file, il tempo cresceva col prodotto dei due numeri. Succedeva cancellando tutti i marker, importandoli, eliminando quelli scelti, alla pulizia dei file spariti e dopo una rinomina.
