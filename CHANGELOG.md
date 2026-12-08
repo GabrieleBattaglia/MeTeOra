@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.59] - 2026-12-08
+
+- Ctrl e Maiuscolo con M, il volume di prima, con uno speaker Cast che non dice il suo volume: NVDA leggeva la parola None, e il volume di prima si perdeva senza che niente cambiasse. Ora dice che il volume dello speaker non si legge, con la frase che usano già gli altri comandi del volume, e il volume di prima resta per la prossima volta. È il rilievo R61 della revisione 1 del codice.
+- La prova è in tests/test_finestra.py: sul codice di prima il volume di prima si perdeva.
+
 ## [3.31.58] - 2026-12-08
 
 - Nei dettagli di Questo PC le unità di rete restano fuori dal totale dei dischi perché Windows dice che sono di rete, e non più perché il loro tipo, nella lingua di MeTeOra, si chiama unità di rete: in una traduzione in cui due tipi avessero lo stesso nome, il totale sarebbe venuto sbagliato. È il rilievo R60 della revisione 1 del codice; oggi, in italiano, per chi usa MeTeOra non cambia niente.

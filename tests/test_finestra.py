@@ -166,6 +166,15 @@ def test_senza_niente_in_corso(finestra, suoni_annotati):
     assert _ultima(finestra) == "Non c'è una playlist in riproduzione."
 
 
+def test_volume_di_prima_con_il_volume_che_non_si_legge(finestra, monkeypatch):
+    # Rilievo R61: con un volume che non si legge, come quello di uno speaker
+    # Cast che non risponde, niente resta None, e il volume di prima resta.
+    finestra.impostazioni["volume_di_prima"] = 80
+    monkeypatch.setattr(finestra, "_volume_attuale", lambda: None)
+    assert _premi(finestra, "m", ctrl=True, maiuscolo=True) == "Il volume non si legge."
+    assert finestra.impostazioni["volume_di_prima"] == 80
+
+
 def test_volume_e_muto(finestra, suoni_annotati, equalizzatore_annotato):
     # Issue 38 (2.0.0): il volume tutto su M; Ctrl e Maiuscolo lo abbassano e lo alzano.
     finestra.motore.volume = 95
