@@ -1,4 +1,4 @@
-Collaudo di MeTeOra 3.31.0, revisione 1 del codice: tre prove che confermano o smentiscono tre rilievi di analisi_codice_revisione_1.txt e che posso fare solo con te, perché vogliono NVDA, Esplora risorse e l'Iliadbox veri. Cancella le righe che vanno bene, e su quelle che non vanno scrivi il commento dopo i due punti.
+Collaudo di MeTeOra 3.31.0, revisione 1 del codice: tre prove che confermano o smentiscono tre rilievi di analisi_codice_revisione_1.txt e che posso fare solo con te, perché vogliono NVDA, Esplora risorse e l'Iliadbox veri. Dalla prova 4 in poi, le correzioni già fatte che vogliono la rete vera. Cancella le righe che vanno bene, e su quelle che non vanno scrivi il commento dopo i due punti.
 Prova 1, rilievo R28: l'Invio tenuto giù sui dialoghi di sola lettura.
 Prima: MeTeOra 3.31.0 aperto, con NVDA acceso.
 Passo 1: porta il fuoco sulla voce Statistiche della plancia e premi Invio tenendolo giù un attimo più del solito, circa mezzo secondo; ripeti due o tre volte.
@@ -21,4 +21,11 @@ Passo 2: in PowerShell scrivi Test-Path \\ILIADBOX_SERVER\ILIADBOX e poi Get-Chi
 Domanda 1: Test-Path risponde True o False?
 Domanda 2: se risponde True, Get-ChildItem elenca qualcosa, non elenca niente, o dà un errore?
 Passo 3: riattacca il disco e controlla che la condivisione mostri di nuovo le cartelle, prima di riaprire MeTeOra.
+Esito:
+Prova 4, rilievo R4, risolto nella 3.31.4: il segnalibro su un indirizzo e su una radio.
+Prima: MeTeOra 3.31.4 dai sorgenti, con yt-dlp installato e la rete che va.
+Passo 1: apri un video di YouTube di qualche minuto, lascialo suonare un minuto, premi Ctrl e Maiuscolo con H, poi suona un altro brano e premi Maiuscolo con H.
+Domanda 1: il video riparte dal punto segnato, e la console dice Dal segnalibro con il tempo giusto?
+Passo 2: suona una radio da un gruppo del ramo Radio, per esempio Per paese, premi Ctrl e Maiuscolo con H, chiudi MeTeOra, riaprilo e premi Maiuscolo con H.
+Domanda 2: la radio riparte subito, in diretta, senza la riga Apro seguita dal nome del sito, che è quella di yt-dlp?
 Esito:
