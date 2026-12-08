@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.25] - 2026-12-08
+
+- Nei video karaoke che scrivono il testo una parola alla volta, quando LRCLIB non ha la canzone, la voce non ripete più le parole già dette: è il rilievo R24 della revisione 1 del codice. Di una riga che cresce si dicono solo le parole nuove, ma dalla seconda crescita in poi MeTeOra confrontava la riga con il primo pezzo detto, non con l'ultimo: MAY BE, poi PARTED, poi PARTED FOR, poi PARTED FOR YEARS.
+- Ora si confronta con il pezzo più lungo già detto, e si sente MAY BE, PARTED, FOR, YEARS.
+- La prova è in tests/test_karaoke_dal_video.py; sul codice di prima falliva.
+
 ## [3.31.24] - 2026-12-08
 
 - Il testo salvato di un video karaoke tiene il tempo giusto anche dopo un salto indietro: è il rilievo R23 della revisione 1 del codice. Le righe lette a meno di un secondo l'una dall'altra si salvano insieme, all'istante della prima; ma il confronto valeva anche all'indietro, e la prima riga letta dopo un salto indietro finiva nel gruppo di prima, molto più avanti nel brano. Nel file del testo quella riga aveva l'istante sbagliato, e il tratto dove stava davvero risultava già letto: ai prossimi ascolti si sentiva nel momento sbagliato, senza correggersi più.

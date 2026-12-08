@@ -1,6 +1,6 @@
 # MeTeOra, il testo dei video karaoke: letto dall'immagine, con le parole esatte dell'archivio dei testi.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore. Nella 3.31.24 i gruppi si uniscono solo in avanti.
+# 19/11/2026: nasce con la 3.28.0 (issue 51), dalla seconda prova del 19 novembre 2026 in tmp\ocr_karaoke\prova_2, approvata da Gabriele. Nella 3.31.5 la durata del video si ricorda nei giri, e il salvataggio non la chiede piu' al motore. Nella 3.31.24 i gruppi si uniscono solo in avanti. Nella 3.31.25 la riga che cresce senza archivio dice solo le parole nuove anche alla seconda crescita.
 
 """Il testo dei video karaoke, come quelli di Sing King, che non hanno
 sottotitoli: le parole sono disegnate nell'immagine.
@@ -372,7 +372,9 @@ class Abbinatore:
 
     def _senza_archivio(self, istante, normale, letta):
         """La riga come letta; se cresce da una appena detta, solo le parole nuove."""
-        cresciuta = next((n for n, tempo in self._ultima.items() if istante - tempo <= RECENTE and normale.startswith(n + " ")), None)
+        # Il pezzo detto piu' lungo: col primo, alla seconda crescita si
+        # ridicevano le parole gia' dette (3.31.25, rilievo R24).
+        cresciuta = max((n for n, tempo in self._ultima.items() if istante - tempo <= RECENTE and normale.startswith(n + " ")), key=len, default=None)
         self._ultima[normale] = istante
         if cresciuta is None:
             return letta

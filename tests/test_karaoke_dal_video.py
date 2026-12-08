@@ -289,3 +289,11 @@ def test_dopo_un_salto_indietro_i_gruppi_restano_divisi():
     # univa al gruppo di prima, molto piu' avanti nel brano.
     gruppi = [(120.0, ["a"]), (30.0, ["b"]), (30.5, ["c"]), (34.0, ["d"])]
     assert kv.unisci_i_gruppi(gruppi, [[None]] * 4) == [(120.0, ["a"]), (30.0, ["b", "c"]), (34.0, ["d"])]
+
+
+def test_senza_archivio_la_riga_cresce_piu_volte():
+    # 3.31.25, rilievo R24: alla seconda crescita si prendeva il primo pezzo
+    # detto e non il piu' lungo, e si ridicevano le parole gia' dette.
+    senza = kv.Abbinatore(None, "Video qualunque")
+    detti = [senza.abbina(30.0 + i * 0.4, kv.norm(r), r) for i, r in enumerate(("MAY BE", "MAY BE PARTED", "MAY BE PARTED FOR", "MAY BE PARTED FOR YEARS"))]
+    assert detti == ["MAY BE", "PARTED", "FOR", "YEARS"]
