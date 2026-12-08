@@ -382,3 +382,27 @@ def test_intervallo():
     assert trasmissione._intervallo("bytes=-", 100) is None
     assert trasmissione._intervallo("righe=1-2", 100) is None
     assert trasmissione._intervallo("bytes=0-", 0) == "fuori"
+
+
+def test_l_apparecchio_che_non_risponde_con_pychromecast_14(browser_finto, monkeypatch):
+    # 3.31.23, rilievo R22: pychromecast 14 allo scadere di wait solleva
+    # RequestTimeout; la connessione si chiude e la frase resta la nostra.
+    import pychromecast
+    from pychromecast.error import RequestTimeout
+
+    cast = _CastFinto()
+
+    def wait(timeout=None):
+        cast.chiamate.append(("wait", timeout))
+        raise RequestTimeout("wait", timeout)
+
+    cast.wait = wait
+    monkeypatch.setattr(pychromecast, "get_chromecast_from_cast_info", lambda info, zc: cast)
+    ricerca = trasmissione.Ricerca()
+    ricerca.avvia()
+    spento = _info("GabryBar")
+    browser_finto.ultimo.aggiungi(spento)
+    with pytest.raises(ConnectionError, match=r"^GabryBar non risponde$"):
+        ricerca.connetti(spento.uuid, attesa=0.1)
+    assert cast.chiamate == [("wait", 0.1), "disconnect"]
+    ricerca.ferma()

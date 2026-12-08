@@ -1,6 +1,6 @@
 # MeTeOra, la trasmissione agli apparecchi Cast: la parte comune a tutte le strade del Chromecast.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scelga la strada: il programma ancora non lo usa. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo.
+# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scelga la strada: il programma ancora non lo usa. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo. Nella 3.31.23 l'apparecchio che non risponde si chiude anche con il RequestTimeout di pychromecast 14.
 
 """Gli apparecchi Cast: Chromecast, speaker Google, soundbar e televisori con
 Chromecast integrato, e i gruppi di altoparlanti di Google Home.
@@ -193,6 +193,7 @@ class Apparecchio:
     def __init__(self, info, zeroconf, allo_stato=None, attesa=ATTESA_DELLA_CONNESSIONE, al_distacco=None):
         import pychromecast
         from pychromecast.controllers.media import MediaStatusListener
+        from pychromecast.error import PyChromecastError
         from pychromecast.socket_client import ConnectionStatusListener
 
         self.nome = info.friendly_name or ""
@@ -201,9 +202,16 @@ class Apparecchio:
         self._allo_stato = allo_stato
         self._ultimo = None
         self._cast = pychromecast.get_chromecast_from_cast_info(info, zeroconf)
-        self._cast.wait(timeout=attesa)
-        if self._cast.status is None:
-            # wait torna anche allo scadere, senza dire niente.
+        try:
+            self._cast.wait(timeout=attesa)
+            risponde = self._cast.status is not None
+        except (PyChromecastError, OSError):
+            # pychromecast 14 solleva RequestTimeout allo scadere; le versioni
+            # di prima tornavano senza dire niente, con status None. Fino alla
+            # 3.31.22 l'eccezione saliva in inglese, e la connessione restava
+            # a riprovare per sempre (3.31.23, rilievo R22).
+            risponde = False
+        if not risponde:
             with contextlib.suppress(Exception):
                 self._cast.disconnect(timeout=1)
             # Traduttori: nome e' quello di uno speaker Cast.

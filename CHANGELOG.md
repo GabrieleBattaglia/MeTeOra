@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.23] - 2026-12-08
+
+- Uno speaker Cast che non risponde si lascia per davvero: è il rilievo R22 della revisione 1 del codice. Con la versione di pychromecast che MeTeOra usa, la libreria degli speaker Cast, l'attesa scaduta solleva un errore invece di tornare in silenzio, e MeTeOra non lo prendeva: la console diceva in inglese Non riesco a collegarmi a GabryBar: Execution of wait timed out after 20.0 s., invece di GabryBar non risponde, e la connessione restava aperta a riprovare per sempre, una in più a ogni riprova dello speaker atteso. Quando lo speaker tornava, quelle connessioni orfane si collegavano accanto a quella buona.
+- Ora la console dice GabryBar non risponde, e la connessione che non ha risposto si chiude.
+- La prova è in tests/test_trasmissione.py, con un'attesa finta che scade come quella vera; sul codice di prima falliva.
+
 ## [3.31.22] - 2026-12-08
 
 - Un MIDI rovinato non suona più tre minuti di silenzio: è il rilievo R21 della revisione 1 del codice. FluidSynth legge il file solo quando comincia a renderlo, e un MIDI rovinato, troncato, vuoto, di solo testo o addirittura mancante passava i primi controlli: MeTeOra lo suonava per tutta la durata, quella letta dal file o tre minuti di riserva, senza una parola, sul PC e allo speaker Cast. In una playlist sembrava che MeTeOra si fosse fermato.
