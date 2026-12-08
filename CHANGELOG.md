@@ -2,6 +2,13 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.31] - 2026-12-08
+
+- Con la cartella delle registrazioni o il banco dei suoni su un disco di rete spento, o su un disco esterno staccato, MeTeOra non si ferma più: è il rilievo R30 della revisione 1 del codice, con la scelta di Gabriele. Aprire le impostazioni controllava i due percorsi nel filo della finestra, che restava fermo per il tempo di attesa di Windows, decine di secondi in cui NVDA non diceva niente e i tasti non rispondevano.
+- Ora le righe Cartella delle registrazioni e Banco dei suoni MIDI dicono l'ultimo esito noto, e il controllo si fa in disparte, a ogni apertura delle impostazioni: quando arriva un esito diverso, la riga della finestra aperta si riscrive da sola, per esempio con «che non si trova».
+- Il ramo Registrazioni della plancia, Ctrl e Maiuscolo con R e la voce Riproduci del suo menu leggono una cartella in rete come i rami di rete: con il lettore di rete, che non aspetta più di otto secondi. Se la cartella non risponde, il ramo resta chiuso, la console lo dice, e riaprendolo si riprova.
+- Le prove sono in tests/test_finestra.py: le righe senza domande al disco nel filo della finestra, e la riga riscritta all'arrivo dell'esito; il ramo delle registrazioni in rete che non risponde. Sul codice di prima fallivano tutte e due.
+
 ## [3.31.30] - 2026-12-08
 
 - Il passo dei salti si legge allo stesso modo dal comando e dalle impostazioni: è il rilievo R29 della revisione 1 del codice, con la scelta di Gabriele. Ctrl e Maiuscolo con Q ed E rifiutavano un passo sotto 0,1 secondi, con una frase loro; il campo delle impostazioni lo porta a 0,1 e lo dice. Ora anche il comando lo porta a 0,1 e lo dice, e per un testo sbagliato usa le frasi del campo. La frase che diceva «non è un numero di secondi valido; il passo resta» non c'è più.

@@ -11404,3 +11404,79 @@ def test_il_passo_di_salto_dal_comando_come_nelle_impostazioni(finestra, monkeyp
     monkeypatch.setattr(modulo, "DialogoTesto", _DialogoFinto("1:30"))
     comando()
     assert finestra.impostazioni[chiave] == 90 and _ultima(finestra) == f"Il salto {verso} ora è di 90 secondi."
+
+
+def test_le_righe_di_cartella_e_banco_non_chiedono_al_disco(finestra, monkeypatch, tmp_path):
+    # Rilievo R30 della revisione 1 (3.31.31): la cartella delle
+    # registrazioni e il banco dei suoni sono percorsi scelti, anche su un NAS;
+    # la riga delle impostazioni li controllava nel filo della finestra, che
+    # con il disco spento si fermava. Ora la riga dice l'ultimo esito noto, e
+    # il controllo va in disparte; quando arriva diverso, la riga della
+    # finestra delle impostazioni aperta si riscrive.
+    rimandati = []
+    monkeypatch.setattr(finestra, "_controlli_in_disparte", lambda lavoro, al_termine: rimandati.append((lavoro, al_termine)))
+    cartella, banco = str(tmp_path / "NAS" / "Registrazioni"), str(tmp_path / "NAS" / "Banco.sf2")
+    finestra.impostazioni["cartella_registrazioni"], finestra.impostazioni["banco_midi"] = cartella, banco
+    monkeypatch.setattr(modulo.midi, "fluidsynth_presente", lambda: True)
+    lista = _ListaFinta()
+    finestra._impostazioni_aperte = lista
+    nella_finestra = [True]
+
+    def vietato(vera):
+        def controlla(percorso):
+            if nella_finestra[0]:
+                raise AssertionError("il filo della finestra chiede al disco")
+            return vera(percorso)
+        return controlla
+
+    monkeypatch.setattr(modulo.os.path, "isdir", vietato(modulo.os.path.isdir))
+    monkeypatch.setattr(modulo.midi, "e_un_banco", vietato(modulo.midi.e_un_banco))
+    assert finestra._riga_dell_impostazione("cartella_registrazioni") == f"Cartella delle registrazioni: {cartella}"
+    assert finestra._riga_dell_impostazione("banco_midi") == "Banco dei suoni MIDI: Banco.sf2"
+    # Una seconda domanda, col controllo ancora in corso, non ne avvia un altro.
+    finestra._riga_dell_impostazione("banco_midi")
+    assert len(rimandati) == 2
+    # I controlli, nel loro filo, con il disco vero: i percorsi non ci sono.
+    nella_finestra[0] = False
+    esiti = [(al_termine, lavoro()) for lavoro, al_termine in rimandati]
+    nella_finestra[0] = True
+    rimandati.clear()
+    for al_termine, esito in esiti:
+        al_termine(esito)
+    assert lista.righe == {"cartella_registrazioni": f"Cartella delle registrazioni: {cartella}, che non si trova",
+        "banco_midi": f"Banco dei suoni MIDI: {banco}, che non si trova più"}
+    # La riga riscritta ha chiesto un controllo nuovo: con lo stesso esito non
+    # si riscrive di nuovo.
+    lista.righe.clear()
+    nella_finestra[0] = False
+    for lavoro, al_termine in list(rimandati):
+        al_termine(lavoro())
+    assert lista.righe == {}
+    finestra._impostazioni_aperte = None
+
+
+def test_il_ramo_delle_registrazioni_in_rete_che_non_risponde(finestra, monkeypatch, suoni_annotati):
+    # Rilievo R30: il ramo Registrazioni, con la cartella su un disco di rete
+    # spento, si legge come i rami di rete della plancia: il lettore di rete,
+    # con la sua attesa, e il ramo resta da riaprire.
+    cartella = r"\\NAS\Musica\Registrazioni"
+    finestra.impostazioni["cartella_registrazioni"] = cartella
+    lette = []
+
+    def leggi_in_rete(percorso, fermo=None, attesa=None):
+        lette.append((percorso, attesa))
+        raise modulo.NonRisponde(percorso)
+
+    def contenuto(_percorso):
+        raise AssertionError("la cartella di rete letta dal filo della finestra")
+
+    monkeypatch.setattr(modulo, "leggi_in_rete", leggi_in_rete)
+    monkeypatch.setattr(modulo.questo_pc, "contenuto", contenuto)
+    dati = finestra._dati(finestra.nodo_registrazioni)
+    finestra._carica(finestra.nodo_registrazioni, dati)
+    assert lette == [(cartella, modulo.ATTESA_NELLA_PLANCIA)]
+    assert not dati["caricato"] and finestra.albero.ItemHasChildren(finestra.nodo_registrazioni)
+    assert suoni_annotati[-1] == "errore" and _ultima(finestra).startswith(f"{cartella} non risponde:")
+    # Ctrl e Maiuscolo con R conta zero file, senza fermarsi.
+    finestra._comando_vai_alle_registrazioni()
+    assert _ultima(finestra) == "Registrazioni: ancora nessuna." and len(lette) == 2

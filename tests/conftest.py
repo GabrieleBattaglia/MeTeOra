@@ -1,6 +1,6 @@
 # MeTeOra, le prove: desktop nascosto, suoni muti, cartelle temporanee.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1, sul modello di tests/conftest.py di Tornello. Nella 3.31.29 GuardiaInvio senza grazia.
+# 30/09/2026: nasce con la tappa 1, sul modello di tests/conftest.py di Tornello. Nella 3.31.29 GuardiaInvio senza grazia. Nella 3.31.31 i controlli dei percorsi fatti subito.
 # 10/11/2026, 3.5.0: la cartella delle registrazioni nella cartella della prova.
 # 03/10/2026, 1.72.0: os.startfile vietato, perche' F1 apre il manuale nel browser.
 # 04/10/2026, 1.75.0: il browser vietato e Donazione muta, per l'invito a offrire un caffe'.
@@ -326,6 +326,9 @@ def finestra(app, tmp_path):
     # quando la lettura stava nel filo della finestra. Le prove della lettura
     # in disparte rimettono un lavoro che aspetta.
     f._alberi_in_disparte = lambda lavoro, al_termine: al_termine(lavoro())
+    # Anche i controlli dei percorsi scelti nelle impostazioni (3.31.31): la
+    # riga dice subito se la cartella o il banco ci sono.
+    f._controlli_in_disparte = lambda lavoro, al_termine: al_termine(lavoro())
     yield f
     if not f._chiusa:
         f.Close(force=True)
