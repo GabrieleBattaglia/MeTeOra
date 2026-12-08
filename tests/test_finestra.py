@@ -2334,6 +2334,22 @@ def test_problemi_interni_nella_console(finestra, monkeypatch, suoni_annotati):
     assert _aspetta(lambda: _ultima(finestra).startswith("Problema interno: ZeroDivisionError, division by zero"))
 
 
+def test_occorrenza_della_console_segue_il_taglio(finestra, monkeypatch):
+    for riga in ("Riga \U0001f3b5 da togliere.", "Volume 60.", "Volume 75."):
+        finestra.scrivi(riga)
+    monkeypatch.setattr(modulo, "FinestraFiltro", _DialogoFinto("volume #"))
+    finestra._comando_cerca_in_console()
+    inizio, fine = finestra._occorrenza
+    assert "\n".join(finestra._righe)[inizio:fine] == "Volume 60"
+    # Il taglio dalla cima sposta anche l'occorrenza ricordata.
+    finestra._taglia_la_console(2)
+    inizio, fine = finestra._occorrenza
+    assert "\n".join(finestra._righe)[inizio:fine] == "Volume 60"
+    # Tolta la sua riga, l'occorrenza non c'e' piu'.
+    finestra._taglia_la_console(1)
+    assert finestra._occorrenza is None
+
+
 def test_ricerca_nella_console_jolly_emoji_e_non_trovato(finestra, monkeypatch):
     finestra.scrivi("In riproduzione: \U0001f3b5 Intro.mp3")
     finestra.scrivi("Volume 60.")
