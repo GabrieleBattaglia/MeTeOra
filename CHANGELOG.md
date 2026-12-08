@@ -2,6 +2,14 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.18] - 2026-12-08
+
+- Canc sulla selezione segue le regole di Canc su una voce sola: è il rilievo R17 della revisione 1 del codice. Prima le differenze erano tre. Le radio di radio-browser, che Canc da sola non toglie, sparivano dalla lista in memoria. Le radio delle Recenti tolte restavano nella plancia, con l'etichetta Recenti ferma al numero di prima, e X su una di loro diceva un posto senza numero. Le playlist dei siti negli Indirizzi venivano ignorate in silenzio.
+- Ora le radio di radio-browser restano, e la riga finale dice quante; se la selezione ha soltanto quelle, la console dice la frase di Canc su una radio sola.
+- Le radio delle Recenti e i contenuti trovati tolti escono anche dalla plancia, e la riga del loro ramo si aggiorna.
+- Le playlist dei siti si tolgono dagli Indirizzi insieme alle altre. Se sono soltanto loro la domanda è Togliere dagli Indirizzi, che ricorda che si riaprono dal loro indirizzo; insieme alle tue, la domanda di sempre lo aggiunge in fondo.
+- Le prove sono in tests/test_canc_selezione.py: le Recenti, le radio di radio-browser da sole e con un brano, le playlist dei siti da sole e con una tua, e quella tua da sola, che fissa la domanda di sempre. Sul codice di prima fallivano le prime cinque.
+
 ## [3.31.17] - 2026-12-08
 
 - Nelle statistiche, sotto La salute, due righe nuove, che compaiono solo quando hanno un conto: le cartelle lette con le sottocartelle, con quante di quelle letture sono state interrotte con V, e i passi della chiusura non riusciti. I conti si raccolgono già dalla 3.31.6 e dalla 3.31.11, nate dai rilievi R6 e R11 della revisione 1 del codice; mancava la riga che li dicesse.
