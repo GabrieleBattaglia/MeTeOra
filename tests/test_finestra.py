@@ -783,6 +783,16 @@ def _finto_motore(finestra, monkeypatch):
     return suonati
 
 
+def test_aiuti_dei_percorsi():
+    # Le cartelle si confrontano come fa Windows, senza barre scritte a mano.
+    assert modulo.sta_sotto(r"E:\Musica\Rock", "e:\\musica\\") and modulo.sta_sotto(r"E:\musica", r"E:\Musica")
+    assert modulo.sta_sotto(r"E:\x", "E:\\") and modulo.sta_sotto(r"\\nas\dati\x", "\\\\nas\\dati\\")
+    assert not modulo.sta_sotto(r"E:\musica-vecchia", r"E:\musica")
+    assert modulo.nome_della_cartella("E:\\musica\\Rock\\") == "Rock" and modulo.nome_della_cartella("E:/musica/Jazz/") == "Jazz"
+    # Le radici restano intere, anche quella di una condivisione di rete.
+    assert modulo.nome_della_cartella("E:\\") == "E:\\" and modulo.nome_della_cartella("\\\\nas\\dati\\") == "\\\\nas\\dati\\"
+
+
 def test_valori_lunghi_dei_tag_nel_menu(finestra, monkeypatch):
     # Al piu' 83 caratteri con i puntini, come fa accorcia di GBUtils.
     lunghi = [{"nome": "Titolo", "valore": "a" * 81, "testo": True}, {"nome": "Album", "valore": "b" * 90, "testo": True}]

@@ -1,6 +1,6 @@
 # MeTeOra, la finestra principale: plancia dei comandi, console e cruscotto.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 i sottobrani dei SID, nella 1.3.0 il loop A-B, nella 1.4.0 il cestino, Nella 1.102.2 la voce del volume dice del livello originale e del limitatore. Nella 1.102.3 rubberband nei crediti. Nella 1.102.4 l'invito a offrire un caffe' non compare piu' alla chiusura: resta la voce delle impostazioni. Nella 1.103.0 le statistiche, con la loro voce nella plancia e Maiuscolo con F7. Nella 1.104.0 la pulizia all'avvio, le statistiche salvate subito, il file del crash svuotato ogni minuto e Rinomina file che porta con se' anche il punto da riprendere e lo storico. Nella 1.104.2 la stessa cartella con le maiuscole diverse e' una cartella sola. Nella 1.105.0 Dove sono, sull'apostrofo: tempo, brano e lista di cio' che suona, nella console e alla sintesi e al braille dei sottotitoli, dove la riga nuova prende il posto di quella di prima. Nella 1.105.1 la riga In riproduzione chiama la lista come Dove sono: Risultati e Preferiti, non piu' cartella Risultati e playlist Preferiti. Nella 1.109.0 Ordina e Mescola nel menu della playlist e dei Preferiti, e il ramo Playlist ricostruito tiene aperti anche i brani e i sottobrani che lo erano. Nella 1.110.0 la durata residua, su Maiuscolo con l'apostrofo: trascorso, mancante e totale di cio' che suonera' la plancia, con la percentuale ascoltata e l'ora di fine, nella console e alla sintesi e al braille dei sottotitoli. Nella 1.111.0 lo stato della selezione detto a NVDA nella plancia, con la sua voce delle impostazioni (issue 21). Nella 1.112.0 la pulizia all'avvio riconosce il disco di ogni lettera, e salta quelle usate da dischi diversi o con un disco che non riconosce, e tutte se il file dei dischi non si legge; Riconosci questo disco nel menu delle unita' contese, indicato dalla riga della pulizia, e il disco di una lettera guardato ogni volta che MeTeOra ne usa un file; le voci di una lettera diventata contesa, o riconosciuta a mano, mentre la pulizia lavorava restano; infine Riconosci questo disco chiede conferma con il conto delle voci, la Sentinella dice subito, con il suo suono, la lettera che rende contesa, e la riga della pulizia suggerisce Riconosci questo disco solo per le lettere usate da dischi diversi. Nella 1.113.0 l'importazione delle playlist M3U, M3U8 e PLS di altri programmi, con il comando Importa playlist, da Apri file e da Windows. Nella 1.113.1 l'etichetta di un file con piu' sottobrani somma solo le durate note e dice quanti sono senza durata, invece di cadere in errore (issue 24). Nella 1.113.3 la voce Barra dei comandi per il mouse dice il suo nome nell'errore, non quello dell'Inseguimento della plancia, e l'Inseguimento passa il suo (issue 26). Nella 1.113.5 le statistiche si scrivono solo se sono cambiate davvero, al piu' ogni mezz'ora, oltre che all'avvio e all'uscita. Nella 1.116.0 le schede audio che arrivano e se ne vanno, come le cuffie Bluetooth: PortAudio riletto, la scheda scelta lasciata e ritrovata, e il brano che riparte quando la sua uscita si perde. Nella 1.116.1 il tempo delle statistiche va alla scheda che suona davvero, non a quella scelta che manca.. Nella 1.116.2 il suono di piu' e meno fatto al volo, che dice il volume con la sua frequenza. Nella 1.116.3 i comandi che si muovono nel brano rispondono anche da fermi, ricaricandolo in pausa all'inizio (issue 39). Nella 1.119.0 gli speaker Cast fra le destinazioni, con la lista unica e il filtro, e le statistiche delle uscite (tappa 15 b, issue 31). Nella 2.0.6 il rinfresco dei Preferiti non porta piu' il fuoco su Playlist (issue 29). Nella 2.1.0 le voci Entra al PUB e Chiedi aiuto al PUB (issue 30). Nella 2.2.0 il segnalibro, su H (issue 37). Nella 2.4.0 i registri degli errori in Chiedi aiuto al PUB e i sostenitori nei crediti. Nella 2.7.0 le aperture in blocco in disparte, senza limiti e anche su Questo PC e Questa rete, con i comandi tutti su F9 (tappa 17). Nella 2.7.1 la precedenza ai tasti sul lavoro in disparte. Nella 2.7.2 i lettori di rete chiusi all'uscita. Nella 2.7.3 i tasti funzione nelle tabelle COMANDI_DEI_TASTI_FUNZIONE e INTERRUTTORI, lette dalla prova della guida rapida, e le righe del cruscotto nell'ordine della regola. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 la voce Componenti aggiuntivi delle impostazioni, e gli altri banchi liberi da scaricare. Nella 3.2.0 gli indirizzi in rete: Ctrl con V, Apri un indirizzo, il ramo Indirizzi, il flusso chiesto prima di suonare e in anticipo per il seguente, e yt-dlp aggiornato ogni giorno. Nella 3.3.0 il ramo Radio, con la ricerca delle radio, il titolo in onda, le dirette che non si saltano e i contatori di radio, componenti e lingua. Nella 3.3.1 la voce Lingua con la sua lista anche con una lingua sola. Nella 3.4.0 i Preferiti in rete, un ramo in cima ai Preferiti, con F4 che sceglie la categoria (issue 41). Nella 3.5.0 le registrazioni, con la famiglia di R e il ramo Registrazioni, e i comandi dei marker su T (issue 42). Nella 3.6.0 la scheda degli effetti, con Ctrl e Maiuscolo con Z (issue 43). Nella 3.7.0 la console letta da sola, con la famiglia di F10 (issue 44). Nella 3.8.0 D per i titoli in onda e i capitoli, e il capitolo nuovo detto suonando (issue 45). Nella 3.8.1 anche i caratteri di console e cruscotto hanno lo sfondo scelto, che NVDA legge. Nella 3.8.2 le radio ascoltate di recente nel sottoramo Recenti. Nella 3.9.0 Cerca contenuti negli Indirizzi, i risultati man mano e i dieci secondi per entrare negli Indirizzi (issue 47). Nella 3.9.1 l'avviso dei dieci secondi. Nella 3.9.2 formato, sorgente e primati delle registrazioni per le statistiche. Nella 3.10.0 Mostra altri risultati dei contenuti e Mostra altre radio. Nella 3.10.1 un minuto per entrare negli Indirizzi. Nella 3.10.2 un minuto anche per le radio Recenti. Nella 3.10.3 il suono della sorgente tenuta. Nella 3.11.2 il controllo di yt-dlp detto anche senza novità. Nella 3.11.3 le correzioni delle due verifiche delle novita' dalla 3.6.0 alla 3.11.1. Nella 3.11.4 la radio delle Recenti e il brano degli Indirizzi salgono subito in cima, con la coda che ricorda l'ordine di prima. Nella 3.11.5 le sorgenti Radio e Ricerca dei contenuti nelle statistiche. Nella 3.11.6 i conti del ripetitore dello speaker. Nella 3.12.0 il convertitore dal vivo per lo speaker. Nella 3.13.0 la voce Cartella delle registrazioni. Nella 3.13.2 l'attesa di Alt con R anche al passaggio, e le parti non unite dette. Nella 3.14.0 la voce Vai alla cartella delle registrazioni. Nella 3.15.0 la voce Formato e qualità delle registrazioni, a due passi. Nella 3.16.0 YouTube Music di riserva nella ricerca dei contenuti. Nella 3.16.1 le anteprime di SoundCloud tolte dai risultati. Nella 3.16.2 l'etichetta degli Indirizzi segue i brani entrati dopo il minuto di ascolto. Nella 3.17.0 le righe del karaoke dette con lo speaker, contate. Nella 3.17.1 la console che segue il fondo senza spostare il cursore. Nella 3.17.2 i sottotitoli e il karaoke nella console senza l'ora. Nella 3.18.0 la vista del karaoke a tutto schermo, con il video acceso. Nella 3.19.0 le righe con lo speaker contate tutte. Nella 3.19.1 i sottotitoli che scorrono senza la riga ridetta. Nella 3.20.0 le voci Dimensione del karaoke a tutto schermo e Colore della riga da cantare. Nella 3.26.0 Alt con R interruttore dell'attesa, che segue la sorgente senza i silenzi e riprova quelle non riuscite, i ricollegamenti, i marker e gli avvisi delle registrazioni, la chiusura che aspetta il salvataggio, l'aggiornamento che non la interrompe, lo spegnimento di Windows e il recupero all'avvio in disparte. Nella 3.26.4 Alt e Maiuscolo con R che ricontrolla dopo la domanda, e R che non aspetta l'unione. Nella 3.26.14 le lingue di due lettere, il suono del capitolo precedente su X e la riga della virgola. Nella 3.26.24 le riprove dell'attesa che tacciono fino all'audio, R durante il ricollegamento, la chiusura che lascia perdere gli avvii in sospeso, e i capitoli con il nome del loro marker. Nella 3.26.25 la lettura interrotta che riparte dal punto. Nella 3.27.0 la console letta anche solo alla sintesi (issue 49). Nella 3.29.0 Ctrl con X, che suona solo il brano selezionato e poi si ferma. Nella 3.30.0 Alt e Maiuscolo con M, che chiedono il volume in un campo. Nella 3.30.1 i capitoli fuori dal loop A-B, che non si suonano. Nella 3.30.2 i flussi rifiutati da YouTube contati. Nella 3.30.3 la ripresa all'avvio di un brano di un sito che non si apre, richiesta in pausa, e poi ferma. Nella 3.31.0 il ramo File aperti, la playlist temporanea dei file aperti insieme da Windows. Nella 3.31.4 Maiuscolo con H torna anche al segnalibro di un indirizzo in rete e di una radio, che non ne tiene il punto. Nella 3.31.5 il testo salvato di un video si dice completo sulla durata vera del video. Nella 3.31.6 gli alberi delle cartelle si leggono in disparte, con alberi.py: X su una cartella non ferma piu' la finestra, e V interrompe. Nella 3.31.7 i lavori in disparte passano da lavoro_in_disparte, che porta a chi aspetta anche le eccezioni impreviste. Nella 3.31.8 il file delle playlist di un'altra forma e' un file che non si legge, e MeTeOra parte. Nella 3.31.9 un guasto della ripresa all'avvio non ferma MeTeOra. Nella 3.31.10 la chiusura che aspetta le registrazioni prosegue anche se il loro resoconto si guasta. Nella 3.31.11 la chiusura protegge ogni passo e salva i dati prima delle fermate. Nella 3.31.12 le playlist ripartono dal .nuovo finche' il file vero non si legge. Nella 3.31.13 le radici tenute dalla pulizia e Togli le voci mancanti. Nella 3.31.14 il punto A del loop senza piu' un posto si rimette. Nella 3.31.15 il loop segue i brani che escono dalla lista. Nella 3.31.16 gli indirizzi in rete non vanno nel cestino. Nella 3.31.18 Canc sulla selezione segue le regole di Canc su una voce. Nella 3.31.19 dopo Rinomina file le voci passano al nome nuovo. Nella 3.31.20 il cestino lascia il file come Rinomina file, con le riprove e i conti dello stop. Nella 3.31.30 le voci delle impostazioni senza ripieghi, il passo di salto letto come nelle impostazioni e _aggiorna_il_genitore. Nella 3.31.31 cartella e banco controllati in disparte, e il ramo Registrazioni in rete con il lettore di rete. Nella 3.31.32 lo schedario salvato in disparte. Nella 3.31.34 il cammino fra due voci nelle due direzioni insieme. Nella 3.31.35 la voce che suona dall'indice dei file, e i candidati fra le voci che si vedono. Nella 3.31.36 i marker di piu' file rinfrescati in una passata. Nella 3.31.40 solo le cifre da 0 a 9 fanno da cifre. Nella 3.31.41 la riconta guarda solo le cartelle. Nella 3.31.42 il conto della selezione senza ordinarla. Nella 3.31.43 i passi della traccia riconosciuti dall'elenco dei moduli. Nella 3.31.44 i pezzi scritti due volte, uniti. Nella 3.31.45 i commenti del costruttore al loro posto. Nella 3.31.46 un calcolo solo per voce, playlist e selezione. Nella 3.31.47 l'occorrenza della console segue il taglio. Nella 3.31.48 i nomi dei segni tradotti nella console. Nella 3.31.49 la selezione nei Preferiti senza doppioni. Nella 3.31.50 le etichette dei menu come si leggono. Nella 3.31.51 la ricerca ovunque tradotta, e la maiuscola di Canc. Nella 3.31.52 la rinomina che non riesce fa ripartire il brano. Nella 3.31.53 _suona_file detto per le prove, e senza errori su una cartella sparita. Nella 3.31.54 i tag lunghi accorciati con accorcia di GBUtils.
+# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 i sottobrani dei SID, nella 1.3.0 il loop A-B, nella 1.4.0 il cestino, Nella 1.102.2 la voce del volume dice del livello originale e del limitatore. Nella 1.102.3 rubberband nei crediti. Nella 1.102.4 l'invito a offrire un caffe' non compare piu' alla chiusura: resta la voce delle impostazioni. Nella 1.103.0 le statistiche, con la loro voce nella plancia e Maiuscolo con F7. Nella 1.104.0 la pulizia all'avvio, le statistiche salvate subito, il file del crash svuotato ogni minuto e Rinomina file che porta con se' anche il punto da riprendere e lo storico. Nella 1.104.2 la stessa cartella con le maiuscole diverse e' una cartella sola. Nella 1.105.0 Dove sono, sull'apostrofo: tempo, brano e lista di cio' che suona, nella console e alla sintesi e al braille dei sottotitoli, dove la riga nuova prende il posto di quella di prima. Nella 1.105.1 la riga In riproduzione chiama la lista come Dove sono: Risultati e Preferiti, non piu' cartella Risultati e playlist Preferiti. Nella 1.109.0 Ordina e Mescola nel menu della playlist e dei Preferiti, e il ramo Playlist ricostruito tiene aperti anche i brani e i sottobrani che lo erano. Nella 1.110.0 la durata residua, su Maiuscolo con l'apostrofo: trascorso, mancante e totale di cio' che suonera' la plancia, con la percentuale ascoltata e l'ora di fine, nella console e alla sintesi e al braille dei sottotitoli. Nella 1.111.0 lo stato della selezione detto a NVDA nella plancia, con la sua voce delle impostazioni (issue 21). Nella 1.112.0 la pulizia all'avvio riconosce il disco di ogni lettera, e salta quelle usate da dischi diversi o con un disco che non riconosce, e tutte se il file dei dischi non si legge; Riconosci questo disco nel menu delle unita' contese, indicato dalla riga della pulizia, e il disco di una lettera guardato ogni volta che MeTeOra ne usa un file; le voci di una lettera diventata contesa, o riconosciuta a mano, mentre la pulizia lavorava restano; infine Riconosci questo disco chiede conferma con il conto delle voci, la Sentinella dice subito, con il suo suono, la lettera che rende contesa, e la riga della pulizia suggerisce Riconosci questo disco solo per le lettere usate da dischi diversi. Nella 1.113.0 l'importazione delle playlist M3U, M3U8 e PLS di altri programmi, con il comando Importa playlist, da Apri file e da Windows. Nella 1.113.1 l'etichetta di un file con piu' sottobrani somma solo le durate note e dice quanti sono senza durata, invece di cadere in errore (issue 24). Nella 1.113.3 la voce Barra dei comandi per il mouse dice il suo nome nell'errore, non quello dell'Inseguimento della plancia, e l'Inseguimento passa il suo (issue 26). Nella 1.113.5 le statistiche si scrivono solo se sono cambiate davvero, al piu' ogni mezz'ora, oltre che all'avvio e all'uscita. Nella 1.116.0 le schede audio che arrivano e se ne vanno, come le cuffie Bluetooth: PortAudio riletto, la scheda scelta lasciata e ritrovata, e il brano che riparte quando la sua uscita si perde. Nella 1.116.1 il tempo delle statistiche va alla scheda che suona davvero, non a quella scelta che manca.. Nella 1.116.2 il suono di piu' e meno fatto al volo, che dice il volume con la sua frequenza. Nella 1.116.3 i comandi che si muovono nel brano rispondono anche da fermi, ricaricandolo in pausa all'inizio (issue 39). Nella 1.119.0 gli speaker Cast fra le destinazioni, con la lista unica e il filtro, e le statistiche delle uscite (tappa 15 b, issue 31). Nella 2.0.6 il rinfresco dei Preferiti non porta piu' il fuoco su Playlist (issue 29). Nella 2.1.0 le voci Entra al PUB e Chiedi aiuto al PUB (issue 30). Nella 2.2.0 il segnalibro, su H (issue 37). Nella 2.4.0 i registri degli errori in Chiedi aiuto al PUB e i sostenitori nei crediti. Nella 2.7.0 le aperture in blocco in disparte, senza limiti e anche su Questo PC e Questa rete, con i comandi tutti su F9 (tappa 17). Nella 2.7.1 la precedenza ai tasti sul lavoro in disparte. Nella 2.7.2 i lettori di rete chiusi all'uscita. Nella 2.7.3 i tasti funzione nelle tabelle COMANDI_DEI_TASTI_FUNZIONE e INTERRUTTORI, lette dalla prova della guida rapida, e le righe del cruscotto nell'ordine della regola. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 la voce Componenti aggiuntivi delle impostazioni, e gli altri banchi liberi da scaricare. Nella 3.2.0 gli indirizzi in rete: Ctrl con V, Apri un indirizzo, il ramo Indirizzi, il flusso chiesto prima di suonare e in anticipo per il seguente, e yt-dlp aggiornato ogni giorno. Nella 3.3.0 il ramo Radio, con la ricerca delle radio, il titolo in onda, le dirette che non si saltano e i contatori di radio, componenti e lingua. Nella 3.3.1 la voce Lingua con la sua lista anche con una lingua sola. Nella 3.4.0 i Preferiti in rete, un ramo in cima ai Preferiti, con F4 che sceglie la categoria (issue 41). Nella 3.5.0 le registrazioni, con la famiglia di R e il ramo Registrazioni, e i comandi dei marker su T (issue 42). Nella 3.6.0 la scheda degli effetti, con Ctrl e Maiuscolo con Z (issue 43). Nella 3.7.0 la console letta da sola, con la famiglia di F10 (issue 44). Nella 3.8.0 D per i titoli in onda e i capitoli, e il capitolo nuovo detto suonando (issue 45). Nella 3.8.1 anche i caratteri di console e cruscotto hanno lo sfondo scelto, che NVDA legge. Nella 3.8.2 le radio ascoltate di recente nel sottoramo Recenti. Nella 3.9.0 Cerca contenuti negli Indirizzi, i risultati man mano e i dieci secondi per entrare negli Indirizzi (issue 47). Nella 3.9.1 l'avviso dei dieci secondi. Nella 3.9.2 formato, sorgente e primati delle registrazioni per le statistiche. Nella 3.10.0 Mostra altri risultati dei contenuti e Mostra altre radio. Nella 3.10.1 un minuto per entrare negli Indirizzi. Nella 3.10.2 un minuto anche per le radio Recenti. Nella 3.10.3 il suono della sorgente tenuta. Nella 3.11.2 il controllo di yt-dlp detto anche senza novità. Nella 3.11.3 le correzioni delle due verifiche delle novita' dalla 3.6.0 alla 3.11.1. Nella 3.11.4 la radio delle Recenti e il brano degli Indirizzi salgono subito in cima, con la coda che ricorda l'ordine di prima. Nella 3.11.5 le sorgenti Radio e Ricerca dei contenuti nelle statistiche. Nella 3.11.6 i conti del ripetitore dello speaker. Nella 3.12.0 il convertitore dal vivo per lo speaker. Nella 3.13.0 la voce Cartella delle registrazioni. Nella 3.13.2 l'attesa di Alt con R anche al passaggio, e le parti non unite dette. Nella 3.14.0 la voce Vai alla cartella delle registrazioni. Nella 3.15.0 la voce Formato e qualità delle registrazioni, a due passi. Nella 3.16.0 YouTube Music di riserva nella ricerca dei contenuti. Nella 3.16.1 le anteprime di SoundCloud tolte dai risultati. Nella 3.16.2 l'etichetta degli Indirizzi segue i brani entrati dopo il minuto di ascolto. Nella 3.17.0 le righe del karaoke dette con lo speaker, contate. Nella 3.17.1 la console che segue il fondo senza spostare il cursore. Nella 3.17.2 i sottotitoli e il karaoke nella console senza l'ora. Nella 3.18.0 la vista del karaoke a tutto schermo, con il video acceso. Nella 3.19.0 le righe con lo speaker contate tutte. Nella 3.19.1 i sottotitoli che scorrono senza la riga ridetta. Nella 3.20.0 le voci Dimensione del karaoke a tutto schermo e Colore della riga da cantare. Nella 3.26.0 Alt con R interruttore dell'attesa, che segue la sorgente senza i silenzi e riprova quelle non riuscite, i ricollegamenti, i marker e gli avvisi delle registrazioni, la chiusura che aspetta il salvataggio, l'aggiornamento che non la interrompe, lo spegnimento di Windows e il recupero all'avvio in disparte. Nella 3.26.4 Alt e Maiuscolo con R che ricontrolla dopo la domanda, e R che non aspetta l'unione. Nella 3.26.14 le lingue di due lettere, il suono del capitolo precedente su X e la riga della virgola. Nella 3.26.24 le riprove dell'attesa che tacciono fino all'audio, R durante il ricollegamento, la chiusura che lascia perdere gli avvii in sospeso, e i capitoli con il nome del loro marker. Nella 3.26.25 la lettura interrotta che riparte dal punto. Nella 3.27.0 la console letta anche solo alla sintesi (issue 49). Nella 3.29.0 Ctrl con X, che suona solo il brano selezionato e poi si ferma. Nella 3.30.0 Alt e Maiuscolo con M, che chiedono il volume in un campo. Nella 3.30.1 i capitoli fuori dal loop A-B, che non si suonano. Nella 3.30.2 i flussi rifiutati da YouTube contati. Nella 3.30.3 la ripresa all'avvio di un brano di un sito che non si apre, richiesta in pausa, e poi ferma. Nella 3.31.0 il ramo File aperti, la playlist temporanea dei file aperti insieme da Windows. Nella 3.31.4 Maiuscolo con H torna anche al segnalibro di un indirizzo in rete e di una radio, che non ne tiene il punto. Nella 3.31.5 il testo salvato di un video si dice completo sulla durata vera del video. Nella 3.31.6 gli alberi delle cartelle si leggono in disparte, con alberi.py: X su una cartella non ferma piu' la finestra, e V interrompe. Nella 3.31.7 i lavori in disparte passano da lavoro_in_disparte, che porta a chi aspetta anche le eccezioni impreviste. Nella 3.31.8 il file delle playlist di un'altra forma e' un file che non si legge, e MeTeOra parte. Nella 3.31.9 un guasto della ripresa all'avvio non ferma MeTeOra. Nella 3.31.10 la chiusura che aspetta le registrazioni prosegue anche se il loro resoconto si guasta. Nella 3.31.11 la chiusura protegge ogni passo e salva i dati prima delle fermate. Nella 3.31.12 le playlist ripartono dal .nuovo finche' il file vero non si legge. Nella 3.31.13 le radici tenute dalla pulizia e Togli le voci mancanti. Nella 3.31.14 il punto A del loop senza piu' un posto si rimette. Nella 3.31.15 il loop segue i brani che escono dalla lista. Nella 3.31.16 gli indirizzi in rete non vanno nel cestino. Nella 3.31.18 Canc sulla selezione segue le regole di Canc su una voce. Nella 3.31.19 dopo Rinomina file le voci passano al nome nuovo. Nella 3.31.20 il cestino lascia il file come Rinomina file, con le riprove e i conti dello stop. Nella 3.31.30 le voci delle impostazioni senza ripieghi, il passo di salto letto come nelle impostazioni e _aggiorna_il_genitore. Nella 3.31.31 cartella e banco controllati in disparte, e il ramo Registrazioni in rete con il lettore di rete. Nella 3.31.32 lo schedario salvato in disparte. Nella 3.31.34 il cammino fra due voci nelle due direzioni insieme. Nella 3.31.35 la voce che suona dall'indice dei file, e i candidati fra le voci che si vedono. Nella 3.31.36 i marker di piu' file rinfrescati in una passata. Nella 3.31.40 solo le cifre da 0 a 9 fanno da cifre. Nella 3.31.41 la riconta guarda solo le cartelle. Nella 3.31.42 il conto della selezione senza ordinarla. Nella 3.31.43 i passi della traccia riconosciuti dall'elenco dei moduli. Nella 3.31.44 i pezzi scritti due volte, uniti. Nella 3.31.45 i commenti del costruttore al loro posto. Nella 3.31.46 un calcolo solo per voce, playlist e selezione. Nella 3.31.47 l'occorrenza della console segue il taglio. Nella 3.31.48 i nomi dei segni tradotti nella console. Nella 3.31.49 la selezione nei Preferiti senza doppioni. Nella 3.31.50 le etichette dei menu come si leggono. Nella 3.31.51 la ricerca ovunque tradotta, e la maiuscola di Canc. Nella 3.31.52 la rinomina che non riesce fa ripartire il brano. Nella 3.31.53 _suona_file detto per le prove, e senza errori su una cartella sparita. Nella 3.31.54 i tag lunghi accorciati con accorcia di GBUtils. Nella 3.31.55 i percorsi confrontati con os.path, senza barre scritte a mano.
 # nella 1.5.0 le cartelle suonate con le sottocartelle, nella 1.6.0 i Preferiti, nella 1.7.0 conti e durate delle playlist, nella 1.8.0 il filtro,
 # nella 1.12.0 durate nella plancia, riga della console riscritta, F9 e F10, Maiuscolo+C;
 # nella 1.13.0 l'avanzamento automatico che segue la plancia, nella 1.14.0 l'inseguimento con Maiuscolo+F8,
@@ -1241,6 +1241,30 @@ def righe_delle_saltate(scartate, massimo=MASSIMO_DELLE_VOCI_SALTATE):
     return righe
 
 
+# Le barre che separano le parti di un percorso: su Windows la rovesciata e
+# quella diritta (3.31.55, rilievi R57 e R59).
+SEPARATORI = os.sep + (os.altsep or "")
+
+
+def nome_della_cartella(percorso):
+    """L'ultimo nome di una cartella, anche con la barra in fondo, come Rock
+    per E:\\musica\\Rock\\; una radice, come E:\\, resta intera."""
+    return os.path.basename(percorso.rstrip(SEPARATORI)) or percorso
+
+
+def senza_barra(percorso):
+    """Il percorso come lo confronta Windows: maiuscole e minuscole uguali,
+    e senza la barra in fondo."""
+    return os.path.normcase(percorso.rstrip(SEPARATORI))
+
+
+def sta_sotto(percorso, radice):
+    """Vero se il percorso e' la radice o sta dentro di lei, come Windows
+    confronta i nomi: E:\\musica-vecchia non sta sotto E:\\musica."""
+    dentro, sopra = senza_barra(percorso), senza_barra(radice)
+    return dentro == sopra or dentro.startswith(sopra + os.sep)
+
+
 def frase_delle_tenute(tenute):
     """Le voci delle radici che non hanno risposto, tenute senza controllo
     come nella pulizia all'avvio: Tenute senza controllo 30 voci di F:, che
@@ -2394,7 +2418,7 @@ class Finestra(wx.Frame):
             elif os.path.isfile(percorso) and formati.supportato(percorso):
                 brani.append(Brano(percorso))
             else:
-                scartati.append(os.path.basename(percorso.rstrip("\\")) or percorso)
+                scartati.append(nome_della_cartella(percorso))
         if scartati:
             self.scrivi(_("MeTeOra non suona {file}: non è un formato che conosce, o non c'è.").format(file=", ".join(scartati)))
         self._importa_le_playlist(liste, None if brani else "suona")
@@ -2510,7 +2534,7 @@ class Finestra(wx.Frame):
             return
         # Il nome proposto e' quello della cartella, se i file vengono da una sola.
         cartelle = {os.path.dirname(b.percorso) for b in pl.brani}
-        proposta = (os.path.basename(cartelle.pop().rstrip("\\")) if len(cartelle) == 1 else "") or _("File aperti")
+        proposta = (os.path.basename(cartelle.pop().rstrip(SEPARATORI)) if len(cartelle) == 1 else "") or _("File aperti")
         self._domanda()
         with DialogoTesto(self, _("Nome della nuova playlist:"), _("Salva i File aperti"), proposta) as dialogo:
             if dialogo.ShowModal() != wx.ID_OK:
@@ -3043,7 +3067,7 @@ class Finestra(wx.Frame):
         if tipo == "unita":
             return dati.get("etichetta") or self.albero.GetItemText(voce)
         if tipo == "cartella":
-            return dati.get("nome") or os.path.basename(dati["percorso"].rstrip("\\")) or dati["percorso"]
+            return dati.get("nome") or nome_della_cartella(dati["percorso"])
         if tipo in ("brano", "file"):
             return self._nome_del_brano(dati["brano"])
         if tipo == "sottobrano":
@@ -3780,7 +3804,7 @@ class Finestra(wx.Frame):
         per i percorsi di rete. Contata senza niente da suonare, dice
         (vuota), o (niente da suonare) se ha file d'altro tipo: succede alle
         cartelle svuotate con il cestino, che non spariscono (1.77.0)."""
-        nome = nome or os.path.basename(cartella.rstrip("\\")) or cartella
+        nome = nome or nome_della_cartella(cartella)
         files = self.contatore.files(cartella)
         if cartella in self.contatore.parziali:
             # Il conto ha saltato una cartella di rete che non rispondeva: non
@@ -3920,13 +3944,13 @@ class Finestra(wx.Frame):
         da_rifare = set()
         for cartella in cartelle:
             da_rifare.update(self.contatore.cambiata(cartella))
-        cambiate = {os.path.normcase(c.rstrip("\\")) for c in cartelle}
+        cambiate = {senza_barra(c) for c in cartelle}
         # Le sole cartelle, senza scorrere i file: con Questo PC aperto erano
         # decine di migliaia di voci a ogni Maiuscolo con Canc (3.31.41,
         # rilievo R41).
         for _voce, dati, _mostra in self._cartelle_della_plancia():
-            percorso = os.path.normcase(dati["percorso"].rstrip("\\"))
-            if any(c == percorso or c.startswith(percorso + "\\") for c in cambiate):
+            percorso = senza_barra(dati["percorso"])
+            if any(c == percorso or c.startswith(percorso + os.sep) for c in cambiate):
                 dati["toccata"] = True
                 dati.pop("vuota", None)
         self.contatore.chiedi(sorted(da_rifare))
@@ -4541,8 +4565,8 @@ class Finestra(wx.Frame):
                 self._annullato(_("Nessun percorso aggiunto."))
                 return
             testo = dialogo.GetValue()
-        percorso = testo.strip().replace("/", "\\").rstrip("\\")
-        parti = percorso[2:].split("\\") if questa_rete.e_di_rete(percorso) else []
+        percorso = testo.strip().replace(os.altsep or os.sep, os.sep).rstrip(SEPARATORI)
+        parti = percorso[2:].split(os.sep) if questa_rete.e_di_rete(percorso) else []
         if len(parti) < 2 or not all(parti):
             self._riscontro("errore", _("{testo} non è un percorso di rete: si scrive come \\\\server\\cartella.").format(testo=testo.strip()))
             return
@@ -4821,7 +4845,7 @@ class Finestra(wx.Frame):
             return [(_("Cerca di nuovo") if tipo == "computer_della_rete" else _("Aggiorna"), lambda: self._aggiorna_ramo(voce))]
         if tipo in ("unita", "cartella"):
             cartella = dati["percorso"]
-            nome = dati.get("etichetta", "").split("\\", 1)[-1] if tipo == "unita" else dati.get("nome") or os.path.basename(cartella)
+            nome = dati.get("etichetta", "").split(os.sep, 1)[-1] if tipo == "unita" else dati.get("nome") or os.path.basename(cartella)
             voci = [(_("Riproduci"), lambda: self._riproduci_cartella(cartella)), (_("Crea playlist da qui"), lambda: self._crea_da_qui(cartella, nome)),
                 (_("Aggiungi alla playlist"), self._menu_aggiungi(con_i_brani=self._con_i_brani_di(cartella))),
                 (_("Aggiorna"), lambda: self._aggiorna_cartella(cartella))]
@@ -5186,7 +5210,7 @@ class Finestra(wx.Frame):
         if tipo == "pc":
             return _("Raccolgo i dettagli di Questo PC: ci vuole qualche secondo.")
         if tipo == "cartella":
-            nome = dati.get("nome") or os.path.basename(dati["percorso"].rstrip("\\")) or dati["percorso"]
+            nome = dati.get("nome") or nome_della_cartella(dati["percorso"])
         elif tipo == "unita":
             nome = dati.get("etichetta") or dati["percorso"]
         elif tipo == "gruppo_risultati":
@@ -5541,7 +5565,7 @@ class Finestra(wx.Frame):
         # Se la radice di rete torna viva, si rifanno i conti delle altre sue
         # cartelle (revisione della 1.85.5).
         self.contatore.chiedi(self.contatore.dimentica(percorso, anche_sopra=False))
-        self._riconta(os.path.dirname(percorso.rstrip("\\")))
+        self._riconta(os.path.dirname(percorso.rstrip(SEPARATORI)))
         self._statistiche.conta("cartelle_nel_cestino")
         self._riscontro("cestino", _("La cartella {nome} è nel cestino di Windows.").format(nome=nome) if cestino else _(
             "La cartella {nome} è cancellata per sempre.").format(nome=nome))
@@ -6325,7 +6349,7 @@ class Finestra(wx.Frame):
                     return self._ramo_dei_file_aperti(pl)
                 if pl.cartella:
                     # Il file di una cartella: la cartella, con le sue sottocartelle.
-                    return _("in {nome}").format(nome=os.path.basename(pl.cartella.rstrip(chr(92))) or pl.cartella), [], [pl.cartella]
+                    return _("in {nome}").format(nome=nome_della_cartella(pl.cartella)), [], [pl.cartella]
                 return None
             voce = self.albero.GetItemParent(voce)
         return OVUNQUE, None, None
@@ -6396,7 +6420,7 @@ class Finestra(wx.Frame):
         self._ricerca = Ricerca(filtro, brani, self.schedario, avvisa=lambda: wx.CallAfter(self._risultati_arrivati), unita=unita,
             rete=list(self.impostazioni["percorsi_di_rete"]) if ovunque else (), lettere_di_rete=ovunque)
         # I rami dei risultati in rete prendono il nome che hanno in Questa rete.
-        nomi = {percorso + "\\": nome for nome, percorso in salvati}
+        nomi = {os.path.join(percorso, ""): nome for nome, percorso in salvati}
         self._albero_dei_risultati = AlberoDeiRisultati({**nomi, **dict(questo_pc.unita())})
         if self.nodo_risultati is None:
             self.nodo_risultati = self.albero.InsertItem(self.albero.GetRootItem(), self.nodo_preferiti, _("Risultati"))
@@ -6549,7 +6573,7 @@ class Finestra(wx.Frame):
             self._riscontro("ricerca_finita", finita + silenzio)
             # Lo schedario legge senza tempo massimo: i file delle radici che
             # non hanno risposto lo terrebbero fermo.
-            mute = tuple(os.path.normcase(p).rstrip("\\") + "\\" for p in muti)
+            mute = tuple(senza_barra(p) + os.sep for p in muti)
             self.schedario.chiedi([b.percorso for b in self.risultati.brani if not os.path.normcase(b.percorso).startswith(mute)])
 
     def _ferma_ricerca(self):
@@ -6920,7 +6944,7 @@ class Finestra(wx.Frame):
             except OSError:
                 files = []
         if pl is None or [pulizia.norm(b.percorso) for b in pl.brani] != [pulizia.norm(f) for f in files]:
-            nome = os.path.basename(cartella.rstrip("\\")) or cartella
+            nome = nome_della_cartella(cartella)
             pl = self._temporanee[chiave] = Playlist.da_percorsi(nome, files, cartella)
         return pl
 
@@ -7209,11 +7233,11 @@ class Finestra(wx.Frame):
         chiave = os.path.normcase(os.path.abspath(cartella))
         while True:
             figlio = next((v for v in self._figli(voce) if (self._dati(v) or {}).get("tipo") in ("unita", "cartella")
-                and (chiave == os.path.normcase(self._dati(v)["percorso"].rstrip("\\")) or chiave.startswith(os.path.normcase(self._dati(v)["percorso"].rstrip("\\")) + "\\"))), None)
+                and sta_sotto(chiave, self._dati(v)["percorso"])), None)
             if figlio is None:
                 return None
             self.albero.Expand(figlio)
-            if os.path.normcase(self._dati(figlio)["percorso"].rstrip("\\")) == chiave.rstrip("\\"):
+            if senza_barra(self._dati(figlio)["percorso"]) == senza_barra(chiave):
                 return figlio
             voce = figlio
 
@@ -14975,12 +14999,12 @@ class Finestra(wx.Frame):
         elif segno["lista"] == "in_rete":
             parti.append(_("nella playlist {nome}").format(nome=segno.get("titolo_della_lista") or segno["nome"]))
         elif segno["lista"] == "cartella":
-            parti.append(_("nella cartella {nome} con le sottocartelle").format(nome=os.path.basename(segno["nome"].rstrip(chr(92))) or segno["nome"]))
+            parti.append(_("nella cartella {nome} con le sottocartelle").format(nome=nome_della_cartella(segno["nome"])))
         elif not formati.e_indirizzo(segno["percorso"]):
             # Un indirizzo fuori dalle sue liste, come una radio dei gruppi
             # di radio-browser, non ha una cartella da dire (3.31.4).
             cartella = os.path.dirname(segno["percorso"])
-            parti.append(_("nella cartella {nome}").format(nome=os.path.basename(cartella.rstrip(chr(92))) or cartella))
+            parti.append(_("nella cartella {nome}").format(nome=nome_della_cartella(cartella)))
         return ", ".join(parti)
 
     def _comando_segnalibro(self):
@@ -16059,7 +16083,7 @@ class Finestra(wx.Frame):
                 percorso = (self._dati(unita) or {}).get("percorso")
                 if not percorso:
                     continue
-                genere = tipo_di_unita(os.path.splitdrive(percorso)[0] + "\\")
+                genere = tipo_di_unita(os.path.splitdrive(percorso)[0] + os.sep)
                 if genere == UNITA_CD:
                     continue
                 (rete if genere == UNITA_DI_RETE else dischi).append((percorso, unita))
@@ -16260,10 +16284,10 @@ class Finestra(wx.Frame):
         precedente = apertura.ultime.get(numero)
         if not apertura.viva(precedente):
             precedente = None
-            nome = os.path.basename(percorso.rstrip("\\")).casefold()
+            nome = os.path.basename(percorso.rstrip(SEPARATORI)).casefold()
             for figlio in self._figli(padre):
                 dati_figlio = self._dati(figlio) or {}
-                if dati_figlio.get("tipo") != "cartella" or os.path.basename(dati_figlio["percorso"].rstrip("\\")).casefold() > nome:
+                if dati_figlio.get("tipo") != "cartella" or os.path.basename(dati_figlio["percorso"].rstrip(SEPARATORI)).casefold() > nome:
                     break
                 precedente = figlio
         if precedente is None:
@@ -17038,7 +17062,7 @@ class Finestra(wx.Frame):
         """La chiave della radice tenuta dall'ultima pulizia di cui cartella e'
         la cima, come E:\\ o \\\\server\\condivisione, se Togli le voci mancanti
         non l'ha gia' chiesta; se no None."""
-        chiave = os.path.normcase(cartella.rstrip("\\"))
+        chiave = senza_barra(cartella)
         if chiave not in self._radici_tenute:
             return None
         if chiave in {os.path.normcase(nome) for nome in self.impostazioni["radici_da_pulire"]}:

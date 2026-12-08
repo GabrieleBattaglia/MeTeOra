@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.55] - 2026-12-08
+
+- Nel codice della finestra i percorsi delle cartelle si confrontano e si accorciano al loro nome con gli strumenti di os.path, e non più con barre rovesciate scritte a mano: è il rilievo R59 della revisione 1 del codice, che segue la regola di Gabriele. Tre piccoli aiuti fanno il lavoro per tutti: il nome di una cartella, il percorso come lo confronta Windows, e se un percorso sta dentro una cartella. Per chi usa MeTeOra non cambia niente.
+- Lo stesso aiuto risolve anche uno dei doppioni del rilievo R57: la prova se un percorso sta sotto una cartella era scritta a mano in tre posti.
+- La prova è in tests/test_finestra.py: i tre aiuti con lettere maiuscole e minuscole, barre diritte e rovesciate, radici e condivisioni di rete. Sul codice di prima falliva.
+
 ## [3.31.54] - 2026-12-08
 
 - Nel sottomenu Tag il valore lungo di un tag si accorcia con lo strumento comune di GBUtils, come vuole la regola del parco software: è il rilievo R56 della revisione 1 del codice. La voce resta di ottantatré caratteri al più, i tre puntini compresi; un valore che ci sta tutto, fino a ottantatré caratteri, ora si legge intero, mentre prima si tagliava già oltre gli ottanta.
