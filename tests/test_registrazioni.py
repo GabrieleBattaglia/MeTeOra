@@ -1570,6 +1570,9 @@ def test_il_buco_di_un_ricollegamento_parte_dall_ultimo_dato(tmp_path, monkeypat
     orologio = [100.0]
     monkeypatch.setattr(registrazioni.time, "monotonic", lambda: orologio[0])
     monkeypatch.setattr(registrazioni.mpv, "MPV", _LibmpvFinto)
+    # Dalla 3.31.126 la diretta si registra con protocolli.registra, che il
+    # libmpv finto non ha (rilievo R77).
+    monkeypatch.setattr(registrazioni.protocolli, "registra", lambda lettore, schema, apri: lettore.register_stream_protocol(schema, apri))
     reg = registrazioni.Registrazione(RADIO, "x", indirizzi.Flusso(RADIO, dal_vivo=True), dove=str(tmp_path))
     caduta = registrazioni.Parte(str(tmp_path / "x.parziale1"))
     caduta.secondi, caduta.partita, caduta.ultimo_dato, caduta.finita = 6.0, 100.0, 106.0, 121.0

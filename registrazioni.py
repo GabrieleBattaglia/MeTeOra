@@ -1,6 +1,6 @@
 # MeTeOra, le registrazioni: le radio e gli indirizzi in rete scritti su file.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto. Nella 3.31.2 gli indirizzi che sono una playlist. Nella 3.31.62 FORMATI ha i campi con il nome, nella namedtuple Formato. Nella 3.31.87 rimaste tocca solo gli avanzi delle registrazioni. Nella 3.31.88 i contenitori scritti a mano vanno in unione.py. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
+# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto. Nella 3.31.2 gli indirizzi che sono una playlist. Nella 3.31.62 FORMATI ha i campi con il nome, nella namedtuple Formato. Nella 3.31.87 rimaste tocca solo gli avanzi delle registrazioni. Nella 3.31.88 i contenitori scritti a mano vanno in unione.py. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.126 la diretta registrata con protocolli.registra.
 
 """Le registrazioni (3.5.0, issue 42).
 
@@ -67,6 +67,7 @@ import mpv
 import diretta
 import motore
 import percorsi
+import protocolli
 import salvataggio
 import unione
 import valori
@@ -477,7 +478,7 @@ class Registrazione:
             # 2026), anche di una che si riconosce solo a file aperto.
             if self.dal_vivo and not self.flusso.intestazioni and not self.flusso.audio and diretta.da_leggere(indirizzo):
                 al_titolo = functools.partial(self._titolo_nella_parte, parte)
-                lettore.register_stream_protocol(diretta.SCHEMA, lambda uri: _lettura_della_diretta(uri, al_titolo, parte))
+                protocolli.registra(lettore, diretta.SCHEMA, lambda uri: _lettura_della_diretta(uri, al_titolo, parte))
                 indirizzo = diretta.indirizzo_per_mpv(indirizzo)
                 parte.dati_contati = True
             elif self.dal_vivo or self._da_riconoscere:

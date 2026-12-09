@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.126] - 2026-12-09
+
+- I SID, i MIDI, i brani dei chip, le dirette e le registrazioni passano i loro dati a libmpv in una copia sola, invece che un byte alla volta. python-mpv, anche nell'ultima versione, li copiava in un ciclo Python che teneva occupato il processore e frenava la finestra: tre minuti di WAV costavano da 1,9 a 2,8 secondi di calcolo, ora da 0,04 a 0,16. Si sente soprattutto nelle conversioni per lo speaker Cast, con le dirette video e sulle macchine lente. Il suono resta identico, campione per campione. È il rilievo R77 della revisione 1 del codice, con la scelta di Gabriele.
+- Il modulo nuovo è protocolli.py; le prove sono in tests/test_protocolli.py, compresa quella che si accorge se un aggiornamento di python-mpv toglie le parti interne che usa.
+
 ## [3.31.125] - 2026-12-09
 
 - I testi della finestra seguono la regola del manuale: due comandi distinti si scrivono come «Ctrl con M e Maiuscolo con M», e «Ctrl e Maiuscolo con M» vuol dire solo i due tasti premuti insieme. Prima undici testi usavano la seconda forma anche per i due comandi, e per esempio «Ctrl e Maiuscolo con M cambiano il volume» poteva far provare il comando sbagliato. Ora dicono «Ctrl con M e Maiuscolo con M cambiano il volume di 5.», e così per A, F, U, O, K, Y, il punto e la virgola. È il rilievo R68 della revisione 1 del codice, con la scelta di Gabriele.
