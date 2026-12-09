@@ -166,6 +166,17 @@ def test_senza_niente_in_corso(finestra, suoni_annotati):
     assert _ultima(finestra) == "Non c'è una playlist in riproduzione."
 
 
+def test_un_dialogo_aperto_si_chiede_in_un_posto_solo(finestra, monkeypatch):
+    # Rilievo R67: IsWindowEnabled con le firme dichiarate, in un metodo solo.
+    import inspect
+
+    assert "windll.user32.IsWindowEnabled" not in inspect.getsource(modulo)
+    assert modulo._finestra_abilitata.argtypes == [ctypes.wintypes.HWND]
+    assert not finestra._con_un_dialogo_aperto()
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 0)
+    assert finestra._con_un_dialogo_aperto()
+
+
 def test_limiti_dei_testi_dalle_costanti(finestra, monkeypatch):
     # Rilievo R65: i testi dicono i limiti di valori.py, non numeri scritti a mano.
     import registrazioni
@@ -8844,11 +8855,11 @@ def test_la_pulizia_aspetta_la_fine_dei_dialoghi_e_si_ferma_all_uscita(finestra,
     finestra.dopo_l_avvio()
     lavoro = pulizia_finta[0]
     rimandate = []
-    monkeypatch.setattr(ctypes.windll.user32, "IsWindowEnabled", lambda _h: 0)
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 0)
     monkeypatch.setattr(modulo.wx, "CallLater", lambda ms, f, *a: rimandate.append((ms, f, a)))
     _fine_della_pulizia(lavoro, _esito_della_pulizia([via]))
     assert len(finestra.archivio.preferiti.brani) == 1 and rimandate and rimandate[0][0] == 500
-    monkeypatch.setattr(ctypes.windll.user32, "IsWindowEnabled", lambda _h: 1)
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 1)
     _ms, funzione, argomenti = rimandate[0]
     funzione(*argomenti)
     assert finestra.archivio.preferiti.brani == []
@@ -9106,13 +9117,13 @@ def test_riconosci_questo_disco_aspetta_il_conto_e_i_dialoghi(finestra, risposte
     assert len(fatti) == 1 and _ultima(finestra) == "Sto ancora contando le voci di F:, e la domanda arriva appena ho finito."
     assert suoni_annotati[-1] == "non_disponibile"
     rimandate = []
-    monkeypatch.setattr(ctypes.windll.user32, "IsWindowEnabled", lambda _h: 0)
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 0)
     monkeypatch.setattr(modulo.wx, "CallLater", lambda ms, f, *a: rimandate.append((ms, f, a)))
     fatto, fermo = fatti[0]
     fatto(SECONDO, (3, 1))
     wx.Yield()
     assert risposte.domande == [] and rimandate and rimandate[0][0] == 500 and finestra.dischi.contesa("F:")
-    monkeypatch.setattr(ctypes.windll.user32, "IsWindowEnabled", lambda _h: 1)
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 1)
     _ms, funzione, argomenti = rimandate[0]
     funzione(*argomenti)
     assert len(risposte.domande) == 1 and not finestra.dischi.contesa("F:")
@@ -10693,7 +10704,7 @@ def test_l_importazione_aspetta_la_fine_dei_dialoghi(finestra, monkeypatch, cart
     rimandate = _importazione_subito(finestra, monkeypatch)
     _file(os.path.join(cartella_visibile, "a.mp3"))
     m3u = _file(os.path.join(cartella_visibile, "Rock.m3u"), "a.mp3\n")
-    monkeypatch.setattr(ctypes.windll.user32, "IsWindowEnabled", lambda _h: 0)
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 0)
     finestra._importa_le_playlist([m3u])
     assert finestra.archivio.playlist == []
     attese = [(f, a) for ms, f, a in rimandate if ms == 500]
@@ -10707,7 +10718,7 @@ def test_l_importazione_aspetta_la_fine_dei_dialoghi(finestra, monkeypatch, cart
     # Un'altra playlist arrivata intanto aspetta la sua volta.
     finestra._importa_le_playlist([m3u])
     assert len(finestra._da_importare) == 1
-    monkeypatch.setattr(ctypes.windll.user32, "IsWindowEnabled", lambda _h: 1)
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 1)
     funzione, argomenti = attese[0]
     funzione(*argomenti)
     assert len(finestra.archivio.playlist) == 1 and _ultima(finestra) == f"La playlist Rock viene già da {m3u}."

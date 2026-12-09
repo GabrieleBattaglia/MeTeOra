@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.65] - 2026-12-09
+
+- La domanda «c'è un dialogo aperto?», che MeTeOra si fa prima di aprire il video o il karaoke, di cambiare la plancia dopo la pulizia o di riconoscere un disco, sta in un posto solo, con la chiamata a Windows dichiarata per bene, invece che in cinque copie sulla libreria condivisa di ctypes. Per chi usa MeTeOra non cambia niente. È il rilievo R67 della revisione 1 del codice.
+- La prova è in tests/test_finestra.py: sul codice di prima falliva; tre prove che fingevano un dialogo aperto ora fingono la funzione nuova.
+
 ## [3.31.64] - 2026-12-09
 
 - Le impostazioni della sintesi dei sottotitoli non si fermano più se GBUtils, la libreria comune dei programmi di Gabriele, aggiunge un'uscita della sintesi che MeTeOra non conosce ancora: la si legge con il suo nome tecnico, invece di dare un errore. Oggi, con NVDA, JAWS e la voce di Windows, non cambia niente. È il rilievo R66 della revisione 1 del codice.
