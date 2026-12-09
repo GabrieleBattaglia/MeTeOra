@@ -829,3 +829,10 @@ def test_leggi_timer():
         valori.leggi_timer("-30")
     with pytest.raises(valori.ErroreValore, match=re.escape("non è un numero; scrivi un numero intero da 0 a 600. Oppure f, per fermarla alla fine del brano.") + "$"):
         valori.leggi_timer("mezz'ora")
+
+
+def test_un_colore_del_karaoke_di_migliaia_di_cifre_e_un_errore_detto():
+    # Rilievo R109: oltre le 4300 cifre int solleva ValueError, che la
+    # finestra non prende; ora e' ErroreValore, come gli altri colori.
+    with pytest.raises(valori.ErroreValore, match="non è un colore"):
+        valori.leggi_colore_del_karaoke("1" * 5000 + ".0.0")

@@ -1,6 +1,6 @@
 # MeTeOra, i valori scritti nei campi delle impostazioni: dal testo al valore, con le correzioni dette a chi scrive.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 01/10/2026: nasce con la 1.51.0, per la finestra delle impostazioni (tappa 3, issue 14, piano 5.8); leggi_tempo e secondi_da_leggere arrivano da finestra.py. Nella 1.51.2 leggi_tempo accetta solo le cifre: prima passavano inf e 1e5. Nella 1.55.0 velocita', tono, bande dell'equalizzatore e dissolvenza, con i loro limiti e le loro forme da leggere (tappa 4, issue 15). Nella 1.59.2 velocita' e dissolvenza si scrivono con il punto, come il resto di MeTeOra. Nella 1.60.0 leggi_tempo_nel_brano, per W, anche dalla fine. Nella 1.61.0 i modelli della riproduzione casuale. Nella 1.82.0 l'anticipo del karaoke. Nella 1.83.0 le celle della barra braille e il tempo minimo di lettura. Nella 1.88.0 tempo() arriva da finestra.py, per la linea del tempo della barra. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.5.0 i formati e i kbps delle registrazioni. Nella 3.7.0 le scelte della console letta. Nella 3.15.0 bit, frequenze e canali delle registrazioni. Nella 3.20.0 la dimensione e il colore della vista del karaoke. Nella 3.27.0 la console letta solo alla sintesi. Nella 3.31.62 VOLUME_PIENO e VOLUME_MASSIMO_DELLO_SPEAKER.
+# 01/10/2026: nasce con la 1.51.0, per la finestra delle impostazioni (tappa 3, issue 14, piano 5.8); leggi_tempo e secondi_da_leggere arrivano da finestra.py. Nella 1.51.2 leggi_tempo accetta solo le cifre: prima passavano inf e 1e5. Nella 1.55.0 velocita', tono, bande dell'equalizzatore e dissolvenza, con i loro limiti e le loro forme da leggere (tappa 4, issue 15). Nella 1.59.2 velocita' e dissolvenza si scrivono con il punto, come il resto di MeTeOra. Nella 1.60.0 leggi_tempo_nel_brano, per W, anche dalla fine. Nella 1.61.0 i modelli della riproduzione casuale. Nella 1.82.0 l'anticipo del karaoke. Nella 1.83.0 le celle della barra braille e il tempo minimo di lettura. Nella 1.88.0 tempo() arriva da finestra.py, per la linea del tempo della barra. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.5.0 i formati e i kbps delle registrazioni. Nella 3.7.0 le scelte della console letta. Nella 3.15.0 bit, frequenze e canali delle registrazioni. Nella 3.20.0 la dimensione e il colore della vista del karaoke. Nella 3.27.0 la console letta solo alla sintesi. Nella 3.31.62 VOLUME_PIENO e VOLUME_MASSIMO_DELLO_SPEAKER. Nella 3.31.101 il colore del karaoke con l'int protetto.
 
 """I valori delle impostazioni, letti dal testo scritto nei campi.
 
@@ -370,13 +370,20 @@ def leggi_colore_del_karaoke(testo):
         return [], []
     nome = _("Colore della riga da cantare")
     parti = testo.split(".")
+    # Traduttori: l'esempio 100.100.0 resta com'e': e' quello che si scrive nel campo.
+    errore = _("{nome}: {testo} non è un colore; scrivi tre percentuali intere da 0 a {massimo}, per rosso, verde e blu, separate dal punto, "
+        "per esempio 100.100.0, il giallo. Il campo vuoto torna al colore automatico.").format(nome=nome, testo=testo, massimo=PERCENTUALE_MASSIMA)
     if len(parti) != len(COMPONENTI) or not all(_CIFRE.fullmatch(p) for p in parti):
-        # Traduttori: l'esempio 100.100.0 resta com'e': e' quello che si scrive nel campo.
-        raise ErroreValore(_("{nome}: {testo} non è un colore; scrivi tre percentuali intere da 0 a {massimo}, per rosso, verde e blu, separate dal punto, "
-            "per esempio 100.100.0, il giallo. Il campo vuoto torna al colore automatico.").format(nome=nome, testo=testo, massimo=PERCENTUALE_MASSIMA))
+        raise ErroreValore(errore)
+    try:
+        # Oltre le 4300 cifre int solleva ValueError: e' lo stesso errore di
+        # un colore scritto male, come in _colore (3.31.101, rilievo R109).
+        interi = [int(parte) for parte in parti]
+    except ValueError:
+        raise ErroreValore(errore) from None
     percentuali, correzioni = [], []
-    for parte, componente in zip(parti, COMPONENTI, strict=True):
-        valore, corrette = _nei_limiti(int(parte), 0, PERCENTUALE_MASSIMA, f"{nome}, {componente}")
+    for intero, componente in zip(interi, COMPONENTI, strict=True):
+        valore, corrette = _nei_limiti(intero, 0, PERCENTUALE_MASSIMA, f"{nome}, {componente}")
         percentuali.append(valore)
         correzioni += corrette
     return percentuali, correzioni

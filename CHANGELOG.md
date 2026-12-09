@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.101] - 2026-12-09
+
+- Un valore assurdo, di migliaia di cifre, nel campo del colore della riga da cantare del karaoke dà la frase che spiega come si scrive il colore, invece di un errore interno. È il rilievo R109 della revisione 1 del codice.
+- La prova è in tests/test_valori.py.
+
 ## [3.31.100] - 2026-12-09
 
 - I dettagli di una cartella con una giunzione che torna alla cartella stessa, o a una cartella sopra, non girano più in tondo: prima contavano gli stessi file decine di volte, fino a dove il percorso diventava troppo lungo. È il rilievo R108 della revisione 1 del codice.
