@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: MeTeOra 3.31.125\n"
+"Project-Id-Version: MeTeOra 3.31.126\n"
 "Report-Msgid-Bugs-To: https://github.com/GabrieleBattaglia/MeTeOra/issues"
 "\n"
-"POT-Creation-Date: 2026-12-09 12:41+0100\n"
+"POT-Creation-Date: 2026-12-09 14:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1771,11 +1771,11 @@ msgid "canali della sorgente"
 msgstr ""
 
 #. Traduttori: i canali di una registrazione.
-#: finestra.py:835 registrazioni.py:264
+#: finestra.py:835 registrazioni.py:265
 msgid "mono"
 msgstr ""
 
-#: finestra.py:835 registrazioni.py:264
+#: finestra.py:835 registrazioni.py:265
 msgid "stereo"
 msgstr ""
 
@@ -2139,7 +2139,7 @@ msgstr ""
 #. Traduttori: il titolo della traccia di sottotitoli scritta dalla passata dei
 #. sottotitoli impressi nel video.
 #: finestra.py:991 finestra.py:1010 finestra.py:10888 finestra.py:13876
-#: motore.py:2064
+#: motore.py:2067
 msgid "Sottotitoli impressi"
 msgstr ""
 
@@ -10797,51 +10797,51 @@ msgstr ""
 msgid "nessun server"
 msgstr ""
 
-#: registrazioni.py:165
+#: registrazioni.py:166
 msgid "Registrazione"
 msgstr ""
 
 #. Traduttori: il marker di un capitolo senza nome di una puntata registrata,
 #. come Capitolo 3.
-#: registrazioni.py:188
+#: registrazioni.py:189
 #, python-brace-format
 msgid "Capitolo {numero}"
 msgstr ""
 
 #. Traduttori: la profondita' di una registrazione WAV a 32 bit in virgola
 #. mobile.
-#: registrazioni.py:225
+#: registrazioni.py:226
 msgid "32 bit in virgola mobile"
 msgstr ""
 
 #. Traduttori: la profondita' di una registrazione senza perdita, come 24 bit.
-#: registrazioni.py:227
+#: registrazioni.py:228
 #, python-brace-format
 msgid "{n} bit"
 msgstr ""
 
 #. Traduttori: il formato di una registrazione, come MP3 a 128 kbps, stereo,
 #. 44.1 kHz; i decimali col punto.
-#: registrazioni.py:268
+#: registrazioni.py:269
 #, python-brace-format
 msgid "{nome} a {kbps} kbps, {canali}, {khz} kHz"
 msgstr ""
 
 #. Traduttori: il formato di una registrazione senza perdita, come FLAC a 24
 #. bit, stereo, 48 kHz.
-#: registrazioni.py:270
+#: registrazioni.py:271
 #, python-brace-format
 msgid "{nome} a {bit}, {canali}, {khz} kHz"
 msgstr ""
 
 #. Traduttori: il nome del marker messo dove una registrazione riprende dopo
 #. una pausa, come Ripresa alle 16.05.
-#: registrazioni.py:785
+#: registrazioni.py:786
 #, python-brace-format
 msgid "Ripresa alle {ora}"
 msgstr ""
 
-#: registrazioni.py:1312 registrazioni.py:1367
+#: registrazioni.py:1313 registrazioni.py:1368
 msgid "le parti della registrazione non si uniscono"
 msgstr ""
 
