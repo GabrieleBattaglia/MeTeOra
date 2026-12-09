@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: MeTeOra 3.31.62\n"
+"Project-Id-Version: MeTeOra 3.31.63\n"
 "Report-Msgid-Bugs-To: https://github.com/GabrieleBattaglia/MeTeOra/issues"
 "\n"
-"POT-Creation-Date: 2026-12-08 22:54+0100\n"
+"POT-Creation-Date: 2026-12-09 10:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,7 +54,7 @@ msgstr ""
 
 #. Traduttori: il nome della voce nei messaggi d'errore del campo, come Barra
 #. dei comandi per il mouse: manca la risposta.
-#: barra.py:60 finestra.py:973 finestra.py:9970
+#: barra.py:60 finestra.py:973 finestra.py:9979
 msgid "Barra dei comandi per il mouse"
 msgstr ""
 
@@ -105,7 +105,7 @@ msgstr ""
 
 #. Traduttori: il titolo di un gruppo di pulsanti della barra dei comandi per
 #. il mouse.
-#: barra.py:82 finestra.py:8793
+#: barra.py:82 finestra.py:8802
 msgid "Volume"
 msgstr ""
 
@@ -554,7 +554,7 @@ msgstr ""
 msgid "&Chiudi"
 msgstr ""
 
-#: dialoghi.py:188 dialoghi.py:200 finestra.py:14297
+#: dialoghi.py:188 dialoghi.py:200 finestra.py:14306
 msgid "Aggiornamento di MeTeOra"
 msgstr ""
 
@@ -702,7 +702,7 @@ msgid ""
 "selezionate, Esc chiude."
 msgstr ""
 
-#: dialoghi.py:631 finestra.py:14468
+#: dialoghi.py:631 finestra.py:14477
 msgid "Cancella tutto"
 msgstr ""
 
@@ -787,7 +787,7 @@ msgstr ""
 #. Traduttori: nell'etichetta di un brano segnato come saltato, che
 #. l'avanzamento non suona.
 #. Traduttori: il brano di Dove sono, che l'avanzamento salta.
-#: filtro.py:69 finestra.py:3604 finestra.py:15284
+#: filtro.py:69 finestra.py:3604 finestra.py:15293
 msgid "saltato"
 msgstr ""
 
@@ -857,18 +857,18 @@ msgstr ""
 #. Traduttori: le risposte sì e no nelle informazioni sul computer della mail
 #. di Chiedi aiuto al PUB.
 #. Traduttori: la risposta sì, scritta nei campi delle impostazioni.
-#: filtro.py:220 finestra.py:9676 finestra.py:9679 finestra.py:9680
-#: finestra.py:9697 finestra.py:9704 finestra.py:9705 finestra.py:9952
-#: finestra.py:9959 finestra.py:9967 finestra.py:9976 finestra.py:9985
-#: finestra.py:9992 pub.py:61 valori.py:99
+#: filtro.py:220 finestra.py:9685 finestra.py:9688 finestra.py:9689
+#: finestra.py:9706 finestra.py:9713 finestra.py:9714 finestra.py:9961
+#: finestra.py:9968 finestra.py:9976 finestra.py:9985 finestra.py:9994
+#: finestra.py:10001 pub.py:61 valori.py:99
 msgid "sì"
 msgstr ""
 
 #. Traduttori: la risposta no, scritta nei campi delle impostazioni.
-#: filtro.py:220 finestra.py:9676 finestra.py:9679 finestra.py:9680
-#: finestra.py:9697 finestra.py:9704 finestra.py:9705 finestra.py:9952
-#: finestra.py:9959 finestra.py:9967 finestra.py:9976 finestra.py:9985
-#: finestra.py:9992 pub.py:61 valori.py:107
+#: filtro.py:220 finestra.py:9685 finestra.py:9688 finestra.py:9689
+#: finestra.py:9706 finestra.py:9713 finestra.py:9714 finestra.py:9961
+#: finestra.py:9968 finestra.py:9976 finestra.py:9985 finestra.py:9994
+#: finestra.py:10001 pub.py:61 valori.py:107
 msgid "no"
 msgstr ""
 
@@ -1632,7 +1632,7 @@ msgstr ""
 msgid "{nome}, speaker Cast, {modello}"
 msgstr ""
 
-#: finestra.py:732 finestra.py:10297
+#: finestra.py:732 finestra.py:10306
 #, python-brace-format
 msgid "{nome}, speaker Cast"
 msgstr ""
@@ -1849,19 +1849,19 @@ msgstr ""
 msgid "Volume uniforme (ReplayGain) non cambiato."
 msgstr ""
 
-#: finestra.py:933 finestra.py:13990
+#: finestra.py:933 finestra.py:13999
 msgid "Scheda audio"
 msgstr ""
 
-#: finestra.py:933 finestra.py:13992
+#: finestra.py:933 finestra.py:14001
 msgid "Scheda audio non cambiata."
 msgstr ""
 
-#: finestra.py:934 finestra.py:13917
+#: finestra.py:934 finestra.py:13926
 msgid "Scheda degli effetti"
 msgstr ""
 
-#: finestra.py:934 finestra.py:13919
+#: finestra.py:934 finestra.py:13928
 msgid "Scheda degli effetti non cambiata."
 msgstr ""
 
@@ -1915,11 +1915,11 @@ msgstr ""
 msgid "Riproduzione casuale (Ctrl+N, Maiuscolo+N) non cambiata."
 msgstr ""
 
-#: finestra.py:942 finestra.py:13870
+#: finestra.py:942 finestra.py:13879
 msgid "Modello della riproduzione casuale"
 msgstr ""
 
-#: finestra.py:942 finestra.py:13872
+#: finestra.py:942 finestra.py:13881
 msgid "Modello della riproduzione casuale non cambiato."
 msgstr ""
 
@@ -2021,15 +2021,15 @@ msgstr ""
 msgid "Tempo minimo di lettura in braille non cambiato."
 msgstr ""
 
-#: finestra.py:956 finestra.py:11421 finestra.py:11466 finestra.py:13785
+#: finestra.py:956 finestra.py:11430 finestra.py:11475 finestra.py:13794
 msgid "Banco dei suoni MIDI"
 msgstr ""
 
-#: finestra.py:956 finestra.py:11423 finestra.py:11468 finestra.py:13787
+#: finestra.py:956 finestra.py:11432 finestra.py:11477 finestra.py:13796
 msgid "Banco dei suoni MIDI non cambiato."
 msgstr ""
 
-#: finestra.py:958 finestra.py:13687 finestra.py:13763
+#: finestra.py:958 finestra.py:13696 finestra.py:13772
 msgid "Componenti aggiuntivi"
 msgstr ""
 
@@ -2041,11 +2041,11 @@ msgstr ""
 msgid "Formato e qualità delle registrazioni non cambiati."
 msgstr ""
 
-#: finestra.py:963 finestra.py:11574
+#: finestra.py:963 finestra.py:11583
 msgid "Cartella delle registrazioni"
 msgstr ""
 
-#: finestra.py:963 finestra.py:11577 finestra.py:11592
+#: finestra.py:963 finestra.py:11586 finestra.py:11601
 msgid "Cartella delle registrazioni non cambiata."
 msgstr ""
 
@@ -2070,7 +2070,7 @@ msgid "Punto lasciato dei file lunghi non cambiato."
 msgstr ""
 
 #. Traduttori: la lingua in cui si canta un brano.
-#: finestra.py:969 finestra.py:9773 tag.py:80
+#: finestra.py:969 finestra.py:9782 tag.py:80
 msgid "Lingua"
 msgstr ""
 
@@ -2108,7 +2108,7 @@ msgstr ""
 
 #. Traduttori: il nome della voce nei messaggi d'errore del campo, come Stato
 #. della selezione per lo screen reader: manca la risposta.
-#: finestra.py:974 finestra.py:9979
+#: finestra.py:974 finestra.py:9988
 msgid "Stato della selezione per lo screen reader"
 msgstr ""
 
@@ -2128,22 +2128,22 @@ msgstr ""
 msgid "Salva console"
 msgstr ""
 
-#: finestra.py:978 finestra.py:14516
+#: finestra.py:978 finestra.py:14525
 msgid "Importa marcatori"
 msgstr ""
 
-#: finestra.py:979 finestra.py:14341
+#: finestra.py:979 finestra.py:14350
 msgid "Associazioni dei formati"
 msgstr ""
 
 #. Traduttori: il titolo della traccia di sottotitoli scritta dalla passata dei
 #. sottotitoli impressi nel video.
-#: finestra.py:980 finestra.py:999 finestra.py:10832 finestra.py:13803
+#: finestra.py:980 finestra.py:999 finestra.py:10841 finestra.py:13812
 #: motore.py:2002
 msgid "Sottotitoli impressi"
 msgstr ""
 
-#: finestra.py:980 finestra.py:13805
+#: finestra.py:980 finestra.py:13814
 msgid "Sottotitoli impressi non cambiati."
 msgstr ""
 
@@ -2536,7 +2536,7 @@ msgstr ""
 
 #. Traduttori: il nome della playlist speciale dei brani preferiti.
 #: finestra.py:2163 finestra.py:5306 finestra.py:6353 finestra.py:6420
-#: finestra.py:15351 finestra.py:15376 playlist.py:33
+#: finestra.py:15360 finestra.py:15385 playlist.py:33
 msgid "Preferiti"
 msgstr ""
 
@@ -2547,15 +2547,15 @@ msgstr ""
 msgid "Playlist"
 msgstr ""
 
-#: finestra.py:2176 finestra.py:13044
+#: finestra.py:2176 finestra.py:13053
 msgid "Radio"
 msgstr ""
 
-#: finestra.py:2179 finestra.py:12530
+#: finestra.py:2179 finestra.py:12539
 msgid "Registrazioni"
 msgstr ""
 
-#: finestra.py:2181 finestra.py:9312
+#: finestra.py:2181 finestra.py:9321
 msgid "Apri file"
 msgstr ""
 
@@ -2573,7 +2573,7 @@ msgstr ""
 #. Traduttori: il nome della lista di un file aperto da solo, come in In
 #. riproduzione: C:\musica\a.mp3, file aperto.
 #. Traduttori: il nome della lista di un file aperto da solo.
-#: finestra.py:2458 finestra.py:9324 finestra.py:16779 statistiche.py:226
+#: finestra.py:2458 finestra.py:9333 finestra.py:16788 statistiche.py:226
 msgid "file aperto"
 msgstr ""
 
@@ -2778,8 +2778,8 @@ msgstr ""
 #. Traduttori: frase e' lo stato che il comando chiedeva, ed era gia' quello.
 #. Traduttori: frase dice la riproduzione casuale di adesso, come Riproduzione
 #. casuale spenta.
-#: finestra.py:2971 finestra.py:9237 finestra.py:10775 finestra.py:11252
-#: finestra.py:15814
+#: finestra.py:2971 finestra.py:9246 finestra.py:10784 finestra.py:11261
+#: finestra.py:15823
 #, python-brace-format
 msgid "Già così. {frase}"
 msgstr ""
@@ -2867,8 +2867,8 @@ msgstr ""
 msgid "Sottobrano {numero} di {totale}, {durata}"
 msgstr ""
 
-#: finestra.py:3588 finestra.py:3601 finestra.py:14468 finestra.py:14478
-#: finestra.py:17065
+#: finestra.py:3588 finestra.py:3601 finestra.py:14477 finestra.py:14487
+#: finestra.py:17074
 #, python-brace-format
 msgid "{n} marker"
 msgid_plural "{n} marker"
@@ -3091,11 +3091,11 @@ msgstr ""
 msgid "Importa playlist"
 msgstr ""
 
-#: finestra.py:4386 finestra.py:4819 finestra.py:4821 finestra.py:13171
+#: finestra.py:4386 finestra.py:4819 finestra.py:4821 finestra.py:13180
 msgid "Mostra altri risultati"
 msgstr ""
 
-#: finestra.py:4423 finestra.py:13081 finestra.py:13287
+#: finestra.py:4423 finestra.py:13090 finestra.py:13296
 msgid "Cerca contenuti"
 msgstr ""
 
@@ -3223,8 +3223,8 @@ msgstr ""
 
 #: finestra.py:4800 finestra.py:4812 finestra.py:4816 finestra.py:4829
 #: finestra.py:4851 finestra.py:4878 finestra.py:4893 finestra.py:4903
-#: finestra.py:12821 finestra.py:12826 finestra.py:12831 finestra.py:13289
-#: finestra.py:13291
+#: finestra.py:12830 finestra.py:12835 finestra.py:12840 finestra.py:13298
+#: finestra.py:13300
 msgid "Riproduci"
 msgstr ""
 
@@ -3268,11 +3268,11 @@ msgstr ""
 msgid "Ferma la ricerca"
 msgstr ""
 
-#: finestra.py:4823 finestra.py:12924 finestra.py:13276
+#: finestra.py:4823 finestra.py:12933 finestra.py:13285
 msgid "Mostra altre radio"
 msgstr ""
 
-#: finestra.py:4833 finestra.py:4862 finestra.py:13362
+#: finestra.py:4833 finestra.py:4862 finestra.py:13371
 msgid "Apri un indirizzo"
 msgstr ""
 
@@ -3280,7 +3280,7 @@ msgstr ""
 msgid "Rileggi dal sito"
 msgstr ""
 
-#: finestra.py:4836 finestra.py:4862 finestra.py:12832 finestra.py:13292
+#: finestra.py:4836 finestra.py:4862 finestra.py:12841 finestra.py:13301
 msgid "Copia l'indirizzo"
 msgstr ""
 
@@ -3313,17 +3313,17 @@ msgid "Apri la cartella"
 msgstr ""
 
 #: finestra.py:4852 finestra.py:4869 finestra.py:4871 finestra.py:4874
-#: finestra.py:4880 finestra.py:12828
+#: finestra.py:4880 finestra.py:12837
 msgid "Aggiorna"
 msgstr ""
 
 #: finestra.py:4861 finestra.py:4879 finestra.py:4893 finestra.py:4904
-#: finestra.py:5698 finestra.py:12831 finestra.py:13291
+#: finestra.py:5698 finestra.py:12840 finestra.py:13300
 msgid "Aggiungi alla playlist"
 msgstr ""
 
 #: finestra.py:4861 finestra.py:4866 finestra.py:4894 finestra.py:4905
-#: finestra.py:5698 finestra.py:12832 finestra.py:13292
+#: finestra.py:5698 finestra.py:12841 finestra.py:13301
 msgid "Aggiungi ai preferiti"
 msgstr ""
 
@@ -3348,11 +3348,11 @@ msgstr ""
 msgid "Togli il percorso"
 msgstr ""
 
-#: finestra.py:4885 finestra.py:17239
+#: finestra.py:4885 finestra.py:17248
 msgid "Riconosci questo disco"
 msgstr ""
 
-#: finestra.py:4889 finestra.py:17155
+#: finestra.py:4889 finestra.py:17164
 msgid "Togli le voci mancanti"
 msgstr ""
 
@@ -3417,7 +3417,7 @@ msgstr ""
 msgid "Non ho potuto rinominare {file}."
 msgstr ""
 
-#: finestra.py:5149 finestra.py:14468 finestra.py:14478 finestra.py:14505
+#: finestra.py:5149 finestra.py:14477 finestra.py:14487 finestra.py:14514
 #: statistiche.py:1527 statistiche.py:1905 statistiche.py:1909
 #: statistiche.py:2313 statistiche.py:2319 statistiche.py:2352
 #, python-brace-format
@@ -3502,13 +3502,13 @@ msgstr ""
 
 #. Traduttori: il nome del ramo della plancia con gli indirizzi in rete aperti,
 #. le pagine dei siti.
-#: finestra.py:5303 finestra.py:5830 finestra.py:13042 finestra.py:13551
-#: finestra.py:15380 playlist.py:39
+#: finestra.py:5303 finestra.py:5830 finestra.py:13051 finestra.py:13560
+#: finestra.py:15389 playlist.py:39
 msgid "Indirizzi"
 msgstr ""
 
 #: finestra.py:5306 finestra.py:6333 finestra.py:6363 finestra.py:6422
-#: finestra.py:13043
+#: finestra.py:13052
 #, python-brace-format
 msgid "Playlist {nome}"
 msgstr ""
@@ -3605,8 +3605,8 @@ msgstr[1] ""
 msgid "Playlist: {quante}, con {brani} in tutto."
 msgstr ""
 
-#: finestra.py:5395 finestra.py:6249 finestra.py:7214 finestra.py:9553
-#: finestra.py:17064 finestra.py:17067 statistiche.py:1327 statistiche.py:1650
+#: finestra.py:5395 finestra.py:6249 finestra.py:7214 finestra.py:9562
+#: finestra.py:17073 finestra.py:17076 statistiche.py:1327 statistiche.py:1650
 #: statistiche.py:1754 statistiche.py:1766
 #, python-brace-format
 msgid "{n} brano"
@@ -3763,7 +3763,7 @@ msgstr ""
 msgid "{nome} è un percorso di rete, non una cartella da cestinare."
 msgstr ""
 
-#: finestra.py:5565 finestra.py:16531
+#: finestra.py:5565 finestra.py:16540
 #, python-brace-format
 msgid "Non riesco a leggere {nome}: {errore}."
 msgstr ""
@@ -3883,7 +3883,7 @@ msgid ""
 "playlist, playlist o marker."
 msgstr ""
 
-#: finestra.py:5781 finestra.py:6683 finestra.py:13552 finestra.py:14451
+#: finestra.py:5781 finestra.py:6683 finestra.py:13561 finestra.py:14460
 msgid "Eliminazione annullata."
 msgstr ""
 
@@ -4216,23 +4216,23 @@ msgid "in Questa rete"
 msgstr ""
 
 #. Traduttori: dove si cerca, come in Ricerca nei Preferiti.
-#: finestra.py:6353 finestra.py:15065 statistiche.py:165
+#: finestra.py:6353 finestra.py:15074 statistiche.py:165
 msgid "nei Preferiti"
 msgstr ""
 
 #. Traduttori: dove si cerca, come in Ricerca nei Preferiti in rete.
-#: finestra.py:6357 finestra.py:15071
+#: finestra.py:6357 finestra.py:15080
 msgid "nei Preferiti in rete"
 msgstr ""
 
 #. Traduttori: dove si cerca, come in Ricerca negli Indirizzi, il ramo degli
 #. indirizzi in rete.
-#: finestra.py:6360 finestra.py:15069
+#: finestra.py:6360 finestra.py:15078
 msgid "negli Indirizzi"
 msgstr ""
 
 #. Traduttori: dove si cerca, come in Ricerca nella playlist Rock.
-#: finestra.py:6363 finestra.py:15067 finestra.py:15073
+#: finestra.py:6363 finestra.py:15076 finestra.py:15082
 #, python-brace-format
 msgid "nella playlist {nome}"
 msgstr ""
@@ -4259,13 +4259,13 @@ msgstr ""
 msgid "Ricerca annullata."
 msgstr ""
 
-#: finestra.py:6403 finestra.py:9597 finestra.py:16553
+#: finestra.py:6403 finestra.py:9606 finestra.py:16562
 #, python-brace-format
 msgid "Nella ricerca non capisco: {errore}"
 msgstr ""
 
 #. Traduttori: la radice dell'albero dei risultati di una ricerca.
-#: finestra.py:6427 finestra.py:6442 finestra.py:15353 finestra.py:15385
+#: finestra.py:6427 finestra.py:6442 finestra.py:15362 finestra.py:15394
 #: ricerca.py:355
 msgid "Risultati"
 msgstr ""
@@ -4345,7 +4345,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:6584 finestra.py:13183
+#: finestra.py:6584 finestra.py:13192
 #, python-brace-format
 msgid "Ricerca di {testo} finita: {n} risultato."
 msgid_plural "Ricerca di {testo} finita: {n} risultati."
@@ -4694,7 +4694,7 @@ msgstr[1] ""
 
 #. Traduttori: il sottoramo delle radio ascoltate di recente, come Recenti, 12
 #. radio.
-#: finestra.py:6937 finestra.py:12849
+#: finestra.py:6937 finestra.py:12858
 #, python-brace-format
 msgid "Recenti, {n} radio"
 msgid_plural "Recenti, {n} radio"
@@ -4845,7 +4845,7 @@ msgstr ""
 msgid "Fine: nessun brano si riesce a suonare."
 msgstr ""
 
-#: finestra.py:7864 finestra.py:15035 finestra.py:15278 finestra.py:15481
+#: finestra.py:7864 finestra.py:15044 finestra.py:15287 finestra.py:15490
 msgid "Non sta suonando niente."
 msgstr ""
 
@@ -5151,12 +5151,12 @@ msgstr ""
 msgid "Il salto indietro resta di {durata}."
 msgstr ""
 
-#: finestra.py:8574 finestra.py:10088
+#: finestra.py:8574 finestra.py:10097
 #, python-brace-format
 msgid "Il salto avanti ora è di {durata}."
 msgstr ""
 
-#: finestra.py:8574 finestra.py:10087
+#: finestra.py:8574 finestra.py:10096
 #, python-brace-format
 msgid "Il salto indietro ora è di {durata}."
 msgstr ""
@@ -5167,7 +5167,7 @@ msgstr ""
 msgid "{tempo} di {durata}"
 msgstr ""
 
-#: finestra.py:8594 finestra.py:15322
+#: finestra.py:8594 finestra.py:15331
 msgid "il tempo non si sa ancora"
 msgstr ""
 
@@ -5187,135 +5187,139 @@ msgstr ""
 msgid "I salti indietro e avanti sono di nuovo di {durata}."
 msgstr ""
 
-#: finestra.py:8634
+#: finestra.py:8635
 #, python-brace-format
 msgid "Il brano dura {durata}."
 msgstr ""
 
-#: finestra.py:8634
+#: finestra.py:8635
 msgid "La durata del brano non si sa ancora."
 msgstr ""
 
 #. Traduttori: dura e' la frase sulla durata del brano, come Il brano dura
 #. 3:45.
-#: finestra.py:8636
+#: finestra.py:8637
 #, python-brace-format
 msgid ""
 "A che tempo andare? Minuti e secondi, per esempio 1:30, o dalla fine con "
 "il meno, per esempio -12. {dura}"
 msgstr ""
 
-#: finestra.py:8637
+#: finestra.py:8638
 msgid "Vai al tempo"
 msgstr ""
 
-#: finestra.py:8639
+#: finestra.py:8640
 msgid "Vai al tempo annullato."
 msgstr ""
 
-#: finestra.py:8644
+#: finestra.py:8648
+msgid "Mentre il campo era aperto è partito un altro brano: non salto."
+msgstr ""
+
+#: finestra.py:8653
 #, python-brace-format
 msgid "{testo} non è un tempo dentro il brano."
 msgstr ""
 
 #. Traduttori: tempo e' il punto d'arrivo nel brano, durata quella del brano,
 #. come 1:20 di 3:45.
-#: finestra.py:8648 finestra.py:10660
+#: finestra.py:8657 finestra.py:10669
 #, python-brace-format
 msgid "Vado a {tempo} di {durata}."
 msgstr ""
 
-#: finestra.py:8649 finestra.py:10662
+#: finestra.py:8658 finestra.py:10671
 #, python-brace-format
 msgid "Vado a {tempo}."
 msgstr ""
 
-#: finestra.py:8670
+#: finestra.py:8679
 msgid "Il volume non si legge."
 msgstr ""
 
-#: finestra.py:8670
+#: finestra.py:8679
 #, python-brace-format
 msgid "Il volume di {nome} non si legge."
 msgstr ""
 
-#: finestra.py:8695
+#: finestra.py:8704
 #, python-brace-format
 msgid "Volume già al massimo, {volume}."
 msgstr ""
 
-#: finestra.py:8696
+#: finestra.py:8705
 #, python-brace-format
 msgid "Volume di {nome} già al massimo, {volume}."
 msgstr ""
 
-#: finestra.py:8698
+#: finestra.py:8707
 #, python-brace-format
 msgid "Volume già al minimo, {volume}."
 msgstr ""
 
-#: finestra.py:8699
+#: finestra.py:8708
 #, python-brace-format
 msgid "Volume di {nome} già al minimo, {volume}."
 msgstr ""
 
-#: finestra.py:8701
+#: finestra.py:8710
 #, python-brace-format
 msgid "Volume già a {volume}."
 msgstr ""
 
-#: finestra.py:8702
+#: finestra.py:8711
 #, python-brace-format
 msgid "Volume di {nome} già a {volume}."
 msgstr ""
 
-#: finestra.py:8706 finestra.py:8832
+#: finestra.py:8715 finestra.py:8841
 #, python-brace-format
 msgid "Oltre il {pieno} si amplifica solo sulle schede del PC."
 msgstr ""
 
-#: finestra.py:8721
+#: finestra.py:8730
 #, python-brace-format
 msgid "Volume di {nome} {volume}."
 msgstr ""
 
-#: finestra.py:8723
+#: finestra.py:8732
 #, python-brace-format
 msgid "Volume {volume}, amplificato oltre il {pieno}."
 msgstr ""
 
-#: finestra.py:8725
+#: finestra.py:8734
 #, python-brace-format
 msgid "Volume {volume}."
 msgstr ""
 
-#: finestra.py:8741
+#: finestra.py:8750
 #, python-brace-format
 msgid "Volume {volume}, amplificato oltre il {pieno}, da 0 a {massimo}."
 msgstr ""
 
-#: finestra.py:8742
+#: finestra.py:8751
 #, python-brace-format
 msgid "Volume {volume}, da 0 a {massimo}."
 msgstr ""
 
-#: finestra.py:8744
+#: finestra.py:8753
 #, python-brace-format
 msgid "Volume di {nome} {volume}, amplificato oltre il {pieno}, da 0 a {massimo}."
 msgstr ""
 
-#: finestra.py:8745
+#: finestra.py:8754
 #, python-brace-format
 msgid "Volume di {nome} {volume}, da 0 a {massimo}."
 msgstr ""
 
-#: finestra.py:8748
+#: finestra.py:8757
 #, python-brace-format
 msgid "Ctrl e Maiuscolo con M lo riportano a {volume}."
 msgstr ""
 
 #. Traduttori: massimo e' 300, volume quello di adesso.
-#: finestra.py:8791
+#: finestra.py:8800
 #, python-brace-format
 msgid ""
 "Volume, da 0 a {massimo}: oltre il {pieno} si amplifica, e 0 fa da muto. "
@@ -5324,200 +5328,200 @@ msgstr ""
 
 #. Traduttori: nome e' quello dello speaker, come Cucina; volume quello di
 #. adesso.
-#: finestra.py:8796
+#: finestra.py:8805
 #, python-brace-format
 msgid "Volume di {nome}, da 0 a {massimo}: 0 fa da muto. Adesso è {volume}."
 msgstr ""
 
-#: finestra.py:8797
+#: finestra.py:8806
 #, python-brace-format
 msgid "Volume di {nome}"
 msgstr ""
 
-#: finestra.py:8809
+#: finestra.py:8818
 msgid "Volume non cambiato."
 msgstr ""
 
-#: finestra.py:8811
+#: finestra.py:8820
 #, python-brace-format
 msgid "Volume non cambiato: resta {volume}."
 msgstr ""
 
-#: finestra.py:8814
+#: finestra.py:8823
 msgid "sul PC"
 msgstr ""
 
-#: finestra.py:8814
+#: finestra.py:8823
 #, python-brace-format
 msgid "su {nome}"
 msgstr ""
 
 #. Traduttori: dove e' sul PC, o su con il nome dello speaker, come su Cucina.
-#: finestra.py:8816
+#: finestra.py:8825
 #, python-brace-format
 msgid ""
 "Mentre il campo era aperto la musica è passata {dove}: volume non "
 "cambiato."
 msgstr ""
 
-#: finestra.py:8824
+#: finestra.py:8833
 #, python-brace-format
 msgid "{errore} Volume non cambiato."
 msgstr ""
 
-#: finestra.py:8853
+#: finestra.py:8862
 #, python-brace-format
 msgid "Il volume non è stato portato al massimo o a zero: resta {volume}."
 msgstr ""
 
-#: finestra.py:8884
+#: finestra.py:8893
 #, python-brace-format
 msgid ""
 "Passo del volume {passo}, da {minimo} a {massimo}; il predefinito è "
 "{predefinito}."
 msgstr ""
 
-#: finestra.py:8892
+#: finestra.py:8901
 #, python-brace-format
 msgid "Passo del volume già al massimo, {passo}."
 msgstr ""
 
-#: finestra.py:8894
+#: finestra.py:8903
 #, python-brace-format
 msgid "Passo del volume già al minimo, {passo}."
 msgstr ""
 
-#: finestra.py:8896
+#: finestra.py:8905
 #, python-brace-format
 msgid "Passo del volume già {passo}."
 msgstr ""
 
-#: finestra.py:8901
+#: finestra.py:8910
 #, python-brace-format
 msgid ""
 "Passo del volume {passo}: Ctrl e Maiuscolo con M cambiano il volume di "
 "{passo}."
 msgstr ""
 
-#: finestra.py:8955
+#: finestra.py:8964
 #, python-brace-format
 msgid ""
 "Velocità {velocita} e tono {tono}: Ctrl e Maiuscolo con A e con F li "
 "riportano al normale."
 msgstr ""
 
-#: finestra.py:8958
+#: finestra.py:8967
 #, python-brace-format
 msgid "Velocità {velocita}: Ctrl e Maiuscolo con A la riportano al normale."
 msgstr ""
 
-#: finestra.py:8960
+#: finestra.py:8969
 #, python-brace-format
 msgid "Tono {tono}: Ctrl e Maiuscolo con F lo riportano al normale."
 msgstr ""
 
-#: finestra.py:8966
+#: finestra.py:8975
 #, python-brace-format
 msgid "Velocità {velocita}, la normale."
 msgstr ""
 
-#: finestra.py:8967
+#: finestra.py:8976
 #, python-brace-format
 msgid "Velocità {velocita}."
 msgstr ""
 
-#: finestra.py:8972
+#: finestra.py:8981
 #, python-brace-format
 msgid "Tono {tono}, il normale."
 msgstr ""
 
-#: finestra.py:8973
+#: finestra.py:8982
 #, python-brace-format
 msgid "Tono {tono}."
 msgstr ""
 
 #. Traduttori: il soggetto di frasi come La velocità su Cucina non vale: vale
 #. sulle schede del PC.
-#: finestra.py:8979
+#: finestra.py:8988
 msgid "La velocità"
 msgstr ""
 
-#: finestra.py:8985
+#: finestra.py:8994
 #, python-brace-format
 msgid "Velocità già al massimo, {velocita}."
 msgstr ""
 
-#: finestra.py:8987
+#: finestra.py:8996
 #, python-brace-format
 msgid "Velocità già al minimo, {velocita}."
 msgstr ""
 
-#: finestra.py:9015
+#: finestra.py:9024
 #, python-brace-format
 msgid "Velocità {velocita}, la normale, da {minima} a {massima}."
 msgstr ""
 
-#: finestra.py:9017
+#: finestra.py:9026
 #, python-brace-format
 msgid "Velocità {velocita}, da {minima} a {massima}."
 msgstr ""
 
 #. Traduttori: il soggetto di frasi come La velocità su Cucina non vale: vale
 #. sulle schede del PC.
-#: finestra.py:9024
+#: finestra.py:9033
 msgid "Il tono"
 msgstr ""
 
-#: finestra.py:9030
+#: finestra.py:9039
 #, python-brace-format
 msgid "Tono già al massimo, {tono}."
 msgstr ""
 
-#: finestra.py:9032
+#: finestra.py:9041
 #, python-brace-format
 msgid "Tono già al minimo, {tono}."
 msgstr ""
 
-#: finestra.py:9060
+#: finestra.py:9069
 #, python-brace-format
 msgid "Tono {tono}, il normale, da {minimo} a {massimo}."
 msgstr ""
 
-#: finestra.py:9062
+#: finestra.py:9071
 #, python-brace-format
 msgid "Tono {tono}, da {minimo} a {massimo}."
 msgstr ""
 
 #. Traduttori: il soggetto di frasi come La velocità su Cucina non vale: vale
 #. sulle schede del PC.
-#: finestra.py:9086 finestra.py:9150 finestra.py:9181 finestra.py:9192
+#: finestra.py:9095 finestra.py:9159 finestra.py:9190 finestra.py:9201
 msgid "L'equalizzatore"
 msgstr ""
 
 #. Traduttori: banda e' come Banda 3, 400 Hz, guadagno come +2 dB.
-#: finestra.py:9092
+#: finestra.py:9101
 #, python-brace-format
 msgid "{banda}: {guadagno}. È la prima."
 msgstr ""
 
-#: finestra.py:9093
+#: finestra.py:9102
 #, python-brace-format
 msgid "{banda}: {guadagno}. È l'ultima."
 msgstr ""
 
-#: finestra.py:9110
+#: finestra.py:9119
 #, python-brace-format
 msgid "Banda {numero} di {totale}, {frequenza} Hz: {guadagno}."
 msgstr ""
 
 #. Traduttori: banda e' come Banda 3, 400 Hz, guadagno come +2 dB; minimo e
 #. massimo i guadagni ai limiti.
-#: finestra.py:9117
+#: finestra.py:9126
 #, python-brace-format
 msgid "{banda}: {guadagno}, da {minimo} a {massimo}."
 msgstr ""
 
-#: finestra.py:9124
+#: finestra.py:9133
 #, python-brace-format
 msgid "Equalizzatore piatto: tutte le {n} bande a 0 dB."
 msgid_plural "Equalizzatore piatto: tutte le {n} bande a 0 dB."
@@ -5526,119 +5530,119 @@ msgstr[1] ""
 
 #. Traduttori: curva sono i guadagni di tutte le bande, come 60 Hz +2 dB, 150
 #. Hz 0 dB.
-#: finestra.py:9128
+#: finestra.py:9137
 #, python-brace-format
 msgid "Equalizzatore: {curva}."
 msgstr ""
 
 #. Traduttori: banda e' come Banda 3, 400 Hz, guadagno come +2 dB.
-#: finestra.py:9157
+#: finestra.py:9166
 #, python-brace-format
 msgid "{banda}: {guadagno}, il massimo."
 msgstr ""
 
-#: finestra.py:9158
+#: finestra.py:9167
 #, python-brace-format
 msgid "{banda}: {guadagno}, il minimo."
 msgstr ""
 
 #. Traduttori: banda e' come Banda 3, 400 Hz, guadagno come 0 dB; azzerata si
 #. riferisce alla banda.
-#: finestra.py:9188
+#: finestra.py:9197
 #, python-brace-format
 msgid "{banda}: {guadagno}, azzerata."
 msgstr ""
 
-#: finestra.py:9195
+#: finestra.py:9204
 msgid "Equalizzatore azzerato, tutte a 0 dB."
 msgstr ""
 
 #. Traduttori: dissolvenza e' come accesa, 4 secondi, oppure spenta.
-#: finestra.py:9200 finestra.py:9217 finestra.py:9293
+#: finestra.py:9209 finestra.py:9226 finestra.py:9302
 #, python-brace-format
 msgid "Dissolvenza {dissolvenza}."
 msgstr ""
 
 #. Traduttori: il soggetto di frasi come La velocità su Cucina non vale: vale
 #. sulle schede del PC.
-#: finestra.py:9205 finestra.py:9275
+#: finestra.py:9214 finestra.py:9284
 msgid "La dissolvenza"
 msgstr ""
 
 #. Traduttori: dissolvenza e' come accesa, 4 secondi, oppure spenta.
-#: finestra.py:9211
+#: finestra.py:9220
 #, python-brace-format
 msgid "La dissolvenza è già {dissolvenza}."
 msgstr ""
 
-#: finestra.py:9266
+#: finestra.py:9275
 #, python-brace-format
 msgid ""
 "Durata della dissolvenza {durata}, da {minima} a {massima}; la "
 "dissolvenza è accesa."
 msgstr ""
 
-#: finestra.py:9268
+#: finestra.py:9277
 #, python-brace-format
 msgid ""
 "Durata della dissolvenza {durata}, da {minima} a {massima}; la "
 "dissolvenza è spenta."
 msgstr ""
 
-#: finestra.py:9282
+#: finestra.py:9291
 #, python-brace-format
 msgid "Durata della dissolvenza già al massimo, {durata}."
 msgstr ""
 
-#: finestra.py:9284
+#: finestra.py:9293
 #, python-brace-format
 msgid "Durata della dissolvenza già al minimo, {durata}."
 msgstr ""
 
-#: finestra.py:9286
+#: finestra.py:9295
 #, python-brace-format
 msgid "Durata della dissolvenza già {durata}."
 msgstr ""
 
-#: finestra.py:9314
+#: finestra.py:9323
 msgid "Nessun file aperto."
 msgstr ""
 
-#: finestra.py:9421 finestra.py:9578
+#: finestra.py:9430 finestra.py:9587
 #, python-brace-format
 msgid "Non riesco a salvare le statistiche: {errore}."
 msgstr ""
 
 #. Traduttori: il record della ricerca nelle statistiche; testo e' cio' che si
 #. e' cercato.
-#: finestra.py:9480
+#: finestra.py:9489
 #, python-brace-format
 msgid "{testo} in tutto MeTeOra"
 msgstr ""
 
 #. Traduttori: brani e' come 12 brani, 45 minuti.
-#: finestra.py:9527
+#: finestra.py:9536
 #, python-brace-format
 msgid "Playlist: {n}, con {brani}."
 msgstr ""
 
-#: finestra.py:9527
+#: finestra.py:9536
 msgid "Playlist: nessuna, oltre ai Preferiti."
 msgstr ""
 
 #. Traduttori: brani e' come 12 brani, 45 minuti.
-#: finestra.py:9529
+#: finestra.py:9538
 #, python-brace-format
 msgid "Preferiti: {brani}."
 msgstr ""
 
 #. Traduttori: brani e' come 3 brani, 2 ore.
-#: finestra.py:9531
+#: finestra.py:9540
 #, python-brace-format
 msgid "Preferiti in rete: {brani}."
 msgstr ""
 
-#: finestra.py:9534
+#: finestra.py:9543
 #, python-brace-format
 msgid "La playlist più lunga: {nome}, {n} brano."
 msgid_plural "La playlist più lunga: {nome}, {n} brani."
@@ -5646,7 +5650,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: marker e' quanti marker ci sono in tutto, n su quanti brani.
-#: finestra.py:9539
+#: finestra.py:9548
 #, python-brace-format
 msgid "Marker di adesso: {marker}, su {n} brano."
 msgid_plural "Marker di adesso: {marker}, su {n} brani."
@@ -5654,116 +5658,116 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: n e' quanti marker ha il brano.
-#: finestra.py:9544
+#: finestra.py:9553
 #, python-brace-format
 msgid "Il brano con più marker adesso: {nome}, {n}."
 msgstr ""
 
-#: finestra.py:9545
+#: finestra.py:9554
 #, python-brace-format
 msgid "File lunghi con un punto da riprendere: {n}."
 msgstr ""
 
-#: finestra.py:9546
+#: finestra.py:9555
 #, python-brace-format
 msgid "Percorsi di rete scritti a mano: {n}."
 msgstr ""
 
 #. Traduttori: segue come 12 brani, 45 minuti; n sono i brani di cui la durata
 #. non si sa.
-#: finestra.py:9558
+#: finestra.py:9567
 #, python-brace-format
 msgid ", più {n} di cui la durata non si sa"
 msgid_plural ", più {n} di cui la durata non si sa"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:9564
+#: finestra.py:9573
 msgid ""
 "Azzero tutte le statistiche? I conti ripartono da zero, e non si torna "
 "indietro; restano la data della prima raccolta e quante volte le hai "
 "azzerate. La copia dell'ultimo avvio resta nella cartella copie."
 msgstr ""
 
-#: finestra.py:9565
+#: finestra.py:9574
 msgid "Azzera le statistiche"
 msgstr ""
 
-#: finestra.py:9566
+#: finestra.py:9575
 msgid "Le statistiche restano come sono."
 msgstr ""
 
-#: finestra.py:9570
+#: finestra.py:9579
 msgid "Statistiche azzerate: i conti ripartono da adesso."
 msgstr ""
 
-#: finestra.py:9586
+#: finestra.py:9595
 msgid "Cerca nelle statistiche"
 msgstr ""
 
-#: finestra.py:9588
+#: finestra.py:9597
 msgid "Ricerca nelle statistiche annullata."
 msgstr ""
 
-#: finestra.py:9592
+#: finestra.py:9601
 msgid "Ricerca nelle statistiche annullata: il testo è vuoto."
 msgstr ""
 
 #. Traduttori: la voce Dimensione del karaoke a tutto schermo, come Dimensione
 #. del karaoke a tutto schermo: la riga da cantare alta il 10% dello schermo.
-#: finestra.py:9687
+#: finestra.py:9696
 #, python-brace-format, python-format
 msgid "la riga da cantare alta il {percentuale}% dello schermo"
 msgstr ""
 
 #. Traduttori: le celle della barra braille a 0, come Celle della barra
 #. braille: 0, il testo intero.
-#: finestra.py:9690
+#: finestra.py:9699
 msgid "0, il testo intero"
 msgstr ""
 
-#: finestra.py:9696
+#: finestra.py:9705
 msgid "la apre in Esplora risorse, come Ctrl e Alt con R"
 msgstr ""
 
 #. Traduttori: la voce Punto lasciato dei file lunghi, come Punto lasciato dei
 #. file lunghi: oltre 30 minuti, oppure mai.
-#: finestra.py:9699
+#: finestra.py:9708
 #, python-brace-format
 msgid "oltre {n} minuto"
 msgid_plural "oltre {n} minuti"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:9699
+#: finestra.py:9708
 msgid "mai"
 msgstr ""
 
-#: finestra.py:9707
+#: finestra.py:9716
 msgid "scrive la console in un file di testo"
 msgstr ""
 
-#: finestra.py:9709
+#: finestra.py:9718
 msgid "da un file esportato da MeTeOra"
 msgstr ""
 
-#: finestra.py:9710
+#: finestra.py:9719
 msgid "Apri con MeTeOra e app predefinite di Windows"
 msgstr ""
 
-#: finestra.py:9710
+#: finestra.py:9719
 msgid "solo dal programma compilato"
 msgstr ""
 
-#: finestra.py:9712
+#: finestra.py:9721
 msgid "offri un caffè all'autore, con PayPal"
 msgstr ""
 
-#: finestra.py:9713
+#: finestra.py:9722
 msgid "prepara la mail che ti iscrive alla lista di supporto"
 msgstr ""
 
-#: finestra.py:9714
+#: finestra.py:9723
 msgid ""
 "prepara una mail alla lista, con la tua domanda e le informazioni del "
 "computer"
@@ -5771,85 +5775,85 @@ msgstr ""
 
 #. Traduttori: la voce Equalizzatore, come Equalizzatore: piatto, tutte le
 #. bande a 0 dB.
-#: finestra.py:9723
+#: finestra.py:9732
 msgid "piatto, tutte le bande a 0 dB"
 msgstr ""
 
 #. Traduttori: la voce Colore della riga da cantare, come Colore della riga da
 #. cantare: automatico, quello che risalta di più sullo sfondo della console.
-#: finestra.py:9730
+#: finestra.py:9739
 msgid "automatico, quello che risalta di più sullo sfondo della console"
 msgstr ""
 
 #. Traduttori: la voce Dimensioni dei caratteri, come Dimensioni dei caratteri:
 #. quelle di Windows.
-#: finestra.py:9736
+#: finestra.py:9745
 msgid "quelle di Windows"
 msgstr ""
 
 #. Traduttori: area e' una delle tre aree della finestra, come plancia.
-#: finestra.py:9738
+#: finestra.py:9747
 #, python-brace-format
 msgid "{area} di Windows"
 msgstr ""
 
 #. Traduttori: la voce Colori dei caratteri o Colori dello sfondo, come Colori
 #. dello sfondo: quelli di Windows.
-#: finestra.py:9744
+#: finestra.py:9753
 msgid "quelli di Windows"
 msgstr ""
 
 #. Traduttori: segue i colori delle aree scelte, come plancia 31.31.31; le
 #. altre sono le aree della finestra.
-#: finestra.py:9747
+#: finestra.py:9756
 msgid "; le altre aree di Windows"
 msgstr ""
 
 #. Traduttori: la voce Marcatori, come Marcatori: 12 in 3 file, oppure nessuno;
 #. marker sono i marker, n i file.
-#: finestra.py:9753
+#: finestra.py:9762
 #, python-brace-format
 msgid "{marker} in {n} file"
 msgid_plural "{marker} in {n} file"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:9753
+#: finestra.py:9762
 msgid "nessuno"
 msgstr ""
 
-#: finestra.py:9759
+#: finestra.py:9768
 #, python-brace-format
 msgid "{adesso}; dal riavvio {prossima}"
 msgstr ""
 
-#: finestra.py:9771
+#: finestra.py:9780
 #, python-brace-format
 msgid "{nome}, codice {codice}"
 msgstr ""
 
-#: finestra.py:9775
+#: finestra.py:9784
 msgid "Lingua: non cambiata."
 msgstr ""
 
-#: finestra.py:9779
+#: finestra.py:9788
 #, python-brace-format
 msgid ""
 "La lingua resta {lingua}: per ora MeTeOra parla solo questa, e le altre "
 "lingue arrivano con le traduzioni, come spiega il manuale."
 msgstr ""
 
-#: finestra.py:9785
+#: finestra.py:9794
 #, python-brace-format
 msgid "La lingua resta {lingua}."
 msgstr ""
 
-#: finestra.py:9788
+#: finestra.py:9797
 #, python-brace-format
 msgid "La lingua sarà {lingua} dal prossimo avvio di MeTeOra."
 msgstr ""
 
-#: finestra.py:9871
+#: finestra.py:9880
 #, python-brace-format
 msgid ""
 "Il volume della musica, da 0 a {massimo}: {pieno} è il livello originale "
@@ -5857,7 +5861,7 @@ msgid ""
 "distorsione, per gli audio registrati troppo bassi."
 msgstr ""
 
-#: finestra.py:9873
+#: finestra.py:9882
 msgid ""
 "Per esempio 80 o 150. Anche Ctrl e Maiuscolo con M lo cambiano, dalla "
 "finestra principale."
@@ -5865,118 +5869,118 @@ msgstr ""
 
 #. Traduttori: valore e' il valore di adesso della voce, come 80.
 #. Traduttori: valore e' come accesa, 4 secondi, oppure spenta.
-#: finestra.py:9875 finestra.py:9881 finestra.py:9908 finestra.py:9942
+#: finestra.py:9884 finestra.py:9890 finestra.py:9917 finestra.py:9951
 #, python-brace-format
 msgid "Adesso è {valore}."
 msgstr ""
 
-#: finestra.py:9878
+#: finestra.py:9887
 #, python-brace-format
 msgid ""
 "Di quanto cambiano il volume Ctrl e Maiuscolo con M: un numero intero da "
 "{minimo} a {massimo}."
 msgstr ""
 
-#: finestra.py:9880
+#: finestra.py:9889
 msgid ""
 "Per esempio 5. Anche Ctrl e Maiuscolo con il punto lo cambiano, dalla "
 "finestra principale."
 msgstr ""
 
-#: finestra.py:9885
+#: finestra.py:9894
 #, python-brace-format
 msgid ""
 "Quanto forte suonano gli effetti sonori, in percentuale, da 0 a "
 "{massimo}: 0 li zittisce. Il volume della musica non cambia."
 msgstr ""
 
-#: finestra.py:9887
+#: finestra.py:9896
 msgid "Per esempio 50, oppure 35%."
 msgstr ""
 
-#: finestra.py:9888
+#: finestra.py:9897
 #, python-brace-format
 msgid "Adesso è {percentuale}%."
 msgstr ""
 
-#: finestra.py:9892
+#: finestra.py:9901
 #, python-brace-format
 msgid ""
 "Di quanti secondi salta indietro Ctrl con Q: almeno {minimo}, anche con i"
 " decimali."
 msgstr ""
 
-#: finestra.py:9893
+#: finestra.py:9902
 msgid ""
 "Per esempio 10 o 2.5, oppure minuti e secondi come 1:30. Anche Ctrl con E"
 " lo cambia, dalla finestra principale."
 msgstr ""
 
-#: finestra.py:9895
+#: finestra.py:9904
 #, python-brace-format
 msgid ""
 "Di quanti secondi salta avanti Maiuscolo con Q: almeno {minimo}, anche "
 "con i decimali."
 msgstr ""
 
-#: finestra.py:9896
+#: finestra.py:9905
 msgid ""
 "Per esempio 10 o 2.5, oppure minuti e secondi come 1:30. Anche Maiuscolo "
 "con E lo cambia, dalla finestra principale."
 msgstr ""
 
 #. Traduttori: durata e' come 5 secondi.
-#: finestra.py:9900
+#: finestra.py:9909
 #, python-brace-format
 msgid "Adesso è di {durata}."
 msgstr ""
 
-#: finestra.py:9904
+#: finestra.py:9913
 #, python-brace-format
 msgid ""
 "La velocità di riproduzione, da {minima} a {massima}: 1 è la normale, "
 "meno di 1 rallenta, più di 1 accelera. Il tono non cambia."
 msgstr ""
 
-#: finestra.py:9906
+#: finestra.py:9915
 #, python-brace-format
 msgid ""
 "Va a passi di {passo}: un valore fra due passi va al più vicino. Per "
 "esempio 1.05 o 0.9."
 msgstr ""
 
-#: finestra.py:9907
+#: finestra.py:9916
 msgid ""
 "Anche Ctrl e Maiuscolo con A la cambiano, e premuti insieme la riportano "
 "a 1, dalla finestra principale."
 msgstr ""
 
-#: finestra.py:9911
+#: finestra.py:9920
 #, python-brace-format
 msgid ""
 "Il tono in semitoni, da -{massimo} a +{massimo}: 0 è il normale. La "
 "velocità non cambia, e l'equalizzatore segue il tono."
 msgstr ""
 
-#: finestra.py:9912
+#: finestra.py:9921
 msgid "Per esempio +2 per alzarlo di due semitoni, -3 per abbassarlo di tre."
 msgstr ""
 
-#: finestra.py:9913
+#: finestra.py:9922
 msgid ""
 "Anche Ctrl e Maiuscolo con F lo cambiano, e premuti insieme lo riportano "
 "a 0, dalla finestra principale."
 msgstr ""
 
 #. Traduttori: tono e' come +2 semitoni.
-#: finestra.py:9915
+#: finestra.py:9924
 #, python-brace-format
 msgid "Adesso è di {tono}."
 msgstr ""
 
 #. Traduttori: frequenze sono quelle delle bande prima dell'ultima, come 60,
 #. 150, 400; ultima e' quella dell'ultima banda.
-#: finestra.py:9920
+#: finestra.py:9929
 #, python-brace-format
 msgid ""
 "I guadagni della {n} banda dell'equalizzatore, in dB interi da -{massimo}"
@@ -5989,13 +5993,13 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:9925
+#: finestra.py:9934
 msgid ""
 "Un numero solo vale per tutte le bande, e il campo vuoto le riporta tutte"
 " a 0. Per esempio 0 0 +2 0 0 0 -3, oppure 3."
 msgstr ""
 
-#: finestra.py:9926
+#: finestra.py:9935
 msgid ""
 "Contro la saturazione il volume scende da solo quanto la banda più "
 "alzata: con una banda sola il suono non satura, con più bande vicine "
@@ -6003,7 +6007,7 @@ msgid ""
 "su conviene abbassare il volume."
 msgstr ""
 
-#: finestra.py:9928
+#: finestra.py:9937
 msgid ""
 "Anche Ctrl e Maiuscolo con U scelgono la banda, Ctrl e Maiuscolo con O la"
 " abbassano e la alzano, e premuti insieme la azzerano; Ctrl e Maiuscolo "
@@ -6015,13 +6019,13 @@ msgstr ""
 #. Traduttori: valore e' il valore di adesso della voce, come plancia 12,
 #. console di Windows.
 #. Traduttori: valore e' il valore di adesso della voce, come plancia 31.31.31.
-#: finestra.py:9931 finestra.py:10004 finestra.py:10019 finestra.py:10025
-#: finestra.py:10030 finestra.py:10045 finestra.py:10053 finestra.py:10059
+#: finestra.py:9940 finestra.py:10013 finestra.py:10028 finestra.py:10034
+#: finestra.py:10039 finestra.py:10054 finestra.py:10062 finestra.py:10068
 #, python-brace-format
 msgid "Adesso: {valore}."
 msgstr ""
 
-#: finestra.py:9936
+#: finestra.py:9945
 msgid ""
 "La dissolvenza incrociata: il brano che finisce sfuma mentre il seguente "
 "entra. Vale a ogni cambio di brano, da solo o con i tasti."
@@ -6029,7 +6033,7 @@ msgstr ""
 
 #. Traduttori: no e sì sono le risposte che il campo accetta, come nelle altre
 #. voci.
-#: finestra.py:9938
+#: finestra.py:9947
 #, python-brace-format
 msgid ""
 "Scrivi no per spegnerla, sì per accenderla, oppure i secondi, da {minima}"
@@ -6037,7 +6041,7 @@ msgid ""
 " esempio 4 o 2.5."
 msgstr ""
 
-#: finestra.py:9940
+#: finestra.py:9949
 msgid ""
 "Anche Maiuscolo con L la accende e Ctrl con L la spegne, e Ctrl e "
 "Maiuscolo con K ne cambiano la durata, dalla finestra principale."
@@ -6045,11 +6049,11 @@ msgstr ""
 
 #. Traduttori: il nome della voce nei messaggi d'errore del campo, come
 #. Riproduzione casuale: manca la risposta.
-#: finestra.py:9947
+#: finestra.py:9956
 msgid "Riproduzione casuale"
 msgstr ""
 
-#: finestra.py:9948
+#: finestra.py:9957
 msgid ""
 "Con la riproduzione casuale accesa, quando un brano finisce da solo il "
 "seguente si sceglie a caso, fra quelli che l'avanzamento automatico "
@@ -6060,28 +6064,28 @@ msgstr ""
 
 #. Traduttori: sì, no, s, n, 1, 0, acceso e spento sono le risposte che il
 #. campo accetta.
-#: finestra.py:9951
+#: finestra.py:9960
 msgid ""
 "Scrivi sì per accenderla, no per spegnerla; valgono anche s, n, 1, 0, "
 "acceso e spento. Anche Maiuscolo con N la accende, e Ctrl con N la "
 "spegne."
 msgstr ""
 
-#: finestra.py:9952 finestra.py:9976
+#: finestra.py:9961 finestra.py:9985
 msgid "Adesso è accesa."
 msgstr ""
 
-#: finestra.py:9952 finestra.py:9976
+#: finestra.py:9961 finestra.py:9985
 msgid "Adesso è spenta."
 msgstr ""
 
 #. Traduttori: il nome della voce nei messaggi d'errore del campo, come Video:
 #. manca la risposta.
-#: finestra.py:9955 statistiche.py:81
+#: finestra.py:9964 statistiche.py:81
 msgid "Video"
 msgstr ""
 
-#: finestra.py:9956
+#: finestra.py:9965
 msgid ""
 "Con il video acceso, quando parte un brano con il video si apre la sua "
 "finestra, sopra MeTeOra; allo stop sparisce. Spento, dei video si sente "
@@ -6090,28 +6094,28 @@ msgstr ""
 
 #. Traduttori: sì, no, s, n, 1, 0, acceso e spento sono le risposte che il
 #. campo accetta.
-#: finestra.py:9958
+#: finestra.py:9967
 msgid ""
 "Scrivi sì per accenderlo, no per spegnerlo; valgono anche s, n, 1, 0, "
 "acceso e spento. Anche Maiuscolo con F1 lo accende, e Ctrl con F1 lo "
 "spegne."
 msgstr ""
 
-#: finestra.py:9959 finestra.py:9985
+#: finestra.py:9968 finestra.py:9994
 msgid "Adesso è acceso."
 msgstr ""
 
-#: finestra.py:9959 finestra.py:9985
+#: finestra.py:9968 finestra.py:9994
 msgid "Adesso è spento."
 msgstr ""
 
 #. Traduttori: il nome della voce nei messaggi d'errore del campo, come
 #. Sottotitoli letti: manca la risposta.
-#: finestra.py:9962
+#: finestra.py:9971
 msgid "Sottotitoli letti"
 msgstr ""
 
-#: finestra.py:9963
+#: finestra.py:9972
 msgid ""
 "Con i sottotitoli letti accesi, ogni sottotitolo dei video va alla "
 "sintesi scelta qui sotto e si scrive nella console, anche con il video "
@@ -6120,29 +6124,29 @@ msgstr ""
 
 #. Traduttori: sì, no, s, n, 1, 0, acceso e spento sono le risposte che il
 #. campo accetta.
-#: finestra.py:9965
+#: finestra.py:9974
 msgid ""
 "Scrivi sì per accenderli, no per spegnerli; valgono anche s, n, 1, 0, "
 "acceso e spento. Maiuscolo con D li accende e sceglie la traccia "
 "seguente, Ctrl con D la precedente."
 msgstr ""
 
-#: finestra.py:9967
+#: finestra.py:9976
 msgid "Adesso sono accesi."
 msgstr ""
 
-#: finestra.py:9967
+#: finestra.py:9976
 msgid "Adesso sono spenti."
 msgstr ""
 
-#: finestra.py:9971
+#: finestra.py:9980
 msgid ""
 "Per chi vede: con la barra accesa, quando il mouse si muove sopra MeTeOra"
 " compare in basso una barra con i comandi della riproduzione, del volume,"
 " della velocità e del tono; sparisce dopo qualche secondo di mouse fermo."
 msgstr ""
 
-#: finestra.py:9973
+#: finestra.py:9982
 msgid ""
 "Non prende mai il fuoco e non si raggiunge con Tab: con la tastiera e lo "
 "screen reader non cambia niente."
@@ -6150,13 +6154,13 @@ msgstr ""
 
 #. Traduttori: sì, no, s, n, 1, 0, acceso e spento sono le risposte che il
 #. campo accetta.
-#: finestra.py:9975
+#: finestra.py:9984
 msgid ""
 "Scrivi sì per accenderla, no per spegnerla; valgono anche s, n, 1, 0, "
 "acceso e spento."
 msgstr ""
 
-#: finestra.py:9980
+#: finestra.py:9989
 msgid ""
 "Con lo stato acceso, nella plancia NVDA dice non selezionato sulle voci "
 "che non sono nella selezione multipla, come in Esplora risorse, per "
@@ -6164,7 +6168,7 @@ msgid ""
 "con Ctrl e la barra spaziatrice dice selezionato o non selezionato."
 msgstr ""
 
-#: finestra.py:9982
+#: finestra.py:9991
 msgid ""
 "Spento, la plancia risponde a NVDA come un albero di Windows, e se una "
 "voce è selezionata lo dice solo la console."
@@ -6172,7 +6176,7 @@ msgstr ""
 
 #. Traduttori: sì, no, s, n, 1, 0, acceso e spento sono le risposte che il
 #. campo accetta.
-#: finestra.py:9984
+#: finestra.py:9993
 msgid ""
 "Scrivi sì per accenderlo, no per spegnerlo; valgono anche s, n, 1, 0, "
 "acceso e spento."
@@ -6180,11 +6184,11 @@ msgstr ""
 
 #. Traduttori: il nome della voce nei messaggi d'errore del campo, come
 #. Inseguimento della plancia: manca la risposta.
-#: finestra.py:9988 valori.py:338
+#: finestra.py:9997 valori.py:338
 msgid "Inseguimento della plancia"
 msgstr ""
 
-#: finestra.py:9989
+#: finestra.py:9998
 msgid ""
 "Con l'inseguimento agganciato, a ogni cambio di brano la selezione della "
 "plancia va da sola su ciò che suona, senza spostare il fuoco."
@@ -6192,29 +6196,29 @@ msgstr ""
 
 #. Traduttori: sì, no, s, n, 1, 0, acceso e spento sono le risposte che il
 #. campo accetta.
-#: finestra.py:9991
+#: finestra.py:10000
 msgid ""
 "Scrivi sì per agganciarlo, no per sganciarlo; valgono anche s, n, 1, 0, "
 "acceso e spento. Anche Maiuscolo con F8 lo aggancia, e Ctrl con F8 lo "
 "sgancia."
 msgstr ""
 
-#: finestra.py:9992
+#: finestra.py:10001
 msgid "Adesso è agganciato."
 msgstr ""
 
-#: finestra.py:9992
+#: finestra.py:10001
 msgid "Adesso è sganciato."
 msgstr ""
 
-#: finestra.py:9998
+#: finestra.py:10007
 #, python-brace-format
 msgid ""
 "La dimensione dei caratteri in punti, da {minima} a {massima}: tre numeri"
 " separati da spazi, per plancia, console e cruscotto."
 msgstr ""
 
-#: finestra.py:10000
+#: finestra.py:10009
 #, python-brace-format
 msgid ""
 "Un numero solo vale per tutte e tre le aree. Per esempio 12, oppure 12 14"
@@ -6225,12 +6229,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:10002
+#: finestra.py:10011
 msgid "Il campo vuoto torna al carattere di Windows in tutte e tre le aree."
 msgstr ""
 
 #. Traduttori: p, c e t sono le lettere delle aree che il campo accetta.
-#: finestra.py:10009
+#: finestra.py:10018
 #, python-brace-format
 msgid ""
 "Il colore dei caratteri di ogni area: la lettera dell'area, p plancia, c "
@@ -6238,14 +6242,14 @@ msgid ""
 "e blu, separate dal punto."
 msgstr ""
 
-#: finestra.py:10010
+#: finestra.py:10019
 msgid ""
 "Più aree si separano con lo spazio. Per esempio p31.31.31 è un grigio "
 "scuro, c100.100.100 il bianco."
 msgstr ""
 
 #. Traduttori: p, c e t sono le lettere delle aree che il campo accetta.
-#: finestra.py:10013
+#: finestra.py:10022
 #, python-brace-format
 msgid ""
 "Il colore dello sfondo di ogni area: la lettera dell'area, p plancia, c "
@@ -6253,64 +6257,64 @@ msgid ""
 "e blu, separate dal punto."
 msgstr ""
 
-#: finestra.py:10014
+#: finestra.py:10023
 msgid ""
 "Più aree si separano con lo spazio. Per esempio t0.0.0 è il nero, "
 "c100.100.80 un giallo chiaro."
 msgstr ""
 
-#: finestra.py:10017
+#: finestra.py:10026
 msgid ""
 "La lettera da sola torna ai colori di Windows; le aree che non scrivi "
 "restano come sono."
 msgstr ""
 
-#: finestra.py:10022
+#: finestra.py:10031
 #, python-brace-format
 msgid ""
 "I file più lunghi di tanti minuti, da 0 a {massimo}, riprendono dal punto"
 " in cui li hai lasciati: audiolibri, podcast, film."
 msgstr ""
 
-#: finestra.py:10024
+#: finestra.py:10033
 msgid ""
 "I file più corti, come le canzoni, ripartono da capo. 0 vuol dire mai. Su"
 " un file ripreso, X lo fa ripartire da capo."
 msgstr ""
 
-#: finestra.py:10028
+#: finestra.py:10037
 #, python-brace-format
 msgid ""
 "Quanti millesimi di secondo prima del canto arriva il testo del karaoke: "
 "da 0 a {massimo}."
 msgstr ""
 
-#: finestra.py:10029
+#: finestra.py:10038
 msgid ""
 "Per esempio 500, mezzo secondo prima. Vale per i MIDI, i file LRC e i "
 "testi nei tag, non per i sottotitoli dei video."
 msgstr ""
 
-#: finestra.py:10033
+#: finestra.py:10042
 #, python-brace-format
 msgid ""
 "Quanto è alta la riga da cantare nella vista del karaoke a tutto schermo,"
 " in percentuale dell'altezza dello schermo: da {minima} a {massima}."
 msgstr ""
 
-#: finestra.py:10035
+#: finestra.py:10044
 #, python-brace-format
 msgid ""
 "Le tre righe prossime sono alte due terzi di lei. Per esempio {partenza},"
 " il valore di partenza, che si legge da qualche metro."
 msgstr ""
 
-#: finestra.py:10037
+#: finestra.py:10046
 #, python-brace-format
 msgid "Adesso: {valore}%."
 msgstr ""
 
-#: finestra.py:10040
+#: finestra.py:10049
 #, python-brace-format
 msgid ""
 "Il colore della riga da cantare nella vista del karaoke a tutto schermo: "
@@ -6318,165 +6322,165 @@ msgid ""
 "punto."
 msgstr ""
 
-#: finestra.py:10042
+#: finestra.py:10051
 msgid ""
 "Per esempio 100.100.0 è il giallo, 100.100.100 il bianco, 0.0.55 il blu "
 "scuro. Le righe prossime e lo sfondo hanno i colori della console."
 msgstr ""
 
-#: finestra.py:10043
+#: finestra.py:10052
 msgid ""
 "Il campo vuoto torna al colore automatico: sugli sfondi scuri il giallo, "
 "o il bianco, su quelli chiari il blu scuro, o il nero, quello che risalta"
 " più del testo della console."
 msgstr ""
 
-#: finestra.py:10048
+#: finestra.py:10057
 #, python-brace-format
 msgid ""
 "Quante celle ha la tua barra braille, da 0 a {massimo}: sottotitoli e "
 "karaoke arrivano in blocchi lunghi al più così, spezzati fra le parole."
 msgstr ""
 
-#: finestra.py:10050
+#: finestra.py:10059
 msgid ""
 "Ogni carattere conta una cella, come nel braille informatico a otto "
 "punti: con le tabelle a sei punti, dove maiuscole e numeri prendono più "
 "celle, scrivi qualche cella in meno."
 msgstr ""
 
-#: finestra.py:10052
+#: finestra.py:10061
 msgid "Per esempio 40; 0 manda il testo intero, senza dividerlo."
 msgstr ""
 
-#: finestra.py:10056
+#: finestra.py:10065
 #, python-brace-format
 msgid ""
 "Per quanti millesimi di secondo resta almeno ogni blocco sulla barra "
 "braille: da {minima} a {massima}."
 msgstr ""
 
-#: finestra.py:10058
+#: finestra.py:10067
 msgid ""
 "Per esempio 2000, il valore di partenza. I testi che arrivano prima "
 "aspettano il loro turno."
 msgstr ""
 
-#: finestra.py:10062
+#: finestra.py:10071
 #, python-brace-format
 msgid ""
 "Quante righe tiene la console: da {minimo} in su. Le più vecchie si "
 "tolgono dalla cima."
 msgstr ""
 
-#: finestra.py:10063
+#: finestra.py:10072
 msgid ""
 "Per esempio 2000, il valore di partenza. Un testo lungo, come le novità "
 "di F2, resta comunque intero."
 msgstr ""
 
-#: finestra.py:10064
+#: finestra.py:10073
 #, python-brace-format
 msgid "Adesso ne tiene {n}."
 msgid_plural "Adesso ne tiene {n}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:10079
+#: finestra.py:10088
 #, python-brace-format
 msgid "Il volume della musica ora è {volume}, amplificato oltre il {pieno}."
 msgstr ""
 
-#: finestra.py:10080
+#: finestra.py:10089
 #, python-brace-format
 msgid "Il volume della musica ora è {volume}."
 msgstr ""
 
-#: finestra.py:10082
+#: finestra.py:10091
 #, python-brace-format
 msgid "Ctrl e Maiuscolo con M ora cambiano il volume di {passo}."
 msgstr ""
 
-#: finestra.py:10084
+#: finestra.py:10093
 #, python-brace-format
 msgid "Gli effetti sonori ora suonano al {percentuale}%."
 msgstr ""
 
-#: finestra.py:10084
-msgid "Gli effetti sonori ora tacciono."
-msgstr ""
-
-#: finestra.py:10092
-#, python-brace-format
-msgid "La velocità ora è {velocita}, la normale."
-msgstr ""
-
 #: finestra.py:10093
-#, python-brace-format
-msgid "La velocità ora è {velocita}."
-msgstr ""
-
-#: finestra.py:10097
-#, python-brace-format
-msgid "Il tono ora è di {tono}, il normale."
-msgstr ""
-
-#: finestra.py:10098
-#, python-brace-format
-msgid "Il tono ora è di {tono}."
+msgid "Gli effetti sonori ora tacciono."
 msgstr ""
 
 #: finestra.py:10101
 #, python-brace-format
+msgid "La velocità ora è {velocita}, la normale."
+msgstr ""
+
+#: finestra.py:10102
+#, python-brace-format
+msgid "La velocità ora è {velocita}."
+msgstr ""
+
+#: finestra.py:10106
+#, python-brace-format
+msgid "Il tono ora è di {tono}, il normale."
+msgstr ""
+
+#: finestra.py:10107
+#, python-brace-format
+msgid "Il tono ora è di {tono}."
+msgstr ""
+
+#: finestra.py:10110
+#, python-brace-format
 msgid "L'equalizzatore ora è {bande}."
 msgstr ""
 
-#: finestra.py:10104
+#: finestra.py:10113
 #, python-brace-format
 msgid "La dissolvenza ora è {dissolvenza}."
 msgstr ""
 
-#: finestra.py:10123 finestra.py:10892
+#: finestra.py:10132 finestra.py:10901
 msgid "Sottotitoli letti accesi."
 msgstr ""
 
-#: finestra.py:10123 finestra.py:10892 finestra.py:10897
+#: finestra.py:10132 finestra.py:10901 finestra.py:10906
 msgid "Sottotitoli letti spenti."
 msgstr ""
 
-#: finestra.py:10130
+#: finestra.py:10139
 msgid ""
 "Barra dei comandi per il mouse accesa: compare quando il mouse si muove "
 "sopra MeTeOra."
 msgstr ""
 
-#: finestra.py:10131
+#: finestra.py:10140
 msgid "Barra dei comandi per il mouse spenta."
 msgstr ""
 
-#: finestra.py:10135
+#: finestra.py:10144
 msgid ""
 "Stato della selezione per lo screen reader acceso: nella plancia NVDA "
 "dice non selezionato sulle voci fuori dalla selezione."
 msgstr ""
 
-#: finestra.py:10136
+#: finestra.py:10145
 msgid ""
 "Stato della selezione per lo screen reader spento: la plancia risponde a "
 "NVDA come un albero di Windows."
 msgstr ""
 
-#: finestra.py:10139 finestra.py:15812
+#: finestra.py:10148 finestra.py:15821
 msgid "Inseguimento sganciato: la selezione resta dove la lasci."
 msgstr ""
 
-#: finestra.py:10142 finestra.py:15810
+#: finestra.py:10151 finestra.py:15819
 msgid ""
 "Inseguimento agganciato: la selezione della plancia segue il brano che "
 "suona."
 msgstr ""
 
-#: finestra.py:10148
+#: finestra.py:10157
 #, python-brace-format
 msgid ""
 "Sottotitoli e karaoke ora arrivano al braille in blocchi di {n} cella al "
@@ -6487,149 +6491,149 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:10150
+#: finestra.py:10159
 msgid "Sottotitoli e karaoke ora arrivano al braille interi."
 msgstr ""
 
-#: finestra.py:10152
+#: finestra.py:10161
 #, python-brace-format
 msgid "Ogni blocco ora resta sulla barra braille almeno {n} millesimo."
 msgid_plural "Ogni blocco ora resta sulla barra braille almeno {n} millesimi."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:10155
+#: finestra.py:10164
 #, python-brace-format
 msgid "I file più lunghi di {n} minuto ora riprendono dal punto lasciato."
 msgid_plural "I file più lunghi di {n} minuti ora riprendono dal punto lasciato."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:10156
+#: finestra.py:10165
 msgid "I file ora ripartono sempre da capo."
 msgstr ""
 
-#: finestra.py:10160
+#: finestra.py:10169
 #, python-brace-format, python-format
 msgid "La riga da cantare ora è alta il {percentuale}% dello schermo."
 msgstr ""
 
-#: finestra.py:10162
+#: finestra.py:10171
 #, python-brace-format
 msgid "La riga da cantare ora ha il colore {colore}."
 msgstr ""
 
-#: finestra.py:10163
+#: finestra.py:10172
 msgid ""
 "La riga da cantare ora ha il colore automatico, quello che risalta di più"
 " sullo sfondo della console."
 msgstr ""
 
-#: finestra.py:10167
+#: finestra.py:10176
 #, python-brace-format
 msgid "Il testo del karaoke ora arriva {n} millesimo prima del canto."
 msgid_plural "Il testo del karaoke ora arriva {n} millesimi prima del canto."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:10168
+#: finestra.py:10177
 msgid "Il testo del karaoke ora arriva quando comincia il canto."
 msgstr ""
 
-#: finestra.py:10173
+#: finestra.py:10182
 #, python-brace-format
 msgid "La console ora tiene {n} riga."
 msgid_plural "La console ora tiene {n} righe."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:10180
+#: finestra.py:10189
 #, python-brace-format
 msgid "Dimensioni dei caratteri: {caratteri}."
 msgstr ""
 
 #. Traduttori: voce e' il nome dell'impostazione, come Colori del testo; colori
 #. quelli di ogni area.
-#: finestra.py:10182
+#: finestra.py:10191
 #, python-brace-format
 msgid "{voce}: {colori}."
 msgstr ""
 
-#: finestra.py:10236
+#: finestra.py:10245
 msgid ""
 "La scheda degli effetti non si apre: per ora gli effetti suonano sulla "
 "scheda della musica."
 msgstr ""
 
 #. Traduttori: la scheda audio scelta da sola; fra parentesi il suo nome.
-#: finestra.py:10290 finestra.py:10311
+#: finestra.py:10299 finestra.py:10320
 #, python-brace-format
 msgid "Automatica ({scheda})"
 msgstr ""
 
-#: finestra.py:10290 finestra.py:10312 finestra.py:13982
+#: finestra.py:10299 finestra.py:10321 finestra.py:13991
 msgid "Automatica"
 msgstr ""
 
-#: finestra.py:10298
+#: finestra.py:10307
 #, python-brace-format
 msgid "{nome}, speaker Cast, non c'è: uso il PC"
 msgstr ""
 
 #. Traduttori: motivo e' perche' la scheda scelta non si usa: non c'è, oppure
 #. non si apre.
-#: finestra.py:10303
+#: finestra.py:10312
 #, python-brace-format
 msgid "{scheda}, {motivo}: uso quella automatica"
 msgstr ""
 
-#: finestra.py:10320
+#: finestra.py:10329
 #, python-brace-format
 msgid ""
 "La scheda audio scelta, {scheda}, non si apre, e non riesco a usare "
 "quella automatica: {errore}."
 msgstr ""
 
-#: finestra.py:10323
+#: finestra.py:10332
 #, python-brace-format
 msgid "La scheda audio scelta, {scheda}, non si apre: uso quella automatica."
 msgstr ""
 
 #. Traduttori: scheda e' il nome della scheda audio scelta, oppure la parola
 #. automatica.
-#: finestra.py:10326
+#: finestra.py:10335
 #, python-brace-format
 msgid "Non riesco a usare la scheda audio scelta, {scheda}: {errore}."
 msgstr ""
 
 #. Traduttori: la sintesi dei sottotitoli scelta da MeTeOra, al femminile come
 #. la sintesi.
-#: finestra.py:10327 finestra.py:10421 sintesi.py:38
+#: finestra.py:10336 finestra.py:10430 sintesi.py:38
 msgid "automatica"
 msgstr ""
 
 #. Traduttori: dove e' vuoto, oppure una virgola e il nome della scheda
 #. automatica.
-#: finestra.py:10330
+#: finestra.py:10339
 #, python-brace-format
 msgid "La scheda audio scelta, {scheda}, non c'è: uso quella automatica{dove}."
 msgstr ""
 
-#: finestra.py:10333
+#: finestra.py:10342
 #, python-brace-format
 msgid ""
 "La musica non ritrova la scheda audio {scheda} e suona sulla scheda di "
 "Windows."
 msgstr ""
 
-#: finestra.py:10391
+#: finestra.py:10400
 #, python-brace-format
 msgid "Le schede audio sono cambiate, ma non riesco a rileggerle: {errore}."
 msgstr ""
 
 #. Traduttori: dove e' vuoto, oppure una virgola e il nome della scheda
 #. automatica.
-#: finestra.py:10401
+#: finestra.py:10410
 #, python-brace-format
 msgid ""
 "La scheda audio scelta, {scheda}, non si apre: uso quella "
@@ -6638,21 +6642,21 @@ msgstr ""
 
 #. Traduttori: dove e' vuoto, oppure una virgola e il nome della scheda
 #. automatica.
-#: finestra.py:10407
+#: finestra.py:10416
 #, python-brace-format
 msgid ""
 "La scheda audio scelta, {scheda}, non c'è più: uso quella "
 "automatica{dove}."
 msgstr ""
 
-#: finestra.py:10414
+#: finestra.py:10423
 #, python-brace-format
 msgid ""
 "La scheda audio scelta, {scheda}, è tornata: musica ed effetti suonano di"
 " nuovo lì."
 msgstr ""
 
-#: finestra.py:10416
+#: finestra.py:10425
 #, python-brace-format
 msgid ""
 "La scheda audio scelta, {scheda}, è tornata per gli effetti; la musica "
@@ -6661,70 +6665,70 @@ msgstr ""
 
 #. Traduttori: scheda e' il nome della scheda audio scelta, oppure la parola
 #. automatica.
-#: finestra.py:10420
+#: finestra.py:10429
 #, python-brace-format
 msgid ""
 "Le schede audio sono cambiate, e non riesco a usare la scheda {scheda}: "
 "{errore}."
 msgstr ""
 
-#: finestra.py:10426
+#: finestra.py:10435
 #, python-brace-format
 msgid "La scheda audio di Windows ora è {scheda}: musica ed effetti suonano lì."
 msgstr ""
 
 #. Traduttori: il titolo della finestra del video; nome e' quello del file.
-#: finestra.py:10551
+#: finestra.py:10560
 #, python-brace-format
 msgid "{nome}, video, MeTeOra"
 msgstr ""
 
 #. Traduttori: il titolo della vista del karaoke; nome e' quello del brano.
-#: finestra.py:10604
+#: finestra.py:10613
 #, python-brace-format
 msgid "{nome}, karaoke, MeTeOra"
 msgstr ""
 
-#: finestra.py:10644
+#: finestra.py:10653
 msgid ""
 "Karaoke nascosto per questo brano: il prossimo brano da cantare lo apre "
 "da sé."
 msgstr ""
 
-#: finestra.py:10652
+#: finestra.py:10661
 msgid "Video nascosto per questo brano: il prossimo video si apre da sé."
 msgstr ""
 
-#: finestra.py:10823 finestra.py:10892
+#: finestra.py:10832 finestra.py:10901
 msgid "Sottotitoli letti accesi; questo brano non ne ha."
 msgstr ""
 
-#: finestra.py:10823
+#: finestra.py:10832
 msgid "Sottotitoli letti accesi; valgono per i brani che ne hanno."
 msgstr ""
 
-#: finestra.py:10824
+#: finestra.py:10833
 msgid "Sottotitoli letti spenti; questo brano non ne ha."
 msgstr ""
 
-#: finestra.py:10824
+#: finestra.py:10833
 msgid "Sottotitoli letti spenti; valgono per i brani che ne hanno."
 msgstr ""
 
-#: finestra.py:10826
+#: finestra.py:10835
 msgid "Sottotitoli letti spenti"
 msgstr ""
 
-#: finestra.py:10828
+#: finestra.py:10837
 #, python-brace-format
 msgid "Sottotitoli letti, traccia {traccia}"
 msgstr ""
 
-#: finestra.py:10830
+#: finestra.py:10839
 msgid "Testo del karaoke dal video"
 msgstr ""
 
-#: finestra.py:10833
+#: finestra.py:10842
 #, python-brace-format
 msgid "{n} traccia"
 msgid_plural "{n} tracce"
@@ -6732,116 +6736,116 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: tracce e' il numero delle tracce dei sottotitoli, come 2 tracce.
-#: finestra.py:10837
+#: finestra.py:10846
 #, python-brace-format
 msgid "{tracce}, il testo del karaoke dal video e gli impressi"
 msgstr ""
 
 #. Traduttori: tracce e' il numero delle tracce dei sottotitoli, come 2 tracce.
-#: finestra.py:10840
+#: finestra.py:10849
 #, python-brace-format
 msgid "{tracce} e il testo del karaoke dal video"
 msgstr ""
 
-#: finestra.py:10842
+#: finestra.py:10851
 msgid "il testo del karaoke dal video e gli impressi"
 msgstr ""
 
-#: finestra.py:10844
+#: finestra.py:10853
 msgid "il testo del karaoke dal video"
 msgstr ""
 
 #. Traduttori: tracce e' il numero delle tracce dei sottotitoli, come 2 tracce.
-#: finestra.py:10847
+#: finestra.py:10856
 #, python-brace-format
 msgid "{tracce} e gli impressi"
 msgstr ""
 
-#: finestra.py:10851
+#: finestra.py:10860
 msgid "gli impressi"
 msgstr ""
 
 #. Traduttori: stato e' la scelta di adesso, come Sottotitoli impressi; offerta
 #. quelle oltre a spenti, come 2 tracce e gli impressi.
-#: finestra.py:10853
+#: finestra.py:10862
 #, python-brace-format
 msgid "{stato}; scelta {numero} di {quante}: spenti, {offerta}."
 msgstr ""
 
-#: finestra.py:10882
+#: finestra.py:10891
 #, python-brace-format
 msgid "È già la prima scelta. {frase}"
 msgstr ""
 
-#: finestra.py:10884
+#: finestra.py:10893
 #, python-brace-format
 msgid "È già l'ultima scelta. {frase}"
 msgstr ""
 
-#: finestra.py:10886
+#: finestra.py:10895
 #, python-brace-format
 msgid "È già questa scelta. {frase}"
 msgstr ""
 
 #. Traduttori: origine e' da dove viene il testo, come dal MIDI o dal file LRC.
-#: finestra.py:10926
+#: finestra.py:10935
 #, python-brace-format
 msgid "Testo del karaoke letto, traccia {numero} di {quante}, {origine}."
 msgstr ""
 
 #. Traduttori: origine e' da dove viene il testo, come dal MIDI o dal file LRC.
-#: finestra.py:10929
+#: finestra.py:10938
 #, python-brace-format
 msgid "Testo del karaoke letto, {origine}."
 msgstr ""
 
-#: finestra.py:10932
+#: finestra.py:10941
 #, python-brace-format
 msgid "Sottotitoli letti, traccia {traccia}."
 msgstr ""
 
-#: finestra.py:10935
+#: finestra.py:10944
 msgid "È fatta di immagini: la legge il riconoscimento dei caratteri di Windows."
 msgstr ""
 
-#: finestra.py:10937
+#: finestra.py:10946
 msgid ""
 "È fatta di immagini, e il riconoscimento dei caratteri di Windows non "
 "c'è: non si può leggere."
 msgstr ""
 
-#: finestra.py:10963
+#: finestra.py:10972
 msgid ""
 "Testo del karaoke dal video, dalla cartella Testi: è già letto tutto, e "
 "il riconoscimento resta spento."
 msgstr ""
 
-#: finestra.py:10965
+#: finestra.py:10974
 msgid ""
 "Testo del karaoke dal video, dalla cartella Testi; per i tratti che "
 "mancano chiedo al sito anche l'immagine, e il brano riparte da qui fra "
 "qualche secondo."
 msgstr ""
 
-#: finestra.py:10968
+#: finestra.py:10977
 msgid ""
 "Testo del karaoke dal video, dalla cartella Testi; i tratti che mancano "
 "non si leggono, perché qui non c'è l'immagine."
 msgstr ""
 
-#: finestra.py:10969
+#: finestra.py:10978
 msgid ""
 "Testo del karaoke dal video, dalla cartella Testi; il riconoscimento "
 "legge i tratti che mancano."
 msgstr ""
 
-#: finestra.py:10973
+#: finestra.py:10982
 msgid ""
 "Testo del karaoke dal video: chiedo al sito anche l'immagine, che serve a"
 " leggerlo, e il brano riparte da qui fra qualche secondo."
 msgstr ""
 
-#: finestra.py:10974
+#: finestra.py:10983
 msgid ""
 "Testo del karaoke dal video, letto dal riconoscimento dei caratteri con "
 "le parole dell'archivio dei testi."
@@ -6849,45 +6853,45 @@ msgstr ""
 
 #. Traduttori: nome e' il titolo del video; errore il motivo, come detto da
 #. yt-dlp.
-#: finestra.py:11005
+#: finestra.py:11014
 #, python-brace-format
 msgid ""
 "Il sito non dà l'immagine di {nome}, e il testo del karaoke dal video non"
 " si può leggere: {errore}"
 msgstr ""
 
-#: finestra.py:11075
+#: finestra.py:11084
 msgid "Sottotitoli impressi, dal file della passata fatta prima."
 msgstr ""
 
-#: finestra.py:11080
+#: finestra.py:11089
 msgid "Sottotitoli impressi, letti al volo."
 msgstr ""
 
-#: finestra.py:11082
+#: finestra.py:11091
 msgid "Sottotitoli impressi, letti al volo: la passata è già in corso."
 msgstr ""
 
-#: finestra.py:11084
+#: finestra.py:11093
 msgid ""
 "Sottotitoli impressi, letti al volo: la passata di prima non ne ha "
 "trovati in questo video."
 msgstr ""
 
-#: finestra.py:11086
+#: finestra.py:11095
 msgid ""
 "Sottotitoli impressi, letti al volo mentre la passata li prepara per le "
 "volte dopo."
 msgstr ""
 
-#: finestra.py:11150
+#: finestra.py:11159
 #, python-brace-format
 msgid ""
 "La passata dei sottotitoli impressi di {prima} si ferma: ne parte una per"
 " {video}."
 msgstr ""
 
-#: finestra.py:11159
+#: finestra.py:11168
 #, python-brace-format
 msgid ""
 "Comincia la passata dei sottotitoli impressi di {nome}: ci vogliono circa"
@@ -6898,178 +6902,178 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:11162
+#: finestra.py:11171
 #, python-brace-format
 msgid ""
 "Comincia la passata dei sottotitoli impressi di {nome}; intanto li leggo "
 "al volo."
 msgstr ""
 
-#: finestra.py:11168
+#: finestra.py:11177
 #, python-brace-format
 msgid "Passata dei sottotitoli impressi di {nome}: {percentuale}%."
 msgstr ""
 
-#: finestra.py:11181
+#: finestra.py:11190
 #, python-brace-format
 msgid "La passata non ha trovato sottotitoli impressi in {nome}."
 msgstr ""
 
-#: finestra.py:11191
+#: finestra.py:11200
 #, python-brace-format
 msgid ""
 "Sottotitoli impressi pronti nel file {file}, accanto al video: da ora si "
 "leggono da lì."
 msgstr ""
 
-#: finestra.py:11193
+#: finestra.py:11202
 #, python-brace-format
 msgid ""
 "Sottotitoli impressi pronti nel file {file}, accanto al video: Alt con D "
 "li sceglie, anche le volte dopo."
 msgstr ""
 
-#: finestra.py:11203 finestra.py:11229
+#: finestra.py:11212 finestra.py:11238
 msgid "Questo brano non ha tracce audio da scegliere."
 msgstr ""
 
-#: finestra.py:11206 finestra.py:11242
+#: finestra.py:11215 finestra.py:11251
 #, python-brace-format
 msgid "Traccia audio {traccia}."
 msgstr ""
 
-#: finestra.py:11229
+#: finestra.py:11238
 msgid "Questo brano ha una traccia audio sola."
 msgstr ""
 
-#: finestra.py:11236
+#: finestra.py:11245
 #, python-brace-format
 msgid "È già la prima traccia audio: {traccia}."
 msgstr ""
 
-#: finestra.py:11238
+#: finestra.py:11247
 #, python-brace-format
 msgid "È già l'ultima traccia audio: {traccia}."
 msgstr ""
 
-#: finestra.py:11248
+#: finestra.py:11257
 msgid "La finestra del video non è aperta."
 msgstr ""
 
-#: finestra.py:11250
+#: finestra.py:11259
 msgid "Video a schermo intero."
 msgstr ""
 
-#: finestra.py:11250
+#: finestra.py:11259
 msgid "Video in finestra."
 msgstr ""
 
 #. Traduttori: rapporto e' il nome del rapporto, come 16:9 o quello del video.
-#: finestra.py:11263
+#: finestra.py:11272
 #, python-brace-format
 msgid "Rapporto dell'immagine: {rapporto}, {numero} di {quanti}."
 msgstr ""
 
-#: finestra.py:11287
+#: finestra.py:11296
 #, python-brace-format
 msgid "È già il primo. {frase}"
 msgstr ""
 
-#: finestra.py:11289
+#: finestra.py:11298
 #, python-brace-format
 msgid "È già l'ultimo. {frase}"
 msgstr ""
 
-#: finestra.py:11291
+#: finestra.py:11300
 #, python-brace-format
 msgid "È già questo. {frase}"
 msgstr ""
 
 #. Traduttori: la sintesi scelta da sola; sintesi e' quella che parla adesso,
 #. come NVDA.
-#: finestra.py:11304
+#: finestra.py:11313
 #, python-brace-format
 msgid "automatica, adesso {sintesi}"
 msgstr ""
 
-#: finestra.py:11304
+#: finestra.py:11313
 msgid "automatica, adesso nessuna"
 msgstr ""
 
 #. Traduttori: voce e' il nome dell'impostazione, Sintesi di sottotitoli e
 #. karaoke.
-#: finestra.py:11320
+#: finestra.py:11329
 #, python-brace-format
 msgid "{voce} non cambiata."
 msgstr ""
 
 #. Traduttori: voce e' il nome dell'impostazione, Sintesi di sottotitoli e
 #. karaoke; sintesi quella scelta.
-#: finestra.py:11327
+#: finestra.py:11336
 #, python-brace-format
 msgid "{voce}: {sintesi}."
 msgstr ""
 
-#: finestra.py:11331
+#: finestra.py:11340
 msgid "Automatica: lo screen reader attivo, altrimenti la voce di Windows"
 msgstr ""
 
-#: finestra.py:11333
+#: finestra.py:11342
 #, python-brace-format
 msgid "{sintesi}, che adesso non risponde"
 msgstr ""
 
-#: finestra.py:11344
+#: finestra.py:11353
 msgid "Sto preparando i MIDI: un momento."
 msgstr ""
 
-#: finestra.py:11348
+#: finestra.py:11357
 msgid ""
 "Per suonare i MIDI MeTeOra usa FluidSynth, un programma libero di circa 3"
 " MB, e un banco di suoni General MIDI. Scarico FluidSynth e cerco nei "
 "dischi i banchi che hai già? La ricerca può durare qualche minuto."
 msgstr ""
 
-#: finestra.py:11351
+#: finestra.py:11360
 msgid ""
 "Per suonare i MIDI serve un banco di suoni General MIDI. Cerco nei dischi"
 " quelli che hai già? La ricerca può durare qualche minuto."
 msgstr ""
 
-#: finestra.py:11364
+#: finestra.py:11373
 msgid "Scarico FluidSynth."
 msgstr ""
 
-#: finestra.py:11368
+#: finestra.py:11377
 #, python-brace-format
 msgid "FluidSynth non si scarica: {errore}"
 msgstr ""
 
-#: finestra.py:11369
+#: finestra.py:11378
 msgid "FluidSynth pronto."
 msgstr ""
 
-#: finestra.py:11370
+#: finestra.py:11379
 msgid "Cerco i banchi di suoni nei dischi."
 msgstr ""
 
-#: finestra.py:11372
+#: finestra.py:11381
 #, python-brace-format
 msgid "Cerco i banchi: {n} cartella vista."
 msgid_plural "Cerco i banchi: {n} cartelle viste."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:11403
+#: finestra.py:11412
 msgid "Nei dischi non ho trovato banchi di suoni General MIDI."
 msgstr ""
 
-#: finestra.py:11404
+#: finestra.py:11413
 #, python-brace-format
 msgid "Scarico FluidR3 GM, il banco storico di FluidSynth, circa {mega} MB?"
 msgstr ""
 
-#: finestra.py:11409
+#: finestra.py:11418
 #, python-brace-format
 msgid "Trovato un banco General MIDI."
 msgid_plural "Trovati {n} banchi General MIDI."
@@ -7077,176 +7081,176 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: un banco di suoni trovato: nome, dimensione e cartella.
-#: finestra.py:11416
+#: finestra.py:11425
 #, python-brace-format
 msgid "{nome}, {dimensione}, in {cartella}"
 msgstr ""
 
 #. Traduttori: la riga che scarica un banco di suoni, come Scarica FluidR3 GM,
 #. circa 148 MB.
-#: finestra.py:11433
+#: finestra.py:11442
 #, python-brace-format
 msgid "Scarica {nome}, circa {peso}"
 msgstr ""
 
-#: finestra.py:11446
+#: finestra.py:11455
 #, python-brace-format
 msgid "I MIDI suonano con il banco {banco}."
 msgstr ""
 
-#: finestra.py:11453
+#: finestra.py:11462
 msgid "nessuno, si sceglie al primo MIDI"
 msgstr ""
 
-#: finestra.py:11455
+#: finestra.py:11464
 #, python-brace-format
 msgid "{banco}, che non si trova più"
 msgstr ""
 
-#: finestra.py:11458
+#: finestra.py:11467
 #, python-brace-format
 msgid "{banco}, FluidSynth da scaricare"
 msgstr ""
 
-#: finestra.py:11464
+#: finestra.py:11473
 msgid "Cerca i banchi nel PC"
 msgstr ""
 
-#: finestra.py:11464
+#: finestra.py:11473
 msgid "Scrivi il percorso di un banco"
 msgstr ""
 
 #. Traduttori: la voce Formato e qualità delle registrazioni con un formato con
 #. perdita, come MP3 a 128 kbps, canali della sorgente.
-#: finestra.py:11488
+#: finestra.py:11497
 #, python-brace-format
 msgid "{formato} a {qualita}, {canali}"
 msgstr ""
 
 #. Traduttori: la voce Formato e qualità delle registrazioni senza perdita,
 #. come WAV a 24 bit, 48 kHz, stereo.
-#: finestra.py:11491
+#: finestra.py:11500
 #, python-brace-format
 msgid "{formato} a {bit}, {frequenza}, {canali}"
 msgstr ""
 
 #. Traduttori: i titoli delle liste dei parametri delle registrazioni, come
 #. Kbps delle registrazioni in MP3.
-#: finestra.py:11520
+#: finestra.py:11529
 #, python-brace-format
 msgid "Kbps delle registrazioni in {formato}"
 msgstr ""
 
-#: finestra.py:11523
+#: finestra.py:11532
 #, python-brace-format
 msgid "Bit delle registrazioni in {formato}"
 msgstr ""
 
-#: finestra.py:11524
+#: finestra.py:11533
 #, python-brace-format
 msgid "Frequenza delle registrazioni in {formato}"
 msgstr ""
 
-#: finestra.py:11525
+#: finestra.py:11534
 #, python-brace-format
 msgid "Canali delle registrazioni in {formato}"
 msgstr ""
 
-#: finestra.py:11537
+#: finestra.py:11546
 #, python-brace-format
 msgid "Le registrazioni ora sono in {formato}."
 msgstr ""
 
 #. Traduttori: la cartella delle registrazioni di sempre, nelle impostazioni.
-#: finestra.py:11556
+#: finestra.py:11565
 #, python-brace-format
 msgid "Registrazioni, accanto ai dati di MeTeOra: {cartella}"
 msgstr ""
 
 #. Traduttori: una cartella delle registrazioni scelta che non c'e' piu', per
 #. esempio su un disco staccato.
-#: finestra.py:11559
+#: finestra.py:11568
 #, python-brace-format
 msgid "{cartella}, che non si trova"
 msgstr ""
 
-#: finestra.py:11587
+#: finestra.py:11596
 #, python-brace-format
 msgid "Nella cartella {cartella} non posso scrivere: {errore}"
 msgstr ""
 
-#: finestra.py:11601
+#: finestra.py:11610
 #, python-brace-format
 msgid ""
 "Le registrazioni nuove vanno in {cartella}; quelle di prima restano dove "
 "sono."
 msgstr ""
 
-#: finestra.py:11603
+#: finestra.py:11612
 msgid "La registrazione in corso finisce dov'è."
 msgstr ""
 
-#: finestra.py:11676
+#: finestra.py:11685
 msgid ""
 "Non suona niente da registrare: Maiuscolo con R registra la radio o "
 "l'indirizzo in rete che suona, Alt con R accende l'attesa, che registra "
 "tutto quello che suona."
 msgstr ""
 
-#: finestra.py:11680
+#: finestra.py:11689
 #, python-brace-format
 msgid ""
 "{nome} è un file, già sul disco: si registrano le radio e gli indirizzi "
 "in rete."
 msgstr ""
 
-#: finestra.py:11705
+#: finestra.py:11714
 #, python-brace-format
 msgid ""
 "Il flusso di {nome} non è più pronto: fallo ripartire con X, e registra "
 "di nuovo."
 msgstr ""
 
-#: finestra.py:11735
+#: finestra.py:11744
 #, python-brace-format
 msgid "La registrazione di {nome} non parte: {errore}"
 msgstr ""
 
-#: finestra.py:11756
+#: finestra.py:11765
 #, python-brace-format
 msgid "Registro {nome}, in {formato}. Ctrl con R la ferma."
 msgstr ""
 
-#: finestra.py:11843 finestra.py:12164
+#: finestra.py:11852 finestra.py:12173
 msgid "L'attesa ci riprova ogni minuto mentre suona, o appena la fai ripartire."
 msgstr ""
 
 #. Traduttori: una registrazione, come Rai Radio 3, 12:34, 11.5 MB.
-#: finestra.py:11865
+#: finestra.py:11874
 #, python-brace-format
 msgid "{nome}, {durata}, {peso}"
 msgstr ""
 
 #. Traduttori: una registrazione che si salva, come Rai Radio 3, 45%.
-#: finestra.py:11876
+#: finestra.py:11885
 #, python-brace-format
 msgid "{nome}, {percentuale}%"
 msgstr ""
 
-#: finestra.py:11879
+#: finestra.py:11888
 msgid "una registrazione da recuperare"
 msgstr ""
 
 #. Traduttori: le registrazioni che si salvano mentre MeTeOra fa altro, come
 #. Salvo in disparte: Rai Radio 3, 45%.
-#: finestra.py:11881
+#: finestra.py:11890
 #, python-brace-format
 msgid "Salvo in disparte: {elenco}."
 msgstr ""
 
 #. Traduttori: R o l'avviso dei dieci minuti, con l'attesa accesa e la sorgente
 #. che suona la cui registrazione non e' riuscita.
-#: finestra.py:11906
+#: finestra.py:11915
 #, python-brace-format
 msgid ""
 "Attesa accesa, ma la registrazione di {nome} non è riuscita: ci riprovo "
@@ -7255,7 +7259,7 @@ msgstr ""
 
 #. Traduttori: come sopra, dopo che la registrazione della sorgente e' stata
 #. eliminata o e' finita da se'.
-#: finestra.py:11910
+#: finestra.py:11919
 #, python-brace-format
 msgid ""
 "Attesa accesa: non registro di nuovo {nome}, finché non suona un'altra "
@@ -7263,17 +7267,17 @@ msgid ""
 msgstr ""
 
 #. Traduttori: in coda alla frase di R con l'attesa accesa.
-#: finestra.py:11923 finestra.py:11974
+#: finestra.py:11932 finestra.py:11983
 msgid "Alt con R spegne l'attesa."
 msgstr ""
 
-#: finestra.py:11925
+#: finestra.py:11934
 msgid ""
 "Attesa accesa: registro le radio e gli indirizzi in rete che suonano, "
 "senza i silenzi. Alt con R la spegne."
 msgstr ""
 
-#: finestra.py:11927
+#: finestra.py:11936
 msgid ""
 "Nessuna registrazione. Maiuscolo con R registra la radio o l'indirizzo in"
 " rete che suona; Alt con R accende l'attesa, che registra tutto quello "
@@ -7282,128 +7286,128 @@ msgstr ""
 
 #. Traduttori: R durante il ricollegamento di una diretta registrata che ha
 #. perso la connessione.
-#: finestra.py:11930
+#: finestra.py:11939
 #, python-brace-format
 msgid ""
 "La registrazione di {registrazione} si sta ricollegando alla sorgente. "
 "Maiuscolo con R la mette in pausa, Ctrl con R la ferma."
 msgstr ""
 
-#: finestra.py:11933
+#: finestra.py:11942
 #, python-brace-format
 msgid ""
 "La registrazione di {registrazione} aspetta che la sorgente torni a "
 "suonare. Maiuscolo con R la mette in pausa, Ctrl con R la ferma."
 msgstr ""
 
-#: finestra.py:11936
+#: finestra.py:11945
 #, python-brace-format
 msgid ""
 "Registrazione in pausa: {registrazione}. Maiuscolo con R riprende, Ctrl "
 "con R la ferma."
 msgstr ""
 
-#: finestra.py:11938
+#: finestra.py:11947
 #, python-brace-format
 msgid ""
 "Registro {registrazione}, in {formato}. Maiuscolo con R la mette in "
 "pausa, Ctrl con R la ferma."
 msgstr ""
 
-#: finestra.py:11941
+#: finestra.py:11950
 msgid "L'attesa è accesa."
 msgstr ""
 
-#: finestra.py:11956 finestra.py:12489
+#: finestra.py:11965 finestra.py:12498
 msgid "MeTeOra si sta chiudendo: salvo le registrazioni, poi esco."
 msgstr ""
 
-#: finestra.py:11959 finestra.py:12075 finestra.py:12527
+#: finestra.py:11968 finestra.py:12084 finestra.py:12536
 msgid "Un momento: la registrazione sta chiudendo un pezzo."
 msgstr ""
 
-#: finestra.py:11973
+#: finestra.py:11982
 #, python-brace-format
 msgid "Attesa accesa: la registrazione di {nome} sta partendo."
 msgstr ""
 
-#: finestra.py:11980 finestra.py:12025 finestra.py:12448
+#: finestra.py:11989 finestra.py:12034 finestra.py:12457
 #, python-brace-format
 msgid "Registrazione in pausa: {registrazione}. Maiuscolo con R riprende."
 msgstr ""
 
-#: finestra.py:11985
+#: finestra.py:11994
 #, python-brace-format
 msgid "Registrazione ripresa: {nome} riparte appena la sorgente torna a suonare."
 msgstr ""
 
-#: finestra.py:12013
+#: finestra.py:12022
 #, python-brace-format
 msgid "La registrazione di {nome} non riprende: {errore}. Chiudo il file."
 msgstr ""
 
-#: finestra.py:12017
+#: finestra.py:12026
 #, python-brace-format
 msgid "La registrazione di {nome} non riprende: {errore}"
 msgstr ""
 
-#: finestra.py:12022 finestra.py:12378 finestra.py:12446
+#: finestra.py:12031 finestra.py:12387 finestra.py:12455
 #, python-brace-format
 msgid ""
 "La registrazione di {registrazione} aspetta che la sorgente torni a "
 "suonare."
 msgstr ""
 
-#: finestra.py:12028
+#: finestra.py:12037
 #, python-brace-format
 msgid "Registrazione ripresa: {registrazione}."
 msgstr ""
 
-#: finestra.py:12050
+#: finestra.py:12059
 #, python-brace-format
 msgid "La registrazione di {nome} si è ricollegata, e continua nello stesso file."
 msgstr ""
 
-#: finestra.py:12070
+#: finestra.py:12079
 msgid "Attesa spenta: non c'era una registrazione da fermare."
 msgstr ""
 
-#: finestra.py:12072
+#: finestra.py:12081
 msgid "Non c'è una registrazione da fermare."
 msgstr ""
 
-#: finestra.py:12077
+#: finestra.py:12086
 #, python-brace-format
 msgid "Chiudo la registrazione di {nome}."
 msgstr ""
 
-#: finestra.py:12080
+#: finestra.py:12089
 #, python-brace-format
 msgid "Chiudo la registrazione di {nome}, e l'attesa si spegne."
 msgstr ""
 
 #. Traduttori: una diretta registrata che non si e' mai ricollegata, e non
 #. aveva ancora scritto niente.
-#: finestra.py:12179
+#: finestra.py:12188
 #, python-brace-format
 msgid ""
 "La registrazione di {nome} si è interrotta: il flusso non risponde, e non"
 " era arrivato niente da scrivere."
 msgstr ""
 
-#: finestra.py:12182
+#: finestra.py:12191
 #, python-brace-format
 msgid "Registrazione di {nome} fermata: non era arrivato niente da scrivere."
 msgstr ""
 
-#: finestra.py:12187
+#: finestra.py:12196
 #, python-brace-format
 msgid ""
 "La registrazione di {nome} si è interrotta: il flusso non risponde più. "
 "Quello che è arrivato è nel ramo Registrazioni."
 msgstr ""
 
-#: finestra.py:12190
+#: finestra.py:12199
 #, python-brace-format
 msgid ""
 "Registrazione finita: {registrazione}{marker}. È nel ramo Registrazioni, "
@@ -7413,28 +7417,28 @@ msgstr ""
 #. Traduttori: in fondo alla riga di una registrazione finita, quanti marker
 #. automatici ha, come Registrazione finita: Rai Radio 3, 12:34, 12 MB, con 5
 #. marker.
-#: finestra.py:12207
+#: finestra.py:12216
 #, python-brace-format
 msgid ", con {n} marker"
 msgid_plural ", con {n} marker"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:12252
+#: finestra.py:12261
 #, python-brace-format
 msgid ""
 "Registrazione finita: {registrazione}{marker}, è arrivata alla fine. È "
 "nel ramo Registrazioni."
 msgstr ""
 
-#: finestra.py:12256
+#: finestra.py:12265
 #, python-brace-format
 msgid ""
 "La registrazione di {nome} si è interrotta: il flusso si è chiuso. Quello"
 " che è arrivato è nel ramo Registrazioni."
 msgstr ""
 
-#: finestra.py:12270
+#: finestra.py:12279
 #, python-brace-format
 msgid ""
 "Le parti della registrazione di {nome} non si sono unite: è rimasta {n} "
@@ -7445,17 +7449,17 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:12339 finestra.py:12462
+#: finestra.py:12348 finestra.py:12471
 #, python-brace-format
 msgid "Registro {nome}, marker {numero}: {marker}, a {tempo}."
 msgstr ""
 
-#: finestra.py:12371
+#: finestra.py:12380
 #, python-brace-format
 msgid "La registrazione di {nome} ha perso la connessione: mi ricollego."
 msgstr ""
 
-#: finestra.py:12438
+#: finestra.py:12447
 msgid ""
 "Attesa accesa: registro la prossima radio o il prossimo indirizzo in rete"
 " che suona."
@@ -7463,131 +7467,131 @@ msgstr ""
 
 #. Traduttori: l'avviso dei dieci minuti durante il ricollegamento di una
 #. diretta registrata.
-#: finestra.py:12441
+#: finestra.py:12450
 #, python-brace-format
 msgid "La registrazione di {registrazione} si sta ricollegando alla sorgente."
 msgstr ""
 
 #. Traduttori: l'avviso dei dieci minuti di una registrazione, come Registro
 #. Rai Radio 3: 1:20:00, 75 MB.
-#: finestra.py:12444
+#: finestra.py:12453
 #, python-brace-format
 msgid "Registro {nome}: {durata}, {peso}."
 msgstr ""
 
-#: finestra.py:12469
+#: finestra.py:12478
 #, python-brace-format
 msgid "Registrazioni: {n} file."
 msgid_plural "Registrazioni: {n} file."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:12470
+#: finestra.py:12479
 msgid "Registrazioni: ancora nessuna."
 msgstr ""
 
-#: finestra.py:12483
+#: finestra.py:12492
 msgid ""
 "Attesa spenta: le radio e gli indirizzi in rete non si registrano più da "
 "soli."
 msgstr ""
 
-#: finestra.py:12485
+#: finestra.py:12494
 #, python-brace-format
 msgid "Attesa spenta: chiudo la registrazione di {nome}."
 msgstr ""
 
-#: finestra.py:12497
+#: finestra.py:12506
 #, python-brace-format
 msgid ""
 "Attesa accesa: la registrazione di {nome} segue la sorgente, senza i "
 "silenzi. Alt con R la spegne."
 msgstr ""
 
-#: finestra.py:12499
+#: finestra.py:12508
 msgid ""
 "Attesa accesa: registro le radio e gli indirizzi in rete che suonano, "
 "senza i silenzi, finché Alt con R non la spegne."
 msgstr ""
 
-#: finestra.py:12510
+#: finestra.py:12519
 #, python-brace-format
 msgid "La cartella delle registrazioni non si apre: {errore}"
 msgstr ""
 
-#: finestra.py:12513
+#: finestra.py:12522
 #, python-brace-format
 msgid "Apro la cartella delle registrazioni: {cartella}"
 msgstr ""
 
-#: finestra.py:12524
+#: finestra.py:12533
 msgid "Non c'è una registrazione in corso da eliminare."
 msgstr ""
 
-#: finestra.py:12529
+#: finestra.py:12538
 #, python-brace-format
 msgid "Elimino la registrazione in corso di {registrazione}? Il file si cancella."
 msgstr ""
 
-#: finestra.py:12531
+#: finestra.py:12540
 msgid "La registrazione continua."
 msgstr ""
 
-#: finestra.py:12534
+#: finestra.py:12543
 #, python-brace-format
 msgid "La registrazione di {nome} intanto non è più in corso: non la elimino."
 msgstr ""
 
 #. Traduttori: Alt e Maiuscolo con R, quando l'eliminazione si ferma a meta'
 #. per un errore.
-#: finestra.py:12553
+#: finestra.py:12562
 #, python-brace-format
 msgid ""
 "La registrazione di {nome} è fermata, ma i suoi file non si eliminano "
 "tutti: {errore}"
 msgstr ""
 
-#: finestra.py:12555
+#: finestra.py:12564
 #, python-brace-format
 msgid "Registrazione di {nome} eliminata."
 msgstr ""
 
-#: finestra.py:12568
+#: finestra.py:12577
 msgid "MeTeOra si chiude appena le registrazioni sono salvate."
 msgstr ""
 
 #. Traduttori: salvataggi e' la frase Salvo in disparte: Rai Radio 3, 45%.
-#: finestra.py:12570
+#: finestra.py:12579
 #, python-brace-format
 msgid "MeTeOra si chiude appena le registrazioni sono salvate. {salvataggi}"
 msgstr ""
 
-#: finestra.py:12601
+#: finestra.py:12610
 msgid "MeTeOra sta salvando le registrazioni, e si chiude da sé appena ha finito."
 msgstr ""
 
 #. Traduttori: dopo il salvataggio delle registrazioni durato troppo per
 #. l'aggiornamento, che non si e' applicato.
-#: finestra.py:12629
+#: finestra.py:12638
 msgid ""
 "Registrazioni salvate. L'aggiornamento non ha potuto aspettare tanto: "
 "MeTeOra resta aperto, e te lo ripropongo al prossimo avvio."
 msgstr ""
 
-#: finestra.py:12632
+#: finestra.py:12641
 msgid "Registrazioni salvate: MeTeOra si chiude."
 msgstr ""
 
 #. Traduttori: all'avvio, una registrazione rimasta a meta' da un crollo che
 #. non si recupera.
-#: finestra.py:12711
+#: finestra.py:12720
 #, python-brace-format
 msgid ""
 "La registrazione rimasta a metà {nome} non si recupera: {errore}. Le sue "
 "parti restano nella cartella delle registrazioni."
 msgstr ""
 
-#: finestra.py:12727
+#: finestra.py:12736
 #, python-brace-format
 msgid ""
 "Ho recuperato la registrazione di {nome}, rimasta a metà da una chiusura "
@@ -7598,7 +7602,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:12731
+#: finestra.py:12740
 #, python-brace-format
 msgid ""
 "Ho recuperato la registrazione di {nome}, rimasta a metà da una chiusura "
@@ -7610,133 +7614,133 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: il formato di una radio, come MP3 a 320 kbps.
-#: finestra.py:12762
+#: finestra.py:12771
 #, python-brace-format
 msgid "{codec} a {bitrate} kbps"
 msgstr ""
 
-#: finestra.py:12771
+#: finestra.py:12780
 #, python-brace-format
 msgid "{nome} è una diretta: non si salta."
 msgstr ""
 
-#: finestra.py:12782
+#: finestra.py:12791
 #, python-brace-format
 msgid "In onda: {titolo}."
 msgstr ""
 
-#: finestra.py:12813
+#: finestra.py:12822
 #, python-brace-format
 msgid "{nome}: un minuto di ascolto di fila, torna in cima alle Recenti."
 msgstr ""
 
-#: finestra.py:12815
+#: finestra.py:12824
 #, python-brace-format
 msgid "{nome}: un minuto di ascolto di fila, ora è fra le Recenti."
 msgstr ""
 
-#: finestra.py:12819 finestra.py:12950
+#: finestra.py:12828 finestra.py:12959
 msgid "Cerca una radio"
 msgstr ""
 
-#: finestra.py:12834
+#: finestra.py:12843
 msgid "Togli dalle ascoltate"
 msgstr ""
 
-#: finestra.py:12850
+#: finestra.py:12859
 msgid "Recenti"
 msgstr ""
 
-#: finestra.py:12853
+#: finestra.py:12862
 msgid "Per paese"
 msgstr ""
 
-#: finestra.py:12853
+#: finestra.py:12862
 msgid "Per genere"
 msgstr ""
 
-#: finestra.py:12853
+#: finestra.py:12862
 msgid "Per lingua"
 msgstr ""
 
-#: finestra.py:12863
+#: finestra.py:12872
 msgid "Chiedo i paesi a radio-browser..."
 msgstr ""
 
-#: finestra.py:12863
+#: finestra.py:12872
 msgid "Chiedo i generi a radio-browser..."
 msgstr ""
 
-#: finestra.py:12863
+#: finestra.py:12872
 msgid "Chiedo le lingue a radio-browser..."
 msgstr ""
 
-#: finestra.py:12866
+#: finestra.py:12875
 msgid "Chiedo le radio a radio-browser..."
 msgstr ""
 
-#: finestra.py:12891
+#: finestra.py:12900
 #, python-brace-format
 msgid "{errore}. Riaprendo il ramo si riprova."
 msgstr ""
 
 #. Traduttori: un paese, un genere o una lingua nel ramo Radio, con quante
 #. radio ha, come Italia, 1803 radio.
-#: finestra.py:12905
+#: finestra.py:12914
 #, python-brace-format
 msgid "{nome}, {n} radio"
 msgid_plural "{nome}, {n} radio"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:12911
+#: finestra.py:12920
 #, python-brace-format
 msgid "Radio, {gruppo}"
 msgstr ""
 
-#: finestra.py:12927
+#: finestra.py:12936
 #, python-brace-format
 msgid "In {nome} non ci sono radio che funzionano."
 msgstr ""
 
 #. Traduttori: il ramo dei risultati della ricerca di una radio, come Ricerca
 #. di deejay, 5 radio.
-#: finestra.py:12941
+#: finestra.py:12950
 #, python-brace-format
 msgid "Ricerca di {testo}, {n} radio"
 msgid_plural "Ricerca di {testo}, {n} radio"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:12950
+#: finestra.py:12959
 msgid "Il nome della radio da cercare, o una sua parte, come deejay o radio 3."
 msgstr ""
 
-#: finestra.py:12953 finestra.py:12957
+#: finestra.py:12962 finestra.py:12966
 msgid "Nessuna radio cercata."
 msgstr ""
 
-#: finestra.py:12960
+#: finestra.py:12969
 #, python-brace-format
 msgid "Cerco {testo} fra le radio di radio-browser."
 msgstr ""
 
-#: finestra.py:12974 finestra.py:13261
+#: finestra.py:12983 finestra.py:13270
 #, python-brace-format
 msgid "{errore}."
 msgstr ""
 
-#: finestra.py:12976
+#: finestra.py:12985
 #, python-brace-format
 msgid "Radio, ricerca di {testo}"
 msgstr ""
 
-#: finestra.py:12981
+#: finestra.py:12990
 #, python-brace-format
 msgid "Nessuna radio con {testo} nel nome."
 msgstr ""
 
-#: finestra.py:12996
+#: finestra.py:13005
 #, python-brace-format
 msgid "Trovata {n} radio con {testo} nel nome."
 msgid_plural "Trovate {n} radio con {testo} nel nome."
@@ -7745,36 +7749,36 @@ msgstr[1] ""
 
 #. Traduttori: un brano di un sito nella riga In riproduzione, come Il Ruggito
 #. del Coniglio, da raiplaysound.it.
-#: finestra.py:13036
+#: finestra.py:13045
 #, python-brace-format
 msgid "{titolo}, da {sito}"
 msgstr ""
 
-#: finestra.py:13061
+#: finestra.py:13070
 msgid "Gli appunti di Windows non si aprono: riprova fra un momento."
 msgstr ""
 
-#: finestra.py:13067
+#: finestra.py:13076
 #, python-brace-format
 msgid "Negli appunti l'indirizzo di {nome}."
 msgstr ""
 
-#: finestra.py:13081
+#: finestra.py:13090
 msgid ""
 "Che cosa cercare su YouTube e SoundCloud, come lucio dalla caruso: video "
 "e audio."
 msgstr ""
 
-#: finestra.py:13084 finestra.py:13088
+#: finestra.py:13093 finestra.py:13097
 msgid "Nessun contenuto cercato."
 msgstr ""
 
-#: finestra.py:13092
+#: finestra.py:13101
 #, python-brace-format
 msgid "Ricerca di {testo}"
 msgstr ""
 
-#: finestra.py:13097
+#: finestra.py:13106
 #, python-brace-format
 msgid ""
 "Cerco {testo} su YouTube e SoundCloud: i risultati arrivano man mano nel "
@@ -7783,7 +7787,7 @@ msgstr ""
 
 #. Traduttori: il ramo dei risultati della ricerca dei contenuti, come Ricerca
 #. di caruso, 30 risultati.
-#: finestra.py:13107
+#: finestra.py:13116
 #, python-brace-format
 msgid "Ricerca di {testo}, {n} risultato"
 msgid_plural "Ricerca di {testo}, {n} risultati"
@@ -7791,201 +7795,201 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: in coda al ramo dei risultati, mentre la ricerca va avanti.
-#: finestra.py:13109
+#: finestra.py:13118
 msgid ", cerco ancora"
 msgstr ""
 
-#: finestra.py:13174
+#: finestra.py:13183
 #, python-brace-format
 msgid "La ricerca di {testo} non riesce: {motivo}."
 msgstr ""
 
-#: finestra.py:13176
+#: finestra.py:13185
 #, python-brace-format
 msgid "Non ci sono altri risultati per {testo}."
 msgstr ""
 
-#: finestra.py:13178
+#: finestra.py:13187
 #, python-brace-format
 msgid "Un altro risultato per {testo}: ora sono {totale}."
 msgid_plural "Altri {n} risultati per {testo}: ora sono {totale}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:13181
+#: finestra.py:13190
 #, python-brace-format
 msgid "Nessun contenuto trovato per {testo}."
 msgstr ""
 
-#: finestra.py:13202
+#: finestra.py:13211
 msgid "Non ci sono altri risultati da cercare."
 msgstr ""
 
-#: finestra.py:13205
+#: finestra.py:13214
 #, python-brace-format
 msgid "La ricerca di {testo} va ancora avanti: un momento."
 msgstr ""
 
-#: finestra.py:13216
+#: finestra.py:13225
 #, python-brace-format
 msgid "Cerco altri risultati per {testo}: arrivano in fondo al ramo."
 msgstr ""
 
-#: finestra.py:13237
+#: finestra.py:13246
 msgid "Mostra altre radio si usa sulla sua voce, in fondo a un ramo di radio."
 msgstr ""
 
-#: finestra.py:13240
+#: finestra.py:13249
 msgid "Sto già chiedendo altre radio a radio-browser: un momento."
 msgstr ""
 
-#: finestra.py:13244
+#: finestra.py:13253
 #, python-brace-format
 msgid "Chiedo altre radio di {nome} a radio-browser."
 msgstr ""
 
-#: finestra.py:13281
+#: finestra.py:13290
 #, python-brace-format
 msgid "Un'altra radio in {nome}: ora sono {totale}."
 msgid_plural "Altre {n} radio in {nome}: ora sono {totale}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:13284
+#: finestra.py:13293
 #, python-brace-format
 msgid "Non ci sono altre radio in {nome}."
 msgstr ""
 
-#: finestra.py:13344
+#: finestra.py:13353
 #, python-brace-format
 msgid "{titolo}: un minuto di ascolto di fila, torna in cima agli Indirizzi."
 msgstr ""
 
-#: finestra.py:13346
+#: finestra.py:13355
 #, python-brace-format
 msgid "{titolo}: un minuto di ascolto di fila, ora è negli Indirizzi."
 msgstr ""
 
-#: finestra.py:13362
+#: finestra.py:13371
 msgid ""
 "L'indirizzo della pagina da aprire, per esempio di RaiPlay Sound, "
 "YouTube, SoundCloud o Bandcamp."
 msgstr ""
 
-#: finestra.py:13365 finestra.py:13369
+#: finestra.py:13374 finestra.py:13378
 msgid "Nessun indirizzo aperto."
 msgstr ""
 
-#: finestra.py:13373
+#: finestra.py:13382
 #, python-brace-format
 msgid "{testo} non è un indirizzo: si scrive come https://www.raiplaysound.it/..."
 msgstr ""
 
-#: finestra.py:13385
+#: finestra.py:13394
 #, python-brace-format
 msgid ""
 "Per aprire gli indirizzi dei siti serve yt-dlp, e per YouTube anche "
 "QuickJS: in tutto circa {peso}. Li scarico?"
 msgstr ""
 
-#: finestra.py:13387
+#: finestra.py:13396
 #, python-brace-format
 msgid "Per aprire gli indirizzi dei siti serve yt-dlp, circa {peso}. Lo scarico?"
 msgstr ""
 
-#: finestra.py:13388
+#: finestra.py:13397
 msgid "Indirizzi in rete"
 msgstr ""
 
-#: finestra.py:13389
+#: finestra.py:13398
 msgid ""
 "Senza yt-dlp gli indirizzi dei siti non si aprono: si installa anche da "
 "Componenti aggiuntivi, nelle impostazioni."
 msgstr ""
 
-#: finestra.py:13423
+#: finestra.py:13432
 #, python-brace-format
 msgid "yt-dlp non si aggiorna: {errore}"
 msgstr ""
 
-#: finestra.py:13426
+#: finestra.py:13435
 #, python-brace-format
 msgid "yt-dlp aggiornato alla versione {versione}."
 msgstr ""
 
-#: finestra.py:13432
+#: finestra.py:13441
 #, python-brace-format
 msgid ""
 "yt-dlp è già all'ultima versione, {versione}: lo ricontrollo domani, al "
 "primo indirizzo o alla prima ricerca."
 msgstr ""
 
-#: finestra.py:13435
+#: finestra.py:13444
 msgid ""
 "yt-dlp è già all'ultima versione: lo ricontrollo domani, al primo "
 "indirizzo o alla prima ricerca."
 msgstr ""
 
-#: finestra.py:13441 finestra.py:13707
+#: finestra.py:13450 finestra.py:13716
 #, python-brace-format
 msgid "Sto già scaricando {nome}: un momento."
 msgstr ""
 
-#: finestra.py:13444
+#: finestra.py:13453
 #, python-brace-format
 msgid "Cerco una versione nuova di {nome}."
 msgstr ""
 
-#: finestra.py:13450
+#: finestra.py:13459
 #, python-brace-format
 msgid "{nome} non si aggiorna: {errore}"
 msgstr ""
 
-#: finestra.py:13463
+#: finestra.py:13472
 #, python-brace-format
 msgid "{nome} è già all'ultima versione, {versione}."
 msgstr ""
 
-#: finestra.py:13466
+#: finestra.py:13475
 #, python-brace-format
 msgid "{nome} aggiornato alla versione {versione}."
 msgstr ""
 
-#: finestra.py:13475
+#: finestra.py:13484
 #, python-brace-format
 msgid "Sto già aprendo un indirizzo di {sito}: un momento."
 msgstr ""
 
-#: finestra.py:13482
+#: finestra.py:13491
 #, python-brace-format
 msgid "Apro un indirizzo di {sito}: ci vuole qualche secondo."
 msgstr ""
 
-#: finestra.py:13504
+#: finestra.py:13513
 #, python-brace-format
 msgid "L'indirizzo di {sito} non si apre: {motivo}."
 msgstr ""
 
-#: finestra.py:13522
+#: finestra.py:13531
 #, python-brace-format
 msgid "La playlist {nome} di {sito} è vuota."
 msgstr ""
 
-#: finestra.py:13539
+#: finestra.py:13548
 #, python-brace-format
 msgid "Riletta dal sito la playlist {nome}: {n} brano."
 msgid_plural "Riletta dal sito la playlist {nome}: {n} brani."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:13542
+#: finestra.py:13551
 #, python-brace-format
 msgid "Negli Indirizzi la playlist {nome}, da {sito}: {n} brano."
 msgid_plural "Negli Indirizzi la playlist {nome}, da {sito}: {n} brani."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:13549
+#: finestra.py:13558
 #, python-brace-format
 msgid ""
 "Tolgo dagli Indirizzi la playlist {nome}, con {n} brano? Si può riaprire "
@@ -7996,29 +8000,29 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:13557
+#: finestra.py:13566
 #, python-brace-format
 msgid "Tolta dagli Indirizzi la playlist {nome}."
 msgstr ""
 
-#: finestra.py:13568 finestra.py:16826
+#: finestra.py:13577 finestra.py:16835
 #, python-brace-format
 msgid "Apro {nome}, da {sito}."
 msgstr ""
 
-#: finestra.py:13602 finestra.py:16846
+#: finestra.py:13611 finestra.py:16855
 #, python-brace-format
 msgid "{nome} non si apre: {motivo}."
 msgstr ""
 
-#: finestra.py:13648
+#: finestra.py:13657
 #, python-brace-format
 msgid "nessuno installato, {totale} disponibile"
 msgid_plural "nessuno installato, {totale} disponibili"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:13649
+#: finestra.py:13658
 #, python-brace-format
 msgid "{n} installato su {totale}"
 msgid_plural "{n} installati su {totale}"
@@ -8027,126 +8031,126 @@ msgstr[1] ""
 
 #. Traduttori: il nome di un componente con la sua versione, come yt-dlp
 #. 2026.10.26.
-#: finestra.py:13657
+#: finestra.py:13666
 #, python-brace-format
 msgid "{nome} {versione}"
 msgstr ""
 
 #. Traduttori: uso e' una frase che comincia in minuscolo, come il
 #. sintetizzatore che suona i MIDI con un banco di suoni.
-#: finestra.py:13660
+#: finestra.py:13669
 #, python-brace-format
 msgid "{nome}, da installare: {uso} Licenza {licenza}, circa {peso}."
 msgstr ""
 
-#: finestra.py:13662
+#: finestra.py:13671
 #, python-brace-format
 msgid "{nome}, da aggiornare: {uso} Licenza {licenza}, circa {peso}."
 msgstr ""
 
-#: finestra.py:13664
+#: finestra.py:13673
 #, python-brace-format
 msgid "{nome}, installato e in uso per i MIDI: {uso} Licenza {licenza}, {peso}."
 msgstr ""
 
-#: finestra.py:13665
+#: finestra.py:13674
 #, python-brace-format
 msgid "{nome}, installato: {uso} Licenza {licenza}, {peso}."
 msgstr ""
 
-#: finestra.py:13671
+#: finestra.py:13680
 #, python-brace-format
 msgid "Installa, circa {peso}"
 msgstr ""
 
-#: finestra.py:13674
+#: finestra.py:13683
 #, python-brace-format
 msgid "Aggiorna, circa {peso}"
 msgstr ""
 
-#: finestra.py:13676
+#: finestra.py:13685
 msgid "Cerca un aggiornamento"
 msgstr ""
 
-#: finestra.py:13678
+#: finestra.py:13687
 msgid "Usa per i MIDI"
 msgstr ""
 
-#: finestra.py:13679
+#: finestra.py:13688
 msgid "Togli"
 msgstr ""
 
-#: finestra.py:13689
+#: finestra.py:13698
 msgid "Componenti aggiuntivi: niente di cambiato."
 msgstr ""
 
-#: finestra.py:13696 finestra.py:13764
+#: finestra.py:13705 finestra.py:13773
 #, python-brace-format
 msgid "{nome}: niente di cambiato."
 msgstr ""
 
-#: finestra.py:13712
+#: finestra.py:13721
 #, python-brace-format
 msgid "Scarico {nome}, circa {peso}."
 msgstr ""
 
 #. Traduttori: l'avanzamento dello scaricamento, come FluidR3 GM: 50%.
-#: finestra.py:13719
+#: finestra.py:13728
 #, python-brace-format
 msgid "{nome}: {percentuale}%."
 msgstr ""
 
-#: finestra.py:13725
+#: finestra.py:13734
 #, python-brace-format
 msgid "{nome} non si scarica: {errore}"
 msgstr ""
 
-#: finestra.py:13740
+#: finestra.py:13749
 #, python-brace-format
 msgid "{nome} scaricato."
 msgstr ""
 
-#: finestra.py:13752
+#: finestra.py:13761
 #, python-brace-format
 msgid "Uso {nome} per i MIDI, al posto di {banco}?"
 msgstr ""
 
-#: finestra.py:13756
+#: finestra.py:13765
 msgid ""
 "Per suonare i MIDI serve anche FluidSynth, che si scarica al primo MIDI o"
 " da Componenti aggiuntivi."
 msgstr ""
 
-#: finestra.py:13761
+#: finestra.py:13770
 #, python-brace-format
 msgid "Tolgo {nome}? Si libera circa {peso}, e si può installare di nuovo da qui."
 msgstr ""
 
-#: finestra.py:13770
+#: finestra.py:13779
 #, python-brace-format
 msgid "{nome} non si toglie: {errore}"
 msgstr ""
 
-#: finestra.py:13779
+#: finestra.py:13788
 #, python-brace-format
 msgid "{nome} tolto. I MIDI non hanno più un banco: si sceglie al prossimo MIDI."
 msgstr ""
 
-#: finestra.py:13781
+#: finestra.py:13790
 #, python-brace-format
 msgid "{nome} tolto."
 msgstr ""
 
-#: finestra.py:13785
+#: finestra.py:13794
 msgid "Il percorso del banco di suoni, un file sf2 o sf3."
 msgstr ""
 
-#: finestra.py:13791
+#: finestra.py:13800
 #, python-brace-format
 msgid "{percorso} non è un banco di suoni: serve un file sf2 o sf3."
 msgstr ""
 
-#: finestra.py:13795
+#: finestra.py:13804
 msgid ""
 "Non è un banco General MIDI completo: alcuni strumenti dei MIDI "
 "potrebbero mancare o suonare con un altro timbro."
@@ -8154,165 +8158,165 @@ msgstr ""
 
 #. Traduttori: modo e' come si leggono, come letti al volo, mentre il video
 #. suona.
-#: finestra.py:13812
+#: finestra.py:13821
 #, python-brace-format
 msgid "I sottotitoli impressi ora sono {modo}."
 msgstr ""
 
 #. Traduttori: voce e' il nome dell'impostazione, come Ripetizione o Volume
 #. uniforme.
-#: finestra.py:13825
+#: finestra.py:13834
 #, python-brace-format
 msgid "{voce}: non cambiato."
 msgstr ""
 
 #. Traduttori: destinazione e' dove vanno, come alla sintesi e al braille.
-#: finestra.py:13844
+#: finestra.py:13853
 #, python-brace-format
 msgid "Sottotitoli e karaoke ora vanno {destinazione}."
 msgstr ""
 
-#: finestra.py:13847 finestra.py:16012
+#: finestra.py:13856 finestra.py:16021
 #, python-brace-format
 msgid "Con {sintesi}, il braille non arriva: ce l'hanno NVDA e JAWS."
 msgstr ""
 
 #. Traduttori: modo e' come arriva il testo, come per riga.
-#: finestra.py:13861
+#: finestra.py:13870
 #, python-brace-format
 msgid "Il testo del karaoke ora arriva {modo}."
 msgstr ""
 
-#: finestra.py:13879
+#: finestra.py:13888
 #, python-brace-format
 msgid "La riproduzione casuale ora va con il modello {modello}."
 msgstr ""
 
 #. Traduttori: la scheda degli effetti di partenza, nella riga della voce.
-#: finestra.py:13898
+#: finestra.py:13907
 msgid "la stessa della musica"
 msgstr ""
 
-#: finestra.py:13910 finestra.py:13978
+#: finestra.py:13919 finestra.py:13987
 #, python-brace-format
 msgid "Non riesco a leggere le schede audio: {errore}."
 msgstr ""
 
-#: finestra.py:13914
+#: finestra.py:13923
 msgid "La stessa della musica"
 msgstr ""
 
-#: finestra.py:13927
+#: finestra.py:13936
 #, python-brace-format
 msgid "Gli effetti suonano sulla scheda {scheda}."
 msgstr ""
 
-#: finestra.py:13928
+#: finestra.py:13937
 msgid "Gli effetti suonano sulla stessa scheda della musica."
 msgstr ""
 
-#: finestra.py:13932
+#: finestra.py:13941
 #, python-brace-format
 msgid ""
 "La scheda {scheda} non si apre per gli effetti: tornano sulla scheda "
 "della musica."
 msgstr ""
 
-#: finestra.py:13937
+#: finestra.py:13946
 msgid "Gli effetti non riescono ad aprire la scheda della musica."
 msgstr ""
 
 #. Traduttori: la scheda audio scelta da sola, nella lista delle schede; dopo i
 #. due punti quella che sarebbe adesso.
-#: finestra.py:13982
+#: finestra.py:13991
 #, python-brace-format
 msgid "Automatica: {scheda}"
 msgstr ""
 
-#: finestra.py:14014
+#: finestra.py:14023
 #, python-brace-format
 msgid "Scheda audio: {scheda}."
 msgstr ""
 
-#: finestra.py:14016
+#: finestra.py:14025
 msgid "La musica non la ritrova, e suona sulla scheda di Windows."
 msgstr ""
 
-#: finestra.py:14022
+#: finestra.py:14031
 #, python-brace-format
 msgid "La scheda audio {scheda} non si apre: {errore}."
 msgstr ""
 
-#: finestra.py:14024
+#: finestra.py:14033
 #, python-brace-format
 msgid "La scheda audio {scheda} non si apre."
 msgstr ""
 
-#: finestra.py:14028
+#: finestra.py:14037
 #, python-brace-format
 msgid "Torno alla scelta automatica, ma neanche lei va: {errore}."
 msgstr ""
 
-#: finestra.py:14030
+#: finestra.py:14039
 #, python-brace-format
 msgid "Torno alla scelta automatica, {scheda}."
 msgstr ""
 
-#: finestra.py:14032
+#: finestra.py:14041
 msgid "Torno alla scelta automatica."
 msgstr ""
 
-#: finestra.py:14034
+#: finestra.py:14043
 #, python-brace-format
 msgid "La scheda audio automatica non si apre: {errore}."
 msgstr ""
 
-#: finestra.py:14036
+#: finestra.py:14045
 msgid "La scheda audio automatica non si apre."
 msgstr ""
 
-#: finestra.py:14071
+#: finestra.py:14080
 #, python-brace-format
 msgid ""
 "Lo speaker scelto, {nome}, non si può usare: manca pychromecast. Suono "
 "sul PC."
 msgstr ""
 
-#: finestra.py:14083
+#: finestra.py:14092
 #, python-brace-format
 msgid "Lo speaker scelto, {nome}, non c'è: suono sul PC finché non compare."
 msgstr ""
 
-#: finestra.py:14101
+#: finestra.py:14110
 #, python-brace-format
 msgid "Mi collego a {nome}."
 msgstr ""
 
-#: finestra.py:14157
+#: finestra.py:14166
 #, python-brace-format
 msgid "Lo speaker {nome} è tornato: la musica suona di nuovo lì."
 msgstr ""
 
 #. Traduttori: tipo e' la riga dello speaker senza il nome, come speaker Cast,
 #. Google Home Speaker.
-#: finestra.py:14160
+#: finestra.py:14169
 #, python-brace-format
 msgid ""
 "Suono su {nome}, {tipo}. Gli effetti restano sul PC; dissolvenza, "
 "equalizzatore, velocità e tono sullo speaker non valgono."
 msgstr ""
 
-#: finestra.py:14173
+#: finestra.py:14182
 #, python-brace-format
 msgid "Non riesco a collegarmi a {nome}: {errore}."
 msgstr ""
 
-#: finestra.py:14204
+#: finestra.py:14213
 #, python-brace-format
 msgid "Lo speaker {nome} non risponde più: suono sul PC, da dove eri."
 msgstr ""
 
-#: finestra.py:14215
+#: finestra.py:14224
 #, python-brace-format
 msgid ""
 "Su {nome} suona altro, mandato da fuori: MeTeOra si ferma. X riparte da "
@@ -8321,17 +8325,17 @@ msgstr ""
 
 #. Traduttori: cosa e' quello che sullo speaker non vale, come La velocità o
 #. L'equalizzatore; nome quello dello speaker.
-#: finestra.py:14229
+#: finestra.py:14238
 #, python-brace-format
 msgid "{cosa} su {nome} non vale: vale sulle schede del PC."
 msgstr ""
 
-#: finestra.py:14249
+#: finestra.py:14258
 #, python-brace-format
 msgid "Non riesco a salvare la console: {errore}."
 msgstr ""
 
-#: finestra.py:14252
+#: finestra.py:14261
 #, python-brace-format
 msgid "Console salvata in {nome}, nella cartella del programma: {n} riga."
 msgid_plural "Console salvata in {nome}, nella cartella del programma: {n} righe."
@@ -8340,70 +8344,70 @@ msgstr[1] ""
 
 #. Traduttori: all'avvio, un aggiornamento che arriva mentre si registra o si
 #. recupera una registrazione.
-#: finestra.py:14271
+#: finestra.py:14280
 #, python-brace-format
 msgid ""
 "È disponibile MeTeOra {versione}: te lo propongo al prossimo avvio, "
 "perché ci sono registrazioni da salvare."
 msgstr ""
 
-#: finestra.py:14274
+#: finestra.py:14283
 #, python-brace-format
 msgid ""
 "È disponibile MeTeOra {versione}: la finestra dell'aggiornamento dice le "
 "novità."
 msgstr ""
 
-#: finestra.py:14278
+#: finestra.py:14287
 #, python-brace-format
 msgid "Scarico MeTeOra {versione}: la console dice a che punto sono."
 msgstr ""
 
-#: finestra.py:14280
+#: finestra.py:14289
 msgid "Aggiornamento rimandato: te lo ripropongo al prossimo avvio."
 msgstr ""
 
-#: finestra.py:14288
+#: finestra.py:14297
 #, python-brace-format
 msgid "Aggiornamento: {percentuale}%."
 msgstr ""
 
-#: finestra.py:14290
+#: finestra.py:14299
 #, python-brace-format
 msgid "Aggiornamento: {mega} MB."
 msgstr ""
 
-#: finestra.py:14336
+#: finestra.py:14345
 msgid ""
 "Le associazioni dei formati si fanno solo dal programma compilato: da "
 "sorgente, Windows aprirebbe Python."
 msgstr ""
 
-#: finestra.py:14338
+#: finestra.py:14347
 msgid ""
 "Associa: MeTeOra in Apri con per tutti i suoi formati, poi la pagina "
 "delle app predefinite di Windows"
 msgstr ""
 
-#: finestra.py:14339
+#: finestra.py:14348
 msgid "Togli MeTeOra dalle associazioni"
 msgstr ""
 
-#: finestra.py:14343
+#: finestra.py:14352
 msgid "Associazioni dei formati: niente di cambiato."
 msgstr ""
 
-#: finestra.py:14352
+#: finestra.py:14361
 #, python-brace-format
 msgid "Non riesco a cambiare le associazioni dei formati: {errore}."
 msgstr ""
 
-#: finestra.py:14355
+#: finestra.py:14364
 msgid "MeTeOra non è più nelle associazioni dei formati."
 msgstr ""
 
 #. Traduttori: Apri con e' il menu di Esplora file.
-#: finestra.py:14358
+#: finestra.py:14367
 #, python-brace-format
 msgid ""
 "MeTeOra ora compare in Apri con per {n} formato. Si apre la pagina delle "
@@ -8414,123 +8418,123 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14368
+#: finestra.py:14377
 msgid "PayPal si apre nel browser: grazie di cuore!"
 msgstr ""
 
-#: finestra.py:14378
+#: finestra.py:14387
 msgid "La mail d'iscrizione al PUB è pronta: spediscila tu."
 msgstr ""
 
-#: finestra.py:14379
+#: finestra.py:14388
 msgid "Entra al PUB: niente di preparato."
 msgstr ""
 
-#: finestra.py:14408
+#: finestra.py:14417
 #, python-brace-format
 msgid "Non riesco a scrivere il file dei registri: {errore}."
 msgstr ""
 
-#: finestra.py:14412
+#: finestra.py:14421
 msgid "La mail d'aiuto al PUB è pronta: scrivi la domanda e spediscila tu."
 msgstr ""
 
-#: finestra.py:14413
+#: finestra.py:14422
 msgid "Chiedi aiuto al PUB: niente di preparato."
 msgstr ""
 
-#: finestra.py:14450
+#: finestra.py:14459
 #, python-brace-format
 msgid "Eliminare {n} marker?"
 msgid_plural "Eliminare {n} marker?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14450
+#: finestra.py:14459
 msgid "Elimina marcatori"
 msgstr ""
 
-#: finestra.py:14456
+#: finestra.py:14465
 #, python-brace-format
 msgid "Eliminato {n} marker."
 msgid_plural "Eliminati {n} marker."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14464
+#: finestra.py:14473
 msgid "Non ci sono marcatori da cancellare."
 msgstr ""
 
 #. Traduttori: marker e' come 3 marker, file come 2 file.
-#: finestra.py:14467
+#: finestra.py:14476
 #, python-brace-format
 msgid ""
 "Cancellare tutti i marcatori, {marker} in {file}? Non si possono "
 "recuperare."
 msgstr ""
 
-#: finestra.py:14469
+#: finestra.py:14478
 msgid "I marcatori restano dove sono."
 msgstr ""
 
 #. Traduttori: marker e' come 3 marker, file come 2 file.
-#: finestra.py:14477
+#: finestra.py:14486
 #, python-brace-format
 msgid "Cancellati tutti i marcatori: {marker} in {file}."
 msgstr ""
 
-#: finestra.py:14486
+#: finestra.py:14495
 msgid ""
 "I marker scelti non si esportano: MeTeOra non conosce una durata valida "
 "dei loro file, e senza la durata un altro computer non li ritroverebbe."
 msgstr ""
 
-#: finestra.py:14489
+#: finestra.py:14498
 msgid "Esporta marcatori"
 msgstr ""
 
-#: finestra.py:14492
+#: finestra.py:14501
 msgid "Esportazione annullata."
 msgstr ""
 
-#: finestra.py:14500
+#: finestra.py:14509
 #, python-brace-format
 msgid "Non riesco a esportare i marcatori: {errore}."
 msgstr ""
 
 #. Traduttori: file e' come 2 file, nome quello del file scritto.
-#: finestra.py:14504
+#: finestra.py:14513
 #, python-brace-format
 msgid "Esportato {n} marker di {file} in {nome}."
 msgid_plural "Esportati {n} marker di {file} in {nome}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14507
+#: finestra.py:14516
 #, python-brace-format
 msgid "{n} non esportato: MeTeOra non conosce una durata valida dei loro file."
 msgid_plural "{n} non esportati: MeTeOra non conosce una durata valida dei loro file."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14519
+#: finestra.py:14528
 msgid "Importazione annullata."
 msgstr ""
 
-#: finestra.py:14530
+#: finestra.py:14539
 #, python-brace-format
 msgid "{n} c'era già"
 msgid_plural "{n} c'erano già"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14530
+#: finestra.py:14539
 msgid "nessuno c'era già"
 msgstr ""
 
 #. Traduttori: presenti e' quanti marcatori c'erano già, come nessuno c'era già
 #. o 2 c'erano già.
-#: finestra.py:14532
+#: finestra.py:14541
 #, python-brace-format
 msgid "Importato {n} marcatore, {presenti}."
 msgid_plural "Importati {n} marcatori, {presenti}."
@@ -8539,54 +8543,54 @@ msgstr[1] ""
 
 #. Traduttori: spiegazione e' una frase su cosa fa il comando, come i marker si
 #. mettono nel brano che suona.
-#: finestra.py:14593
+#: finestra.py:14602
 #, python-brace-format
 msgid "Non sta suonando niente: {spiegazione}"
 msgstr ""
 
-#: finestra.py:14607
+#: finestra.py:14616
 #, python-brace-format
 msgid "Non riesco a salvare i marker, riprovo all'uscita: {errore}"
 msgstr ""
 
-#: finestra.py:14613
+#: finestra.py:14622
 msgid "i marker si mettono nel brano che suona."
 msgstr ""
 
-#: finestra.py:14625
+#: finestra.py:14634
 #, python-brace-format
 msgid "Marker {nome} a {tempo}."
 msgstr ""
 
-#: finestra.py:14628
+#: finestra.py:14637
 msgid "Ctrl e Maiuscolo con Y saltano fra i marker del brano che suona."
 msgstr ""
 
-#: finestra.py:14633 finestra.py:14681 finestra.py:14714 finestra.py:14725
+#: finestra.py:14642 finestra.py:14690 finestra.py:14723 finestra.py:14734
 msgid "Questo brano non ha marker: T ne mette uno dove sei."
 msgstr ""
 
-#: finestra.py:14644
+#: finestra.py:14653
 msgid "È l'ultimo marker."
 msgstr ""
 
-#: finestra.py:14644
+#: finestra.py:14653
 msgid "Dopo di qui non ci sono marker."
 msgstr ""
 
-#: finestra.py:14646
+#: finestra.py:14655
 msgid "È il primo marker."
 msgstr ""
 
-#: finestra.py:14646
+#: finestra.py:14655
 msgid "Prima di qui non ci sono marker."
 msgstr ""
 
-#: finestra.py:14676
+#: finestra.py:14685
 msgid "Y dice i marker del brano che suona."
 msgstr ""
 
-#: finestra.py:14687
+#: finestra.py:14696
 #, python-brace-format
 msgid ""
 "Prima di qui non ci sono marker; il brano ne ha {n}, il primo è {nome}, "
@@ -8597,52 +8601,52 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14694
+#: finestra.py:14703
 #, python-brace-format
 msgid "Marker {numero} di {quanti}, {nome}, {tempo}: ci sei sopra."
 msgstr ""
 
-#: finestra.py:14696
+#: finestra.py:14705
 #, python-brace-format
 msgid "Marker {numero} di {quanti}, {nome}, {tempo}: il più vicino prima di qui."
 msgstr ""
 
-#: finestra.py:14708
+#: finestra.py:14717
 msgid ""
 "Alt con Y e Ctrl e Alt con Y vanno all'ultimo e al primo marker del brano"
 " che suona."
 msgstr ""
 
-#: finestra.py:14720
+#: finestra.py:14729
 msgid "Alt con T conta i marker del brano che suona."
 msgstr ""
 
-#: finestra.py:14732
+#: finestra.py:14741
 #, python-brace-format
 msgid "Il brano ha {n} marker: {prima} prima di qui e {dopo} dopo, e sei su uno."
 msgid_plural "Il brano ha {n} marker: {prima} prima di qui e {dopo} dopo, e sei su uno."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14735
+#: finestra.py:14744
 #, python-brace-format
 msgid "Il brano ha {n} marker: {prima} prima di qui e {dopo} dopo."
 msgid_plural "Il brano ha {n} marker: {prima} prima di qui e {dopo} dopo."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14749
+#: finestra.py:14758
 msgid ""
 "Maiuscolo con le cifre va ai marker del brano su cui sta la plancia: "
 "porta il fuoco su un brano."
 msgstr ""
 
-#: finestra.py:14768
+#: finestra.py:14777
 #, python-brace-format
 msgid "Il sottobrano {sottobrano} di {file} non ha marker."
 msgstr ""
 
-#: finestra.py:14770
+#: finestra.py:14779
 #, python-brace-format
 msgid ""
 "Non c'è il marker {numero}: il sottobrano {sottobrano} di {file} ne ha "
@@ -8654,556 +8658,556 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: file e' il nome del file, con l'iniziale maiuscola.
-#: finestra.py:14775
+#: finestra.py:14784
 #, python-brace-format
 msgid "{file} non ha marker."
 msgstr ""
 
-#: finestra.py:14777
+#: finestra.py:14786
 #, python-brace-format
 msgid "Non c'è il marker {numero}: {file} ne ha {n}."
 msgid_plural "Non c'è il marker {numero}: {file} ne ha {n}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14785
+#: finestra.py:14794
 msgid ""
 "Ctrl con T, Maiuscolo con T e Ctrl e Maiuscolo con T tolgono i marker del"
 " brano che suona; quelli di un altro brano si tolgono con Canc sulla loro"
 " voce nella plancia."
 msgstr ""
 
-#: finestra.py:14799
+#: finestra.py:14808
 #, python-brace-format
 msgid "Non ci sono marker da togliere prima di {tempo}."
 msgstr ""
 
-#: finestra.py:14801
+#: finestra.py:14810
 #, python-brace-format
 msgid "Non ci sono marker da togliere dopo {tempo}."
 msgstr ""
 
-#: finestra.py:14803
+#: finestra.py:14812
 msgid "Non ci sono marker da togliere in tutto il brano."
 msgstr ""
 
-#: finestra.py:14809
+#: finestra.py:14818
 #, python-brace-format
 msgid "Tolto {n} marker prima di {tempo}."
 msgid_plural "Tolti {n} marker prima di {tempo}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14811
+#: finestra.py:14820
 #, python-brace-format
 msgid "Tolto {n} marker dopo {tempo}."
 msgid_plural "Tolti {n} marker dopo {tempo}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14813
+#: finestra.py:14822
 #, python-brace-format
 msgid "Tolto {n} marker in tutto il brano."
 msgid_plural "Tolti {n} marker in tutto il brano."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:14826
+#: finestra.py:14835
 #, python-brace-format
 msgid "Nome del marker a {tempo}:"
 msgstr ""
 
-#: finestra.py:14826
+#: finestra.py:14835
 msgid "Rinomina il marker"
 msgstr ""
 
-#: finestra.py:14829 finestra.py:14833
+#: finestra.py:14838 finestra.py:14842
 msgid "Nome del marker non cambiato."
 msgstr ""
 
-#: finestra.py:14838
+#: finestra.py:14847
 #, python-brace-format
 msgid "Il marker {vecchio}, a {tempo}, ora si chiama {nome}."
 msgstr ""
 
-#: finestra.py:14853
+#: finestra.py:14862
 #, python-brace-format
 msgid "Eliminato il marker {nome}, a {tempo}."
 msgstr ""
 
-#: finestra.py:14879 finestra.py:15195
+#: finestra.py:14888 finestra.py:15204
 #, python-brace-format
 msgid "{file} è fuori dal loop: si suona solo fra il punto A e il punto B."
 msgstr ""
 
-#: finestra.py:14882
+#: finestra.py:14891
 #, python-brace-format
 msgid "Dal marker {nome}, {tempo}."
 msgstr ""
 
-#: finestra.py:15039
+#: finestra.py:15048
 #, python-brace-format
 msgid "{file} non è nella plancia: è stato aperto con Apri file."
 msgstr ""
 
-#: finestra.py:15043
+#: finestra.py:15052
 #, python-brace-format
 msgid "Selezione su {voce}."
 msgstr ""
 
 #. Traduttori: i pezzi della frase del segnalibro, come Canzone.mp3, a 12:34 di
 #. 45:00, nella playlist Libri.
-#: finestra.py:15056
+#: finestra.py:15065
 #, python-brace-format
 msgid "a {tempo} di {durata}"
 msgstr ""
 
-#: finestra.py:15056
+#: finestra.py:15065
 #, python-brace-format
 msgid "a {tempo}"
 msgstr ""
 
-#: finestra.py:15063
+#: finestra.py:15072
 #, python-brace-format
 msgid "sottobrano {numero}"
 msgstr ""
 
-#: finestra.py:15075
+#: finestra.py:15084
 #, python-brace-format
 msgid "nella cartella {nome} con le sottocartelle"
 msgstr ""
 
-#: finestra.py:15080
+#: finestra.py:15089
 #, python-brace-format
 msgid "nella cartella {nome}"
 msgstr ""
 
-#: finestra.py:15088 finestra.py:15167
+#: finestra.py:15097 finestra.py:15176
 msgid "Nessun segnalibro: Ctrl e Maiuscolo con H lo mettono sul brano che suona."
 msgstr ""
 
-#: finestra.py:15090 finestra.py:15147
+#: finestra.py:15099 finestra.py:15156
 #, python-brace-format
 msgid "Segnalibro su {segnalibro}. Maiuscolo con H ci torna."
 msgstr ""
 
-#: finestra.py:15098
+#: finestra.py:15107
 msgid "Niente da segnare: il segnalibro si mette sul brano che suona."
 msgstr ""
 
-#: finestra.py:15145
+#: finestra.py:15154
 #, python-brace-format
 msgid "Segnalibro riscritto su {segnalibro}."
 msgstr ""
 
-#: finestra.py:15153
+#: finestra.py:15162
 msgid "Nessun segnalibro da togliere."
 msgstr ""
 
-#: finestra.py:15157
+#: finestra.py:15166
 #, python-brace-format
 msgid "Segnalibro tolto: era su {segnalibro}."
 msgstr ""
 
-#: finestra.py:15173
+#: finestra.py:15182
 #, python-brace-format
 msgid "Il file del segnalibro non c'è più: {percorso}."
 msgstr ""
 
-#: finestra.py:15187
+#: finestra.py:15196
 #, python-brace-format
 msgid "Non ritrovo {file} nella sua cartella."
 msgstr ""
 
-#: finestra.py:15202
+#: finestra.py:15211
 #, python-brace-format
 msgid "Dal segnalibro, a {tempo}."
 msgstr ""
 
-#: finestra.py:15309
+#: finestra.py:15318
 #, python-brace-format
 msgid "Su {nome} non vale: vale sulle schede del PC."
 msgstr ""
 
-#: finestra.py:15322
+#: finestra.py:15331
 #, python-brace-format
 msgid "il tempo non si sa ancora, dura {durata}"
 msgstr ""
 
 #. Traduttori: il tempo di una diretta, come una radio, in Dove sono: 12:34, in
 #. diretta.
-#: finestra.py:15325
+#: finestra.py:15334
 #, python-brace-format
 msgid "{posizione}, in diretta"
 msgstr ""
 
-#: finestra.py:15327
+#: finestra.py:15336
 #, python-brace-format
 msgid "{posizione}, la durata non si sa"
 msgstr ""
 
-#: finestra.py:15328
+#: finestra.py:15337
 #, python-brace-format
 msgid "{posizione} di {durata}, mancano {mancano}"
 msgstr ""
 
-#: finestra.py:15352
+#: finestra.py:15361
 msgid "non è più nei Preferiti"
 msgstr ""
 
-#: finestra.py:15354
+#: finestra.py:15363
 msgid "non è più nei Risultati"
 msgstr ""
 
 #. Traduttori: lista e' come playlist Libri, selezione o cartella Musica.
-#: finestra.py:15356
+#: finestra.py:15365
 #, python-brace-format
 msgid "non è più nella {lista}"
 msgstr ""
 
-#: finestra.py:15358
+#: finestra.py:15367
 #, python-brace-format
 msgid "{numero} di {quanti} della selezione"
 msgstr ""
 
-#: finestra.py:15364
+#: finestra.py:15373
 #, python-brace-format
 msgid "fuori dal filtro, {numero} di {quanti} in tutto"
 msgstr ""
 
-#: finestra.py:15365
+#: finestra.py:15374
 #, python-brace-format
 msgid "{numero} di {quanti} col filtro"
 msgstr ""
 
 #. Traduttori: il posto del brano nella lista, come 3 di 12.
-#: finestra.py:15367
+#: finestra.py:15376
 #, python-brace-format
 msgid "{numero} di {quanti}"
 msgstr ""
 
-#: finestra.py:15383
+#: finestra.py:15392
 #, python-brace-format
 msgid "playlist {nome}"
 msgstr ""
 
 #. Traduttori: la lista dei brani scelti nella plancia e suonati con X.
-#: finestra.py:15388
+#: finestra.py:15397
 msgid "selezione"
 msgstr ""
 
-#: finestra.py:15394
+#: finestra.py:15403
 #, python-brace-format
 msgid "unità {unita} con le sottocartelle"
 msgstr ""
 
-#: finestra.py:15394
+#: finestra.py:15403
 #, python-brace-format
 msgid "unità {unita}"
 msgstr ""
 
-#: finestra.py:15395
+#: finestra.py:15404
 #, python-brace-format
 msgid "cartella {nome} con le sottocartelle"
 msgstr ""
 
-#: finestra.py:15395
+#: finestra.py:15404
 #, python-brace-format
 msgid "cartella {nome}"
 msgstr ""
 
-#: finestra.py:15404 finestra.py:15759
+#: finestra.py:15413 finestra.py:15768
 msgid "in pausa"
 msgstr ""
 
 #. Traduttori: il titolo che la radio manda, come in onda Lucio Dalla - Caruso.
-#: finestra.py:15407
+#: finestra.py:15416
 #, python-brace-format
 msgid "in onda {titolo}"
 msgstr ""
 
-#: finestra.py:15409
+#: finestra.py:15418
 #, python-brace-format
 msgid "sottobrano {numero} di {quanti}"
 msgstr ""
 
 #. Traduttori: ripetizione e' quale, come del brano o della lista.
-#: finestra.py:15414
+#: finestra.py:15423
 #, python-brace-format
 msgid "ripetizione {ripetizione}"
 msgstr ""
 
-#: finestra.py:15416 statistiche.py:123
+#: finestra.py:15425 statistiche.py:123
 msgid "riproduzione casuale"
 msgstr ""
 
-#: finestra.py:15421
+#: finestra.py:15430
 msgid "suona solo questo, poi si ferma"
 msgstr ""
 
-#: finestra.py:15423 statistiche.py:122
+#: finestra.py:15432 statistiche.py:122
 msgid "loop A-B"
 msgstr ""
 
 #. Traduttori: il volume tolto, in fondo alla riga di Dove sono.
-#: finestra.py:15426 statistiche.py:123
+#: finestra.py:15435 statistiche.py:123
 msgid "muto"
 msgstr ""
 
-#: finestra.py:15428
+#: finestra.py:15437
 #, python-brace-format
 msgid "velocità {velocita}"
 msgstr ""
 
-#: finestra.py:15433
+#: finestra.py:15442
 #, python-brace-format
 msgid "tono più {n} semitono"
 msgid_plural "tono più {n} semitoni"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15435
+#: finestra.py:15444
 #, python-brace-format
 msgid "tono meno {n} semitono"
 msgid_plural "tono meno {n} semitoni"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15448
+#: finestra.py:15457
 #, python-brace-format
 msgid "capitolo {numero} di {quanti}: {titolo}"
 msgstr ""
 
-#: finestra.py:15449
+#: finestra.py:15458
 #, python-brace-format
 msgid "capitolo {numero} di {quanti}"
 msgstr ""
 
-#: finestra.py:15455
+#: finestra.py:15464
 msgid "timer scaduto, la musica sfuma"
 msgstr ""
 
-#: finestra.py:15457
+#: finestra.py:15466
 msgid "timer alla fine del brano"
 msgstr ""
 
 #. Traduttori: minuti e' come 5 minuti.
-#: finestra.py:15460
+#: finestra.py:15469
 #, python-brace-format
 msgid "timer fra {minuti}"
 msgstr ""
 
-#: finestra.py:15615
+#: finestra.py:15624
 #, python-brace-format
 msgid "{ora} di domani"
 msgstr ""
 
-#: finestra.py:15615
+#: finestra.py:15624
 #, python-brace-format
 msgid "{ora} di {data}"
 msgstr ""
 
-#: finestra.py:15678
+#: finestra.py:15687
 #, python-brace-format
 msgid "alla velocità {velocita} sono {tempo}"
 msgstr ""
 
 #. Traduttori: quanto manca, di quanto dura tutto: come 3:00 di 10:00.
-#: finestra.py:15685
+#: finestra.py:15694
 #, python-brace-format
 msgid "{mancano} di {totale}"
 msgstr ""
 
 #. Traduttori: alla_velocita e' come alla velocità 1.5 sono 2:00.
-#: finestra.py:15688
+#: finestra.py:15697
 #, python-brace-format
 msgid "{mancano}, {alla_velocita}, in tutto {totale}"
 msgstr ""
 
 #. Traduttori: percentuale e' come 70%.
-#: finestra.py:15690
+#: finestra.py:15699
 #, python-brace-format
 msgid "trascorsi {trascorso}, {percentuale} ascoltato"
 msgstr ""
 
-#: finestra.py:15695
-msgid "Con Ctrl e X suona solo questo brano, e la sua durata non si sa"
-msgstr ""
-
-#: finestra.py:15697
-#, python-brace-format
-msgid "Con Ctrl e X suona solo questo brano: mancano {mancano}"
-msgstr ""
-
-#: finestra.py:15699
-#, python-brace-format
-msgid "Con Ctrl e X suona solo questo brano: mancano {mancano}, {alla_velocita}"
-msgstr ""
-
-#: finestra.py:15701
-msgid "Suona un brano solo, e la sua durata non si sa"
-msgstr ""
-
-#: finestra.py:15701
-msgid "Nessuna durata è nota"
-msgstr ""
-
 #: finestra.py:15704
-#, python-brace-format
-msgid "Suona un brano solo: mancano {mancano}"
+msgid "Con Ctrl e X suona solo questo brano, e la sua durata non si sa"
 msgstr ""
 
 #: finestra.py:15706
 #, python-brace-format
+msgid "Con Ctrl e X suona solo questo brano: mancano {mancano}"
+msgstr ""
+
+#: finestra.py:15708
+#, python-brace-format
+msgid "Con Ctrl e X suona solo questo brano: mancano {mancano}, {alla_velocita}"
+msgstr ""
+
+#: finestra.py:15710
+msgid "Suona un brano solo, e la sua durata non si sa"
+msgstr ""
+
+#: finestra.py:15710
+msgid "Nessuna durata è nota"
+msgstr ""
+
+#: finestra.py:15713
+#, python-brace-format
+msgid "Suona un brano solo: mancano {mancano}"
+msgstr ""
+
+#: finestra.py:15715
+#, python-brace-format
 msgid "Suona un brano solo: mancano {mancano}, {alla_velocita}"
 msgstr ""
 
-#: finestra.py:15709
+#: finestra.py:15718
 msgid "Del brano la durata non si sa"
 msgstr ""
 
-#: finestra.py:15711
+#: finestra.py:15720
 #, python-brace-format
 msgid "Del brano mancano {resto}"
 msgstr ""
 
-#: finestra.py:15713
+#: finestra.py:15722
 #, python-brace-format
 msgid "Del brano mancano {resto}, {alla_velocita}"
 msgstr ""
 
 #. Traduttori: del_brano e' come Del brano mancano 2:00.
-#: finestra.py:15715
+#: finestra.py:15724
 #, python-brace-format
 msgid "{del_brano}, in tutto {totale}, ordine casuale senza fine"
 msgstr ""
 
 #. Traduttori: numeri e' come 3:00 di 10:00, trascorsi 7:00, 70% ascoltato.
-#: finestra.py:15718
+#: finestra.py:15727
 #, python-brace-format
 msgid "Casuale: suonati {suonati} di {quanti}, nel mazzo restano {numeri}"
 msgstr ""
 
 #. Traduttori: numeri e' come 3:00 di 10:00, trascorsi 7:00, 70% ascoltato.
-#: finestra.py:15721
+#: finestra.py:15730
 #, python-brace-format
 msgid "Mancano {numeri}"
 msgstr ""
 
-#: finestra.py:15730 finestra.py:15742
+#: finestra.py:15739 finestra.py:15751
 msgid "il brano si ripete"
 msgstr ""
 
-#: finestra.py:15730
+#: finestra.py:15739
 msgid ""
 "il brano si ripete: la lista non va avanti finché la ripetizione resta "
 "accesa"
 msgstr ""
 
-#: finestra.py:15735
+#: finestra.py:15744
 msgid "poi il mazzo si rimescola"
 msgstr ""
 
-#: finestra.py:15737
+#: finestra.py:15746
 msgid "il brano è fuori dal loop: poi si va al punto A"
 msgstr ""
 
-#: finestra.py:15737
+#: finestra.py:15746
 msgid "poi si torna al punto A"
 msgstr ""
 
-#: finestra.py:15739
+#: finestra.py:15748
 msgid "poi si riparte dalla prima voce della plancia"
 msgstr ""
 
-#: finestra.py:15739
+#: finestra.py:15748
 msgid "poi la lista ricomincia"
 msgstr ""
 
-#: finestra.py:15749
+#: finestra.py:15758
 msgid "il timer è scaduto, e la musica sta sfumando"
 msgstr ""
 
-#: finestra.py:15752
+#: finestra.py:15761
 msgid "il timer ferma la musica alla fine di questo brano"
 msgstr ""
 
 #. Traduttori: ora e' come 14:30, o 14:30 di domani.
-#: finestra.py:15755
+#: finestra.py:15764
 #, python-brace-format
 msgid "il timer ferma la musica alla fine di questo brano, verso le {ora}"
 msgstr ""
 
 #. Traduttori: ora e' come 14:30, o 14:30 di domani.
-#: finestra.py:15763
+#: finestra.py:15772
 #, python-brace-format
 msgid "il giro finisce verso le {ora}"
 msgstr ""
 
 #. Traduttori: ora e' come 14:30, o 14:30 di domani.
-#: finestra.py:15766
+#: finestra.py:15775
 #, python-brace-format
 msgid "finisce verso le {ora}"
 msgstr ""
 
 #. Traduttori: posto e' il posto del brano nella lista, come 3 di 12.
-#: finestra.py:15770
+#: finestra.py:15779
 #, python-brace-format
 msgid "brano {posto}"
 msgstr ""
 
-#: finestra.py:15773
+#: finestra.py:15782
 #, python-brace-format
 msgid "con i rami aperti della plancia, {n} brano in tutto"
 msgid_plural "con i rami aperti della plancia, {n} brani in tutto"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15775
+#: finestra.py:15784
 msgid "dopo si riparte dal primo brano"
 msgstr ""
 
-#: finestra.py:15777
+#: finestra.py:15786
 #, python-brace-format
 msgid "{n} saltato escluso"
 msgid_plural "{n} saltati esclusi"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15779
+#: finestra.py:15788
 #, python-brace-format
 msgid "{n} brano senza durata"
 msgid_plural "{n} brani senza durata"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15789
+#: finestra.py:15798
 #, python-brace-format
 msgid "ma il timer ferma la musica alle {ora}"
 msgstr ""
 
-#: finestra.py:15791
+#: finestra.py:15800
 #, python-brace-format
 msgid "il timer ferma la musica alle {ora}"
 msgstr ""
 
-#: finestra.py:15842
+#: finestra.py:15851
 msgid "Qui non c'è un ramo."
 msgstr ""
 
 #. Traduttori: il ramo della plancia, che non e' aperto.
-#: finestra.py:15847
+#: finestra.py:15856
 #, python-brace-format
 msgid "{nome}: chiuso."
 msgstr ""
 
 #. Traduttori: voci e' come 12 voci, rami come 2 rami aperti.
-#: finestra.py:15851
+#: finestra.py:15860
 #, python-brace-format
 msgid "{nome}: aperto, con {voci} e {rami} dentro."
 msgstr ""
 
-#: finestra.py:15851 finestra.py:15882 finestra.py:16390 finestra.py:17065
+#: finestra.py:15860 finestra.py:15891 finestra.py:16399 finestra.py:17074
 #: statistiche.py:1677
 #, python-brace-format
 msgid "{n} voce"
@@ -9211,7 +9215,7 @@ msgid_plural "{n} voci"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15852 finestra.py:16391
+#: finestra.py:15861 finestra.py:16400
 #, python-brace-format
 msgid "{n} ramo aperto"
 msgid_plural "{n} rami aperti"
@@ -9220,136 +9224,136 @@ msgstr[1] ""
 
 #. Traduttori: titolo e' come Apertura di tutta la plancia; rami come 3 rami,
 #. voci come 120 voci.
-#: finestra.py:15881
+#: finestra.py:15890
 #, python-brace-format
 msgid "{titolo} in corso: finora {rami} e {voci}"
 msgstr ""
 
-#: finestra.py:15881
+#: finestra.py:15890
 #, python-brace-format
 msgid "{n} ramo"
 msgid_plural "{n} rami"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15885
+#: finestra.py:15894
 #, python-brace-format
 msgid "{n} cartella letta"
 msgid_plural "{n} cartelle lette"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:15887
+#: finestra.py:15896
 #, python-brace-format
 msgid "sto leggendo {cartella}"
 msgstr ""
 
-#: finestra.py:15896
+#: finestra.py:15905
 msgid "Qui non c'è niente da chiudere."
 msgstr ""
 
-#: finestra.py:15903
+#: finestra.py:15912
 #, python-brace-format
 msgid "Chiuso tutto dentro {nome}."
 msgstr ""
 
-#: finestra.py:15903 finestra.py:15941
+#: finestra.py:15912 finestra.py:15950
 msgid "Apertura fermata."
 msgstr ""
 
-#: finestra.py:15941
+#: finestra.py:15950
 msgid "Chiusa tutta la plancia."
 msgstr ""
 
-#: finestra.py:15951
+#: finestra.py:15960
 msgid "Apertura di tutta la plancia"
 msgstr ""
 
-#: finestra.py:15951
+#: finestra.py:15960
 msgid ""
 "Apro tutta la plancia, tranne i CD, Computer della rete e le condivisioni"
 " salvate in Windows"
 msgstr ""
 
-#: finestra.py:15952
+#: finestra.py:15961
 msgid "Aperta tutta la plancia"
 msgstr ""
 
-#: finestra.py:15959
+#: finestra.py:15968
 msgid "Qui non c'è niente da aprire."
 msgstr ""
 
-#: finestra.py:15962
+#: finestra.py:15971
 #, python-brace-format
 msgid "Apertura dentro {nome}"
 msgstr ""
 
-#: finestra.py:15962
+#: finestra.py:15971
 #, python-brace-format
 msgid "Apro tutto dentro {nome}"
 msgstr ""
 
-#: finestra.py:15963
+#: finestra.py:15972
 #, python-brace-format
 msgid "Aperto tutto dentro {nome}"
 msgstr ""
 
-#: finestra.py:16008
+#: finestra.py:16017
 msgid "La console non si legge da sola."
 msgstr ""
 
-#: finestra.py:16009
+#: finestra.py:16018
 #, python-brace-format
 msgid "La console si legge da sola, {dove}."
 msgstr ""
 
-#: finestra.py:16022
+#: finestra.py:16031
 msgid "La console si legge già al braille e alla sintesi."
 msgstr ""
 
-#: finestra.py:16023
+#: finestra.py:16032
 msgid "La lettura della console è già spenta."
 msgstr ""
 
-#: finestra.py:16101
+#: finestra.py:16110
 msgid "Non c'è un'apertura in corso."
 msgstr ""
 
 #. Traduttori: titolo e' come Apertura di tutta la plancia, o Apertura dentro
 #. Musica.
-#: finestra.py:16104
+#: finestra.py:16113
 #, python-brace-format
 msgid "{titolo} fermata: i rami aperti fin qui restano aperti."
 msgstr ""
 
 #. Traduttori: inizio e' come Apro tutto dentro Musica.
-#: finestra.py:16121
+#: finestra.py:16130
 #, python-brace-format
 msgid ""
 "{inizio}: ci vuole un po', e intanto puoi navigare. Ctrl e Maiuscolo con "
 "F9 mi fermano."
 msgstr ""
 
-#: finestra.py:16386
+#: finestra.py:16395
 #, python-brace-format
 msgid "Niente da suonare dentro {nome}."
 msgstr ""
 
 #. Traduttori: fine e' come Aperta tutta la plancia; voci come 120 voci, rami
 #. come 3 rami aperti.
-#: finestra.py:16390
+#: finestra.py:16399
 #, python-brace-format
 msgid "{fine}: {voci} e {rami}"
 msgstr ""
 
-#: finestra.py:16393
+#: finestra.py:16402
 #, python-brace-format
 msgid "da {n} cartella letta"
 msgid_plural "da {n} cartelle lette"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:16408
+#: finestra.py:16417
 #, python-brace-format
 msgid "{n} cartella non si legge."
 msgid_plural "{n} cartelle non si leggono."
@@ -9357,14 +9361,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: elenco e' quello dei percorsi di rete, divisi dalle virgole.
-#: finestra.py:16413
+#: finestra.py:16422
 #, python-brace-format
 msgid "In rete non ha risposto: {elenco}."
 msgid_plural "In rete non hanno risposto: {elenco}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:16417
+#: finestra.py:16426
 #, python-brace-format
 msgid "In rete una cartella non ha risposto, e l'apertura è andata avanti senza."
 msgid_plural ""
@@ -9373,83 +9377,83 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:16540
+#: finestra.py:16549
 msgid "Cerca nella console"
 msgstr ""
 
-#: finestra.py:16542
+#: finestra.py:16551
 msgid "Ricerca nella console annullata."
 msgstr ""
 
-#: finestra.py:16548
+#: finestra.py:16557
 msgid "Ricerca nella console annullata: il testo è vuoto."
 msgstr ""
 
-#: finestra.py:16573
+#: finestra.py:16582
 #, python-brace-format
 msgid "Nella console non c'è {testo}."
 msgstr ""
 
-#: finestra.py:16590
+#: finestra.py:16599
 msgid "Nella console non c'è una ricerca: la barra rovesciata ne apre una."
 msgstr ""
 
-#: finestra.py:16604
+#: finestra.py:16613
 msgid "Nel manuale non trovo la guida rapida."
 msgstr ""
 
-#: finestra.py:16615
+#: finestra.py:16624
 #, python-brace-format
 msgid "Non riesco ad aprire {nome}: il file non c'è."
 msgstr ""
 
-#: finestra.py:16620
+#: finestra.py:16629
 #, python-brace-format
 msgid "Non riesco ad aprire {nome}: {errore}."
 msgstr ""
 
-#: finestra.py:16622
+#: finestra.py:16631
 msgid "Il manuale si apre nel browser."
 msgstr ""
 
-#: finestra.py:16634
+#: finestra.py:16643
 #, python-brace-format
 msgid ""
 "Le versioni precedenti sono nel changelog intero: il file CHANGELOG.md, "
 "nella cartella {cartella}, e su GitHub, all'indirizzo {indirizzo}"
 msgstr ""
 
-#: finestra.py:16636
+#: finestra.py:16645
 msgid "Novità di MeTeOra"
 msgstr ""
 
-#: finestra.py:16640
+#: finestra.py:16649
 msgid "Crediti di MeTeOra"
 msgstr ""
 
-#: finestra.py:16641
+#: finestra.py:16650
 #, python-brace-format
 msgid "MeTeOra {versione} del {data}."
 msgstr ""
 
-#: finestra.py:16642
+#: finestra.py:16651
 #, python-brace-format
 msgid "Autori: {autori}."
 msgstr ""
 
-#: finestra.py:16644
+#: finestra.py:16653
 #, python-brace-format
 msgid "Grazie a chi sostiene MeTeOra con una donazione: {sostenitori}."
 msgstr ""
 
-#: finestra.py:16648
+#: finestra.py:16657
 msgid ""
 "MeTeOra è software libero: puoi ridistribuirlo e modificarlo secondo la "
 "GNU General Public License, versione 3 o, a tua scelta, qualunque "
 "versione successiva. È distribuito senza alcuna garanzia."
 msgstr ""
 
-#: finestra.py:16650
+#: finestra.py:16659
 msgid ""
 "Il testo della licenza è nel file LICENSE accanto al programma; le "
 "licenze dei componenti sono nella cartella licenze, e il file "
@@ -9457,125 +9461,125 @@ msgid ""
 "MeTeOra è su https://github.com/GabrieleBattaglia/MeTeOra."
 msgstr ""
 
-#: finestra.py:16652
+#: finestra.py:16661
 msgid ""
 "MeTeOra è formato da tre parole italiane, una dedica di Gabriele alla sua"
 " ragazza Ginevra."
 msgstr ""
 
-#: finestra.py:16653
+#: finestra.py:16662
 msgid ""
 "Riproduzione: libmpv, del progetto mpv, con FFmpeg, libopenmpt, "
 "rubberband e le altre librerie della build di shinchiro, GPL 3 o "
 "successiva."
 msgstr ""
 
-#: finestra.py:16654
+#: finestra.py:16663
 msgid ""
 "SID del Commodore 64: libsidplayfp, con l'emulazione reSIDfp, GPL 2 o "
 "successiva."
 msgstr ""
 
-#: finestra.py:16655
+#: finestra.py:16664
 msgid "Durate dei SID: il database Songlengths della High Voltage SID Collection."
 msgstr ""
 
-#: finestra.py:16656
+#: finestra.py:16665
 msgid ""
 "MIDI: FluidSynth e libsndfile, LGPL 2.1 o successiva, scaricati al primo "
 "MIDI; il banco di suoni FluidR3 GM di Frank Wen, licenza MIT, quando lo "
 "scarichi."
 msgstr ""
 
-#: finestra.py:16658
+#: finestra.py:16667
 msgid "Musica delle console: libgme, Game Music Emu, LGPL 2.1 o successiva."
 msgstr ""
 
-#: finestra.py:16659
+#: finestra.py:16668
 msgid "Interfaccia: wxPython e wxWidgets, wxWindows Library Licence."
 msgstr ""
 
-#: finestra.py:16660
+#: finestra.py:16669
 msgid ""
 "Sintesi e braille: accessible_output2, licenza MIT, con il client di "
 "controllo di NVDA, LGPL 2.1."
 msgstr ""
 
-#: finestra.py:16661
+#: finestra.py:16670
 msgid ""
 "Riconoscimento dei caratteri: il motore di Windows con i pacchetti winrt,"
 " licenza MIT, e Pillow."
 msgstr ""
 
-#: finestra.py:16662
+#: finestra.py:16671
 msgid ""
 "Durate, lettura e scrittura dei tag dei file audio: mutagen, GPL 2 o "
 "successiva. Collegamento con libmpv: python-mpv, GPL 2 o successiva."
 msgstr ""
 
-#: finestra.py:16664
+#: finestra.py:16673
 msgid ""
 "Effetti sonori: Acusticator, della libreria GBUtils di Gabriele, GPL 3, "
 "con numpy, scipy e sounddevice su PortAudio."
 msgstr ""
 
-#: finestra.py:16665
+#: finestra.py:16674
 msgid ""
 "Il caricatore di Vulkan, di Khronos Group, LunarG e Valve: la copia di "
 "scorta di vulkan-1.dll. Apache 2.0, con parti MIT."
 msgstr ""
 
-#: finestra.py:16666
+#: finestra.py:16675
 msgid ""
 "Python, della Python Software Foundation; pacchetto creato con "
 "PyInstaller, programma di installazione con Inno Setup."
 msgstr ""
 
-#: finestra.py:16667
+#: finestra.py:16676
 msgid "Questo software si basa in parte sul lavoro dell'Independent JPEG Group."
 msgstr ""
 
-#: finestra.py:16668
+#: finestra.py:16677
 msgid ""
 "Parti di questo software sono copyright The FreeType Project "
 "(www.freetype.org). Tutti i diritti riservati."
 msgstr ""
 
-#: finestra.py:16766
+#: finestra.py:16775
 #, python-brace-format
 msgid "Non trovo più {percorso}, che suonava l'ultima volta."
 msgstr ""
 
-#: finestra.py:16808 finestra.py:16855
+#: finestra.py:16817 finestra.py:16864
 #, python-brace-format
 msgid "Riprendo da dove eri: {percorso}, in pausa a {tempo}. X riparte."
 msgstr ""
 
-#: finestra.py:16818
+#: finestra.py:16827
 #, python-brace-format
 msgid ""
 "{nome}, che suonava l'ultima volta, è un indirizzo in rete, e senza yt-"
 "dlp non si apre."
 msgstr ""
 
-#: finestra.py:16823
+#: finestra.py:16832
 #, python-brace-format
 msgid "{nome} non si è aperto: lo richiedo a {sito}, e resta in pausa."
 msgstr ""
 
-#: finestra.py:16902
+#: finestra.py:16911
 #, python-brace-format
 msgid "Pulizia all'avvio: controllo {n} voce."
 msgid_plural "Pulizia all'avvio: controllo {n} voci."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:16950
+#: finestra.py:16959
 #, python-brace-format
 msgid "La pulizia all'avvio non è riuscita: {errore}"
 msgstr ""
 
-#: finestra.py:17061
+#: finestra.py:17070
 #, python-brace-format
 msgid "Pulizia finita, {n} file sparito."
 msgid_plural "Pulizia finita, {n} file spariti."
@@ -9584,46 +9588,46 @@ msgstr[1] ""
 
 #. Traduttori: i pezzi di Tolti, divisi dai punti e virgola: dove e quanti,
 #. come da playlist e Preferiti 3 brani.
-#: finestra.py:17063
+#: finestra.py:17072
 #, python-brace-format
 msgid "dallo schedario {n}"
 msgid_plural "dallo schedario {n}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17064
+#: finestra.py:17073
 #, python-brace-format
 msgid "da playlist e Preferiti {brani}"
 msgstr ""
 
-#: finestra.py:17065
+#: finestra.py:17074
 #, python-brace-format
 msgid "dai marker {voci} con {marker}"
 msgstr ""
 
-#: finestra.py:17066
+#: finestra.py:17075
 #, python-brace-format
 msgid "punti da riprendere {n}"
 msgid_plural "punti da riprendere {n}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17067
+#: finestra.py:17076
 #, python-brace-format
 msgid "dallo storico delle statistiche {brani}"
 msgstr ""
 
 #. Traduttori: tolti e' l'elenco di dove e quanti, diviso dai punti e virgola.
-#: finestra.py:17071
+#: finestra.py:17080
 #, python-brace-format
 msgid "Tolti {tolti}."
 msgstr ""
 
-#: finestra.py:17073
+#: finestra.py:17082
 msgid "Pulizia finita: c'è ancora tutto."
 msgstr ""
 
-#: finestra.py:17075
+#: finestra.py:17084
 #, python-brace-format
 msgid ""
 "Tolta dallo schedario {n} scheda doppia, scritta con le maiuscole diverse"
@@ -9634,7 +9638,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17079
+#: finestra.py:17088
 #, python-brace-format
 msgid "{n} voce resta"
 msgid_plural "{n} voci restano"
@@ -9643,7 +9647,7 @@ msgstr[1] ""
 
 #. Traduttori: radici e' l'elenco delle unità, come E:\, F:\; restano come 3
 #. voci restano.
-#: finestra.py:17081
+#: finestra.py:17090
 #, python-brace-format
 msgid "Non risponde {radici}, e {restano} per il prossimo avvio."
 msgid_plural "Non rispondono {radici}, e {restano} per il prossimo avvio."
@@ -9651,7 +9655,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radici e' l'elenco delle unità, come E:\, F:\.
-#: finestra.py:17087
+#: finestra.py:17096
 #, python-brace-format
 msgid "Saltate {radici}, usate da dischi diversi: le loro {n} voci restano."
 msgid_plural "Saltate {radici}, usate da dischi diversi: le loro {n} voci restano."
@@ -9659,7 +9663,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radice e' un'unità, come E:\.
-#: finestra.py:17091
+#: finestra.py:17100
 #, python-brace-format
 msgid "Saltata {radice}, usata da dischi diversi: la sua voce resta."
 msgid_plural "Saltata {radice}, usata da dischi diversi: le sue {n} voci restano."
@@ -9667,7 +9671,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radici e' l'elenco delle unità, come E:\, F:\.
-#: finestra.py:17097
+#: finestra.py:17106
 #, python-brace-format
 msgid ""
 "Saltate {radici}, non riconosco i dischi che rispondono: le loro {n} voci"
@@ -9679,7 +9683,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radice e' un'unità, come E:\.
-#: finestra.py:17101
+#: finestra.py:17110
 #, python-brace-format
 msgid "Saltata {radice}, non riconosco il disco che risponde: la sua voce resta."
 msgid_plural ""
@@ -9690,7 +9694,7 @@ msgstr[1] ""
 
 #. Traduttori: Riconosci questo disco e Questo PC sono una voce di menu e un
 #. ramo della plancia; radice un'unità, come E:\.
-#: finestra.py:17107
+#: finestra.py:17116
 #, python-brace-format
 msgid ""
 "Per riconoscere il disco di adesso, Riconosci questo disco nel menu di "
@@ -9698,19 +9702,19 @@ msgid ""
 msgstr ""
 
 #. Traduttori: menu e' l'elenco delle unità, come di E:\, di F:\ e di G:\.
-#: finestra.py:17110
+#: finestra.py:17119
 #, python-brace-format
 msgid "{elenco} e di {ultima}"
 msgstr ""
 
-#: finestra.py:17110
+#: finestra.py:17119
 #, python-brace-format
 msgid "di {radice}"
 msgstr ""
 
 #. Traduttori: Riconosci questo disco e Questo PC sono una voce di menu e un
 #. ramo della plancia; menu come di E:\ e di F:\.
-#: finestra.py:17112
+#: finestra.py:17121
 #, python-brace-format
 msgid ""
 "Per riconoscere i dischi di adesso, Riconosci questo disco nel menu "
@@ -9719,7 +9723,7 @@ msgstr ""
 
 #. Traduttori: radice e' un'unità, come E:, o una cartella di rete; mancanti
 #. sono sempre almeno 30, e voci almeno quante loro.
-#: finestra.py:17115
+#: finestra.py:17124
 #, python-brace-format
 msgid ""
 "Tenuta {radice}: manca {mancanti} delle sue {voci} voci, troppe per "
@@ -9731,7 +9735,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: Togli le voci mancanti e' una voce del menu; radice come E:.
-#: finestra.py:17119
+#: finestra.py:17128
 #, python-brace-format
 msgid ""
 "Per toglierle davvero, Togli le voci mancanti nel menu di {radice} nella "
@@ -9739,7 +9743,7 @@ msgid ""
 msgstr ""
 
 #. Traduttori: radice come E:; mancanti sono sempre almeno 30.
-#: finestra.py:17152
+#: finestra.py:17161
 #, python-brace-format
 msgid ""
 "Di {radice} manca {mancanti} voce su {voci}. La prossima pulizia "
@@ -9752,12 +9756,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17156
+#: finestra.py:17165
 #, python-brace-format
 msgid "Le voci di {radice} restano."
 msgstr ""
 
-#: finestra.py:17162
+#: finestra.py:17171
 #, python-brace-format
 msgid ""
 "Al prossimo avvio la pulizia toglie le voci mancanti di {radice}, anche "
@@ -9766,7 +9770,7 @@ msgstr ""
 
 #. Traduttori: lettera e' un'unità, come E:\; Riconosci questo disco e Questo
 #. PC sono una voce di menu e un ramo della plancia.
-#: finestra.py:17189
+#: finestra.py:17198
 #, python-brace-format
 msgid ""
 "{lettera} ha un disco diverso da quello che conosco: le sue voci restano,"
@@ -9774,42 +9778,42 @@ msgid ""
 "{lettera} in Questo PC."
 msgstr ""
 
-#: finestra.py:17203
+#: finestra.py:17212
 #, python-brace-format
 msgid ""
 "Il file dei dischi della pulizia non si legge: {errore}. Finché non si "
 "legge, {lettera} non si può riconoscere."
 msgstr ""
 
-#: finestra.py:17207
+#: finestra.py:17216
 #, python-brace-format
 msgid ""
 "Sto ancora contando le voci di {lettera}, e la domanda arriva appena ho "
 "finito."
 msgstr ""
 
-#: finestra.py:17232
+#: finestra.py:17241
 #, python-brace-format
 msgid ""
 "{lettera} non risponde, o non dice quale disco c'è: il disco resta da "
 "riconoscere."
 msgstr ""
 
-#: finestra.py:17234
+#: finestra.py:17243
 #, python-brace-format
 msgid ""
 "Il disco di {lettera} è già quello riconosciuto: la pulizia all'avvio la "
 "controlla."
 msgstr ""
 
-#: finestra.py:17240
+#: finestra.py:17249
 #, python-brace-format
 msgid ""
 "Il disco di {lettera} resta da riconoscere: la pulizia all'avvio continua"
 " a saltarla."
 msgstr ""
 
-#: finestra.py:17243
+#: finestra.py:17252
 #, python-brace-format
 msgid ""
 "Intanto a {lettera} ha risposto un altro disco: il disco resta da "
@@ -9817,7 +9821,7 @@ msgid ""
 "questo disco."
 msgstr ""
 
-#: finestra.py:17254
+#: finestra.py:17263
 #, python-brace-format
 msgid ""
 "Disco di {lettera} riconosciuto: è quello che risponde adesso. Dal "
@@ -9825,34 +9829,34 @@ msgid ""
 "che su questo disco non ci sono."
 msgstr ""
 
-#: finestra.py:17264
+#: finestra.py:17273
 msgid ""
 "le sue voci non si sono potute contare, e la prossima pulizia toglierà "
 "quelle dei file che qui non ci sono."
 msgstr ""
 
-#: finestra.py:17268
+#: finestra.py:17277
 #, python-brace-format
 msgid ""
 "di {lettera} non conosco nessuna voce, e la prossima pulizia non avrà "
 "niente da togliere."
 msgstr ""
 
-#: finestra.py:17270
+#: finestra.py:17279
 #, python-brace-format
 msgid ""
 "l'unica voce di {lettera} è di un file che qui non c'è, e la prossima "
 "pulizia la toglierà."
 msgstr ""
 
-#: finestra.py:17271
+#: finestra.py:17280
 #, python-brace-format
 msgid ""
 "l'unica voce di {lettera} è di un file che c'è, e la prossima pulizia non"
 " toglierà niente."
 msgstr ""
 
-#: finestra.py:17274
+#: finestra.py:17283
 #, python-brace-format
 msgid ""
 "le {n} voci di {lettera} sono tutte di file che ci sono, e la prossima "
@@ -9863,7 +9867,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17277
+#: finestra.py:17286
 #, python-brace-format
 msgid ""
 "le {n} voci di {lettera} sono tutte di file che qui non ci sono, e la "
@@ -9876,7 +9880,7 @@ msgstr[1] ""
 
 #. Traduttori: voci e' quante voci ha l'unità, n quante di loro sono di file
 #. che non ci sono.
-#: finestra.py:17281
+#: finestra.py:17290
 #, python-brace-format
 msgid ""
 "delle {voci} voci di {lettera}, {n} è di un file che qui non c'è e la "
@@ -9889,47 +9893,47 @@ msgstr[1] ""
 
 #. Traduttori: lettera e' un'unità, come E:\; quante e' una frase su quante
 #. voci la pulizia toglierà.
-#: finestra.py:17285
+#: finestra.py:17294
 #, python-brace-format
 msgid "{lettera} diventa del disco che risponde adesso; {quante} Riconosco?"
 msgstr ""
 
-#: finestra.py:17372
+#: finestra.py:17381
 msgid "le playlist"
 msgstr ""
 
-#: finestra.py:17374
+#: finestra.py:17383
 msgid "le posizioni dei file lunghi"
 msgstr ""
 
-#: finestra.py:17376 statistiche.py:1179
+#: finestra.py:17385 statistiche.py:1179
 msgid "i marker"
 msgstr ""
 
-#: finestra.py:17378
+#: finestra.py:17387
 msgid "i dischi della pulizia all'avvio"
 msgstr ""
 
-#: finestra.py:17379 statistiche.py:138
+#: finestra.py:17388 statistiche.py:138
 msgid "le impostazioni"
 msgstr ""
 
-#: finestra.py:17422
+#: finestra.py:17431
 msgid "lo schedario delle durate e dei tag"
 msgstr ""
 
-#: finestra.py:17428 statistiche.py:169
+#: finestra.py:17437 statistiche.py:169
 msgid "le statistiche"
 msgstr ""
 
 #. Traduttori: cosa e' l'elenco di cosa non si e' salvato, con il perche',
 #. diviso dai punti e virgola.
-#: finestra.py:17435
+#: finestra.py:17444
 #, python-brace-format
 msgid "MeTeOra non è riuscito a salvare {cosa}."
 msgstr ""
 
-#: finestra.py:17435
+#: finestra.py:17444
 msgid "MeTeOra, uscita"
 msgstr ""
 
