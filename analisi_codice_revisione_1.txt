@@ -177,7 +177,7 @@ Strumenti: banco.py lavora su una copia dei dati in una cartella temporanea, con
 7. Riepilogo
 Rilievi per gravità: nessun critico, nessun alto, 1 medio, 8 bassi; in tutto 9.
 Rilievi per categoria principale: fragilità 0, logica 1, ottimizzazione 6, regole generali 1, DRY 1.
-Rilievi che chiedono una scelta di Gabriele prima di ogni correzione, perché toccano un comportamento voluto, un testo originale o nuovo, o un refactoring: tutti i 10 rimasti, R37, R43, R53, R68, R77, R82, R100, R102, R124 e R125.
+Rilievi che chiedono una scelta di Gabriele prima di ogni correzione, perché toccano un comportamento voluto, un testo originale o nuovo, o un refactoring: tutti i 9 rimasti, R37, R43, R53, R68, R77, R82, R100, R102 e R125.
 Criticità e proposte per altri repository: non stanno in questo rapporto. Quelle per GBUtils sono issue aperte il 7 dicembre 2026 su GabrieleBattaglia/GBUtils: 69 IstanzaUnica, che è la premessa della issue 59 di MeTeOra; 70 update_checker; 71 lo script dell'aggiornamento; 72 perform_update; 73 crea_archivio_release; 74 Acusticator.
 Proposta di ordine di lavorazione, una correzione per volta, ciascuna con la sua prova e dopo l'approvazione di Gabriele.
 Primo, ciò che fa perdere dati o non funziona affatto: fatto, da R1 a R5, con le versioni dalla 3.31.1 alla 3.31.5.
@@ -186,5 +186,5 @@ Terzo, i difetti di logica della plancia, cioè loop A-B, cestino, Canc sulla se
 Quarto, motore, speaker e karaoke dal video: tutti fatti, da R20 a R25, con le versioni dalla 3.31.21 alla 3.31.26.
 Quinto, il DRY verso GBUtils e dentro il progetto, insieme alle issue 53 e 59: tutti fatti, da R26 a R29, con le versioni dalla 3.31.27 alla 3.31.30.
 Sesto, le prestazioni, da misurare al banco prima e dopo, insieme alla issue 52: tutti fatti, da R30 a R35, con le versioni dalla 3.31.31 alla 3.31.36.
-Settimo, il pacchetto e i documenti: i rilievi bassi su ricetta, installatore, requirements, README, .gitignore e intestazioni; fatti tutti tranne R124, il README, e R125, pulisci_i_dati.py, che aspettano Gabriele.
+Settimo, il pacchetto e i documenti: i rilievi bassi su ricetta, installatore, requirements, README, .gitignore e intestazioni; fatti tutti tranne R125, pulisci_i_dati.py, che aspetta Gabriele.
 Poi i rilievi bassi rimasti, in ordine di numero. Ultimo e a parte, R37, la divisione di finestra.py: è una versione 4.0.0, da pianificare a tappe.
