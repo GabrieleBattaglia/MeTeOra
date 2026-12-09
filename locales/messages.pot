@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: MeTeOra 3.31.69\n"
+"Project-Id-Version: MeTeOra 3.31.76\n"
 "Report-Msgid-Bugs-To: https://github.com/GabrieleBattaglia/MeTeOra/issues"
 "\n"
-"POT-Creation-Date: 2026-12-09 10:17+0100\n"
+"POT-Creation-Date: 2026-12-09 10:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2139,7 +2139,7 @@ msgstr ""
 #. Traduttori: il titolo della traccia di sottotitoli scritta dalla passata dei
 #. sottotitoli impressi nel video.
 #: finestra.py:988 finestra.py:1007 finestra.py:10857 finestra.py:13841
-#: motore.py:2002
+#: motore.py:2008
 msgid "Sottotitoli impressi"
 msgstr ""
 
@@ -2573,7 +2573,7 @@ msgstr ""
 #. Traduttori: il nome della lista di un file aperto da solo, come in In
 #. riproduzione: C:\musica\a.mp3, file aperto.
 #. Traduttori: il nome della lista di un file aperto da solo.
-#: finestra.py:2466 finestra.py:9349 finestra.py:16816 statistiche.py:226
+#: finestra.py:2466 finestra.py:9349 finestra.py:16818 statistiche.py:226
 msgid "file aperto"
 msgstr ""
 
@@ -2868,7 +2868,7 @@ msgid "Sottobrano {numero} di {totale}, {durata}"
 msgstr ""
 
 #: finestra.py:3596 finestra.py:3609 finestra.py:14505 finestra.py:14515
-#: finestra.py:17102
+#: finestra.py:17104
 #, python-brace-format
 msgid "{n} marker"
 msgid_plural "{n} marker"
@@ -3348,11 +3348,11 @@ msgstr ""
 msgid "Togli il percorso"
 msgstr ""
 
-#: finestra.py:4893 finestra.py:17276
+#: finestra.py:4893 finestra.py:17278
 msgid "Riconosci questo disco"
 msgstr ""
 
-#: finestra.py:4897 finestra.py:17192
+#: finestra.py:4897 finestra.py:17194
 msgid "Togli le voci mancanti"
 msgstr ""
 
@@ -3606,7 +3606,7 @@ msgid "Playlist: {quante}, con {brani} in tutto."
 msgstr ""
 
 #: finestra.py:5403 finestra.py:6262 finestra.py:7227 finestra.py:9578
-#: finestra.py:17101 finestra.py:17104 statistiche.py:1327 statistiche.py:1650
+#: finestra.py:17103 finestra.py:17106 statistiche.py:1327 statistiche.py:1650
 #: statistiche.py:1754 statistiche.py:1766
 #, python-brace-format
 msgid "{n} brano"
@@ -3763,7 +3763,7 @@ msgstr ""
 msgid "{nome} è un percorso di rete, non una cartella da cestinare."
 msgstr ""
 
-#: finestra.py:5573 finestra.py:16568
+#: finestra.py:5573 finestra.py:16570
 #, python-brace-format
 msgid "Non riesco a leggere {nome}: {errore}."
 msgstr ""
@@ -4259,7 +4259,7 @@ msgstr ""
 msgid "Ricerca annullata."
 msgstr ""
 
-#: finestra.py:6416 finestra.py:9622 finestra.py:16590
+#: finestra.py:6416 finestra.py:9622 finestra.py:16592
 #, python-brace-format
 msgid "Nella ricerca non capisco: {errore}"
 msgstr ""
@@ -8005,12 +8005,12 @@ msgstr[1] ""
 msgid "Tolta dagli Indirizzi la playlist {nome}."
 msgstr ""
 
-#: finestra.py:13606 finestra.py:16863
+#: finestra.py:13606 finestra.py:16865
 #, python-brace-format
 msgid "Apro {nome}, da {sito}."
 msgstr ""
 
-#: finestra.py:13640 finestra.py:16883
+#: finestra.py:13640 finestra.py:16885
 #, python-brace-format
 msgid "{nome} non si apre: {motivo}."
 msgstr ""
@@ -9207,7 +9207,7 @@ msgstr ""
 msgid "{nome}: aperto, con {voci} e {rami} dentro."
 msgstr ""
 
-#: finestra.py:15888 finestra.py:15919 finestra.py:16427 finestra.py:17102
+#: finestra.py:15888 finestra.py:15919 finestra.py:16427 finestra.py:17104
 #: statistiche.py:1677
 #, python-brace-format
 msgid "{n} voce"
@@ -9377,83 +9377,83 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:16577
+#: finestra.py:16579
 msgid "Cerca nella console"
 msgstr ""
 
-#: finestra.py:16579
+#: finestra.py:16581
 msgid "Ricerca nella console annullata."
 msgstr ""
 
-#: finestra.py:16585
+#: finestra.py:16587
 msgid "Ricerca nella console annullata: il testo è vuoto."
 msgstr ""
 
-#: finestra.py:16610
+#: finestra.py:16612
 #, python-brace-format
 msgid "Nella console non c'è {testo}."
 msgstr ""
 
-#: finestra.py:16627
+#: finestra.py:16629
 msgid "Nella console non c'è una ricerca: la barra rovesciata ne apre una."
 msgstr ""
 
-#: finestra.py:16641
+#: finestra.py:16643
 msgid "Nel manuale non trovo la guida rapida."
 msgstr ""
 
-#: finestra.py:16652
+#: finestra.py:16654
 #, python-brace-format
 msgid "Non riesco ad aprire {nome}: il file non c'è."
 msgstr ""
 
-#: finestra.py:16657
+#: finestra.py:16659
 #, python-brace-format
 msgid "Non riesco ad aprire {nome}: {errore}."
 msgstr ""
 
-#: finestra.py:16659
+#: finestra.py:16661
 msgid "Il manuale si apre nel browser."
 msgstr ""
 
-#: finestra.py:16671
+#: finestra.py:16673
 #, python-brace-format
 msgid ""
 "Le versioni precedenti sono nel changelog intero: il file CHANGELOG.md, "
 "nella cartella {cartella}, e su GitHub, all'indirizzo {indirizzo}"
 msgstr ""
 
-#: finestra.py:16673
+#: finestra.py:16675
 msgid "Novità di MeTeOra"
 msgstr ""
 
-#: finestra.py:16677
+#: finestra.py:16679
 msgid "Crediti di MeTeOra"
 msgstr ""
 
-#: finestra.py:16678
+#: finestra.py:16680
 #, python-brace-format
 msgid "MeTeOra {versione} del {data}."
 msgstr ""
 
-#: finestra.py:16679
+#: finestra.py:16681
 #, python-brace-format
 msgid "Autori: {autori}."
 msgstr ""
 
-#: finestra.py:16681
+#: finestra.py:16683
 #, python-brace-format
 msgid "Grazie a chi sostiene MeTeOra con una donazione: {sostenitori}."
 msgstr ""
 
-#: finestra.py:16685
+#: finestra.py:16687
 msgid ""
 "MeTeOra è software libero: puoi ridistribuirlo e modificarlo secondo la "
 "GNU General Public License, versione 3 o, a tua scelta, qualunque "
 "versione successiva. È distribuito senza alcuna garanzia."
 msgstr ""
 
-#: finestra.py:16687
+#: finestra.py:16689
 msgid ""
 "Il testo della licenza è nel file LICENSE accanto al programma; le "
 "licenze dei componenti sono nella cartella licenze, e il file "
@@ -9461,125 +9461,125 @@ msgid ""
 "MeTeOra è su https://github.com/GabrieleBattaglia/MeTeOra."
 msgstr ""
 
-#: finestra.py:16689
+#: finestra.py:16691
 msgid ""
 "MeTeOra è formato da tre parole italiane, una dedica di Gabriele alla sua"
 " ragazza Ginevra."
 msgstr ""
 
-#: finestra.py:16690
+#: finestra.py:16692
 msgid ""
 "Riproduzione: libmpv, del progetto mpv, con FFmpeg, libopenmpt, "
 "rubberband e le altre librerie della build di shinchiro, GPL 3 o "
 "successiva."
 msgstr ""
 
-#: finestra.py:16691
+#: finestra.py:16693
 msgid ""
 "SID del Commodore 64: libsidplayfp, con l'emulazione reSIDfp, GPL 2 o "
 "successiva."
 msgstr ""
 
-#: finestra.py:16692
+#: finestra.py:16694
 msgid "Durate dei SID: il database Songlengths della High Voltage SID Collection."
 msgstr ""
 
-#: finestra.py:16693
+#: finestra.py:16695
 msgid ""
 "MIDI: FluidSynth e libsndfile, LGPL 2.1 o successiva, scaricati al primo "
 "MIDI; il banco di suoni FluidR3 GM di Frank Wen, licenza MIT, quando lo "
 "scarichi."
 msgstr ""
 
-#: finestra.py:16695
+#: finestra.py:16697
 msgid "Musica delle console: libgme, Game Music Emu, LGPL 2.1 o successiva."
 msgstr ""
 
-#: finestra.py:16696
+#: finestra.py:16698
 msgid "Interfaccia: wxPython e wxWidgets, wxWindows Library Licence."
 msgstr ""
 
-#: finestra.py:16697
+#: finestra.py:16699
 msgid ""
 "Sintesi e braille: accessible_output2, licenza MIT, con il client di "
 "controllo di NVDA, LGPL 2.1."
 msgstr ""
 
-#: finestra.py:16698
+#: finestra.py:16700
 msgid ""
 "Riconoscimento dei caratteri: il motore di Windows con i pacchetti winrt,"
 " licenza MIT, e Pillow."
 msgstr ""
 
-#: finestra.py:16699
+#: finestra.py:16701
 msgid ""
 "Durate, lettura e scrittura dei tag dei file audio: mutagen, GPL 2 o "
 "successiva. Collegamento con libmpv: python-mpv, GPL 2 o successiva."
 msgstr ""
 
-#: finestra.py:16701
+#: finestra.py:16703
 msgid ""
 "Effetti sonori: Acusticator, della libreria GBUtils di Gabriele, GPL 3, "
 "con numpy, scipy e sounddevice su PortAudio."
 msgstr ""
 
-#: finestra.py:16702
+#: finestra.py:16704
 msgid ""
 "Il caricatore di Vulkan, di Khronos Group, LunarG e Valve: la copia di "
 "scorta di vulkan-1.dll. Apache 2.0, con parti MIT."
 msgstr ""
 
-#: finestra.py:16703
+#: finestra.py:16705
 msgid ""
 "Python, della Python Software Foundation; pacchetto creato con "
 "PyInstaller, programma di installazione con Inno Setup."
 msgstr ""
 
-#: finestra.py:16704
+#: finestra.py:16706
 msgid "Questo software si basa in parte sul lavoro dell'Independent JPEG Group."
 msgstr ""
 
-#: finestra.py:16705
+#: finestra.py:16707
 msgid ""
 "Parti di questo software sono copyright The FreeType Project "
 "(www.freetype.org). Tutti i diritti riservati."
 msgstr ""
 
-#: finestra.py:16803
+#: finestra.py:16805
 #, python-brace-format
 msgid "Non trovo più {percorso}, che suonava l'ultima volta."
 msgstr ""
 
-#: finestra.py:16845 finestra.py:16892
+#: finestra.py:16847 finestra.py:16894
 #, python-brace-format
 msgid "Riprendo da dove eri: {percorso}, in pausa a {tempo}. X riparte."
 msgstr ""
 
-#: finestra.py:16855
+#: finestra.py:16857
 #, python-brace-format
 msgid ""
 "{nome}, che suonava l'ultima volta, è un indirizzo in rete, e senza yt-"
 "dlp non si apre."
 msgstr ""
 
-#: finestra.py:16860
+#: finestra.py:16862
 #, python-brace-format
 msgid "{nome} non si è aperto: lo richiedo a {sito}, e resta in pausa."
 msgstr ""
 
-#: finestra.py:16939
+#: finestra.py:16941
 #, python-brace-format
 msgid "Pulizia all'avvio: controllo {n} voce."
 msgid_plural "Pulizia all'avvio: controllo {n} voci."
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:16987
+#: finestra.py:16989
 #, python-brace-format
 msgid "La pulizia all'avvio non è riuscita: {errore}"
 msgstr ""
 
-#: finestra.py:17098
+#: finestra.py:17100
 #, python-brace-format
 msgid "Pulizia finita, {n} file sparito."
 msgid_plural "Pulizia finita, {n} file spariti."
@@ -9588,46 +9588,46 @@ msgstr[1] ""
 
 #. Traduttori: i pezzi di Tolti, divisi dai punti e virgola: dove e quanti,
 #. come da playlist e Preferiti 3 brani.
-#: finestra.py:17100
+#: finestra.py:17102
 #, python-brace-format
 msgid "dallo schedario {n}"
 msgid_plural "dallo schedario {n}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17101
+#: finestra.py:17103
 #, python-brace-format
 msgid "da playlist e Preferiti {brani}"
 msgstr ""
 
-#: finestra.py:17102
+#: finestra.py:17104
 #, python-brace-format
 msgid "dai marker {voci} con {marker}"
 msgstr ""
 
-#: finestra.py:17103
+#: finestra.py:17105
 #, python-brace-format
 msgid "punti da riprendere {n}"
 msgid_plural "punti da riprendere {n}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17104
+#: finestra.py:17106
 #, python-brace-format
 msgid "dallo storico delle statistiche {brani}"
 msgstr ""
 
 #. Traduttori: tolti e' l'elenco di dove e quanti, diviso dai punti e virgola.
-#: finestra.py:17108
+#: finestra.py:17110
 #, python-brace-format
 msgid "Tolti {tolti}."
 msgstr ""
 
-#: finestra.py:17110
+#: finestra.py:17112
 msgid "Pulizia finita: c'è ancora tutto."
 msgstr ""
 
-#: finestra.py:17112
+#: finestra.py:17114
 #, python-brace-format
 msgid ""
 "Tolta dallo schedario {n} scheda doppia, scritta con le maiuscole diverse"
@@ -9638,7 +9638,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17116
+#: finestra.py:17118
 #, python-brace-format
 msgid "{n} voce resta"
 msgid_plural "{n} voci restano"
@@ -9647,7 +9647,7 @@ msgstr[1] ""
 
 #. Traduttori: radici e' l'elenco delle unità, come E:\, F:\; restano come 3
 #. voci restano.
-#: finestra.py:17118
+#: finestra.py:17120
 #, python-brace-format
 msgid "Non risponde {radici}, e {restano} per il prossimo avvio."
 msgid_plural "Non rispondono {radici}, e {restano} per il prossimo avvio."
@@ -9655,7 +9655,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radici e' l'elenco delle unità, come E:\, F:\.
-#: finestra.py:17124
+#: finestra.py:17126
 #, python-brace-format
 msgid "Saltate {radici}, usate da dischi diversi: le loro {n} voci restano."
 msgid_plural "Saltate {radici}, usate da dischi diversi: le loro {n} voci restano."
@@ -9663,7 +9663,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radice e' un'unità, come E:\.
-#: finestra.py:17128
+#: finestra.py:17130
 #, python-brace-format
 msgid "Saltata {radice}, usata da dischi diversi: la sua voce resta."
 msgid_plural "Saltata {radice}, usata da dischi diversi: le sue {n} voci restano."
@@ -9671,7 +9671,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radici e' l'elenco delle unità, come E:\, F:\.
-#: finestra.py:17134
+#: finestra.py:17136
 #, python-brace-format
 msgid ""
 "Saltate {radici}, non riconosco i dischi che rispondono: le loro {n} voci"
@@ -9683,7 +9683,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: radice e' un'unità, come E:\.
-#: finestra.py:17138
+#: finestra.py:17140
 #, python-brace-format
 msgid "Saltata {radice}, non riconosco il disco che risponde: la sua voce resta."
 msgid_plural ""
@@ -9694,7 +9694,7 @@ msgstr[1] ""
 
 #. Traduttori: Riconosci questo disco e Questo PC sono una voce di menu e un
 #. ramo della plancia; radice un'unità, come E:\.
-#: finestra.py:17144
+#: finestra.py:17146
 #, python-brace-format
 msgid ""
 "Per riconoscere il disco di adesso, Riconosci questo disco nel menu di "
@@ -9702,19 +9702,19 @@ msgid ""
 msgstr ""
 
 #. Traduttori: menu e' l'elenco delle unità, come di E:\, di F:\ e di G:\.
-#: finestra.py:17147
+#: finestra.py:17149
 #, python-brace-format
 msgid "{elenco} e di {ultima}"
 msgstr ""
 
-#: finestra.py:17147
+#: finestra.py:17149
 #, python-brace-format
 msgid "di {radice}"
 msgstr ""
 
 #. Traduttori: Riconosci questo disco e Questo PC sono una voce di menu e un
 #. ramo della plancia; menu come di E:\ e di F:\.
-#: finestra.py:17149
+#: finestra.py:17151
 #, python-brace-format
 msgid ""
 "Per riconoscere i dischi di adesso, Riconosci questo disco nel menu "
@@ -9723,7 +9723,7 @@ msgstr ""
 
 #. Traduttori: radice e' un'unità, come E:, o una cartella di rete; mancanti
 #. sono sempre almeno 30, e voci almeno quante loro.
-#: finestra.py:17152
+#: finestra.py:17154
 #, python-brace-format
 msgid ""
 "Tenuta {radice}: manca {mancanti} delle sue {voci} voci, troppe per "
@@ -9735,7 +9735,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: Togli le voci mancanti e' una voce del menu; radice come E:.
-#: finestra.py:17156
+#: finestra.py:17158
 #, python-brace-format
 msgid ""
 "Per toglierle davvero, Togli le voci mancanti nel menu di {radice} nella "
@@ -9743,7 +9743,7 @@ msgid ""
 msgstr ""
 
 #. Traduttori: radice come E:; mancanti sono sempre almeno 30.
-#: finestra.py:17189
+#: finestra.py:17191
 #, python-brace-format
 msgid ""
 "Di {radice} manca {mancanti} voce su {voci}. La prossima pulizia "
@@ -9756,12 +9756,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17193
+#: finestra.py:17195
 #, python-brace-format
 msgid "Le voci di {radice} restano."
 msgstr ""
 
-#: finestra.py:17199
+#: finestra.py:17201
 #, python-brace-format
 msgid ""
 "Al prossimo avvio la pulizia toglie le voci mancanti di {radice}, anche "
@@ -9770,7 +9770,7 @@ msgstr ""
 
 #. Traduttori: lettera e' un'unità, come E:\; Riconosci questo disco e Questo
 #. PC sono una voce di menu e un ramo della plancia.
-#: finestra.py:17226
+#: finestra.py:17228
 #, python-brace-format
 msgid ""
 "{lettera} ha un disco diverso da quello che conosco: le sue voci restano,"
@@ -9778,42 +9778,42 @@ msgid ""
 "{lettera} in Questo PC."
 msgstr ""
 
-#: finestra.py:17240
+#: finestra.py:17242
 #, python-brace-format
 msgid ""
 "Il file dei dischi della pulizia non si legge: {errore}. Finché non si "
 "legge, {lettera} non si può riconoscere."
 msgstr ""
 
-#: finestra.py:17244
+#: finestra.py:17246
 #, python-brace-format
 msgid ""
 "Sto ancora contando le voci di {lettera}, e la domanda arriva appena ho "
 "finito."
 msgstr ""
 
-#: finestra.py:17269
+#: finestra.py:17271
 #, python-brace-format
 msgid ""
 "{lettera} non risponde, o non dice quale disco c'è: il disco resta da "
 "riconoscere."
 msgstr ""
 
-#: finestra.py:17271
+#: finestra.py:17273
 #, python-brace-format
 msgid ""
 "Il disco di {lettera} è già quello riconosciuto: la pulizia all'avvio la "
 "controlla."
 msgstr ""
 
-#: finestra.py:17277
+#: finestra.py:17279
 #, python-brace-format
 msgid ""
 "Il disco di {lettera} resta da riconoscere: la pulizia all'avvio continua"
 " a saltarla."
 msgstr ""
 
-#: finestra.py:17280
+#: finestra.py:17282
 #, python-brace-format
 msgid ""
 "Intanto a {lettera} ha risposto un altro disco: il disco resta da "
@@ -9821,7 +9821,7 @@ msgid ""
 "questo disco."
 msgstr ""
 
-#: finestra.py:17291
+#: finestra.py:17293
 #, python-brace-format
 msgid ""
 "Disco di {lettera} riconosciuto: è quello che risponde adesso. Dal "
@@ -9829,34 +9829,34 @@ msgid ""
 "che su questo disco non ci sono."
 msgstr ""
 
-#: finestra.py:17301
+#: finestra.py:17303
 msgid ""
 "le sue voci non si sono potute contare, e la prossima pulizia toglierà "
 "quelle dei file che qui non ci sono."
 msgstr ""
 
-#: finestra.py:17305
+#: finestra.py:17307
 #, python-brace-format
 msgid ""
 "di {lettera} non conosco nessuna voce, e la prossima pulizia non avrà "
 "niente da togliere."
 msgstr ""
 
-#: finestra.py:17307
+#: finestra.py:17309
 #, python-brace-format
 msgid ""
 "l'unica voce di {lettera} è di un file che qui non c'è, e la prossima "
 "pulizia la toglierà."
 msgstr ""
 
-#: finestra.py:17308
+#: finestra.py:17310
 #, python-brace-format
 msgid ""
 "l'unica voce di {lettera} è di un file che c'è, e la prossima pulizia non"
 " toglierà niente."
 msgstr ""
 
-#: finestra.py:17311
+#: finestra.py:17313
 #, python-brace-format
 msgid ""
 "le {n} voci di {lettera} sono tutte di file che ci sono, e la prossima "
@@ -9867,7 +9867,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: finestra.py:17314
+#: finestra.py:17316
 #, python-brace-format
 msgid ""
 "le {n} voci di {lettera} sono tutte di file che qui non ci sono, e la "
@@ -9880,7 +9880,7 @@ msgstr[1] ""
 
 #. Traduttori: voci e' quante voci ha l'unità, n quante di loro sono di file
 #. che non ci sono.
-#: finestra.py:17318
+#: finestra.py:17320
 #, python-brace-format
 msgid ""
 "delle {voci} voci di {lettera}, {n} è di un file che qui non c'è e la "
@@ -9893,47 +9893,47 @@ msgstr[1] ""
 
 #. Traduttori: lettera e' un'unità, come E:\; quante e' una frase su quante
 #. voci la pulizia toglierà.
-#: finestra.py:17322
+#: finestra.py:17324
 #, python-brace-format
 msgid "{lettera} diventa del disco che risponde adesso; {quante} Riconosco?"
 msgstr ""
 
-#: finestra.py:17409
+#: finestra.py:17411
 msgid "le playlist"
 msgstr ""
 
-#: finestra.py:17411
+#: finestra.py:17413
 msgid "le posizioni dei file lunghi"
 msgstr ""
 
-#: finestra.py:17413 statistiche.py:1179
+#: finestra.py:17415 statistiche.py:1179
 msgid "i marker"
 msgstr ""
 
-#: finestra.py:17415
+#: finestra.py:17417
 msgid "i dischi della pulizia all'avvio"
 msgstr ""
 
-#: finestra.py:17416 statistiche.py:138
+#: finestra.py:17418 statistiche.py:138
 msgid "le impostazioni"
 msgstr ""
 
-#: finestra.py:17459
+#: finestra.py:17461
 msgid "lo schedario delle durate e dei tag"
 msgstr ""
 
-#: finestra.py:17465 statistiche.py:169
+#: finestra.py:17467 statistiche.py:169
 msgid "le statistiche"
 msgstr ""
 
 #. Traduttori: cosa e' l'elenco di cosa non si e' salvato, con il perche',
 #. diviso dai punti e virgola.
-#: finestra.py:17472
+#: finestra.py:17474
 #, python-brace-format
 msgid "MeTeOra non è riuscito a salvare {cosa}."
 msgstr ""
 
-#: finestra.py:17472
+#: finestra.py:17474
 msgid "MeTeOra, uscita"
 msgstr ""
 
@@ -10346,16 +10346,16 @@ msgstr ""
 msgid "lo zip di FluidSynth scaricato non è quello atteso"
 msgstr ""
 
-#: midi.py:275
+#: midi.py:280
 msgid "nello zip di FluidSynth mancano le DLL attese"
 msgstr ""
 
-#: midi.py:311
+#: midi.py:316
 #, python-brace-format
 msgid "{url}: il file non è {banco}"
 msgstr ""
 
-#: midi.py:317
+#: midi.py:322
 #, python-brace-format
 msgid "nessuna fonte di {banco} risponde"
 msgstr ""
@@ -10374,31 +10374,31 @@ msgstr ""
 
 #. Traduttori: le voci del sottomenu Ordina di una playlist; con l'iniziale
 #. minuscola chiudono anche una frase, come "ordinata per titolo".
-#: playlist.py:70
+#: playlist.py:78
 msgid "Per nome del file"
 msgstr ""
 
-#: playlist.py:71
+#: playlist.py:79
 msgid "Per percorso"
 msgstr ""
 
-#: playlist.py:72
+#: playlist.py:80
 msgid "Per titolo"
 msgstr ""
 
-#: playlist.py:73
+#: playlist.py:81
 msgid "Per autore"
 msgstr ""
 
-#: playlist.py:74
+#: playlist.py:82
 msgid "Per album"
 msgstr ""
 
-#: playlist.py:75
+#: playlist.py:83
 msgid "Per anno"
 msgstr ""
 
-#: playlist.py:76
+#: playlist.py:84
 msgid "Per durata"
 msgstr ""
 
