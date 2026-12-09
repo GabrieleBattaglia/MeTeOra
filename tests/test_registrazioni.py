@@ -569,6 +569,16 @@ def test_le_parti_rimaste_si_recuperano(tmp_path):
     assert registrazioni.rimaste(cartella) == []
 
 
+def test_all_avvio_si_tolgono_solo_gli_avanzi_delle_registrazioni(tmp_path):
+    # Rilievo R92: nella cartella scelta dall'utente, un .unione o un
+    # .parti.json che non sono di una registrazione restano.
+    for nome in ("Radio 2026-12-09 10.00.00.mp3.unione", "Radio 2026-12-09 10.00.00.flac.parti.json",
+            "progetto.unione", "dati.parti.json"):
+        (tmp_path / nome).write_bytes(b"x")
+    assert registrazioni.rimaste(str(tmp_path)) == []
+    assert sorted(os.listdir(tmp_path)) == ["dati.parti.json", "progetto.unione"]
+
+
 def test_le_parti_che_non_si_uniscono_restano_file(tmp_path, monkeypatch):
     # Un'unione che fallisce non perde niente: le parti diventano file da
     # ascoltare (3.13.2; prima restavano .parziale, nascoste).

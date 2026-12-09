@@ -1,6 +1,6 @@
 # MeTeOra, le registrazioni: le radio e gli indirizzi in rete scritti su file.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto. Nella 3.31.2 gli indirizzi che sono una playlist. Nella 3.31.62 FORMATI ha i campi con il nome, nella namedtuple Formato.
+# 10/11/2026: nasce con la 3.5.0, issue 42. Nella 3.11.0 le dirette HTTP lette da diretta.py, senza riconnessioni. Nella 3.13.2 le unioni lunghe senza troncare, e le parti salvate a file se l'unione fallisce. Nella 3.15.0 bit, frequenza e canali scelti, e il WAV con RF64. Nella 3.26.0 l'attesa che segue la sorgente, con la pausa per motivo, i ricollegamenti detti quando arriva l'audio, con il buco dall'ultimo dato, i marker dei titoli e delle riprese, il salvataggio in fretta, ogni pacchetto sul disco e il recupero delle parti, anche di quella aperta al crollo; la diretta riconosciuta da se'. Nella 3.26.4 l'unione senza ricodificare, e secondi e byte senza lucchetto. Nella 3.26.9 i flussi dei siti chiesti a pezzi. Nella 3.26.24 nome_del_capitolo, Capitolo e il numero per i capitoli senza nome. Nella 3.31.1 la parte FLAC aperta al crollo contata dai fotogrammi e chiusa sul posto. Nella 3.31.2 gli indirizzi che sono una playlist. Nella 3.31.62 FORMATI ha i campi con il nome, nella namedtuple Formato. Nella 3.31.87 rimaste tocca solo gli avanzi delle registrazioni.
 
 """Le registrazioni (3.5.0, issue 42).
 
@@ -1239,11 +1239,18 @@ def rimaste(cartella_da_guardare):
     nessuna registrazione scrive."""
     nomi = _elenco(cartella_da_guardare)
     basi = {os.path.join(cartella_da_guardare, trovato["base"]) for nome in nomi if (trovato := _PARTE_RIMASTA.match(nome))}
+    # Solo gli avanzi delle registrazioni di MeTeOra, il cui nome senza la
+    # coda finisce con l'estensione di un formato: la cartella la sceglie
+    # l'utente, e puo' avere altro dentro (3.31.87, rilievo R92).
+    estensioni = tuple(formato.estensione for formato in FORMATI.values())
     for nome in nomi:
         percorso = os.path.join(cartella_da_guardare, nome)
-        if nome.endswith(".unione") or (nome.endswith(FILE_DELLE_PARTI) and percorso[:-len(FILE_DELLE_PARTI)] not in basi):
-            with contextlib.suppress(OSError):
-                os.remove(percorso)
+        for coda in (".unione", FILE_DELLE_PARTI):
+            if not nome.endswith(coda) or not nome[:-len(coda)].lower().endswith(estensioni):
+                continue
+            if coda == ".unione" or percorso[:-len(coda)] not in basi:
+                with contextlib.suppress(OSError):
+                    os.remove(percorso)
     return sorted(basi)
 
 

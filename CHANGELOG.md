@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.87] - 2026-12-09
+
+- All'avvio, nella cartella delle registrazioni, MeTeOra toglie solo gli avanzi delle sue registrazioni rimaste a metà, quelli il cui nome ha l'estensione di un formato delle registrazioni: dalla 3.15 la cartella la sceglie l'utente, e un file di altro con un nome che finisce allo stesso modo prima si cancellava. È il rilievo R92 della revisione 1 del codice.
+- La prova è in tests/test_registrazioni.py: sul codice di prima falliva.
+
 ## [3.31.86] - 2026-12-09
 
 - Ogni volta che un file va allo speaker Cast ha un indirizzo nuovo, come già i brani convertiti: rimandando lo stesso file mentre suona ancora, gli avvisi dello speaker sul giro di prima non si confondono più con quelli del giro nuovo, che potevano far dire per sbaglio che lo speaker era stato interrotto da fuori. È il rilievo R91 della revisione 1 del codice.
