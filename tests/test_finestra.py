@@ -1385,6 +1385,16 @@ def test_impostazioni_modello_della_riproduzione_casuale(finestra, monkeypatch, 
     assert _ultima(finestra) == "Modello della riproduzione casuale non cambiato." and finestra.impostazioni["modello_casuale"] == "totale"
 
 
+def test_apri_ramo_con_una_fila_che_si_vuota_dal_davanti(finestra, tmp_path):
+    # Rilievo R74: la fila dei rami da aprire e' una deque, e apre tutto.
+    import inspect
+
+    assert ".pop(0)" not in inspect.getsource(finestra._apri_ramo)
+    finestra._aggiungi(None, [str(tmp_path / "a.mp3"), str(tmp_path / "b.mp3")])
+    aperti, fermato = finestra._apri_ramo(finestra.nodo_playlist)
+    assert aperti >= 2 and not fermato and finestra.albero.IsExpanded(next(finestra._figli(finestra.nodo_playlist)))
+
+
 def test_una_radio_con_l_uuid_vuoto_torna_in_cima_alle_recenti(finestra):
     # Rilievo R73: una radio senza uuid gia' fra le Recenti si riconosce, e la
     # console dice che torna in cima, non che entra.

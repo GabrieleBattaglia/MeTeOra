@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.71] - 2026-12-09
+
+- Aprire un ramo con tutto ciò che contiene, con l'asterisco, tiene i rami da aprire in una fila fatta apposta per essere vuotata dal davanti, come le altre file della finestra: prima ogni passo costava quanto tutta la fila. Con i limiti di oggi non si sente; va nella direzione della issue 52. È il rilievo R74 della revisione 1 del codice.
+- La prova è in tests/test_finestra.py: sul codice di prima falliva.
+
 ## [3.31.70] - 2026-12-09
 
 - Una radio ascoltata per un minuto che è già fra le Recenti si riconosce sempre, anche senza il codice di radio-browser: la console dice che torna in cima alle Recenti, e non più che ci entra. La radio che entra e quelle che ci sono si confrontano ora con la stessa chiave, in un posto solo, anche dove le Recenti tolgono i doppioni. Con le radio di radio-browser, che il codice l'hanno sempre, non cambia niente. È il rilievo R73 della revisione 1 del codice.
