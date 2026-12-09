@@ -1,6 +1,6 @@
 # MeTeOra, la cartella Testi: i testi del karaoke letti dai video, tenuti per la volta dopo.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa.  Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
+# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
 
 """I testi del karaoke che karaoke_dal_video legge da un video, salvati.
 

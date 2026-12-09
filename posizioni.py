@@ -1,6 +1,6 @@
 # MeTeOra, le posizioni dei file lunghi: audiolibri e film riprendono dal punto in cui li si e' lasciati.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.92.0, tappa 12 e del piano. Nella 1.103.0 quante sono, per le statistiche. Nella 1.104.0 i punti dei file spariti si tolgono, e seguono Rinomina file.  Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
+# 04/10/2026: nasce con la 1.92.0, tappa 12 e del piano. Nella 1.103.0 quante sono, per le statistiche. Nella 1.104.0 i punti dei file spariti si tolgono, e seguono Rinomina file. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
 
 """Le posizioni dei file lunghi (1.92.0).
 
