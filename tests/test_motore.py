@@ -2636,3 +2636,41 @@ def test_un_rinnovo_lento_non_fa_aspettare_gli_altri_brani(monkeypatch):
     for indirizzo in (scaduto, pronto):
         indirizzi.dimentica(indirizzo)
 
+
+def test_il_sorvegliante_allunga_il_passo_lontano_dalla_fine():
+    # Rilievo R81: lontano dalla soglia il passo arriva a meta' del tempo che
+    # manca, fino al passo lungo; vicino resta corto.
+    m = Motore(ao="null")
+    try:
+        with m._blocco:
+            m._dissolvenza = 2.0
+            m._passo_che_viene = modulo.PASSO_DEL_SORVEGLIANTE
+            assert m._passo({m._attivo: (10.0, 300.0)}) == []
+            assert m._passo_che_viene == modulo.PASSO_LUNGO_DEL_SORVEGLIANTE
+            m._passo_che_viene = modulo.PASSO_DEL_SORVEGLIANTE
+            m._passo({m._attivo: (300.0 - 2.0 - modulo.ANTICIPO_DEL_SEGUENTE - 0.1, 300.0)})
+            assert m._passo_che_viene == pytest.approx(0.05)
+    finally:
+        m.chiudi()
+
+
+def test_un_avviso_che_solleva_non_ferma_il_sorvegliante(monkeypatch):
+    # Rilievo R81: il filo prende l'eccezione, la scrive nel registro e va avanti.
+    chiamate, scritte = [], []
+
+    def rotto():
+        chiamate.append(1)
+        raise RuntimeError("avviso rotto")
+
+    monkeypatch.setattr(modulo.registro, "scrivi", scritte.append)
+    monkeypatch.setattr(modulo.registro, "problema", lambda *_argomenti: None)
+    m = Motore(ao="null")
+    try:
+        m._passo = lambda _letture: [rotto]
+        m._da_sorvegliare = lambda: True
+        with m._blocco:
+            m._cambiato()
+        assert _aspetta(lambda: len(chiamate) >= 3) and m._sorvegliante.is_alive()
+        assert scritte and "avviso rotto" in scritte[0]
+    finally:
+        m.chiudi()

@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.76] - 2026-12-09
+
+- Con la dissolvenza accesa, MeTeOra non controlla più la fine del brano 50 volte al secondo per tutto il brano, anche in pausa tutta la notte: lontano dalla fine guarda a metà del tempo che manca, al massimo una volta al secondo, e in pausa una volta al secondo; un salto, una pausa, un brano nuovo o la velocità cambiata lo fanno guardare subito. Vicino alla fine e durante le sfumature il passo resta quello di prima. E se un avviso del controllo solleva un errore, finisce nel registro e il controllo va avanti: prima si fermava, e per il resto della sessione non c'erano più sfumature. È il rilievo R81 della revisione 1 del codice.
+- Le prove sono in tests/test_motore.py: sul codice di prima fallivano tutte e due.
+
 ## [3.31.75] - 2026-12-09
 
 - Lo scaricamento di FluidSynth scrive le sue DLL prima a parte e poi le mette al loro posto, come già i banchi dei suoni: una scrittura interrotta non lascia più una DLL a metà che MeTeOra prendeva per buona, senza riproporre lo scaricamento mentre ogni MIDI falliva. E se le DLL ci sono ma non si caricano, MeTeOra le cancella, così al MIDI seguente lo scaricamento si ripropone invece di costringere a cancellare la cartella a mano. È il rilievo R80 della revisione 1 del codice.
