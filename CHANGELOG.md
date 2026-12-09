@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.82] - 2026-12-09
+
+- La ricerca nei siti legge gli avvisi di yt-dlp mentre arrivano, e non più solo alla fine: con molti avvisi yt-dlp poteva fermarsi ad aspettare, e la ricerca restava ferma un minuto dando risultati a metà. E se la ricerca si interrompe per un errore di MeTeOra, yt-dlp si ferma invece di continuare da solo. È il rilievo R87 della revisione 1 del codice.
+- La prova è in tests/test_indirizzi.py: sul codice di prima falliva.
+
 ## [3.31.81] - 2026-12-09
 
 - Un testo negli appunti con un indirizzo malformato, come una parentesi quadra spaiata nel nome del sito o una porta che non è un numero, non fa più finire Ctrl con V, o il campo di Apri un indirizzo, nel problema interno: quell'indirizzo non vale, e se nel testo ce n'è un altro buono si prende quello. È il rilievo R86 della revisione 1 del codice.

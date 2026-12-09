@@ -1,6 +1,6 @@
 # MeTeOra, gli indirizzi in rete: le pagine dei siti, aperte con yt-dlp.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto. Nella 3.30.2 i flussi di YouTube provati appena trovati, e richiesti se YouTube li rifiuta. Nella 3.31.7 una risposta di yt-dlp che non e' un dizionario e' un errore detto. Nella 3.31.27 le connessioni https con contesto_ssl di GBUtils. Nella 3.31.40 solo le cifre da 0 a 9 nell'anno.
+# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto. Nella 3.30.2 i flussi di YouTube provati appena trovati, e richiesti se YouTube li rifiuta. Nella 3.31.7 una risposta di yt-dlp che non e' un dizionario e' un errore detto. Nella 3.31.27 le connessioni https con contesto_ssl di GBUtils. Nella 3.31.40 solo le cifre da 0 a 9 nell'anno. Nella 3.31.82 lo stderr di yt-dlp letto da un filo.
 
 """Gli indirizzi in rete (3.2.0, issue 40).
 
@@ -369,7 +369,14 @@ def _cerca_con(ricerca, voci, trovato, fermo, attesa, conta=None):
         _processi.add(processo)
     sveglia = threading.Timer(attesa, processo.kill)
     sveglia.start()
+    # Lo stderr si legge mentre arriva, da un filo: letto solo alla fine,
+    # yt-dlp che ne scriveva piu' di quanto tiene la pipe si fermava, e con
+    # lui la lettura delle righe, fino alla sveglia (3.31.82, rilievo R87).
+    errori = []
+    lettore_degli_errori = threading.Thread(target=lambda: errori.append(processo.stderr.read()), name="MeTeOra, errori di yt-dlp", daemon=True)
+    lettore_degli_errori.start()
     quanti = tolte = 0
+    finito = False
     try:
         for riga in processo.stdout:
             if _fermata(fermo):
@@ -387,10 +394,16 @@ def _cerca_con(ricerca, voci, trovato, fermo, attesa, conta=None):
             quanti += 1
             indirizzo = indirizzo_della_voce(voce)
             trovato((indirizzo, str(voce.get("title") or indirizzo), _durata(voce.get("duration")), voce.get("uploader") or voce.get("channel")))
-        errore = processo.stderr.read().decode("utf-8", "replace")
         processo.wait()
+        finito = True
+        lettore_degli_errori.join()
+        errore = b"".join(errori).decode("utf-8", "replace")
     finally:
         sveglia.cancel()
+        if not finito:
+            # trovato ha sollevato: yt-dlp non continua da solo (3.31.82, rilievo R87).
+            with contextlib.suppress(OSError):
+                processo.kill()
         with _stato:
             _processi.discard(processo)
             _stato.notify_all()

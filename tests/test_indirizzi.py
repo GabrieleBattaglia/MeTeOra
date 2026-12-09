@@ -1232,6 +1232,47 @@ def test_youtube_music_solo_quando_youtube_non_da_niente(monkeypatch):
     assert [c[-1] for c in lanciati_prima] == ["ytsearch20:caruso"]
 
 
+def test_la_ricerca_legge_gli_errori_mentre_arrivano(monkeypatch):
+    # Rilievo R87: yt-dlp con lo stderr pieno da' le sue righe solo se lo
+    # stderr si legge intanto; e se trovato solleva, il processo si ferma.
+    import threading
+
+    letti, fermati = threading.Event(), []
+
+    class Errori:
+        def read(self):
+            letti.set()
+            return b"WARNING: lento\n"
+
+    class Processo:
+        def __init__(self, _comando, **_chiavi):
+            self.returncode, self.stderr, self.stdout = 0, Errori(), self._righe()
+
+        def _righe(self):
+            # Con la pipe dello stderr piena, yt-dlp non scrive altro.
+            if letti.wait(2):
+                yield json.dumps({"url": "https://www.youtube.com/watch?v=a", "title": "A"}).encode() + b"\n"
+                yield json.dumps({"url": "https://www.youtube.com/watch?v=b", "title": "B"}).encode() + b"\n"
+
+        def wait(self):
+            return 0
+
+        def kill(self):
+            fermati.append(self)
+
+    monkeypatch.setattr(indirizzi.subprocess, "Popen", Processo)
+    trovati = []
+    assert indirizzi._cerca_con("ytsearch20:x", "1:20", trovati.append, None, 30) == (2, "")
+    assert [t[1] for t in trovati] == ["A", "B"] and fermati == []
+
+    def rotto(_trovato):
+        raise RuntimeError("la finestra si chiude")
+
+    with pytest.raises(RuntimeError):
+        indirizzi._cerca_con("ytsearch20:x", "1:20", rotto, None, 30)
+    assert len(fermati) == 1
+
+
 def test_youtube_music_quando_youtube_sbaglia(monkeypatch):
     # YouTube dice di no, YouTube Music trova: nessun errore.
     lanciati = []
