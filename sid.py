@@ -1,6 +1,6 @@
 # MeTeOra, i SID: emulazione in tempo reale su sidshim.dll, resa in RAM, senza disco.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa. Nella 3.31.3 il file lo legge Python e sidshim riceve i byte; con una sidshim.dll di prima, il percorso nella pagina ANSI. Nella 3.31.21 il cancel del flusso, per i SID, i MIDI e le console.
+# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa. Nella 3.31.3 il file lo legge Python e sidshim riceve i byte; con una sidshim.dll di prima, il percorso nella pagina ANSI. Nella 3.31.21 il cancel del flusso, per i SID, i MIDI e le console. Nella 3.31.73 flusso_condiviso e le risorse chiuse negli errori.
 
 """Motore SID in tempo reale su sidshim.dll: rendering a blocchi in RAM, senza disco."""
 import ctypes
@@ -90,15 +90,25 @@ class BranoSid:
     VELOCITA_MASSIMA_STIMATA = VELOCITA_MASSIMA_STIMATA
 
     def __init__(self, percorso, sottobrano, secondi):
-        self._h = _apri(percorso)
-        errore = _dll.sid_errore(self._h)
-        if errore:
-            _dll.sid_chiudi(self._h)
-            raise OSError(errore.decode("latin-1"))
-        if _dll.sid_scegli(self._h, sottobrano):
-            raise OSError(_dll.sid_errore(self._h).decode("latin-1"))
+        # Il vettore prima del lettore: un MemoryError per una durata enorme
+        # non lascia niente di aperto (3.31.73, rilievo R76).
         self.totale = int(secondi * FREQUENZA) * CANALI
         self.dati = np.zeros(self.totale, dtype=np.int16)
+        self._h = _apri(percorso)
+        if not self._h:
+            # sidshim non ha nemmeno un lettore: sid_errore lo leggerebbe.
+            raise OSError(f"sidshim non apre {percorso}")
+        errore = _dll.sid_errore(self._h)
+        if not errore and _dll.sid_scegli(self._h, sottobrano):
+            # Un errore di libsidplayfp puo' essere vuoto: allora si dice
+            # almeno il sottobrano (3.31.73, rilievo R76).
+            errore = _dll.sid_errore(self._h) or f"sottobrano {sottobrano}".encode()
+        if errore:
+            # Il lettore, con i suoi chip, si chiude anche quando il
+            # sottobrano non si sceglie (3.31.73, rilievo R76).
+            _dll.sid_chiudi(self._h)
+            self._h = None
+            raise OSError(errore.decode("latin-1"))
         self.pronti = 0
         self._fermo = False
         self._condizione = threading.Condition()
@@ -120,15 +130,22 @@ class BranoSid:
         return (min(secondi, self.totale / (FREQUENZA * CANALI)) - pronti) / velocita + RITARDO_DEL_SALTO
 
     def _lavora(self):
-        while self.pronti < self.totale and not self._fermo:
-            n = min(BLOCCO, self.totale - self.pronti)
-            vista = self.dati[self.pronti:self.pronti + n]
-            fatti = _dll.sid_rendi(self._h, vista.ctypes.data_as(ctypes.POINTER(ctypes.c_short)), n)
+        try:
+            while self.pronti < self.totale and not self._fermo:
+                n = min(BLOCCO, self.totale - self.pronti)
+                vista = self.dati[self.pronti:self.pronti + n]
+                fatti = _dll.sid_rendi(self._h, vista.ctypes.data_as(ctypes.POINTER(ctypes.c_short)), n)
+                with self._condizione:
+                    self.pronti += fatti if fatti > 0 else n
+                    self._condizione.notify_all()
+        finally:
+            # Come i MIDI e le console: se la resa si rompe, il resto e'
+            # silenzio e chi legge non aspetta per sempre (3.31.73, rilievo R76).
             with self._condizione:
-                self.pronti += fatti if fatti > 0 else n
+                self.pronti = self.totale
                 self._condizione.notify_all()
-        _dll.sid_chiudi(self._h)
-        self._h = None
+            _dll.sid_chiudi(self._h)
+            self._h = None
 
     def aspetta(self, fino_a, attesa=None, annullato=None):
         """Blocca finche i campioni fino a 'fino_a' sono pronti, o finche'
@@ -165,23 +182,35 @@ def apri_flusso(percorso, sottobrano, secondi):
     di silenzio prima del punto d'arrivo (tappa 5, 1.62.2). La resa si ferma
     quando si chiude l'ultimo flusso."""
     chiave = (os.path.normcase(os.path.abspath(percorso)), sottobrano, secondi)
-    with _CONDIVISI_BLOCCO:
-        voce = _CONDIVISI.get(chiave)
+    return flusso_condiviso(_CONDIVISI, _CONDIVISI_BLOCCO, chiave, lambda: BranoSid(percorso, sottobrano, secondi))
+
+
+def flusso_condiviso(condivisi, blocco, chiave, crea):
+    """Un flusso sulla resa della chiave, creata con crea() se nessuno la
+    legge gia': i SID, i MIDI e le console, ognuno con i suoi condivisi e il
+    suo lucchetto. Se il flusso non si costruisce, per esempio per una durata
+    che l'intestazione WAV non sa scrivere, la resa si lascia subito: prima
+    restava fra i condivisi con tutta la sua memoria (3.31.73, rilievo R76)."""
+    with blocco:
+        voce = condivisi.get(chiave)
         if voce is None:
-            voce = [BranoSid(percorso, sottobrano, secondi), 0]
-            _CONDIVISI[chiave] = voce
+            voce = condivisi[chiave] = [crea(), 0]
         voce[1] += 1
-    return FlussoSid(voce[0], lambda: _lascia(chiave))
 
+    def lascia():
+        with blocco:
+            voce = condivisi[chiave]
+            voce[1] -= 1
+            if voce[1]:
+                return
+            del condivisi[chiave]
+        voce[0].ferma()
 
-def _lascia(chiave):
-    with _CONDIVISI_BLOCCO:
-        voce = _CONDIVISI[chiave]
-        voce[1] -= 1
-        if voce[1]:
-            return
-        del _CONDIVISI[chiave]
-    voce[0].ferma()
+    try:
+        return FlussoSid(voce[0], lascia)
+    except BaseException:
+        lascia()
+        raise
 
 
 class FlussoSid:

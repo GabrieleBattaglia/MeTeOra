@@ -1,6 +1,6 @@
 # MeTeOra, i MIDI: FluidSynth con un banco di suoni General MIDI, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file. Nella 3.31.60 la ricerca dei banchi avvisa a tempo, ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI secondi.
+# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file. Nella 3.31.60 la ricerca dei banchi avvisa a tempo, ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI secondi. Nella 3.31.73 apri_flusso con sid.flusso_condiviso.
 
 """I MIDI di MeTeOra (tappa 8, issue 16).
 
@@ -429,14 +429,17 @@ class BranoMidi(sid.BranoSid):
     VELOCITA_MASSIMA_STIMATA = VELOCITA_MASSIMA_STIMATA
 
     def __init__(self, percorso, banco, secondi):
+        # Il vettore prima del synth e del lettore: un MemoryError per una
+        # durata enorme non li perde, e il synth con il banco caricato torna
+        # in scorta (3.31.73, rilievo R76).
+        self.totale = int(secondi * sid.FREQUENZA) * sid.CANALI
+        self.dati = np.zeros(self.totale, dtype=np.int16)
         self._banco = banco
         self._coppia = _prendi_il_synth(banco)
         fs = _fluid()
         self._player = fs.new_fluid_player(self._coppia[1])
         if not self._player or fs.fluid_player_add(self._player, percorso.encode("utf-8")) != 0 or fs.fluid_player_play(self._player) != 0:
             self._lascia_il_player(percorso)
-        self.totale = int(secondi * sid.FREQUENZA) * sid.CANALI
-        self.dati = np.zeros(self.totale, dtype=np.int16)
         # FluidSynth legge il file solo al primo blocco reso: un MIDI rovinato,
         # troncato o vuoto passa add e play, e qui risulta gia' finito senza un
         # tick. Prima della 3.31.22 suonava tutta la durata in silenzio.
@@ -493,20 +496,4 @@ def apri_flusso(percorso, banco, secondi):
     """Un flusso WAV sul MIDI reso con il banco dato; i flussi aperti insieme
     sullo stesso MIDI condividono la resa, come i SID."""
     chiave = (os.path.normcase(os.path.abspath(percorso)), banco, secondi)
-    with _CONDIVISI_BLOCCO:
-        voce = _CONDIVISI.get(chiave)
-        if voce is None:
-            voce = [BranoMidi(percorso, banco, secondi), 0]
-            _CONDIVISI[chiave] = voce
-        voce[1] += 1
-    return sid.FlussoSid(voce[0], lambda: _lascia(chiave))
-
-
-def _lascia(chiave):
-    with _CONDIVISI_BLOCCO:
-        voce = _CONDIVISI[chiave]
-        voce[1] -= 1
-        if voce[1]:
-            return
-        del _CONDIVISI[chiave]
-    voce[0].ferma()
+    return sid.flusso_condiviso(_CONDIVISI, _CONDIVISI_BLOCCO, chiave, lambda: BranoMidi(percorso, banco, secondi))

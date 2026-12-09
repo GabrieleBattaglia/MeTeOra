@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.73] - 2026-12-09
+
+- I lettori dei SID, dei MIDI e delle console chiudono le loro risorse anche quando qualcosa va storto. Un SID il cui sottobrano non si sceglie chiude il lettore di libsidplayfp con i suoi chip, e un errore vuoto della libreria diventa un errore che dice il sottobrano, invece di un'eccezione strana. Se la resa di un SID si rompe a metà, il resto è silenzio come già per i MIDI e le console: prima quel lettore restava in attesa per sempre, e alla chiusura MeTeOra poteva restare appeso. Un flusso che non si costruisce, per una durata oltre le sei ore che l'intestazione WAV non sa scrivere, lascia subito la resa con tutta la sua memoria. E la memoria dei campioni si prende prima del synth e dell'emulatore, così una durata enorme non li perde. Il controllo che manca dentro sidshim.dll, quando non apre nemmeno un lettore, lo fa ora MeTeOra prima di chiedergli l'errore. È il rilievo R76 della revisione 1 del codice.
+- Le prove sono nel file nuovo tests/test_sid.py: sul codice di prima fallivano tutte e cinque.
+
 ## [3.31.72] - 2026-12-09
 
 - Le durate dei SID reggono un database Songlengths.md5 rovinato e i dischi che vanno e vengono. Una riga che non si legge, come una durata del vecchio formato con il segno fra parentesi, si salta: prima fermava il database intero, e nessun SID della collezione partiva, senza che la console dicesse perché. Se il database o il file non si leggono, vale la durata predefinita di tre minuti invece di un errore. E un errore di lettura passeggero, come una cartella di rete che dorme, non si ricorda più fino al riavvio: l'intestazione del SID si rilegge la volta dopo, e una cartella dove il database non si è trovato si riguarda dopo un minuto. È il rilievo R75 della revisione 1 del codice.

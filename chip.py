@@ -1,6 +1,6 @@
 # MeTeOra, la musica delle console: libgme, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8. Nella 1.113.1 le informazioni di un file di cui libgme non legge nessun brano hanno titolo, autore e copyright vuoti, e lo schedario non cade piu' (issue 24). Nella 3.31.3 il file lo legge Python e libgme riceve i byte, cosi' si aprono anche le cartelle con lettere accentate.
+# 03/10/2026: nasce con la tappa 8. Nella 1.113.1 le informazioni di un file di cui libgme non legge nessun brano hanno titolo, autore e copyright vuoti, e lo schedario non cade piu' (issue 24). Nella 3.31.3 il file lo legge Python e libgme riceve i byte, cosi' si aprono anche le cartelle con lettere accentate. Nella 3.31.73 apri_flusso con sid.flusso_condiviso.
 
 """La musica delle console con libgme, Game Music Emu (tappa 8).
 
@@ -231,6 +231,9 @@ class BranoChip(sid.BranoSid):
 
     def __init__(self, percorso, traccia, secondi):
         gme = _gme()
+        # Il vettore prima dell'emulatore, come i SID e i MIDI (3.31.73, rilievo R76).
+        self.totale = int(secondi * sid.FREQUENZA) * sid.CANALI
+        self.dati = np.zeros(self.totale, dtype=np.int16)
         self._emu, self._byte = _apri(percorso, sid.FREQUENZA)
         errore = gme.gme_start_track(self._emu, traccia - 1)
         puntatore = ctypes.POINTER(_Info)()
@@ -243,8 +246,6 @@ class BranoChip(sid.BranoSid):
             # Senza questa chiamata libgme non sfuma: un -1 farebbe sfumare
             # il brano dal primo istante.
             gme.gme_set_fade_msecs(self._emu, inizio_della_dissolvenza, dissolvenza)
-        self.totale = int(secondi * sid.FREQUENZA) * sid.CANALI
-        self.dati = np.zeros(self.totale, dtype=np.int16)
         self.pronti = 0
         self._fermo = False
         self._condizione = threading.Condition()
@@ -278,20 +279,4 @@ def apri_flusso(percorso, traccia, secondi):
     """Un flusso WAV sul brano; i flussi aperti insieme sullo stesso brano
     condividono la resa, come i SID."""
     chiave = (os.path.normcase(os.path.abspath(percorso)), traccia, secondi)
-    with _CONDIVISI_BLOCCO:
-        voce = _CONDIVISI.get(chiave)
-        if voce is None:
-            voce = [BranoChip(percorso, traccia, secondi), 0]
-            _CONDIVISI[chiave] = voce
-        voce[1] += 1
-    return sid.FlussoSid(voce[0], lambda: _lascia(chiave))
-
-
-def _lascia(chiave):
-    with _CONDIVISI_BLOCCO:
-        voce = _CONDIVISI[chiave]
-        voce[1] -= 1
-        if voce[1]:
-            return
-        del _CONDIVISI[chiave]
-    voce[0].ferma()
+    return sid.flusso_condiviso(_CONDIVISI, _CONDIVISI_BLOCCO, chiave, lambda: BranoChip(percorso, traccia, secondi))
