@@ -51,3 +51,14 @@ def test_la_mail_d_aiuto_con_e_senza_registri():
     assert con["appunti"] == "D:\\MeTeOra\\MeTeOra - Registri per il PUB.txt"
     assert [n.split(".")[0] for n, _t in con["passi"]] == [f"Passo {i} di 5" for i in range(1, 6)]
     assert "nella cartella D:\\MeTeOra:" in con["spiegazione"] and "spunta la casella" not in con["spiegazione"]
+
+
+def test_i_registri_senza_il_nome_della_cartella_del_profilo(tmp_path, monkeypatch):
+    # Rilievo R115: USERNAME puo' essere diverso dal nome della cartella del
+    # profilo, che restava nei registri mandati al PUB.
+    (tmp_path / "MeTeOra - Errori.log").write_text("File C:\\Users\\GABRIE~1\\Music e C:\\Users\\Gabry\\Music\n", encoding="utf-8")
+    assert pub.nomi_del_profilo(str(tmp_path / "Prova"))[0] == "Prova"
+    monkeypatch.setattr(pub, "nomi_del_profilo", lambda: ["Gabry", "GABRIE~1"])
+    with open(pub.scrivi_i_registri(str(tmp_path), "2.4.0", "Gabriele", "PC"), encoding="utf-8") as f:
+        testo = f.read()
+    assert "Gabry" not in testo and "GABRIE~1" not in testo and testo.count("<utente>") == 2

@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.107] - 2026-12-09
+
+- I registri preparati per il PUB tolgono anche il nome della cartella del profilo di Windows, lungo e corto, quando è diverso dal nome dell'utente, come succede dopo aver cambiato il nome dell'account. È il rilievo R115 della revisione 1 del codice.
+- La prova è in tests/test_pub.py.
+
 ## [3.31.106] - 2026-12-09
 
 - Una lettura dei sottotitoli impressi già fatta si ritrova anche se il suo file è stato rinominato con altre maiuscole. È il rilievo R114 della revisione 1 del codice; la frase del guasto, che parla di sottotitoli fatti di immagini anche per gli impressi e per il karaoke, aspetta un testo nuovo.

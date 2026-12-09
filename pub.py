@@ -1,6 +1,6 @@
 # MeTeOra, le parole delle due voci del PUB, il gruppo di supporto: la mail che iscrive e quella che chiede aiuto.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/11/2026: nasce con la 2.1.0, issue 30. Nella 2.4.0 i registri degli errori, ripuliti, da allegare alla richiesta d'aiuto. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 03/11/2026: nasce con la 2.1.0, issue 30. Nella 2.4.0 i registri degli errori, ripuliti, da allegare alla richiesta d'aiuto. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.107 i registri senza il nome della cartella del profilo.
 
 """Entra al PUB e Chiedi aiuto al PUB, le voci delle impostazioni accanto a
 Dona per questo progetto (issue 30, richiesta di Gabriele del 21 ottobre
@@ -106,6 +106,27 @@ def ripulisci(testo, utente, computer):
     return testo
 
 
+def nomi_del_profilo(cartella=None):
+    """I nomi della cartella del profilo di Windows, lungo e corto (8.3), da
+    togliere dai registri come il nome dell'utente: USERNAME puo' essere
+    diverso, dopo un cambio di nome dell'account (3.31.107, rilievo R115).
+    cartella e' per le prove; altrimenti la cartella di casa."""
+    cartella = (cartella or os.path.expanduser("~")).rstrip("\\/")
+    nomi = [os.path.basename(cartella)]
+    if os.name == "nt":
+        import ctypes
+
+        corto = ctypes.create_unicode_buffer(32768)
+        if ctypes.windll.kernel32.GetShortPathNameW(cartella, corto, len(corto)):
+            nomi.append(os.path.basename(corto.value.rstrip("\\/")))
+    visti, risultato = set(), []
+    for nome in nomi:
+        if nome and nome.casefold() not in visti:
+            visti.add(nome.casefold())
+            risultato.append(nome)
+    return risultato
+
+
 def _coda(percorso, quanti):
     """Gli ultimi caratteri di un file di testo, e se e' stato tagliato."""
     with open(percorso, encoding="utf-8", errors="replace") as f:
@@ -139,8 +160,12 @@ def scrivi_i_registri(cartella, versione, utente, computer):
             righe.append(_("Dal resoconto del crash {nome}, tutto:").format(nome=os.path.basename(percorso)))
         righe.append(testo.rstrip("\n"))
     destinazione = os.path.join(cartella, FILE_DEI_REGISTRI)
+    testo = ripulisci("\n".join(righe), utente, computer)
+    for nome in nomi_del_profilo():
+        if not utente or nome.casefold() != utente.casefold():
+            testo = ripulisci(testo, nome, None)
     with open(destinazione, "w", encoding="utf-8") as f:
-        f.write(ripulisci("\n".join(righe), utente, computer) + "\n")
+        f.write(testo + "\n")
     return destinazione
 
 
