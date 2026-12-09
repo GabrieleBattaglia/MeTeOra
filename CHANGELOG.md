@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.78] - 2026-12-09
+
+- Il sorgente C++ di sidshim, la piccola libreria dei SID, ha ora l'intestazione con gli autori e la sua storia, come tutti i sorgenti Python; la DLL non cambia e non va ricompilata. E la descrizione della ricerca dei banchi dei suoni dice il vero: le cartelle nascoste, come AppData e ProgramData, si visitano, perché un programma può tenerci i suoi banchi; prima diceva che si saltavano. Per chi usa MeTeOra non cambia niente. È il rilievo R83 della revisione 1 del codice.
+- La prova è in tests/test_sid.py: sul codice di prima falliva.
+
 ## [3.31.77] - 2026-12-09
 
 - Le parti che i lettori avevano in copia stanno ora in un posto solo: i ritornelli dei sottotitoli, cioè il testo che sposta solo le righe vuote e il testo uguale che si ridice, comuni ai lettori e all'ombra dello speaker; le opzioni con cui si apre un brano, scritte in quattro punti; l'avanzamento comune alla sfumatura incrociata e alla dissolvenza di stop, pausa e ripresa; gli errori di una libmpv che si chiude, elencati in tre punti; e l'avvio della resa dei SID, dei MIDI e della musica delle console. La condivisione della resa fra più flussi l'aveva già unita la 3.31.73. Per chi usa MeTeOra non cambia niente: una correzione futura arriva a tutti i fratelli insieme, e non a uno solo. È il rilievo R78 della revisione 1 del codice.

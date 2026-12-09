@@ -1,4 +1,6 @@
-// Interfaccia C minima su libsidplayfp 2.x, da chiamare con ctypes.
+// MeTeOra, sidshim: interfaccia C minima su libsidplayfp 2.x, da chiamare con ctypes.
+// Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
+// 29/09/2026: nasce con le prove di fattibilita' del motore SID. Nella 3.31.3 sid_apri_da_memoria, il brano dai byte del file. Nella 3.31.78 questa intestazione, come quella dei sorgenti Python (rilievo R83 della revisione 1).
 #include <sidplayfp/sidplayfp.h>
 #include <sidplayfp/SidTune.h>
 #include <sidplayfp/SidTuneInfo.h>

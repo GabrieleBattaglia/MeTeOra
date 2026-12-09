@@ -88,3 +88,16 @@ def test_il_flusso_che_non_si_costruisce_lascia_la_resa(monkeypatch):
     with pytest.raises(ValueError):
         sid.flusso_condiviso(condivisi, threading.Lock(), "chiave", _Resa)
     assert condivisi == {} and len(fermate) == 1
+
+
+def test_il_sorgente_di_sidshim_ha_l_intestazione_e_la_docstring_dei_banchi_dice_il_vero():
+    # Rilievo R83: l'intestazione degli autori anche nel C++, e cerca_banchi
+    # che non promette di saltare le cartelle nascoste, che visita.
+    import os
+
+    import midi
+
+    with open(os.path.join(os.path.dirname(sid.__file__), "sidshim", "sidshim.cpp"), encoding="utf-8") as f:
+        righe = f.read().splitlines()
+    assert righe[0].startswith("// MeTeOra, sidshim:") and righe[1].startswith("// Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (")
+    assert "nascoste" in midi.cerca_banchi.__doc__ and "si visitano" in midi.cerca_banchi.__doc__

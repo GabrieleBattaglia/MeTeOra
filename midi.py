@@ -137,9 +137,11 @@ def cerca_banchi(radici=None, avvisa=None, fermo=None):
     mancanti, restano fuori (Gabriele, 3 ottobre 2026).
     avvisa(cartelle) arriva al piu' ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI
     secondi con le cartelle visitate fin li'; fermo(), se c'e' e torna vero,
-    interrompe la ricerca. Le cartelle di sistema, nascoste o illeggibili si
-    saltano, e anche quella dei file temporanei, dove i banchi sono di
-    passaggio."""
+    interrompe la ricerca. Si saltano le cartelle di CARTELLE_DA_SALTARE,
+    quelle che cominciano con il dollaro, quelle illeggibili e quella dei
+    file temporanei, dove i banchi sono di passaggio. Le cartelle nascoste,
+    come AppData e ProgramData, si visitano: un programma puo' tenerci i suoi
+    banchi (3.31.78, rilievo R83: prima la docstring diceva di no)."""
     trovati = []
     visitate = 0
     avvisato = time.monotonic()
