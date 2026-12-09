@@ -41,6 +41,13 @@ def test_si_tengono_le_piu_recenti(tmp_path, monkeypatch):
         p._punti[f"f{numero}"]["quando"] = f"2026-10-0{numero + 1}T10:00:00"
     p.salva()
     assert sorted(p._punti) == ["f2", "f3", "f4"]
+    # Rilievo R105: un quando scritto a mano, null o un numero, non fa
+    # sollevare TypeError all'ordinamento; vale come il piu' vecchio.
+    p._punti["f3"]["quando"] = None
+    p._punti["f4"]["quando"] = 20261010
+    p.ricorda("f5", 100, 1000)
+    p.salva()
+    assert "f5" in p._punti and len(p._punti) == 3
 
 
 def test_la_pulizia_all_avvio(tmp_path):

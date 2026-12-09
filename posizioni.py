@@ -1,6 +1,6 @@
 # MeTeOra, le posizioni dei file lunghi: audiolibri e film riprendono dal punto in cui li si e' lasciati.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.92.0, tappa 12 e del piano. Nella 1.103.0 quante sono, per le statistiche. Nella 1.104.0 i punti dei file spariti si tolgono, e seguono Rinomina file. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm.
+# 04/10/2026: nasce con la 1.92.0, tappa 12 e del piano. Nella 1.103.0 quante sono, per le statistiche. Nella 1.104.0 i punti dei file spariti si tolgono, e seguono Rinomina file. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm. Nella 3.31.97 l'ordinamento con _quando.
 
 """Le posizioni dei file lunghi (1.92.0).
 
@@ -109,7 +109,7 @@ class Posizioni:
     def salva(self):
         """Scrive il file, tenendo solo le MASSIME posizioni piu' recenti."""
         if len(self._punti) > MASSIME:
-            recenti = sorted(self._punti.items(), key=lambda voce: voce[1].get("quando", ""), reverse=True)[:MASSIME]
+            recenti = sorted(self._punti.items(), key=lambda voce: _quando(voce[1]), reverse=True)[:MASSIME]
             self._punti = dict(recenti)
         salvataggio.scrivi_json(self.percorso, self._punti, indent=1)
         self.modificate = False

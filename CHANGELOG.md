@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.97] - 2026-12-09
+
+- Con più di 1000 punti da riprendere, un punto del file delle posizioni con un momento scritto a mano in modo strano, vuoto o come numero, non fa più fallire il salvataggio a ogni minuto: vale come il più vecchio, come nel resto del modulo. È il rilievo R105 della revisione 1 del codice.
+- La prova è in tests/test_posizioni.py.
+
 ## [3.31.96] - 2026-12-09
 
 - Una cartella che fa inciampare il conto dei file in un modo imprevisto non ferma più il contatore: prima il suo conto non arrivava mai, e non si poteva più richiedere fino al riavvio. Allo stesso modo un errore alla fine della pulizia all'avvio la fa finire come non riuscita, con il suo messaggio, invece di lasciare MeTeOra convinto che sia ancora in corso. In tutti e due i casi l'errore va nel registro. È il rilievo R104 della revisione 1 del codice.
