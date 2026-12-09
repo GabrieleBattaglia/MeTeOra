@@ -41,8 +41,9 @@ def _carica(percorso):
 
 
 def _vulkan_presente():
-    """Vero se Windows trova vulkan-1.dll. Si chiede solo quando libmpv non
-    si carica: caricarla non fa niente di suo."""
+    """Vero se Windows trova vulkan-1.dll: caricarla non fa niente di suo.
+    Si chiede a ogni avvio, prima di libmpv, per decidere se serve la scorta
+    (1.99.0), e di nuovo se libmpv non si carica (3.31.114, rilievo R126)."""
     try:
         ctypes.WinDLL(VULKAN)
     except OSError:

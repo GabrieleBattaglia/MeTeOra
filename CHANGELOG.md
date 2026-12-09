@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.114] - 2026-12-09
+
+- Nel codice che carica le librerie, il commento sul controllo di Vulkan dice quando il controllo si fa davvero: a ogni avvio, e di nuovo se libmpv non si carica. Nessun cambiamento per chi usa MeTeOra. È il rilievo R126 della revisione 1 del codice.
+
 ## [3.31.113] - 2026-12-09
 
 - requirements.txt dice tutti i pacchetti che MeTeOra importa: si aggiungono requests, pywin32 e zeroconf, che prima arrivavano solo con altri pacchetti, e sounddevice e scipy, che servono ai suoni di GBUtils. pytest passa in requirements-dev.txt, e il README dice di installare anche quello. Nessun cambiamento per chi usa MeTeOra. È il rilievo R123 della revisione 1 del codice; le versioni restano libere.
