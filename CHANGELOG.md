@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.83] - 2026-12-09
+
+- Se l'installazione o l'aggiornamento di yt-dlp non riesce a mettere la versione nuova al suo posto, per esempio perché l'antivirus tiene aperto un file appena estratto, torna quella di prima e la cartella a metà si toglie: prima yt-dlp spariva, e andava reinstallato a mano. L'aggiornamento di ogni giorno e un'installazione chiesta a mano nello stesso momento non lavorano più insieme sulla stessa cartella. E se QuickJS non si può sostituire perché è in uso, il file a metà non resta sul disco. È il rilievo R88 della revisione 1 del codice.
+- La prova è in tests/test_indirizzi.py: sul codice di prima falliva.
+
 ## [3.31.82] - 2026-12-09
 
 - La ricerca nei siti legge gli avvisi di yt-dlp mentre arrivano, e non più solo alla fine: con molti avvisi yt-dlp poteva fermarsi ad aspettare, e la ricerca restava ferma un minuto dando risultati a metà. E se la ricerca si interrompe per un errore di MeTeOra, yt-dlp si ferma invece di continuare da solo. È il rilievo R87 della revisione 1 del codice.

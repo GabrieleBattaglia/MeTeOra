@@ -1,6 +1,6 @@
 # MeTeOra, gli indirizzi in rete: le pagine dei siti, aperte con yt-dlp.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto. Nella 3.30.2 i flussi di YouTube provati appena trovati, e richiesti se YouTube li rifiuta. Nella 3.31.7 una risposta di yt-dlp che non e' un dizionario e' un errore detto. Nella 3.31.27 le connessioni https con contesto_ssl di GBUtils. Nella 3.31.40 solo le cifre da 0 a 9 nell'anno. Nella 3.31.82 lo stderr di yt-dlp letto da un filo.
+# 05/11/2026: nasce con la 3.2.0, tappa 19 b del piano, issue 40. Nella 3.3.0 le dirette, senza durata, e gli indirizzi diretti, che libmpv apre senza yt-dlp. Nella 3.3.1 la pagina che non c'e', il 404, e il 403 detti per chi ascolta. Nella 3.5.1 gli appunti con un indirizzo senza https://. Nella 3.8.0 i sottotitoli dei siti. Nella 3.9.0 la ricerca dei contenuti, issue 47. Nella 3.16.0 YouTube Music di riserva, quando YouTube chiede l'eta' e non da' risultati. Nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.26.9 il pezzo dei flussi, per chiederli a pezzi come vuole YouTube. Nella 3.26.14 i sottotitoli dei siti con il titolo e la lingua, il loro file WebVTT scaricato, anche a pezzi HLS, e i capitoli senza il segnaposto, da due in su. Nella 3.26.24 video_tenuto, per rinnovare un flusso come quello scaduto. Nella 3.30.2 i flussi di YouTube provati appena trovati, e richiesti se YouTube li rifiuta. Nella 3.31.7 una risposta di yt-dlp che non e' un dizionario e' un errore detto. Nella 3.31.27 le connessioni https con contesto_ssl di GBUtils. Nella 3.31.40 solo le cifre da 0 a 9 nell'anno. Nella 3.31.82 lo stderr di yt-dlp letto da un filo. Nella 3.31.83 le installazioni che falliscono rimettono a posto.
 
 """Gli indirizzi in rete (3.2.0, issue 40).
 
@@ -998,6 +998,12 @@ def _impronte(testo):
     return impronte
 
 
+# Un'installazione di yt-dlp alla volta: l'aggiornamento di ogni giorno e
+# quella chiesta a mano lavorano sulla stessa cartella .nuova (3.31.83,
+# rilievo R88).
+_INSTALLAZIONE = threading.Lock()
+
+
 def installa_ytdlp(versione=None, avanza=None):
     """Scarica yt-dlp, l'ultima versione o quella data, ne controlla
     l'impronta e lo mette nella sua cartella al posto di quello di prima,
@@ -1012,6 +1018,18 @@ def installa_ytdlp(versione=None, avanza=None):
     dati = _scarica(base + YTDLP_ZIP, avanza)
     if hashlib.sha256(dati).hexdigest() != attesa:
         raise OSError(_("lo zip di yt-dlp scaricato non è quello atteso"))
+    with _INSTALLAZIONE:
+        _metti_ytdlp(dati, versione)
+    return versione
+
+
+def _metti_ytdlp(dati, versione):
+    """Lo zip di yt-dlp nella sua cartella, al posto di quello di prima,
+    quando nessuna chiamata e' in corso. Se la cartella nuova non va al suo
+    posto, per esempio perche' l'antivirus tiene aperto un file appena
+    estratto, torna quella di prima e la nuova si toglie: prima yt-dlp
+    spariva, e andava reinstallato a mano (3.31.83, rilievo R88)."""
+    global _aggiornamento_in_corso
     cartella = cartella_di_ytdlp()
     nuova, vecchia = cartella + ".nuova", cartella + ".vecchia"
     shutil.rmtree(nuova, ignore_errors=True)
@@ -1029,14 +1047,21 @@ def installa_ytdlp(versione=None, avanza=None):
             while _processi and time.monotonic() < fine:
                 _stato.wait(fine - time.monotonic())
             shutil.rmtree(vecchia, ignore_errors=True)
-            if os.path.isdir(cartella):
+            spostata = os.path.isdir(cartella)
+            if spostata:
                 os.replace(cartella, vecchia)
-            os.replace(nuova, cartella)
+            try:
+                os.replace(nuova, cartella)
+            except OSError:
+                if spostata:
+                    with contextlib.suppress(OSError):
+                        os.replace(vecchia, cartella)
+                shutil.rmtree(nuova, ignore_errors=True)
+                raise
         finally:
             _aggiornamento_in_corso = False
             _stato.notify_all()
     shutil.rmtree(vecchia, ignore_errors=True)
-    return versione
 
 
 def togli_ytdlp():
@@ -1061,9 +1086,16 @@ def installa_quickjs(avanza=None):
         raise OSError(_("QuickJS scaricato non è quello atteso"))
     os.makedirs(cartella_di_quickjs(), exist_ok=True)
     parziale = eseguibile_di_quickjs() + ".parziale"
-    with open(parziale, "wb") as f:
-        f.write(dati)
-    os.replace(parziale, eseguibile_di_quickjs())
+    try:
+        with open(parziale, "wb") as f:
+            f.write(dati)
+        os.replace(parziale, eseguibile_di_quickjs())
+    except OSError:
+        # qjs.exe in uso, o il disco pieno: il .parziale non resta sul disco
+        # (3.31.83, rilievo R88).
+        with contextlib.suppress(OSError):
+            os.remove(parziale)
+        raise
 
 
 def togli_quickjs():

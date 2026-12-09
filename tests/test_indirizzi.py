@@ -371,6 +371,37 @@ def test_quickjs_si_installa_con_la_sua_impronta(monkeypatch):
     assert not componenti.QUICKJS.presente() and not os.path.exists(indirizzi.cartella_di_quickjs())
 
 
+def test_un_installazione_che_non_va_al_suo_posto_rimette_quella_di_prima(monkeypatch):
+    # Rilievo R88: la cartella nuova che non va al suo posto lascia quella di
+    # prima, e niente .nuova; QuickJS in uso non lascia il .parziale.
+    _github_finto(monkeypatch, "2026.10.26")
+    indirizzi.installa_ytdlp()
+    _github_finto(monkeypatch, "2026.11.03")
+    vero = os.replace
+
+    def antivirus(sorgente, destinazione):
+        if str(sorgente).endswith(".nuova"):
+            raise PermissionError("file in uso")
+        vero(sorgente, destinazione)
+
+    monkeypatch.setattr(indirizzi.os, "replace", antivirus)
+    with pytest.raises(PermissionError):
+        indirizzi.aggiorna_ytdlp()
+    assert indirizzi.versione_di_ytdlp() == "2026.10.26" and not os.path.exists(indirizzi.cartella_di_ytdlp() + ".nuova")
+    monkeypatch.setattr(indirizzi, "_scarica", lambda url, avanza=None: b"qjs finto")
+    monkeypatch.setattr(indirizzi, "QUICKJS_SHA256", hashlib.sha256(b"qjs finto").hexdigest())
+
+    def in_uso(_sorgente, _destinazione):
+        raise PermissionError("qjs.exe in uso")
+
+    monkeypatch.setattr(indirizzi.os, "replace", in_uso)
+    with pytest.raises(PermissionError):
+        indirizzi.installa_quickjs()
+    assert not os.path.exists(indirizzi.eseguibile_di_quickjs() + ".parziale")
+    monkeypatch.setattr(indirizzi.os, "replace", vero)
+    componenti.YT_DLP.togli()
+
+
 def test_i_brani_e_l_archivio_degli_indirizzi(tmp_path):
     brano = Brano(YOUTUBE, titolo="Me at the zoo")
     assert brano.nome == brano.nome_del_file == "Me at the zoo" and Brano(YOUTUBE).nome_del_file == YOUTUBE
