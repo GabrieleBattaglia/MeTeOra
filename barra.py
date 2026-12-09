@@ -1,6 +1,6 @@
 # MeTeOra, la barra dei comandi per il mouse: i comandi principali, per chi vede, sopra la finestra quando il mouse si muove.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.87.0, chiesta da Gabriele per chi vede. Nella 1.88.0 anche sopra il video, con la linea del tempo. Nella 1.103.0 i clic contati nelle statistiche. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 04/10/2026: nasce con la 1.87.0, chiesta da Gabriele per chi vede. Nella 1.88.0 anche sopra il video, con la linea del tempo. Nella 1.103.0 i clic contati nelle statistiche. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.105 user32 preparato una volta.
 
 """La barra dei comandi per il mouse (1.87.0).
 
@@ -40,6 +40,7 @@ per chi usa i caratteri grandi.
 """
 
 import ctypes
+import functools
 import time
 from ctypes import wintypes
 
@@ -116,7 +117,11 @@ class _GUITHREADINFO(ctypes.Structure):
         ("rcCaret", wintypes.RECT)]
 
 
+@functools.cache
 def _user32():
+    """user32 con le firme, preparato una volta: _occupata lo chiede ogni
+    150 ms (3.31.105, rilievo R113). Un oggetto suo, non ctypes.windll,
+    per non cambiare le firme agli altri moduli."""
     user32 = ctypes.WinDLL("user32", use_last_error=True)
     user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
     user32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]

@@ -221,3 +221,9 @@ def test_alla_chiusura_la_barra_si_ferma(app, tmp_path):
     f.Close(force=True)
     assert not timer.IsRunning()
     f.Destroy()
+
+
+def test_user32_si_prepara_una_volta():
+    # Rilievo R113: WinDLL e le firme si rifacevano a ogni chiamata, e
+    # _occupata chiama ogni 150 ms.
+    assert barra._user32() is barra._user32()

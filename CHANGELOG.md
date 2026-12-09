@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.105] - 2026-12-09
+
+- La barra che dice la posizione prepara una volta sola gli strumenti di Windows che usa, invece di ripreparli sei volte al secondo finché è visibile. È il rilievo R113 della revisione 1 del codice.
+- La prova è in tests/test_barra.py.
+
 ## [3.31.104] - 2026-12-09
 
 - Con la vista del karaoke a schermo, i blocchi del testo si ricalcolano solo quando cambiano il testo, il modo o l'anticipo, invece di dieci volte al secondo. È il rilievo R112 della revisione 1 del codice.
