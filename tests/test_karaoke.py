@@ -278,7 +278,7 @@ class _SpeakerFinto:
         self.percorso = self.sottobrano = self.sottobrani = None
         self.in_pausa, self.posizione, self.durata, self.volume, self.titolo_in_onda = False, 0.0, 60.0, 50, None
 
-    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False):
+    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False, titolo=None):
         self.percorso = percorso
 
     def stop(self):

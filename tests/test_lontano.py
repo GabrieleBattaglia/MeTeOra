@@ -208,6 +208,17 @@ def test_da_convertire():
     assert lontano.da_convertire("canzone.mid", midi_reso=True)
 
 
+def test_lo_speaker_mostra_il_titolo_del_brano(banco):
+    # Rilievo R90: con il titolo, lo speaker non mostra la coda dell'indirizzo.
+    lettore, apparecchio = banco.lettore, banco.apparecchio
+    lettore.suona(r"C:\m\Brano.MP3", titolo="Caruso")
+    assert lettore.aspetta_i_comandi()
+    assert apparecchio.chiamate[-1][3] == "Caruso"
+    lettore.suona(r"C:\m\Altro.MP3")
+    assert lettore.aspetta_i_comandi()
+    assert apparecchio.chiamate[-1][3] == "Altro.MP3"
+
+
 def test_un_brano_che_lo_speaker_legge(banco):
     lettore, apparecchio = banco.lettore, banco.apparecchio
     lettore.suona(r"C:\m\Brano.MP3", inizio=12.5)

@@ -1395,6 +1395,15 @@ def test_apri_ramo_con_una_fila_che_si_vuota_dal_davanti(finestra, tmp_path):
     assert aperti >= 2 and not fermato and finestra.albero.IsExpanded(next(finestra._figli(finestra.nodo_playlist)))
 
 
+def test_il_titolo_per_lo_speaker(finestra):
+    # Rilievo R90: il motore chiede alla finestra il titolo del brano in corso.
+    brano = Brano("https://www.youtube.com/watch?v=abc", titolo="Caruso")
+    finestra.coda.imposta(finestra.archivio.playlist[0] if finestra.archivio.playlist else None, brano)
+    assert finestra.motore.titolo_per_lo_speaker == finestra._titolo_per_lo_speaker
+    assert finestra._titolo_per_lo_speaker("https://www.youtube.com/watch?v=abc") == "Caruso"
+    assert finestra._titolo_per_lo_speaker("https://altro") is None
+
+
 def test_una_radio_con_l_uuid_vuoto_torna_in_cima_alle_recenti(finestra):
     # Rilievo R73: una radio senza uuid gia' fra le Recenti si riconosce, e la
     # console dice che torna in cima, non che entra.
@@ -4498,7 +4507,7 @@ class _SpeakerFinto:
         self.volume = 40
         self.muto = False
 
-    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False):
+    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False, titolo=None):
         self.chiamate.append(("suona", os.path.basename(percorso), inizio, in_pausa))
         self.percorso, self.in_pausa, self.posizione = percorso, in_pausa, inizio or 0.0
         self.sottobrano, self.sottobrani = sottobrano, sottobrani

@@ -1,6 +1,6 @@
 # MeTeOra, il lettore lontano: uno speaker Cast al posto della scheda audio, con la strada A e il WAV in RAM.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/11/2026: nasce con la 1.117.0, tappa 15 b del piano. Nella 2.6.4 il sottobrano resta a fine brano, come nel motore. Nella 3.11.1 le radio, con MeTeOra che fa da ripetitore senza conversione. Nella 3.11.3 le letture chiuse allo stop e all'errore, i titoli vecchi scartati e le liste dirette allo speaker. Nella 3.11.6 allo speaker solo fotogrammi interi, e i conti per le statistiche. Nella 3.12.0 le TV con l'audio convertito dal vivo, e le liste rifiutate ricordate. Nella 3.26.9 i comandi allo speaker in fila in un filo loro, dal punto chiesto, con i rinvii prima del brano, e i salti senza risposta che non perdono lo speaker. Nella 3.26.24 lo stop senza sessione che non perde lo speaker, e gli indirizzi diretti nel WAV in RAM.
+# 03/11/2026: nasce con la 1.117.0, tappa 15 b del piano. Nella 2.6.4 il sottobrano resta a fine brano, come nel motore. Nella 3.11.1 le radio, con MeTeOra che fa da ripetitore senza conversione. Nella 3.11.3 le letture chiuse allo stop e all'errore, i titoli vecchi scartati e le liste dirette allo speaker. Nella 3.11.6 allo speaker solo fotogrammi interi, e i conti per le statistiche. Nella 3.12.0 le TV con l'audio convertito dal vivo, e le liste rifiutate ricordate. Nella 3.26.9 i comandi allo speaker in fila in un filo loro, dal punto chiesto, con i rinvii prima del brano, e i salti senza risposta che non perdono lo speaker. Nella 3.26.24 lo stop senza sessione che non perde lo speaker, e gli indirizzi diretti nel WAV in RAM. Nella 3.31.85 il titolo del brano allo speaker.
 # Nella 2.6.5 la fine che lo speaker non dice, fermo in caricamento all'ultimo campione. Nella 2.7.0 il WAV in RAM al posto del FLAC su disco.
 
 """Il lettore che suona su un apparecchio Cast, per il motore.
@@ -194,6 +194,9 @@ class LettoreLontano:
         self._punto_chiesto = None
         self._salti = 0
         self._inizio = None
+        # Il titolo del brano da mostrare sullo speaker, se chi suona lo sa;
+        # se no, il nome del file (3.31.85, rilievo R90).
+        self._titolo_del_brano = None
         # L'ultima pausa chiesta, (generazione, numero), finche' e' in fila,
         # rinviata o in volo: intanto gli stati dell'apparecchio non toccano
         # la pausa chiesta, come per il volume. Senza, uno stato che diceva
@@ -307,11 +310,15 @@ class LettoreLontano:
 
     # I comandi.
 
-    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False):
+    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False, titolo=None):
         """Fa suonare il brano all'apparecchio, dai secondi inizio, in pausa
         se chiesto. Se va come WAV in RAM, la sorgente si prepara in disparte,
-        perche' chiede la durata del brano, e il brano parte appena c'e'."""
+        perche' chiede la durata del brano, e il brano parte appena c'e'.
+        titolo, se c'e', e' quello che lo speaker mostra; senza, il nome del
+        file, che per un indirizzo era la sua coda, come watch?v=abc (3.31.85,
+        rilievo R90)."""
         with self._blocco:
+            self._titolo_del_brano = titolo
             self._generazione += 1
             generazione = self._generazione
             self.percorso, self.sottobrano, self.sottobrani = percorso, sottobrano, sottobrani
@@ -512,7 +519,7 @@ class LettoreLontano:
                 indirizzo = self._indirizzo = self._server.pubblica_file(file)
                 tipo = trasmissione.tipo_di(file)
             in_pausa = self._pausa
-            titolo = os.path.basename(self.percorso or file)
+            titolo = self._titolo_del_brano or os.path.basename(self.percorso or file)
         if diretto is not None:
             self._comanda("suona", lambda: self.apparecchio.suona(indirizzo, tipo, titolo=titolo, in_diretta=True, in_pausa=in_pausa), generazione)
             return

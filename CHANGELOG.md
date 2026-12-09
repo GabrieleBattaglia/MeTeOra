@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.85] - 2026-12-09
+
+- Lo speaker Cast mostra il titolo del brano, sul televisore, sul display e nell'app Google Home: per un video di un sito o per una radio il loro titolo, invece della coda dell'indirizzo, come watch?v=abc o stream. Un brano senza titolo mostra il nome del file, come prima. È il rilievo R90 della revisione 1 del codice.
+- Le prove sono in tests/test_lontano.py e tests/test_finestra.py: sul codice di prima fallivano tutte e due.
+
 ## [3.31.84] - 2026-12-09
 
 - Il piccolo server da cui lo speaker Cast prende i brani usa indirizzi con un pezzo a caso, invece dei numeri in fila: chi sta sulla stessa rete, o una pagina aperta in un browser, non può più indovinare e scaricare i brani suonati sullo speaker. Un file cancellato dopo essere stato mandato allo speaker risponde «non trovato», invece di lasciarlo senza risposta. E una connessione che non dice niente si chiude dopo 30 secondi, invece di tenere occupata una parte del server finché resta acceso. È il rilievo R89 della revisione 1 del codice.

@@ -1604,7 +1604,7 @@ class _LontanoFinto:
         self.posizione = 42.0
         self.durata = 180.0
 
-    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False):
+    def suona(self, percorso, sottobrano=None, sottobrani=None, inizio=None, in_pausa=False, midi_reso=False, titolo=None):
         self.chiamate.append(("suona", percorso, sottobrano, inizio, in_pausa, midi_reso))
         self.percorso, self.sottobrano, self.sottobrani, self.in_pausa = percorso, sottobrano, sottobrani, in_pausa
 

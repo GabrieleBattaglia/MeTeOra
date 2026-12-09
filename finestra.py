@@ -1615,6 +1615,7 @@ class Finestra(wx.Frame):
         # I flussi di YouTube rifiutati, e richiesti a yt-dlp (3.30.2), si
         # contano: l'avviso arriva dal filo che chiede il flusso.
         indirizzi.al_rifiuto = lambda: wx.CallAfter(self._statistiche.conta, "flussi_rifiutati")
+        self.motore.titolo_per_lo_speaker = self._titolo_per_lo_speaker
         # Velocita', tono, equalizzatore e dissolvenza salvati valgono per tutti
         # i brani, dal primo.
         self._applica_la_riproduzione()
@@ -5362,6 +5363,16 @@ class Finestra(wx.Frame):
             testa.append(_("Dischi del PC, in tutto: liberi {libero} di {totale}, {percentuale} del totale.").format(libero=dettagli.dimensione(libero),
                 totale=dettagli.dimensione(totale), percentuale=dettagli.percentuale(libero, totale)))
         return testa + righe
+
+    def _titolo_per_lo_speaker(self, percorso):
+        """Il titolo del brano in corso, per lo speaker Cast, se il percorso
+        e' il suo e lo ha: il titolo di un video o di una radio, invece della
+        coda dell'indirizzo (3.31.85, rilievo R90). None, e lo speaker mostra
+        il nome del file."""
+        brano = self.coda.corrente
+        if brano is None or brano.percorso != percorso:
+            return None
+        return brano.titolo or None
 
     def _nome_del_brano(self, brano):
         if brano.sottobrano:
