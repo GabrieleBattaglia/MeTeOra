@@ -624,7 +624,7 @@ TASTI_DEL_CONTESTO = {
     "file": (_("un file"), _("Invio, Applicazioni o Spazio: menu con Riproduci, Aggiungi alla playlist, Aggiungi ai preferiti, Rinomina file, Leggi i tag e Tag per i formati che li hanno, e Manda nel cestino. "
         "Maiuscolo con Canc manda il file nel cestino. Un SID o un file delle console con più sottobrani, o un file con dei marker, si apre con freccia destra.")),
     "sottobrano": (_("un sottobrano di un SID o di un file delle console"), _("Invio, Applicazioni o Spazio: menu con Riproduci, Aggiungi alla playlist e Aggiungi ai preferiti. Se ha dei marker, freccia destra li mostra.")),
-    "capitolo": (_("un capitolo"), _("X, Invio, Applicazioni o Spazio suonano il file da questo capitolo. Ctrl e Maiuscolo con la virgola, mentre suona, vanno al capitolo precedente e successivo.")),
+    "capitolo": (_("un capitolo"), _("X, Invio, Applicazioni o Spazio suonano il file da questo capitolo. Ctrl con la virgola e Maiuscolo con la virgola, mentre suona, vanno al capitolo precedente e successivo.")),
     "marker": (_("un marker"), _("Invio rinomina il marker, Canc lo elimina, X fa come sul suo brano. Applicazioni o Spazio: menu con Vai al marker, che suona il brano da lì, Rinomina ed Elimina.")),
     "comando": (_("un comando"), _("Invio esegue il comando.")),
     # Gli Indirizzi e i loro brani (3.2.0).
@@ -8954,7 +8954,7 @@ class Finestra(wx.Frame):
             return
         self.impostazioni["passo_volume"] = nuovo
         self._salva_impostazioni()
-        self._riscontro("passo_del_volume", _("Passo del volume {passo}: Ctrl e Maiuscolo con M cambiano il volume di {passo}.").format(passo=nuovo), "passo_del_volume")
+        self._riscontro("passo_del_volume", _("Passo del volume {passo}: Ctrl con M e Maiuscolo con M cambiano il volume di {passo}.").format(passo=nuovo), "passo_del_volume")
 
     def _comando_passo_volume_giu(self):
         self._porta_il_passo_del_volume(self.impostazioni["passo_volume"] - 1, -1)
@@ -9926,14 +9926,14 @@ class Finestra(wx.Frame):
             return valori.leggi_volume_musica, [
                 _("Il volume della musica, da 0 a {massimo}: {pieno} è il livello originale del file; oltre il {pieno} amplifica, con un limitatore contro la "
                     "distorsione, per gli audio registrati troppo bassi.").format(massimo=valori.VOLUME_MASSIMO, pieno=valori.VOLUME_PIENO),
-                _("Per esempio 80 o 150. Anche Ctrl e Maiuscolo con M lo cambiano, dalla finestra principale."),
+                _("Per esempio 80 o 150. Anche Ctrl con M e Maiuscolo con M lo cambiano, dalla finestra principale."),
                 # Traduttori: valore e' il valore di adesso della voce, come 80.
                 _("Adesso è {valore}.").format(valore=imp["volume"]), REGOLA_DEL_DOLLARO], str(imp["volume"])
         if chiave == "passo_volume":
             return valori.leggi_passo_volume, [
-                _("Di quanto cambiano il volume Ctrl e Maiuscolo con M: un numero intero da {minimo} a {massimo}.").format(minimo=valori.PASSO_VOLUME_MINIMO,
+                _("Di quanto cambiano il volume Ctrl con M e Maiuscolo con M: un numero intero da {minimo} a {massimo}.").format(minimo=valori.PASSO_VOLUME_MINIMO,
                     massimo=valori.PASSO_VOLUME_MASSIMO),
-                _("Per esempio 5. Anche Ctrl e Maiuscolo con il punto lo cambiano, dalla finestra principale."),
+                _("Per esempio 5. Anche Ctrl con il punto e Maiuscolo con il punto lo cambiano, dalla finestra principale."),
                 _("Adesso è {valore}.").format(valore=imp["passo_volume"]), REGOLA_DEL_DOLLARO], str(imp["passo_volume"])
         if chiave == "volume_effetti":
             percentuale = round(imp["volume_effetti"] * 100)
@@ -9960,13 +9960,13 @@ class Finestra(wx.Frame):
                 _("La velocità di riproduzione, da {minima} a {massima}: 1 è la normale, meno di 1 rallenta, più di 1 accelera. Il tono non cambia.").format(
                     minima=minima, massima=massima),
                 _("Va a passi di {passo}: un valore fra due passi va al più vicino. Per esempio 1.05 o 0.9.").format(passo=passo),
-                _("Anche Ctrl e Maiuscolo con A la cambiano, e premuti insieme la riportano a 1, dalla finestra principale."),
+                _("Anche Ctrl con A e Maiuscolo con A la cambiano, e premuti insieme la riportano a 1, dalla finestra principale."),
                 _("Adesso è {valore}.").format(valore=valori.scrivi_velocita(imp["velocita"])), REGOLA_DEL_DOLLARO], valori.scrivi_velocita(imp["velocita"])
         if chiave == "tono":
             return valori.leggi_tono, [
                 _("Il tono in semitoni, da -{massimo} a +{massimo}: 0 è il normale. La velocità non cambia, e l'equalizzatore segue il tono.").format(massimo=valori.TONO_MASSIMO),
                 _("Per esempio +2 per alzarlo di due semitoni, -3 per abbassarlo di tre."),
-                _("Anche Ctrl e Maiuscolo con F lo cambiano, e premuti insieme lo riportano a 0, dalla finestra principale."),
+                _("Anche Ctrl con F e Maiuscolo con F lo cambiano, e premuti insieme lo riportano a 0, dalla finestra principale."),
                 # Traduttori: tono e' come +2 semitoni.
                 _("Adesso è di {tono}.").format(tono=valori.scrivi_tono(imp["tono"])), REGOLA_DEL_DOLLARO], valori.scrivi_tono(imp["tono"]).split()[0]
         if chiave == "bande":
@@ -9981,7 +9981,7 @@ class Finestra(wx.Frame):
                 _("Un numero solo vale per tutte le bande, e il campo vuoto le riporta tutte a 0. Per esempio 0 0 +2 0 0 0 -3, oppure 3."),
                 _("Contro la saturazione il volume scende da solo quanto la banda più alzata: con una banda sola il suono non satura, "
                     "con più bande vicine alzate, o tutte, sale fino a circa 5.6 dB oltre, e dal volume 80 o 90 in su conviene abbassare il volume."),
-                _("Anche Ctrl e Maiuscolo con U scelgono la banda, Ctrl e Maiuscolo con O la abbassano e la alzano, e premuti insieme la azzerano; "
+                _("Anche Ctrl con U e Maiuscolo con U scelgono la banda, Ctrl con O e Maiuscolo con O la abbassano e la alzano, e premuti insieme la azzerano; "
                     "Ctrl e Maiuscolo con P le azzerano tutte, dalla finestra principale."),
                 # Traduttori: valore e' il valore di adesso della voce, come piatto, tutte le bande a 0 dB.
                 _("Adesso: {valore}.").format(valore=self._bande_da_leggere()), REGOLA_DEL_DOLLARO], valori.scrivi_bande(imp["bande"])
@@ -9993,7 +9993,7 @@ class Finestra(wx.Frame):
                 # Traduttori: no e sì sono le risposte che il campo accetta, come nelle altre voci.
                 _("Scrivi no per spegnerla, sì per accenderla, oppure i secondi, da {minima} a {massima}, anche con i decimali, per accenderla con quella durata. "
                     "Per esempio 4 o 2.5.").format(minima=minima, massima=massima),
-                _("Anche Maiuscolo con L la accende e Ctrl con L la spegne, e Ctrl e Maiuscolo con K ne cambiano la durata, dalla finestra principale."),
+                _("Anche Maiuscolo con L la accende e Ctrl con L la spegne, e Ctrl con K e Maiuscolo con K ne cambiano la durata, dalla finestra principale."),
                 # Traduttori: valore e' come accesa, 4 secondi, oppure spenta.
                 _("Adesso è {valore}.").format(valore=valori.scrivi_dissolvenza(imp["dissolvenza"])), REGOLA_DEL_DOLLARO], valori.scrivi_dissolvenza(imp["dissolvenza"])
         # Le voci sì o no: il campo parte dalla risposta di adesso, una di
@@ -10135,7 +10135,7 @@ class Finestra(wx.Frame):
                 return _("Il volume della musica ora è {volume}, amplificato oltre il {pieno}.").format(volume=valore, pieno=valori.VOLUME_PIENO)
             return _("Il volume della musica ora è {volume}.").format(volume=valore)
         if chiave == "passo_volume":
-            return _("Ctrl e Maiuscolo con M ora cambiano il volume di {passo}.").format(passo=valore)
+            return _("Ctrl con M e Maiuscolo con M ora cambiano il volume di {passo}.").format(passo=valore)
         if chiave == "volume_effetti":
             return _("Gli effetti sonori ora suonano al {percentuale}%.").format(percentuale=round(valore * 100)) if valore else _("Gli effetti sonori ora tacciono.")
         if chiave in ("passo_indietro", "passo_avanti"):
@@ -14721,7 +14721,7 @@ class Finestra(wx.Frame):
         self._riscontro("marker_messo", _("Marker {nome} a {tempo}.").format(nome=marker["nome"], tempo=durata_lunga(marker["tempo"])))
 
     def _salta_al_marker(self, verso):
-        contesto = self._contesto_dei_marker(_("Ctrl e Maiuscolo con Y saltano fra i marker del brano che suona."), risveglia=True)
+        contesto = self._contesto_dei_marker(_("Ctrl con Y e Maiuscolo con Y saltano fra i marker del brano che suona."), risveglia=True)
         if contesto is None:
             return
         k = contesto[0]

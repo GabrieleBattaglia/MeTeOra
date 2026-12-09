@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.125] - 2026-12-09
+
+- I testi della finestra seguono la regola del manuale: due comandi distinti si scrivono come «Ctrl con M e Maiuscolo con M», e «Ctrl e Maiuscolo con M» vuol dire solo i due tasti premuti insieme. Prima undici testi usavano la seconda forma anche per i due comandi, e per esempio «Ctrl e Maiuscolo con M cambiano il volume» poteva far provare il comando sbagliato. Ora dicono «Ctrl con M e Maiuscolo con M cambiano il volume di 5.», e così per A, F, U, O, K, Y, il punto e la virgola. È il rilievo R68 della revisione 1 del codice, con la scelta di Gabriele.
+- Le prove sono in tests/test_finestra.py.
+
 ## [3.31.124] - 2026-12-09
 
 - Nel menu di un brano o di un file, al posto del sottomenu Tag c'è la voce Modifica i tag, come nel menu della selezione: con Invio apre il menu dei tag, come Maiuscolo con F11. Prima il menu leggeva i tag dal disco mentre si apriva, e su una cartella di rete lenta tardava quanto la lettura; ora i tag si leggono solo quando li chiedi.

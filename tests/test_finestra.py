@@ -3135,7 +3135,7 @@ def test_marker_correzioni_della_revisione(finestra, tmp_path, suoni_annotati):
     # coda si svuota.
     finestra.motore.stop()
     finestra.coda.imposta(None, None)
-    assert _premi(finestra, "y", ctrl=True).startswith("Non sta suonando niente: Ctrl e Maiuscolo con Y saltano")
+    assert _premi(finestra, "y", ctrl=True).startswith("Non sta suonando niente: Ctrl con Y e Maiuscolo con Y saltano")
     assert _premi(finestra, "t", maiuscolo=True).endswith("si tolgono con Canc sulla loro voce nella plancia.")
 
 
@@ -3621,7 +3621,7 @@ def test_impostazioni_valori_buoni_corretti_e_sbagliati(finestra, monkeypatch, s
     assert finestra.impostazioni["passo_volume"] == 50 and _salvate(finestra)["passo_volume"] == 50
     assert suoni_annotati[-4:] == ["domanda", "errore", "domanda", "impostazione_cambiata"]
     assert _senza_ora(finestra._righe[-2]) == errore
-    assert _ultima(finestra) == "Ctrl e Maiuscolo con M ora cambiano il volume di 50. Passo del volume: 70 è oltre il massimo, ho messo 50."
+    assert _ultima(finestra) == "Ctrl con M e Maiuscolo con M ora cambiano il volume di 50. Passo del volume: 70 è oltre il massimo, ho messo 50."
     # La riga della lista si riscrive mentre il campo e' ancora li'.
     assert lista.righe == {"passo_volume": "Passo del volume: 50"} and lista.a_campo_aperto == [True]
     # Annulla non cambia niente.
@@ -11017,11 +11017,11 @@ def test_i_tasti_da_soli_riportano_con_i_limiti(finestra, suoni_annotati):
     assert _premi(finestra, "p").startswith("Equalizzatore: 60 Hz 0 dB, 150 Hz 0 dB,")
     assert _premi(finestra, "u", ctrl=True, alt=True) == "Banda 1, 60 Hz: 0 dB."
     # Il passo del volume con il punto.
-    assert _premi(finestra, ".", maiuscolo=True) == "Passo del volume 6: Ctrl e Maiuscolo con M cambiano il volume di 6."
-    assert _premi(finestra, ".", alt=True) == "Passo del volume 50: Ctrl e Maiuscolo con M cambiano il volume di 50."
+    assert _premi(finestra, ".", maiuscolo=True) == "Passo del volume 6: Ctrl con M e Maiuscolo con M cambiano il volume di 6."
+    assert _premi(finestra, ".", alt=True) == "Passo del volume 50: Ctrl con M e Maiuscolo con M cambiano il volume di 50."
     assert _premi(finestra, ".", maiuscolo=True) == "Passo del volume già al massimo, 50."
-    assert _premi(finestra, ".", ctrl=True, maiuscolo=True) == "Passo del volume 5: Ctrl e Maiuscolo con M cambiano il volume di 5."
-    assert _premi(finestra, ".", ctrl=True, alt=True) == "Passo del volume 1: Ctrl e Maiuscolo con M cambiano il volume di 1."
+    assert _premi(finestra, ".", ctrl=True, maiuscolo=True) == "Passo del volume 5: Ctrl con M e Maiuscolo con M cambiano il volume di 5."
+    assert _premi(finestra, ".", ctrl=True, alt=True) == "Passo del volume 1: Ctrl con M e Maiuscolo con M cambiano il volume di 1."
     # I passi dei salti tornano ai predefiniti.
     finestra.impostazioni["passo_avanti"] = 3.0
     assert _premi(finestra, "e", ctrl=True, maiuscolo=True) == "I salti indietro e avanti sono di nuovo di 10 secondi."
