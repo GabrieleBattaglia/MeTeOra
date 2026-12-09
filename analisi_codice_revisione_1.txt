@@ -176,7 +176,7 @@ Strumenti: banco.py lavora su una copia dei dati in una cartella temporanea, con
 7. Riepilogo
 Rilievi per gravità: nessun critico, nessun alto, 1 medio, 7 bassi; in tutto 8.
 Rilievi per categoria principale: fragilità 0, logica 1, ottimizzazione 5, regole generali 1, DRY 1.
-Rilievi che chiedono una scelta di Gabriele prima di ogni correzione, perché toccano un comportamento voluto, un testo originale o nuovo, o un refactoring: tutti i 9 rimasti, R37, R43, R53, R68, R77, R82, R100, R102 e R125.
+Rilievi che chiedono una scelta di Gabriele prima di ogni correzione, perché toccano un comportamento voluto, un testo originale o nuovo, o un refactoring: tutti gli 8 rimasti, R37, R43, R53, R68, R77, R82, R100 e R102.
 Criticità e proposte per altri repository: non stanno in questo rapporto. Quelle per GBUtils sono issue aperte il 7 dicembre 2026 su GabrieleBattaglia/GBUtils: 69 IstanzaUnica, che è la premessa della issue 59 di MeTeOra; 70 update_checker; 71 lo script dell'aggiornamento; 72 perform_update; 73 crea_archivio_release; 74 Acusticator.
 Proposta di ordine di lavorazione, una correzione per volta, ciascuna con la sua prova e dopo l'approvazione di Gabriele.
 Primo, ciò che fa perdere dati o non funziona affatto: fatto, da R1 a R5, con le versioni dalla 3.31.1 alla 3.31.5.
