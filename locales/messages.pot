@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: MeTeOra 3.31.98\n"
+"Project-Id-Version: MeTeOra 3.31.117\n"
 "Report-Msgid-Bugs-To: https://github.com/GabrieleBattaglia/MeTeOra/issues"
 "\n"
-"POT-Creation-Date: 2026-12-09 11:05+0100\n"
+"POT-Creation-Date: 2026-12-09 11:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,157 +54,157 @@ msgstr ""
 
 #. Traduttori: il nome della voce nei messaggi d'errore del campo, come Barra
 #. dei comandi per il mouse: manca la risposta.
-#: barra.py:60 finestra.py:981 finestra.py:10006
+#: barra.py:61 finestra.py:981 finestra.py:10006
 msgid "Barra dei comandi per il mouse"
 msgstr ""
 
 #. Traduttori: il titolo di un gruppo di pulsanti della barra dei comandi per
 #. il mouse.
-#: barra.py:69
+#: barra.py:70
 msgid "Riproduzione"
 msgstr ""
 
-#: barra.py:70
+#: barra.py:71
 msgid "Brano precedente"
 msgstr ""
 
-#: barra.py:71
+#: barra.py:72
 msgid "Indietro nel brano"
 msgstr ""
 
-#: barra.py:71
+#: barra.py:72
 msgid "Ctrl+Q"
 msgstr ""
 
 #. Traduttori: il pulsante che fa partire la musica.
-#: barra.py:73
+#: barra.py:74
 msgid "Suona"
 msgstr ""
 
-#: barra.py:74
+#: barra.py:75
 msgid "Pausa"
 msgstr ""
 
-#: barra.py:75
+#: barra.py:76
 msgid "Stop"
 msgstr ""
 
-#: barra.py:76
+#: barra.py:77
 msgid "Avanti nel brano"
 msgstr ""
 
 #. Traduttori: il nome di un tasto, come lo scrive la barra dei comandi per il
 #. mouse; Maiuscolo e' il tasto delle maiuscole.
-#: barra.py:78
+#: barra.py:79
 msgid "Maiuscolo+Q"
 msgstr ""
 
-#: barra.py:79
+#: barra.py:80
 msgid "Brano successivo"
 msgstr ""
 
 #. Traduttori: il titolo di un gruppo di pulsanti della barra dei comandi per
 #. il mouse.
-#: barra.py:82 finestra.py:8829
+#: barra.py:83 finestra.py:8829
 msgid "Volume"
 msgstr ""
 
-#: barra.py:83
+#: barra.py:84
 msgid "Volume giù"
 msgstr ""
 
-#: barra.py:83
+#: barra.py:84
 msgid "Ctrl+M"
 msgstr ""
 
 #. Traduttori: il pulsante che toglie e rimette l'audio.
-#: barra.py:85
+#: barra.py:86
 msgid "Muto"
 msgstr ""
 
-#: barra.py:85
+#: barra.py:86
 msgid "Ctrl+Alt+M"
 msgstr ""
 
-#: barra.py:86
+#: barra.py:87
 msgid "Volume su"
 msgstr ""
 
-#: barra.py:86
+#: barra.py:87
 msgid "Maiuscolo+M"
 msgstr ""
 
 #. Traduttori: il titolo di un gruppo di pulsanti della barra dei comandi per
 #. il mouse: la velocità di riproduzione.
-#: barra.py:89 finestra.py:945 valori.py:588
+#: barra.py:90 finestra.py:945 valori.py:595
 msgid "Velocità"
 msgstr ""
 
 #. Traduttori: la velocità di riproduzione piu' lenta.
-#: barra.py:91
+#: barra.py:92
 msgid "Più lenta"
 msgstr ""
 
-#: barra.py:91
+#: barra.py:92
 msgid "Ctrl+A"
 msgstr ""
 
-#: barra.py:92
+#: barra.py:93
 msgid "Velocità normale"
 msgstr ""
 
-#: barra.py:92
+#: barra.py:93
 msgid "Ctrl+Maiuscolo+A"
 msgstr ""
 
 #. Traduttori: la velocità di riproduzione piu' veloce.
-#: barra.py:94
+#: barra.py:95
 msgid "Più veloce"
 msgstr ""
 
-#: barra.py:94
+#: barra.py:95
 msgid "Maiuscolo+A"
 msgstr ""
 
 #. Traduttori: il titolo di un gruppo di pulsanti della barra dei comandi per
 #. il mouse: il tono musicale.
-#: barra.py:97 finestra.py:946 valori.py:626
+#: barra.py:98 finestra.py:946 valori.py:633
 msgid "Tono"
 msgstr ""
 
-#: barra.py:98
+#: barra.py:99
 msgid "Tono più basso"
 msgstr ""
 
-#: barra.py:98
+#: barra.py:99
 msgid "Ctrl+F"
 msgstr ""
 
-#: barra.py:99
+#: barra.py:100
 msgid "Tono normale"
 msgstr ""
 
-#: barra.py:99
+#: barra.py:100
 msgid "Ctrl+Maiuscolo+F"
 msgstr ""
 
-#: barra.py:100
+#: barra.py:101
 msgid "Tono più alto"
 msgstr ""
 
-#: barra.py:100
+#: barra.py:101
 msgid "Maiuscolo+F"
 msgstr ""
 
 #. Traduttori: la didascalia del pulsante sotto il puntatore, come «Suona,
 #. tasto X».
-#: barra.py:435
+#: barra.py:440
 #, python-brace-format
 msgid "{nome}, tasto {tasto}"
 msgstr ""
 
 #. Traduttori: la didascalia della linea del tempo, come «Vai a 1:30 di 4:00».
-#: barra.py:464
+#: barra.py:469
 #, python-brace-format
 msgid "Vai a {tempo} di {durata}"
 msgstr ""
@@ -370,163 +370,163 @@ msgid "senza estensione"
 msgstr ""
 
 #. Traduttori: un'unita' di cui Windows non dice il tipo.
-#: dettagli.py:170
+#: dettagli.py:180
 msgid "unità"
 msgstr ""
 
 #. Traduttori: {unita} e' la lettera dell'unita', con il nome del volume se
 #. c'e', come «E:, Musica»; {tipo} come disco locale; {sistema} come NTFS.
-#: dettagli.py:192
+#: dettagli.py:202
 #, python-brace-format
 msgid "Unità {unita}: {tipo}, file system {sistema}."
 msgstr ""
 
-#: dettagli.py:194
+#: dettagli.py:204
 #, python-brace-format
 msgid "Unità {unita}: {tipo}."
 msgstr ""
 
-#: dettagli.py:196
+#: dettagli.py:206
 msgid "Spazio: l'unità non risponde, o non ha un disco."
 msgstr ""
 
-#: dettagli.py:198
+#: dettagli.py:208
 #, python-brace-format
 msgid "Capacità: {dimensione}."
 msgstr ""
 
 #. Traduttori: {percentuale} e' come 58.4%.
-#: dettagli.py:200
+#: dettagli.py:210
 #, python-brace-format
 msgid "Spazio libero: {dimensione}, {percentuale} del totale."
 msgstr ""
 
-#: dettagli.py:202
+#: dettagli.py:212
 #, python-brace-format
 msgid "Spazio occupato: {dimensione}, {percentuale} del totale."
 msgstr ""
 
 #. Traduttori: quanti file per estensione, come «Tipi: mp3 120, flac 3.».
-#: dettagli.py:218
+#: dettagli.py:228
 #, python-brace-format
 msgid "Tipi: {tipi}."
 msgstr ""
 
 #. Traduttori: {n} e' quanti file non hanno ancora una durata conosciuta.
-#: dettagli.py:226
+#: dettagli.py:236
 #, python-brace-format
 msgid "Durata: {durata}, più {n} di cui la durata non si conosce."
 msgid_plural "Durata: {durata}, più {n} di cui la durata non si conosce."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dettagli.py:229
+#: dettagli.py:239
 #, python-brace-format
 msgid "Durata: {durata}."
 msgstr ""
 
 #. Traduttori: il brano piu' lungo, con il suo nome e la sua durata.
-#: dettagli.py:233
+#: dettagli.py:243
 #, python-brace-format
 msgid "Il più lungo: {nome}, {durata}."
 msgstr ""
 
-#: dettagli.py:235
+#: dettagli.py:245
 #, python-brace-format
 msgid "Il più corto: {nome}, {durata}."
 msgstr ""
 
-#: dettagli.py:237
+#: dettagli.py:247
 msgid "Durata: non ancora nota."
 msgstr ""
 
 #. Traduttori: gli attributi di una cartella, come in «Attributi: nascosta, di
 #. sistema.».
-#: dettagli.py:248
+#: dettagli.py:258
 msgid "nascosta"
 msgstr ""
 
-#: dettagli.py:248
+#: dettagli.py:258
 msgid "di sistema"
 msgstr ""
 
-#: dettagli.py:249
+#: dettagli.py:259
 msgid "sola lettura"
 msgstr ""
 
-#: dettagli.py:249
+#: dettagli.py:259
 msgid "compressa"
 msgstr ""
 
-#: dettagli.py:260
+#: dettagli.py:270
 #, python-brace-format
 msgid "Cartella {nome}: {percorso}."
 msgstr ""
 
 #. Traduttori: {errore} e' il perche' che dice Windows.
-#: dettagli.py:263
+#: dettagli.py:273
 #, python-brace-format
 msgid "Non riesco a leggerla: {errore}."
 msgstr ""
 
-#: dettagli.py:267
+#: dettagli.py:277
 msgid "È vuota: niente file e niente sottocartelle."
 msgstr ""
 
-#: dettagli.py:269
+#: dettagli.py:279
 msgid "È vuota: ha solo sottocartelle vuote."
 msgstr ""
 
-#: dettagli.py:271
+#: dettagli.py:281
 #, python-brace-format
 msgid "Da suonare: {n} file, sottocartelle comprese, {dimensione}."
 msgid_plural "Da suonare: {n} file, sottocartelle comprese, {dimensione}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dettagli.py:275
+#: dettagli.py:285
 msgid "Da suonare: niente, in nessuna sottocartella."
 msgstr ""
 
 #. Traduttori: {dirette} sono le sottocartelle subito dentro la cartella,
 #. {tutte} quelle a ogni livello.
-#: dettagli.py:278
+#: dettagli.py:288
 #, python-brace-format
 msgid "Sottocartelle: {dirette} qui dentro, {tutte} in tutto."
 msgstr ""
 
 #. Traduttori: {n} e' il numero di tutti i file della cartella, {dimensione}
 #. quanto occupano.
-#: dettagli.py:281
+#: dettagli.py:291
 #, python-brace-format
 msgid "Tutti i file: {n}, {dimensione}, nascosti e di ogni tipo compresi."
 msgstr ""
 
 #. Traduttori: {creata} e {modificata} sono date con l'ora, come «4 ottobre
 #. 2026 alle 9:05».
-#: dettagli.py:287
+#: dettagli.py:297
 #, python-brace-format
 msgid "Creata il {creata}; modificata il {modificata}."
 msgstr ""
 
-#: dettagli.py:290
+#: dettagli.py:300
 #, python-brace-format
 msgid "Il file cambiato per ultimo: {percorso}, il {quando}."
 msgstr ""
 
-#: dettagli.py:293
+#: dettagli.py:303
 #, python-brace-format
 msgid "Attributi: {attributi}."
 msgstr ""
 
-#: dettagli.py:295
+#: dettagli.py:305
 #, python-brace-format
 msgid "Non si leggono: {n} cartella, che i conti non comprendono."
 msgid_plural "Non si leggono: {n} cartelle, che i conti non comprendono."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dettagli.py:298 finestra.py:5404
+#: dettagli.py:308 finestra.py:5404
 msgid "Conto interrotto: i numeri valgono per la parte letta."
 msgstr ""
 
@@ -612,7 +612,7 @@ msgstr ""
 msgid "Nelle statistiche non c'è {testo}."
 msgstr ""
 
-#: dialoghi.py:362 statistiche.py:341 statistiche.py:346 valori.py:680
+#: dialoghi.py:362 statistiche.py:341 statistiche.py:346 valori.py:687
 #, python-brace-format
 msgid "{n} secondo"
 msgid_plural "{n} secondi"
@@ -644,101 +644,101 @@ msgid ""
 "filtro."
 msgstr ""
 
-#: dialoghi.py:404 dialoghi.py:633 finestra.py:4826
+#: dialoghi.py:407 dialoghi.py:636 finestra.py:4826
 msgid "Chiudi"
 msgstr ""
 
-#: dialoghi.py:456
+#: dialoghi.py:459
 #, python-brace-format
 msgid "Nessuna voce contiene {testo}."
 msgstr ""
 
-#: dialoghi.py:505
+#: dialoghi.py:508
 msgid "Filtro delle righe:"
 msgstr ""
 
-#: dialoghi.py:507
+#: dialoghi.py:510
 msgid "Filtro delle righe"
 msgstr ""
 
 #. Traduttori: {titolo} e' il titolo della finestra della scelta, come Lingua.
-#: dialoghi.py:510
+#: dialoghi.py:513
 #, python-brace-format
 msgid "{titolo}. Invio conferma, Esc annulla, Maiuscolo con Tab va al filtro."
 msgstr ""
 
-#: dialoghi.py:512
+#: dialoghi.py:515
 #, python-brace-format
 msgid "{titolo}. Invio conferma, Esc annulla."
 msgstr ""
 
-#: dialoghi.py:518 finestra.py:1454
+#: dialoghi.py:521 finestra.py:1454
 msgid "Conferma"
 msgstr ""
 
-#: dialoghi.py:521 finestra.py:1455
+#: dialoghi.py:524 finestra.py:1455
 msgid "Annulla"
 msgstr ""
 
-#: dialoghi.py:573
+#: dialoghi.py:576
 #, python-brace-format
 msgid "Nessuna riga contiene {testo}."
 msgstr ""
 
 #. Traduttori: {file} e' il nome del file di un SID, {numero} il numero del
 #. sottobrano.
-#: dialoghi.py:593
+#: dialoghi.py:596
 #, python-brace-format
 msgid "{file}, sottobrano {numero}"
 msgstr ""
 
-#: dialoghi.py:618 dialoghi.py:627 dialoghi.py:628 finestra.py:985
+#: dialoghi.py:621 dialoghi.py:630 dialoghi.py:631 finestra.py:985
 msgid "Marcatori"
 msgstr ""
 
-#: dialoghi.py:625
+#: dialoghi.py:628
 msgid ""
 "Marcatori. Barra rovesciata cerca, Invio rinomina, Canc elimina le righe "
 "selezionate, Esc chiude."
 msgstr ""
 
-#: dialoghi.py:631 finestra.py:14516
+#: dialoghi.py:634 finestra.py:14516
 msgid "Cancella tutto"
 msgstr ""
 
-#: dialoghi.py:632
+#: dialoghi.py:635
 msgid "Esporta selezionati"
 msgstr ""
 
-#: dialoghi.py:720
+#: dialoghi.py:723
 msgid "Non ci sono marcatori."
 msgstr ""
 
-#: dialoghi.py:734
+#: dialoghi.py:737
 msgid "Nessuna riga selezionata: Canc elimina le righe selezionate."
 msgstr ""
 
-#: dialoghi.py:752
+#: dialoghi.py:755
 msgid "Nessuna riga selezionata: seleziona i marcatori da esportare."
 msgstr ""
 
-#: dialoghi.py:767
+#: dialoghi.py:770
 msgid "Testo da cercare nei marcatori:"
 msgstr ""
 
-#: dialoghi.py:767
+#: dialoghi.py:770
 msgid "Cerca nei marcatori"
 msgstr ""
 
-#: dialoghi.py:769
+#: dialoghi.py:772
 msgid "Ricerca nei marcatori annullata."
 msgstr ""
 
-#: dialoghi.py:773
+#: dialoghi.py:776
 msgid "Ricerca nei marcatori annullata: il testo è vuoto."
 msgstr ""
 
-#: dialoghi.py:784
+#: dialoghi.py:787
 #, python-brace-format
 msgid "Nei marcatori non c'è {testo}."
 msgstr ""
@@ -1889,7 +1889,7 @@ msgstr ""
 msgid "Tono non cambiato."
 msgstr ""
 
-#: finestra.py:947 valori.py:652
+#: finestra.py:947 valori.py:659
 msgid "Equalizzatore"
 msgstr ""
 
@@ -1899,7 +1899,7 @@ msgstr ""
 
 #. Traduttori: il nome della dissolvenza incrociata fra un brano e l'altro,
 #. all'inizio delle frasi d'errore del suo campo.
-#: finestra.py:948 valori.py:711 valori.py:732
+#: finestra.py:948 valori.py:718 valori.py:739
 msgid "Dissolvenza"
 msgstr ""
 
@@ -2005,7 +2005,7 @@ msgstr ""
 msgid "Colore della riga da cantare non cambiato."
 msgstr ""
 
-#: finestra.py:962 valori.py:410
+#: finestra.py:962 valori.py:417
 msgid "Celle della barra braille"
 msgstr ""
 
@@ -2013,7 +2013,7 @@ msgstr ""
 msgid "Celle della barra braille non cambiate."
 msgstr ""
 
-#: finestra.py:963 valori.py:415
+#: finestra.py:963 valori.py:422
 msgid "Tempo minimo di lettura in braille"
 msgstr ""
 
@@ -2061,7 +2061,7 @@ msgstr ""
 msgid "Inseguimento della plancia (Ctrl+F8, Maiuscolo+F8) non cambiato."
 msgstr ""
 
-#: finestra.py:975 valori.py:387
+#: finestra.py:975 valori.py:394
 msgid "Punto lasciato dei file lunghi"
 msgstr ""
 
@@ -2078,7 +2078,7 @@ msgstr ""
 msgid "Lingua non cambiata."
 msgstr ""
 
-#: finestra.py:978 valori.py:428
+#: finestra.py:978 valori.py:435
 msgid "Dimensioni dei caratteri"
 msgstr ""
 
@@ -2116,7 +2116,7 @@ msgstr ""
 msgid "Stato della selezione per lo screen reader non cambiato."
 msgstr ""
 
-#: finestra.py:983 valori.py:420
+#: finestra.py:983 valori.py:427
 msgid "Righe della console"
 msgstr ""
 
@@ -2139,7 +2139,7 @@ msgstr ""
 #. Traduttori: il titolo della traccia di sottotitoli scritta dalla passata dei
 #. sottotitoli impressi nel video.
 #: finestra.py:988 finestra.py:1007 finestra.py:10868 finestra.py:13852
-#: motore.py:2061
+#: motore.py:2064
 msgid "Sottotitoli impressi"
 msgstr ""
 
@@ -2155,7 +2155,7 @@ msgstr ""
 msgid "Entra al PUB (gruppo di supporto)"
 msgstr ""
 
-#: finestra.py:992 pub.py:234 statistiche.py:186
+#: finestra.py:992 pub.py:259 statistiche.py:186
 msgid "Chiedi aiuto al PUB"
 msgstr ""
 
@@ -4980,7 +4980,7 @@ msgid ""
 "alla fine del brano, 0 toglie il timer. {adesso}"
 msgstr ""
 
-#: finestra.py:8313 valori.py:396
+#: finestra.py:8313 valori.py:403
 msgid "Timer di spegnimento"
 msgstr ""
 
@@ -10193,7 +10193,7 @@ msgstr ""
 
 #. Traduttori: librerie sono i nomi dei file delle librerie, separati da
 #. virgole.
-#: librerie.py:60
+#: librerie.py:61
 #, python-brace-format
 msgid ""
 "Nella cartella {cartella} mancano {librerie}: reinstalla MeTeOra. Se le "
@@ -10202,7 +10202,7 @@ msgstr ""
 
 #. Traduttori: come sopra, ma da chi lancia MeTeOra dai sorgenti, per
 #. sviluppare.
-#: librerie.py:63
+#: librerie.py:64
 #, python-brace-format
 msgid ""
 "Nella cartella {cartella} mancano {librerie}: eseguire "
@@ -10210,7 +10210,7 @@ msgid ""
 msgstr ""
 
 #. Traduttori: libreria e' vulkan-1.dll.
-#: librerie.py:77
+#: librerie.py:78
 #, python-brace-format
 msgid ""
 "Manca {libreria}, la libreria di Vulkan che libmpv usa per il video, e "
@@ -10220,12 +10220,12 @@ msgid ""
 msgstr ""
 
 #. Traduttori: errore e' la descrizione dell'errore data da Windows.
-#: librerie.py:81
+#: librerie.py:82
 #, python-brace-format
 msgid "libmpv-2.dll, nella cartella {cartella}, non si carica: {errore}"
 msgstr ""
 
-#: librerie.py:95
+#: librerie.py:96
 #, python-brace-format
 msgid "python-mpv non trova libmpv-2.dll nella cartella {cartella}: {errore}"
 msgstr ""
@@ -10498,47 +10498,47 @@ msgid "&Includi anche i registri degli errori"
 msgstr ""
 
 #. Traduttori: {data} e' come 03/11/2026, {ora} come 10:30.
-#: pub.py:124
+#: pub.py:145
 #, python-brace-format
 msgid ""
 "Registri di MeTeOra {versione}, preparati il {data} alle {ora} per il "
 "PUB, ripuliti dal nome dell'utente di Windows e del computer."
 msgstr ""
 
-#: pub.py:130
+#: pub.py:151
 msgid "Dal registro degli errori, la parte finale:"
 msgstr ""
 
-#: pub.py:130
+#: pub.py:151
 msgid "Dal registro degli errori, tutto:"
 msgstr ""
 
-#: pub.py:137
+#: pub.py:158
 #, python-brace-format
 msgid "Dal resoconto del crash {nome}, la parte finale:"
 msgstr ""
 
-#: pub.py:139
+#: pub.py:160
 #, python-brace-format
 msgid "Dal resoconto del crash {nome}, tutto:"
 msgstr ""
 
-#: pub.py:154
+#: pub.py:179
 msgid "Entra al PUB, il gruppo di supporto"
 msgstr ""
 
 #. Traduttori: l'oggetto della mail che iscrive al PUB; Google non lo legge.
-#: pub.py:157
+#: pub.py:182
 msgid "Iscrizione al PUB"
 msgstr ""
 
-#: pub.py:158
+#: pub.py:183
 msgid ""
 "Invia questo messaggio così com'è per iscriverti al PUB. Google ti "
 "scriverà per chiederti di confermare."
 msgstr ""
 
-#: pub.py:160
+#: pub.py:185
 msgid ""
 "Il PUB è il gruppo di supporto dei programmi di Gabriele Battaglia, una "
 "lista di posta su Google Groups, dove si chiede aiuto, si segnalano i "
@@ -10547,7 +10547,7 @@ msgstr ""
 
 #. Traduttori: {programma} e' il programma di posta, come Outlook o
 #. Thunderbird.
-#: pub.py:165
+#: pub.py:190
 #, python-brace-format
 msgid ""
 "Il pulsante Apri nel programma di posta prepara in {programma} la mail "
@@ -10557,7 +10557,7 @@ msgid ""
 msgstr ""
 
 #. Traduttori: il campo A e' quello del destinatario della mail.
-#: pub.py:172
+#: pub.py:197
 msgid ""
 "Passo 1 di 2. Scrivi una mail nuova nella tua posta, per esempio nella "
 "webmail del browser, e incolla nel campo A l'indirizzo dell'iscrizione, "
@@ -10565,7 +10565,7 @@ msgid ""
 "questo:"
 msgstr ""
 
-#: pub.py:174
+#: pub.py:199
 msgid ""
 "Passo 2 di 2. Oggetto e testo possono restare vuoti, perché Google non li"
 " legge: spedisci la mail così com'è. Google ti scriverà per chiederti di "
@@ -10575,35 +10575,35 @@ msgstr ""
 
 #. Traduttori: l'oggetto della mail che chiede aiuto al PUB; {versione} e' come
 #. 3.0.0.
-#: pub.py:193
+#: pub.py:218
 #, python-brace-format
 msgid "Chiedo per MeTeOra {versione}"
 msgstr ""
 
-#: pub.py:195
+#: pub.py:220
 #, python-brace-format
 msgid "Programma: MeTeOra {versione}, pacchetto compilato"
 msgstr ""
 
-#: pub.py:197
+#: pub.py:222
 #, python-brace-format
 msgid "Programma: MeTeOra {versione}, dai sorgenti"
 msgstr ""
 
-#: pub.py:199
+#: pub.py:224
 msgid "Scrivi qui la tua domanda, al posto di questa riga."
 msgstr ""
 
-#: pub.py:200
+#: pub.py:225
 msgid "Informazioni su MeTeOra e sul computer di chi scrive:"
 msgstr ""
 
-#: pub.py:202
+#: pub.py:227
 #, python-brace-format
 msgid "Scheda audio: {scheda}"
 msgstr ""
 
-#: pub.py:204
+#: pub.py:229
 msgid ""
 "In allegato i registri degli errori di MeTeOra, ripuliti dal nome "
 "dell'utente e del computer."
@@ -10611,7 +10611,7 @@ msgstr ""
 
 #. Traduttori: {file} e' il nome del file dei registri, {cartella} la cartella
 #. in cui sta.
-#: pub.py:208
+#: pub.py:233
 #, python-brace-format
 msgid ""
 "Allega alla mail anche il file {file}, che sta nella cartella {cartella}:"
@@ -10621,7 +10621,7 @@ msgid ""
 "dei brani restano, perché aiutano a capire l'errore."
 msgstr ""
 
-#: pub.py:213
+#: pub.py:238
 msgid ""
 "Se vuoi allegare anche i registri degli errori di MeTeOra, ripuliti dal "
 "nome del tuo utente e del computer, spunta la casella qui sotto."
@@ -10629,7 +10629,7 @@ msgstr ""
 
 #. Traduttori: {totale} e' il numero dei passi, 4 o 5; il campo A e' quello del
 #. destinatario della mail.
-#: pub.py:219
+#: pub.py:244
 #, python-brace-format
 msgid ""
 "Passo 1 di {totale}. Scrivi una mail nuova nella tua posta, per esempio "
@@ -10638,14 +10638,14 @@ msgid ""
 "questo:"
 msgstr ""
 
-#: pub.py:221
+#: pub.py:246
 #, python-brace-format
 msgid ""
 "Passo 2 di {totale}. Incolla nel campo Oggetto quello che ho copiato "
 "negli appunti, poi torna qui e premi OK. L'oggetto è questo:"
 msgstr ""
 
-#: pub.py:223
+#: pub.py:248
 #, python-brace-format
 msgid ""
 "Passo 3 di {totale}. Incolla nel testo della mail quello che ho copiato "
@@ -10654,7 +10654,7 @@ msgid ""
 "preferisci. Poi torna qui e premi OK. Il testo è questo:"
 msgstr ""
 
-#: pub.py:228
+#: pub.py:253
 msgid ""
 "Passo 4 di 5. Allega alla mail il file dei registri: nella tua posta "
 "scegli Allega, o Aggiungi allegato, e nel campo del nome del file incolla"
@@ -10664,7 +10664,7 @@ msgstr ""
 
 #. Traduttori: {passo} e {totale} sono lo stesso numero, l'ultimo passo;
 #. {iscriviti} e' la frase che invita a iscriversi al PUB.
-#: pub.py:231
+#: pub.py:256
 #, python-brace-format
 msgid ""
 "Passo {passo} di {totale}. Spedisci la mail. {iscriviti} OK chiude questa"
@@ -10673,7 +10673,7 @@ msgstr ""
 
 #. Traduttori: {programma} e' il programma di posta, come Outlook o
 #. Thunderbird; {oggetto} l'oggetto della mail.
-#: pub.py:241
+#: pub.py:266
 #, python-brace-format
 msgid ""
 "Il pulsante Apri nel programma di posta prepara in {programma} una mail "
@@ -10681,7 +10681,7 @@ msgid ""
 "l'oggetto {oggetto}."
 msgstr ""
 
-#: pub.py:243
+#: pub.py:268
 msgid ""
 "Scrivi la tua domanda al posto della prima riga del testo; sotto ci sono "
 "le informazioni su MeTeOra e sul tuo computer, utili a chi ti risponde, "
@@ -10689,7 +10689,7 @@ msgid ""
 msgstr ""
 
 #. Traduttori: {iscriviti} e' la frase che invita a iscriversi al PUB.
-#: pub.py:247
+#: pub.py:272
 #, python-brace-format
 msgid "Poi spediscila tu: MeTeOra non spedisce niente da solo. {iscriviti}"
 msgstr ""
@@ -10950,7 +10950,7 @@ msgstr ""
 msgid "alla sintesi e al braille"
 msgstr ""
 
-#: sottotitoli_ocr.py:108
+#: sottotitoli_ocr.py:118
 #, python-brace-format
 msgid ""
 "La lettura dei sottotitoli fatti di immagini ha avuto un problema e prova"
@@ -10958,26 +10958,26 @@ msgid ""
 msgstr ""
 
 #. Traduttori: motivo e' la descrizione dell'errore data da Windows.
-#: sottotitoli_ocr.py:263
+#: sottotitoli_ocr.py:273
 #, python-brace-format
 msgid ""
 "La passata dei sottotitoli impressi di {video} si è fermata per un "
 "errore: {motivo}."
 msgstr ""
 
-#: sottotitoli_ocr.py:265
+#: sottotitoli_ocr.py:275
 #, python-brace-format
 msgid "La passata dei sottotitoli impressi di {video} si è fermata per un errore."
 msgstr ""
 
-#: sottotitoli_ocr.py:278
+#: sottotitoli_ocr.py:288
 #, python-brace-format
 msgid ""
 "La passata dei sottotitoli impressi non parte: nella cartella di {video} "
 "non posso scrivere il file."
 msgstr ""
 
-#: sottotitoli_ocr.py:286
+#: sottotitoli_ocr.py:296
 #, python-brace-format
 msgid "La passata dei sottotitoli impressi non apre {video}."
 msgstr ""
@@ -14966,12 +14966,12 @@ msgstr ""
 msgid "secondi secondo sec s"
 msgstr ""
 
-#: valori.py:265 valori.py:571
+#: valori.py:265 valori.py:578
 #, python-brace-format
 msgid "{nome}: {numero} è sotto il minimo, ho messo {minimo}."
 msgstr ""
 
-#: valori.py:267 valori.py:573
+#: valori.py:267 valori.py:580
 #, python-brace-format
 msgid "{nome}: {numero} è oltre il massimo, ho messo {massimo}."
 msgstr ""
@@ -15039,7 +15039,7 @@ msgstr ""
 
 #. Traduttori: l'esempio 100.100.0 resta com'e': e' quello che si scrive nel
 #. campo.
-#: valori.py:375
+#: valori.py:374
 #, python-brace-format
 msgid ""
 "{nome}: {testo} non è un colore; scrivi tre percentuali intere da 0 a "
@@ -15049,12 +15049,12 @@ msgstr ""
 
 #. Traduttori: {errore} e' la frase che dice cosa non va nel numero dei minuti;
 #. la lettera f resta f.
-#: valori.py:399
+#: valori.py:406
 #, python-brace-format
 msgid "{errore} Oppure f, per fermarla alla fine del brano."
 msgstr ""
 
-#: valori.py:403
+#: valori.py:410
 #, python-brace-format
 msgid ""
 "Timer di spegnimento: {testo} è sotto zero; scrivi un numero intero da 0 "
@@ -15062,7 +15062,7 @@ msgid ""
 msgstr ""
 
 #. Traduttori: i valori scritti sono sempre almeno due.
-#: valori.py:437
+#: valori.py:444
 #, python-brace-format
 msgid ""
 "{nome}: {testo} sono {n} valori; scrivi un numero solo, che vale per "
@@ -15077,7 +15077,7 @@ msgstr[1] ""
 
 #. Traduttori: le lettere p, c e t, e l'esempio p31.31.31, restano come sono:
 #. sono quelle che si scrivono nel campo.
-#: valori.py:452
+#: valori.py:459
 #, python-brace-format
 msgid ""
 "{nome}: davanti a {parola} manca la lettera dell'area, p plancia, c "
@@ -15086,7 +15086,7 @@ msgstr ""
 
 #. Traduttori: le lettere p, c e t, e l'esempio p31.31.31, restano come sono:
 #. sono quelle che si scrivono nel campo.
-#: valori.py:457
+#: valori.py:464
 #, python-brace-format
 msgid ""
 "{nome}: in {parola}, {lettera} non è un'area; le aree sono p plancia, c "
@@ -15095,7 +15095,7 @@ msgstr ""
 
 #. Traduttori: {area} e' la lettera dell'area, p, c o t, attaccata alle
 #. percentuali dell'esempio.
-#: valori.py:463
+#: valori.py:470
 #, python-brace-format
 msgid ""
 "{nome}: in {parola} servono tre percentuali intere da 0 a {massimo}, per "
@@ -15105,17 +15105,17 @@ msgstr ""
 
 #. Traduttori: il nome del campo dei colori, all'inizio delle sue frasi
 #. d'errore.
-#: valori.py:486
+#: valori.py:493
 msgid "Colori"
 msgstr ""
 
 #. Traduttori: {area} e' il nome dell'area, come plancia.
-#: valori.py:500
+#: valori.py:507
 #, python-brace-format
 msgid "{nome}, {area}: due valori, vale l'ultimo."
 msgstr ""
 
-#: valori.py:590
+#: valori.py:597
 #, python-brace-format
 msgid ""
 "scrivi un numero da {minima} a {massima}, per esempio 1.05 o 0.9; 1 è la "
@@ -15123,41 +15123,41 @@ msgid ""
 msgstr ""
 
 #. Traduttori: {attesa} dice cosa scrivere, come «scrivi un numero da 0.5 a 2».
-#: valori.py:594
+#: valori.py:601
 #, python-brace-format
 msgid "{nome}: manca il numero; {attesa}."
 msgstr ""
 
-#: valori.py:597
+#: valori.py:604
 #, python-brace-format
 msgid "{nome}: {testo} non è un numero; {attesa}."
 msgstr ""
 
-#: valori.py:606
+#: valori.py:613
 #, python-brace-format
 msgid "{nome}: {numero} va a passi di {passo}, ho messo {velocita}."
 msgstr ""
 
 #. Traduttori: {tono} e' il numero dei semitoni con il segno, come +2.
-#: valori.py:614
+#: valori.py:621
 #, python-brace-format
 msgid "{tono} semitono"
 msgid_plural "{tono} semitoni"
 msgstr[0] ""
 msgstr[1] ""
 
-#: valori.py:632
+#: valori.py:639
 #, python-brace-format
 msgid "banda {numero}, {frequenza} Hz"
 msgstr ""
 
-#: valori.py:637
+#: valori.py:644
 #, python-brace-format
 msgid "{guadagno} dB"
 msgstr ""
 
 #. Traduttori: i valori scritti sono sempre almeno due.
-#: valori.py:662
+#: valori.py:669
 #, python-brace-format
 msgid ""
 "{nome}: {testo} sono {n} valori; scrivi un numero solo, che vale per "
@@ -15173,12 +15173,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Traduttori: una durata con i decimali, come 2.5 secondi.
-#: valori.py:679
+#: valori.py:686
 #, python-brace-format
 msgid "{secondi} secondi"
 msgstr ""
 
-#: valori.py:691
+#: valori.py:698
 #, python-brace-format
 msgid ""
 "scrivi i secondi, da {minima} a {massima}, anche con i decimali, per "
@@ -15187,17 +15187,17 @@ msgstr ""
 
 #. Traduttori: {attesa} dice cosa scrivere, come «scrivi i secondi, da 0.5 a
 #. 15».
-#: valori.py:715
+#: valori.py:722
 #, python-brace-format
 msgid "{nome}: mancano i secondi; {attesa}."
 msgstr ""
 
-#: valori.py:718
+#: valori.py:725
 #, python-brace-format
 msgid "{nome}: {testo} non è un numero di secondi; {attesa}."
 msgstr ""
 
-#: valori.py:734
+#: valori.py:741
 #, python-brace-format
 msgid ""
 "scrivi no per spegnerla, sì per accenderla, oppure i secondi, da {minima}"
@@ -15206,12 +15206,12 @@ msgstr ""
 
 #. Traduttori: {attesa} dice cosa scrivere, come «scrivi no per spegnerla, sì
 #. per accenderla».
-#: valori.py:738
+#: valori.py:745
 #, python-brace-format
 msgid "{nome}: manca il valore; {attesa}."
 msgstr ""
 
-#: valori.py:749
+#: valori.py:756
 #, python-brace-format
 msgid "{nome}: {testo} non è né no né un numero di secondi; {attesa}."
 msgstr ""
