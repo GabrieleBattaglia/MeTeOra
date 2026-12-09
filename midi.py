@@ -1,6 +1,6 @@
 # MeTeOra, i MIDI: FluidSynth con un banco di suoni General MIDI, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file. Nella 3.31.60 la ricerca dei banchi avvisa a tempo, ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI secondi. Nella 3.31.73 apri_flusso con sid.flusso_condiviso. Nella 3.31.74 il synth del banco lasciato si chiude.
+# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file. Nella 3.31.60 la ricerca dei banchi avvisa a tempo, ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI secondi. Nella 3.31.73 apri_flusso con sid.flusso_condiviso. Nella 3.31.74 il synth del banco lasciato si chiude. Nella 3.31.75 FluidSynth passa da .parziale.
 
 """I MIDI di MeTeOra (tappa 8, issue 16).
 
@@ -269,8 +269,13 @@ def scarica_fluidsynth(avanza=None):
     with zipfile.ZipFile(io.BytesIO(dati)) as archivio:
         for nome in archivio.namelist():
             if os.path.basename(nome) in FLUIDSYNTH_DLL and "/bin/" in nome:
-                with open(os.path.join(cartella, os.path.basename(nome)), "wb") as f:
+                # Prima su .parziale, poi al suo posto, come i banchi: una
+                # scrittura interrotta non lascia una DLL a meta' che
+                # fluidsynth_presente prenderebbe per buona (3.31.75, rilievo R80).
+                destinazione = os.path.join(cartella, os.path.basename(nome))
+                with open(destinazione + ".parziale", "wb") as f:
                     f.write(archivio.read(nome))
+                os.replace(destinazione + ".parziale", destinazione)
     if not fluidsynth_presente():
         raise OSError(_("nello zip di FluidSynth mancano le DLL attese"))
 
@@ -333,7 +338,16 @@ def _fluid():
     with _LIBRERIA_BLOCCO:
         if _LIBRERIA:
             return _LIBRERIA[0]
-        dll = ctypes.CDLL(os.path.join(cartella_fluidsynth(), FLUIDSYNTH_DLL[0]))
+        try:
+            dll = ctypes.CDLL(os.path.join(cartella_fluidsynth(), FLUIDSYNTH_DLL[0]))
+        except OSError:
+            # Le DLL ci sono ma non si caricano: si cancellano, cosi'
+            # fluidsynth_presente torna falso e lo scaricamento si ripropone;
+            # prima ogni MIDI falliva senza uscita (3.31.75, rilievo R80).
+            for nome in FLUIDSYNTH_DLL:
+                with contextlib.suppress(OSError):
+                    os.remove(os.path.join(cartella_fluidsynth(), nome))
+            raise
         p = ctypes.c_void_p
         firme = {
             "new_fluid_settings": (p, []),

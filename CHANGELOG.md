@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.75] - 2026-12-09
+
+- Lo scaricamento di FluidSynth scrive le sue DLL prima a parte e poi le mette al loro posto, come già i banchi dei suoni: una scrittura interrotta non lascia più una DLL a metà che MeTeOra prendeva per buona, senza riproporre lo scaricamento mentre ogni MIDI falliva. E se le DLL ci sono ma non si caricano, MeTeOra le cancella, così al MIDI seguente lo scaricamento si ripropone invece di costringere a cancellare la cartella a mano. È il rilievo R80 della revisione 1 del codice.
+- La prova è in tests/test_midi.py: sul codice di prima falliva.
+
 ## [3.31.74] - 2026-12-09
 
 - Cambiando il banco dei suoni dei MIDI mentre un MIDI suona, il synth di quel brano, con il banco vecchio caricato, alla fine si chiude: prima tornava fra quelli tenuti pronti e restava in memoria fino al cambio di banco seguente, 148 MB con FluidR3 e fino a un gigabyte con i banchi grandi. Se il banco vecchio si riprende, i suoi synth tornano a tenersi pronti come prima. È il rilievo R79 della revisione 1 del codice.

@@ -133,6 +133,54 @@ def test_scarica_fluidsynth_controlla_l_impronta(tmp_path, monkeypatch):
     assert sorted(os.listdir(tmp_path / "fluidsynth")) == sorted(midi.FLUIDSYNTH_DLL) and midi.fluidsynth_presente()
 
 
+def test_fluidsynth_scritto_a_meta_non_sembra_presente(tmp_path, monkeypatch):
+    # Rilievo R80: una scrittura interrotta non lascia una DLL a meta' al suo
+    # posto, e le DLL che non si caricano si cancellano.
+    zip_finto = io.BytesIO()
+    with zipfile.ZipFile(zip_finto, "w") as archivio:
+        for nome in midi.FLUIDSYNTH_DLL:
+            archivio.writestr(f"fluidsynth/bin/{nome}", b"dll finta")
+    dati = zip_finto.getvalue()
+    cartella = tmp_path / "fluidsynth"
+    monkeypatch.setattr(midi, "cartella_fluidsynth", lambda: str(cartella))
+    monkeypatch.setattr(midi, "_scarica", lambda url, avanza=None: dati)
+    monkeypatch.setattr(midi, "FLUIDSYNTH_SHA256", hashlib.sha256(dati).hexdigest())
+    ultima, vera = midi.FLUIDSYNTH_DLL[-1], open
+
+    class _Interrotto:
+        def __init__(self, f):
+            self._f = f
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_eccezione):
+            self._f.close()
+
+        def write(self, _dati):
+            raise OSError("disco pieno")
+
+    def apri(percorso, modo="r", *argomenti, **opzioni):
+        f = vera(percorso, modo, *argomenti, **opzioni)
+        return _Interrotto(f) if ultima in os.path.basename(percorso) and "w" in modo else f
+
+    monkeypatch.setattr(midi, "open", apri, raising=False)
+    with pytest.raises(OSError, match="disco pieno"):
+        midi.scarica_fluidsynth()
+    assert not midi.fluidsynth_presente()
+    monkeypatch.delattr(midi, "open")
+    midi.scarica_fluidsynth()
+    monkeypatch.setattr(midi, "_LIBRERIA", [])
+
+    def rotta(_percorso):
+        raise OSError("DLL rovinata")
+
+    monkeypatch.setattr(midi.ctypes, "CDLL", rotta)
+    with pytest.raises(OSError, match="rovinata"):
+        midi._fluid()
+    assert not midi.fluidsynth_presente()
+
+
 def test_scarica_fluidr3_prova_le_fonti_in_ordine(tmp_path, monkeypatch):
     buono = b"RIFF\0\0\0\0sfbk" + bytes(20)
     monkeypatch.setattr(midi, "cartella_dei_banchi", lambda: str(tmp_path / "banchi"))
