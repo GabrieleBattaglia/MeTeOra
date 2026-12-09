@@ -1,6 +1,6 @@
 # MeTeOra, le associazioni dei formati: Apri con MeTeOra e le app predefinite di Windows.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.113.0 le playlist M3U, M3U8 e PLS, con un ProgID loro. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.0 il verbo Apri con MultiSelectModel Player, anche per chi aveva gia' associato.
+# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.113.0 le playlist M3U, M3U8 e PLS, con un ProgID loro. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.0 il verbo Apri con MultiSelectModel Player, anche per chi aveva gia' associato. Nella 3.31.111 _cancella_albero non gira in tondo.
 
 """Le associazioni dei formati (1.91.0).
 
@@ -121,13 +121,19 @@ def _cancella_albero(reg, percorso):
         chiave = reg.OpenKey(reg.HKEY_CURRENT_USER, percorso, 0, reg.KEY_READ | reg.KEY_WRITE)
     except OSError:
         return
+    # Prima l'elenco delle sottochiavi, poi una cancellazione ciascuna: con
+    # EnumKey(chiave, 0) a ogni giro, una sottochiave che non si lascia
+    # cancellare tornava sempre, e il ciclo non finiva piu', nel filo della
+    # finestra (3.31.111, rilievo R121).
+    figlie = []
     with chiave:
         while True:
             try:
-                figlia = reg.EnumKey(chiave, 0)
+                figlie.append(reg.EnumKey(chiave, len(figlie)))
             except OSError:
                 break
-            _cancella_albero(reg, rf"{percorso}\{figlia}")
+    for figlia in figlie:
+        _cancella_albero(reg, rf"{percorso}\{figlia}")
     with contextlib.suppress(OSError):
         reg.DeleteKey(reg.HKEY_CURRENT_USER, percorso)
 

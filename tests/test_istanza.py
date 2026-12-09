@@ -369,3 +369,24 @@ def test_una_pipe_d_altri_non_blocca_la_copia_nuova():
             for connessione in accettate:
                 connessione.close()
             altro.close()
+
+
+def test_una_sottochiave_che_non_si_cancella_non_blocca_il_togli():
+    # Rilievo R121: EnumKey(chiave, 0) a ogni giro rendeva sempre la
+    # sottochiave rimasta, e il ciclo non finiva piu'.
+    reg = _RegistroFinto()
+    reg.CreateKeyEx("HKCU", r"Software\MeTeOra\Ferma")
+    reg.CreateKeyEx("HKCU", r"Software\MeTeOra\Libera")
+    vera = reg.DeleteKey
+
+    def cancella(radice, percorso):
+        if percorso.lower().endswith("ferma"):
+            raise PermissionError(percorso)
+        vera(radice, percorso)
+
+    reg.DeleteKey = cancella
+    finito = threading.Event()
+    filo = threading.Thread(target=lambda: (associazioni._cancella_albero(reg, r"Software\MeTeOra"), finito.set()), daemon=True)
+    filo.start()
+    assert finito.wait(5)
+    assert r"software\meteora\libera" not in reg.chiavi and r"software\meteora\ferma" in reg.chiavi

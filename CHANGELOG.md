@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.111] - 2026-12-09
+
+- Togliendo MeTeOra dalle associazioni dei file, una voce del registro di Windows che non si lascia cancellare, per esempio per i permessi cambiati da un programma di pulizia, resta dov'è e il resto si toglie: prima MeTeOra si bloccava per sempre. È il rilievo R121 della revisione 1 del codice.
+- La prova è in tests/test_istanza.py.
+
 ## [3.31.110] - 2026-12-09
 
 - Se il canale con cui una copia nuova di MeTeOra passa i file a quella già aperta è tenuto da un altro programma, MeTeOra parte lo stesso: prima, con un programma che non rispondeva, la copia nuova restava appesa senza finestra, e con uno che rispondeva in un altro modo MeTeOra non partiva. E un guasto che si ripete nell'ascolto delle copie nuove non tiene più occupato il processore. È il rilievo R119 della revisione 1 del codice.
