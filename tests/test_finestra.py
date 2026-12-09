@@ -12096,3 +12096,43 @@ def test_il_conto_della_selezione_non_la_ordina(finestra, monkeypatch):
     assert finestra._quante_selezionate() == 5 and finestra._voce_corrente() == voci[1]
     monkeypatch.undo()
     assert finestra._voci_selezionate() == voci
+
+
+def test_con_un_altro_meteora_aperto_l_aggiornamento_si_rimanda(finestra, monkeypatch):
+    # Rilievo R120, scelta di Gabriele: lo script dell'aggiornamento aspetta
+    # che non resti nessun MeTeOra.exe, e alla scadenza rinuncia lasciando
+    # MeTeOra chiuso. Un lettore di rete appeso o una copia portatile lo fanno
+    # fallire: la proposta si rimanda, come con le registrazioni.
+    import GBUtils
+
+    import lettore_di_rete
+
+    aperte = []
+
+    class Finta:
+        def __init__(self, *argomenti, **_opzioni):
+            aperte.append(argomenti)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_argomenti):
+            return False
+
+        def ShowModal(self):
+            return wx.ID_NO
+
+    monkeypatch.setattr(modulo, "FinestraAggiornamento", Finta)
+    monkeypatch.setattr(modulo.sys, "frozen", True, raising=False)
+    monkeypatch.setattr(modulo.sys, "executable", r"C:\Programmi\MeTeOra\MeTeOra.exe")
+    monkeypatch.setattr(lettore_di_rete.lettori, "propri", lambda: {4000})
+    processi = [("meteora.exe", os.getpid()), ("meteora.exe", 4000), ("nvda.exe", 5000)]
+    monkeypatch.setattr(GBUtils, "_processi", lambda: processi)
+    # Solo questo MeTeOra e un suo lettore libero: la proposta si fa.
+    assert finestra.proponi_l_aggiornamento("3.31.0", "3.32.0", "novità", 120) is False and len(aperte) == 1
+    # Un lettore abbandonato e ancora appeso: si rimanda.
+    processi.append(("meteora.exe", 4001))
+    assert finestra.proponi_l_aggiornamento("3.31.0", "3.32.0", "novità", 120) is False and len(aperte) == 1
+    assert _ultima(finestra) == ("C'è MeTeOra 3.32.0: te lo propongo al prossimo avvio, perché un altro MeTeOra.exe è ancora aperto, "
+        "forse una lettura di rete rimasta appesa, e l'aggiornamento non riuscirebbe.")
+    assert finestra._statistiche.dati["conti"]["aggiornamenti_rimandati_per_un_altro_meteora"] == 1

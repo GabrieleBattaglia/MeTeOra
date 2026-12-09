@@ -104,3 +104,14 @@ def test_senza_lettore_si_legge_in_un_filo(monkeypatch, tmp_path):
     import questa_rete
 
     assert questa_rete.raggiungibile(str(tmp_path)) and not questa_rete.raggiungibile(str(tmp_path / "manca"))
+
+
+def test_i_lettori_propri_non_contano_quelli_abbandonati(lettori, tmp_path):
+    # Rilievo R120: un lettore abbandonato non e' piu' dei propri, perche'
+    # non si chiude con MeTeOra e farebbe fallire l'aggiornamento.
+    assert lettori.elenca(str(tmp_path), attesa=10) == []
+    liberi = lettori.propri()
+    assert len(liberi) == 1
+    with pytest.raises(lettore_di_rete.NonRisponde):
+        lettori.elenca(str(tmp_path / "<appesa>"), attesa=1.5)
+    assert lettori.propri() == set()

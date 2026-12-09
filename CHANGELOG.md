@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.119] - 2026-12-09
+
+- Se all'avvio arriva un aggiornamento mentre è aperto un altro MeTeOra.exe, per esempio una lettura di una cartella di rete rimasta appesa o una copia portatile, MeTeOra lo dice e lo propone al prossimo avvio. Prima l'aggiornamento accettato non riusciva, e MeTeOra restava chiuso, con una riga nel registro dell'aggiornamento come sola traccia. Le statistiche contano gli aggiornamenti rimandati così. È il rilievo R120 della revisione 1 del codice, con la scelta di Gabriele; la correzione nello script dell'aggiornamento è la issue 71 di GBUtils.
+- Le prove sono in tests/test_finestra.py e in tests/test_lettore_di_rete.py.
+
 ## [3.31.118] - 2026-12-09
 
 - Cambiando la cartella delle registrazioni, i testi già letti dai video karaoke passano nella cartella Testi di quella nuova, invece di restare nella vecchia: i video già letti non si rileggono più da capo. Se la cartella nuova ha già i suoi testi, perché ci eri già stato, le due si uniscono e ogni video tiene il testo più completo. Le registrazioni restano dove sono, come prima. È il rilievo R116 della revisione 1 del codice, con la scelta di Gabriele.

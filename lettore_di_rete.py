@@ -1,6 +1,6 @@
 # MeTeOra, il lettore di rete: le letture delle cartelle di rete in un processo a parte, che si puo' abbandonare se resta appeso.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 05/11/2026: nasce con la 2.7.2, dal collaudo della 2.7.0.
+# 05/11/2026: nasce con la 2.7.2, dal collaudo della 2.7.0. Nella 3.31.119 propri, i lettori che si chiudono con MeTeOra.
 
 """Il lettore di rete, un processo a parte per le letture che possono restare appese.
 
@@ -196,12 +196,26 @@ class Lettori:
         self._liberi = []
         self._numeri = itertools.count(1)
         self.abbandonati = 0
+        # I lettori partiti e non abbandonati: si chiudono con MeTeOra.
+        self._propri = set()
 
     def _prendi(self):
         with self._blocco:
             if self._liberi:
                 return self._liberi.pop()
-        return _Processo()
+        processo = _Processo()
+        with self._blocco:
+            self._propri.add(processo)
+        return processo
+
+    def propri(self):
+        """I numeri dei processi lettori vivi che MeTeOra non ha abbandonato,
+        e che si chiudono con lui: gli altri MeTeOra.exe fanno fallire
+        l'aggiornamento (3.31.119, rilievo R120)."""
+        with self._blocco:
+            vivi = {processo for processo in self._propri if processo.processo.poll() is None}
+            self._propri = vivi
+            return {processo.processo.pid for processo in vivi}
 
     def _rendi(self, processo):
         with self._blocco:
@@ -212,6 +226,8 @@ class Lettori:
 
     def _abbandona(self, processo):
         self.abbandonati += 1
+        with self._blocco:
+            self._propri.discard(processo)
         processo.abbandona()
 
     def _chiedi(self, cosa, percorso, fermo, attesa):

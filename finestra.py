@@ -14304,11 +14304,19 @@ class Finestra(wx.Frame):
         una registrazione aperta, in salvataggio o da recuperare non si
         propone, e si ripropone al prossimo avvio: lo script di GBUtils
         aspetta la chiusura di MeTeOra trenta secondi, e un salvataggio lungo,
-        come un FLAC di ore, li supera (revisione del 15 novembre 2026)."""
+        come un FLAC di ore, li supera (revisione del 15 novembre 2026). Lo
+        stesso con un altro MeTeOra.exe aperto, che fa fallire lo script e
+        lascia MeTeOra chiuso (3.31.119, rilievo R120, scelta di Gabriele)."""
         if self._da_salvare():
             self._statistiche.conta("aggiornamenti_rimandati_per_le_registrazioni")
             # Traduttori: all'avvio, un aggiornamento che arriva mentre si registra o si recupera una registrazione.
             self.scrivi(_("È disponibile MeTeOra {versione}: te lo propongo al prossimo avvio, perché ci sono registrazioni da salvare.").format(versione=nuova))
+            return False
+        if self._altri_meteora():
+            self._statistiche.conta("aggiornamenti_rimandati_per_un_altro_meteora")
+            # Traduttori: all'avvio, un aggiornamento che arriva mentre e' aperto un altro processo MeTeOra.exe, che lo farebbe fallire.
+            self.scrivi(_("C'è MeTeOra {versione}: te lo propongo al prossimo avvio, perché un altro MeTeOra.exe è ancora aperto, forse una lettura di rete "
+                "rimasta appesa, e l'aggiornamento non riuscirebbe.").format(versione=nuova))
             return False
         self._domanda()
         self.scrivi(_("È disponibile MeTeOra {versione}: la finestra dell'aggiornamento dice le novità.").format(versione=nuova))
@@ -14319,6 +14327,22 @@ class Finestra(wx.Frame):
             return True
         self._annullato(_("Aggiornamento rimandato: te lo ripropongo al prossimo avvio."))
         return False
+
+    def _altri_meteora(self):
+        """Quanti MeTeOra.exe sono aperti oltre a questo e ai suoi lettori di
+        rete non abbandonati: un lettore appeso in una lettura di rete, di
+        questa sessione o di una di prima, o una copia portatile. Lo script
+        dell'aggiornamento di GBUtils aspetta che non ce ne sia nessuno, per
+        nome dell'immagine, e alla scadenza rinuncia (issue 71 di GBUtils).
+        Solo dal pacchetto: dai sorgenti l'immagine e' python.exe, e lo script
+        non c'e' (3.31.119, rilievo R120)."""
+        if not getattr(sys, "frozen", False):
+            return 0
+        from GBUtils import _processi
+
+        immagine = os.path.basename(sys.executable).lower()
+        propri = lettore_di_rete.lettori.propri() | {os.getpid()}
+        return sum(1 for nome, numero in _processi() if nome == immagine and numero not in propri)
 
     def avanzamento_dell_aggiornamento(self, presi, totale):
         """A che punto e' lo scaricamento, in una riga che si riscrive."""
