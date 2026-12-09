@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.104] - 2026-12-09
+
+- Con la vista del karaoke a schermo, i blocchi del testo si ricalcolano solo quando cambiano il testo, il modo o l'anticipo, invece di dieci volte al secondo. È il rilievo R112 della revisione 1 del codice.
+- La prova è in tests/test_motore.py.
+
 ## [3.31.103] - 2026-12-09
 
 - Nella finestra delle impostazioni l'elenco delle voci è alto al più sedici righe e scorre da sé, come negli altri elenchi da scegliere: con tutte le voci e i caratteri grandi di Windows prima scorreva l'intera finestra, e chi guarda lo schermo accanto perdeva di vista la voce scelta. NVDA legge come prima. È il rilievo R111 della revisione 1 del codice.

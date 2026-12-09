@@ -2738,3 +2738,20 @@ def test_l_ombra_non_si_chiude_sotto_una_lettura():
     assert lento.fatti == ["letto", "terminate"]
     modulo._Ombra.segui(ombra, 12.0, False)
     assert lento.fatti == ["letto", "terminate"]
+
+
+def test_i_blocchi_del_karaoke_si_ricalcolano_solo_se_cambia_qualcosa(monkeypatch):
+    # Rilievo R112: la vista li chiede ogni 100 ms, e si ricalcolavano tutti.
+    calcoli = []
+    vera = modulo.karaoke.blocchi
+    monkeypatch.setattr(modulo.karaoke, "blocchi", lambda righe, modo, anticipo: (calcoli.append(modo), vera(righe, modo, anticipo))[1])
+    righe = modulo.karaoke.dal_lrc("[00:01.00]Uno\n[00:03.00]Due\n")
+    lettore = types.SimpleNamespace(percorso="brano.mp3", karaoke=("lrc", righe))
+    finto = types.SimpleNamespace(_blocco=threading.Lock(), _lontano=None, _attivo=lettore, _karaoke=("riga", 0.0), _blocchi_tenuti=None)
+    primi = modulo.Motore.blocchi_del_karaoke(finto)
+    assert modulo.Motore.blocchi_del_karaoke(finto) is primi and len(calcoli) == 1
+    finto._karaoke = ("strofa", 0.0)
+    modulo.Motore.blocchi_del_karaoke(finto)
+    lettore.karaoke = ("lrc", modulo.karaoke.dal_lrc("[00:01.00]Tre\n"))
+    modulo.Motore.blocchi_del_karaoke(finto)
+    assert calcoli == ["riga", "strofa", "strofa"]
