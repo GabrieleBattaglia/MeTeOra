@@ -317,6 +317,22 @@ def test_server_risponde_solo_a_cio_che_e_pubblicato(server, tmp_path):
     assert errore.value.code == 404
 
 
+def test_server_con_i_gettoni_e_il_file_sparito(server, tmp_path):
+    # Rilievo R89: gli indirizzi non si indovinano, un file cancellato dopo la
+    # pubblicazione risponde 404, e una connessione muta ha il suo timeout.
+    primo, secondo = tmp_path / "a.mp3", tmp_path / "b.mp3"
+    primo.write_bytes(b"a")
+    secondo.write_bytes(b"b")
+    indirizzi = [server.pubblica_file(str(primo)), server.pubblica_file(str(secondo))]
+    assert server.base + "/file/1.mp3" not in indirizzi and server.base + "/file/2.mp3" not in indirizzi
+    assert all(len(i.rsplit("/", 1)[1]) > 20 for i in indirizzi)
+    primo.unlink()
+    with pytest.raises(urllib.error.HTTPError) as errore:
+        _leggi(indirizzi[0])
+    assert errore.value.code == 404 and _leggi(indirizzi[1])[2] == b"b"
+    assert trasmissione._Gestore.timeout == 30
+
+
 def test_server_dei_flussi(server):
     def scrivi(uscita):
         for pezzo in (b"RIFF", b"dati", b"fine"):

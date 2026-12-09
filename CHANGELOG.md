@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.84] - 2026-12-09
+
+- Il piccolo server da cui lo speaker Cast prende i brani usa indirizzi con un pezzo a caso, invece dei numeri in fila: chi sta sulla stessa rete, o una pagina aperta in un browser, non può più indovinare e scaricare i brani suonati sullo speaker. Un file cancellato dopo essere stato mandato allo speaker risponde «non trovato», invece di lasciarlo senza risposta. E una connessione che non dice niente si chiude dopo 30 secondi, invece di tenere occupata una parte del server finché resta acceso. È il rilievo R89 della revisione 1 del codice.
+- La prova è in tests/test_trasmissione.py: sul codice di prima falliva.
+
 ## [3.31.83] - 2026-12-09
 
 - Se l'installazione o l'aggiornamento di yt-dlp non riesce a mettere la versione nuova al suo posto, per esempio perché l'antivirus tiene aperto un file appena estratto, torna quella di prima e la cartella a metà si toglie: prima yt-dlp spariva, e andava reinstallato a mano. L'aggiornamento di ogni giorno e un'installazione chiesta a mano nello stesso momento non lavorano più insieme sulla stessa cartella. E se QuickJS non si può sostituire perché è in uso, il file a metà non resta sul disco. È il rilievo R88 della revisione 1 del codice.

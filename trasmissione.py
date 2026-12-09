@@ -1,6 +1,6 @@
 # MeTeOra, la trasmissione agli apparecchi Cast: la parte comune a tutte le strade del Chromecast.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scelga la strada: il programma ancora non lo usa. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo. Nella 3.31.23 l'apparecchio che non risponde si chiude anche con il RequestTimeout di pychromecast 14. Nella 3.31.40 solo le cifre da 0 a 9 nelle richieste.
+# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scelga la strada: il programma ancora non lo usa. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo. Nella 3.31.23 l'apparecchio che non risponde si chiude anche con il RequestTimeout di pychromecast 14. Nella 3.31.40 solo le cifre da 0 a 9 nelle richieste. Nella 3.31.84 i gettoni negli indirizzi, il 404 e il timeout.
 
 """Gli apparecchi Cast: Chromecast, speaker Google, soundbar e televisori con
 Chromecast integrato, e i gruppi di altoparlanti di Google Home.
@@ -22,6 +22,7 @@ finestra, come gli avvisi del motore.
 import contextlib
 import http.server
 import os
+import secrets
 import socket
 import threading
 import urllib.parse
@@ -314,8 +315,12 @@ class Apparecchio:
 # Il server.
 
 class _Gestore(http.server.BaseHTTPRequestHandler):
-    """/file/<numero><estensione>, /sorgente/<numero><estensione> e
+    """/file/<gettone><estensione>, /sorgente/<gettone><estensione> e
     /flusso/<nome>; il resto e' 404."""
+
+    # Una connessione muta non tiene un filo finche' vive il server
+    # (3.31.84, rilievo R89).
+    timeout = 30
 
     def log_message(self, formato, *argomenti):
         self.server.proprietario.annota(f"{self.client_address[0]}: {formato % argomenti}")
@@ -352,7 +357,13 @@ class _Gestore(http.server.BaseHTTPRequestHandler):
             pass
 
     def _manda_il_file(self, percorso, solo_intestazioni):
-        dimensione = os.path.getsize(percorso)
+        try:
+            dimensione = os.path.getsize(percorso)
+        except OSError:
+            # Il file cancellato dopo la pubblicazione: 404, invece di
+            # nessuna risposta (3.31.84, rilievo R89).
+            self.send_error(404)
+            return
         intervallo = _intervallo(self.headers.get("Range"), dimensione)
         if intervallo == "fuori":
             self.send_response(416)
@@ -421,6 +432,11 @@ class _Gestore(http.server.BaseHTTPRequestHandler):
             scrivi(self.wfile)
 
 
+def _gettone():
+    """Il pezzo a caso degli indirizzi dei file e delle sorgenti (3.31.84)."""
+    return secrets.token_urlsafe(16)
+
+
 def _intervallo(richiesta, dimensione):
     """L'intervallo di byte di un'intestazione Range, come (inizio, fine)
     compresi; None senza Range, o con un Range che non si capisce, che vale
@@ -481,7 +497,10 @@ class Server:
         with self._blocco:
             numero = self._numeri.get(percorso)
             if numero is None:
-                numero = self._numeri[percorso] = str(len(self._numeri) + 1)
+                # Un gettone a caso, non un numero in fila: chi sta sulla
+                # rete, o una pagina aperta in un browser, non indovina i
+                # file pubblicati (3.31.84, rilievo R89).
+                numero = self._numeri[percorso] = _gettone()
                 self._file[numero] = percorso
         return f"{self.base}/file/{numero}{os.path.splitext(percorso)[1].lower()}"
 
@@ -492,7 +511,7 @@ class Server:
         sorgente ha un indirizzo nuovo."""
         with self._blocco:
             self._ultima_sorgente += 1
-            numero = str(self._ultima_sorgente)
+            numero = f"{self._ultima_sorgente}-{_gettone()}"
             self._sorgenti[numero] = sorgente
         return f"{self.base}/sorgente/{numero}{estensione}"
 
