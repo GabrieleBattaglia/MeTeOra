@@ -48,6 +48,10 @@ import urllib.request
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(RADICE, "lib")
 SETTEZIP = r"C:\Program Files\7-Zip\7z.exe"
+# Quanti secondi al piu' si aspetta il server, per la connessione e per ogni
+# lettura: una connessione che si impianta lasciava lo script fermo per
+# sempre (3.31.115, rilievo R127).
+TEMPO_MASSIMO = 60
 MSYS2_URL = "https://github.com/msys2/msys2-installer/releases/download/nightly-x86_64/msys2-base-x86_64-latest.sfx.exe"
 PACCHETTI = ["mingw-w64-ucrt-x86_64-gcc", "mingw-w64-ucrt-x86_64-pkgconf"]
 PACCHETTO_GME = "mingw-w64-ucrt-x86_64-libgme"
@@ -76,7 +80,7 @@ VULKAN_TAG = f"vulkan-sdk-{VULKAN_VERSIONE}"
 def scarica(url, destinazione):
     print(f"Scarico {url}", flush=True)
     richiesta = urllib.request.Request(url, headers={"User-Agent": "MeTeOra"})  # noqa: S310
-    with urllib.request.urlopen(richiesta) as risposta, open(destinazione, "wb") as f:  # noqa: S310
+    with urllib.request.urlopen(richiesta, timeout=TEMPO_MASSIMO) as risposta, open(destinazione, "wb") as f:  # noqa: S310
         shutil.copyfileobj(risposta, f)
 
 
@@ -94,7 +98,7 @@ def prepara_mpv():
     settezip = trova_7zip()
     url = f"https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases/tags/{MPV_BUILD}"
     richiesta = urllib.request.Request(url, headers={"User-Agent": "MeTeOra"})
-    with urllib.request.urlopen(richiesta) as risposta:  # noqa: S310
+    with urllib.request.urlopen(richiesta, timeout=TEMPO_MASSIMO) as risposta:  # noqa: S310
         rilascio = json.load(risposta)
     asset = next((a for a in rilascio["assets"] if a["name"] == MPV_ARCHIVIO), None)
     if asset is None:

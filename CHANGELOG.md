@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.115] - 2026-12-09
+
+- Lo script che prepara l'ambiente di sviluppo aspetta i server al più un minuto, invece di restare fermo per sempre su una connessione che si impianta. Nessun cambiamento per chi usa MeTeOra. È il rilievo R127 della revisione 1 del codice; fissare MSYS2 e libgme a una versione precisa, con l'impronta, aspetta una scelta di Gabriele.
+
 ## [3.31.114] - 2026-12-09
 
 - Nel codice che carica le librerie, il commento sul controllo di Vulkan dice quando il controllo si fa davvero: a ogni avvio, e di nuovo se libmpv non si carica. Nessun cambiamento per chi usa MeTeOra. È il rilievo R126 della revisione 1 del codice.
