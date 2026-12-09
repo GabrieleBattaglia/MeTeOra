@@ -1,6 +1,6 @@
 # MeTeOra, il contatore delle cartelle: quanti file suonabili ha una cartella, sottocartelle comprese.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.22.0, dal collaudo della 1.20.0. Nella 1.34.6 le letture rinfrescate e Aggiorna su Questo PC. Nella 1.77.0 la cartella cambiata, dopo il cestino. Nella 1.77.1 la rete letta con la protezione della ricerca. Nella 1.83.1 il filo cede il passo alla finestra mentre rinfresca la plancia. Nella 1.85.5 la radice di rete lasciata solo alla terza cartella muta, e ritrovata viva dalla plancia.
+# 30/09/2026: nasce con la 1.22.0, dal collaudo della 1.20.0. Nella 1.34.6 le letture rinfrescate e Aggiorna su Questo PC. Nella 1.77.0 la cartella cambiata, dopo il cestino. Nella 1.77.1 la rete letta con la protezione della ricerca. Nella 1.83.1 il filo cede il passo alla finestra mentre rinfresca la plancia. Nella 1.85.5 la radice di rete lasciata solo alla terza cartella muta, e ritrovata viva dalla plancia. Nella 3.31.96 una cartella strana non ferma il filo.
 
 """Il conto dei file di una cartella, con tutto cio' che ha sotto.
 
@@ -32,6 +32,7 @@ import threading
 import time
 
 import questo_pc
+import registro
 from ricerca import CARTELLE_MUTE, NonRisponde, errore_di_rete, in_rete, leggi_in_rete
 
 INTERVALLO_DEGLI_AVVISI = 1.0
@@ -335,7 +336,17 @@ class Contatore:
                 rinate = len(self._rinate)
                 azzerati = len(self._azzeramenti)
             self._parziale = False
-            files = self._conta(cartella)
+            try:
+                files = self._conta(cartella)
+            except Exception as e:  # noqa: BLE001 - una cartella strana non ferma il contatore
+                # Senza, il filo moriva con la cartella in _in_coda, che non
+                # si richiedeva piu' (3.31.96, rilievo R104): va nel registro,
+                # e una richiesta dopo la rimette in coda.
+                registro.scrivi(f"Il conto di {cartella} non e' riuscito: {e!r}")
+                registro.problema(type(e), e, e.__traceback__)
+                with self._lucchetto:
+                    self._in_coda.discard(cartella)
+                continue
             if self._fermo:
                 break
             rete = in_rete(cartella)

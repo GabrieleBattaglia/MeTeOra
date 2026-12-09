@@ -522,3 +522,28 @@ def test_il_lavoro_sorvegliato_scritto_una_volta(monkeypatch):
     assert schedario.durata_della_scheda(scheda) == 100.0 and schedario.durata_della_scheda(scheda, 3) == 30.0
     assert schedario.durata_della_scheda(scheda, 2) is None and schedario.durata_della_scheda(scheda, 4) is None
     assert schedario.durata_della_scheda(None, 1) is None and schedario.durata_della_scheda({"durate_sid": "rotto"}, 1) is None
+
+
+def test_una_cartella_che_fa_cadere_il_conto_non_ferma_il_contatore(monkeypatch):
+    # Rilievo R104: un'eccezione imprevista faceva morire il filo, con la
+    # cartella in _in_coda, che non si richiedeva piu'.
+    import contatore as modulo_contatore
+
+    conta = modulo_contatore.Contatore()
+    vero = conta._conta
+    volte = []
+
+    def conta_male(cartella):
+        volte.append(cartella)
+        if cartella == r"C:\rotta" and len(volte) == 1:
+            raise ValueError("strano")
+        return [] if cartella == r"C:\rotta" else vero(cartella)
+
+    monkeypatch.setattr(conta, "_conta", conta_male)
+    monkeypatch.setattr(conta, "_lettura", lambda cartella: ([], [cartella + r"\a.mp3"]))
+    conta.chiedi([r"C:\rotta", r"C:\buona"])
+    conta.aspetta(10)
+    assert conta.files(r"C:\buona") == [r"C:\buona\a.mp3"] and r"C:\rotta" not in conta._in_coda
+    conta.chiedi([r"C:\rotta"])
+    conta.aspetta(10)
+    assert conta.files(r"C:\rotta") == [] and volte.count(r"C:\rotta") == 2

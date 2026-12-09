@@ -8792,6 +8792,23 @@ def _fine_della_pulizia(lavoro, esito):
     wx.Yield()
 
 
+def test_un_errore_alla_fine_della_pulizia_non_la_lascia_in_corso(finestra, pulizia_finta, tmp_path, monkeypatch):
+    # Rilievo R104: un'eccezione nel filo della pulizia, dentro finita,
+    # lasciava la finestra convinta che la pulizia fosse in corso.
+    brano = tmp_path / "resta.wav"
+    _wav_di_prova(brano, 1)
+    finestra._aggiungi(None, [str(brano)])
+    finestra._comincia_la_pulizia()
+    lavoro = pulizia_finta[0]
+
+    def rotta(*_argomenti):
+        raise ValueError("strano")
+
+    monkeypatch.setattr(modulo.marcatori, "indice_delle_copie", rotta)
+    _fine_della_pulizia(lavoro, _esito_della_pulizia())
+    assert finestra._pulizia is None and _ultima(finestra) == "La pulizia all'avvio non è riuscita: ValueError: strano."
+
+
 def test_dopo_l_avvio_le_statistiche_sono_subito_sul_disco(finestra, pulizia_finta, tmp_path):
     import json
 

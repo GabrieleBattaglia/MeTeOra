@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.96] - 2026-12-09
+
+- Una cartella che fa inciampare il conto dei file in un modo imprevisto non ferma più il contatore: prima il suo conto non arrivava mai, e non si poteva più richiedere fino al riavvio. Allo stesso modo un errore alla fine della pulizia all'avvio la fa finire come non riuscita, con il suo messaggio, invece di lasciare MeTeOra convinto che sia ancora in corso. In tutti e due i casi l'errore va nel registro. È il rilievo R104 della revisione 1 del codice.
+- Le prove sono in tests/test_ricerca.py e tests/test_finestra.py.
+
 ## [3.31.95] - 2026-12-09
 
 - Se il salvataggio delle statistiche non riesce, per esempio con il disco pieno, le statistiche restano da salvare e si riprova alla volta dopo, come già per lo schedario: prima si credevano salvate fino al cambiamento successivo. È il rilievo R103 della revisione 1 del codice.
