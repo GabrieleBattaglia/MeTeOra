@@ -1,6 +1,6 @@
 # MeTeOra, il registro degli errori e dei crash: su file, accanto ai dati, a misura limitata.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.89.0, tappa 12 b del piano. Nella 1.104.0 il crash vero, distinto dalle eccezioni di Windows gestite da chi le solleva, e il file del crash riassunto e svuotato ogni minuto, un resoconto fatale solo al giro dopo.
+# 04/10/2026: nasce con la 1.89.0, tappa 12 b del piano. Nella 1.104.0 il crash vero, distinto dalle eccezioni di Windows gestite da chi le solleva, e il file del crash riassunto e svuotato ogni minuto, un resoconto fatale solo al giro dopo. Nella 3.31.90 lo stderr verso il registro non rientra.
 
 """Il registro degli errori e dei crash (1.89.0).
 
@@ -42,6 +42,7 @@ import logging.handlers
 import os
 import re
 import sys
+import threading
 import time
 import traceback
 
@@ -164,18 +165,29 @@ def _riassunto(elenco):
 
 class _VersoIlRegistro:
     """Uno stderr che scrive nel registro, riga per riga: per il programma
-    compilato, che uno stderr non ce l'ha."""
+    compilato, che uno stderr non ce l'ha. Cio' che arriva mentre lo stesso
+    filo sta gia' scrivendo nel registro si lascia perdere: e' la traccia
+    che logging stampa su stderr quando il file non si scrive, e
+    riscriverla nel registro rientrava qui senza fine, fino a un
+    RecursionError nel filo che aveva scritto la riga (3.31.90, rilievo R96)."""
 
     def __init__(self, registro):
         self._registro = registro
         self._resto = ""
+        self._dentro = threading.local()
 
     def write(self, testo):
-        self._resto += str(testo)
-        *righe, self._resto = self._resto.split("\n")
-        for riga in righe:
-            if riga.strip():
-                self._registro.error(riga.rstrip())
+        if getattr(self._dentro, "scrive", False):
+            return len(testo)
+        self._dentro.scrive = True
+        try:
+            self._resto += str(testo)
+            *righe, self._resto = self._resto.split("\n")
+            for riga in righe:
+                if riga.strip():
+                    self._registro.error(riga.rstrip())
+        finally:
+            self._dentro.scrive = False
         return len(testo)
 
     def flush(self):

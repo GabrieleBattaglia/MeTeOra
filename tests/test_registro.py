@@ -422,3 +422,20 @@ def test_sopravvissuto_con_faulthandler_vero(tmp_path):
     assert not registro.crash_vero(testo)
     errori = (tmp_path / registro.FILE_DEGLI_ERRORI).read_text(encoding="utf-8")
     assert "access violation 1 volta" in errori and "MeTeOra è sopravvissuto" in errori
+
+
+def test_lo_stderr_verso_il_registro_non_rientra():
+    # Rilievo R96: se il file non si scrive, logging stampa la traccia su
+    # stderr, che nel compilato e' il registro stesso: rientrava senza fine.
+    class Rotto:
+        chiamate = 0
+
+        def error(self, riga):
+            Rotto.chiamate += 1
+            verso.write(f"traccia di {riga}\n")
+
+    verso = registro._VersoIlRegistro(Rotto())
+    assert verso.write("una riga\n") == len("una riga\n")
+    assert Rotto.chiamate == 1
+    verso.write("un'altra\n")
+    assert Rotto.chiamate == 2
