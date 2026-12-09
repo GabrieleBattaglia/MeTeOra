@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.74] - 2026-12-09
+
+- Cambiando il banco dei suoni dei MIDI mentre un MIDI suona, il synth di quel brano, con il banco vecchio caricato, alla fine si chiude: prima tornava fra quelli tenuti pronti e restava in memoria fino al cambio di banco seguente, 148 MB con FluidR3 e fino a un gigabyte con i banchi grandi. Se il banco vecchio si riprende, i suoi synth tornano a tenersi pronti come prima. È il rilievo R79 della revisione 1 del codice.
+- La prova è in tests/test_midi.py: sul codice di prima falliva.
+
 ## [3.31.73] - 2026-12-09
 
 - I lettori dei SID, dei MIDI e delle console chiudono le loro risorse anche quando qualcosa va storto. Un SID il cui sottobrano non si sceglie chiude il lettore di libsidplayfp con i suoi chip, e un errore vuoto della libreria diventa un errore che dice il sottobrano, invece di un'eccezione strana. Se la resa di un SID si rompe a metà, il resto è silenzio come già per i MIDI e le console: prima quel lettore restava in attesa per sempre, e alla chiusura MeTeOra poteva restare appeso. Un flusso che non si costruisce, per una durata oltre le sei ore che l'intestazione WAV non sa scrivere, lascia subito la resa con tutta la sua memoria. E la memoria dei campioni si prende prima del synth e dell'emulatore, così una durata enorme non li perde. Il controllo che manca dentro sidshim.dll, quando non apre nemmeno un lettore, lo fa ora MeTeOra prima di chiedergli l'errore. È il rilievo R76 della revisione 1 del codice.

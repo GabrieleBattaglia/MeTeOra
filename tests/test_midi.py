@@ -190,3 +190,33 @@ def test_il_motore_suona_un_midi_con_il_banco(tmp_path, monkeypatch):
         assert m._attivo.flusso is not None and isinstance(m._attivo.flusso.brano, midi.BranoMidi)
     finally:
         m.chiudi()
+
+
+class _FluidFinto:
+    """FluidSynth per finta: synth che si aprono e si chiudono."""
+
+    def __init__(self):
+        self.chiusi = []
+
+    def __getattr__(self, nome):
+        return lambda *argomenti: 1 if nome == "fluid_synth_sfload" else object()
+
+    def delete_fluid_synth(self, synth):
+        self.chiusi.append(synth)
+
+
+def test_il_synth_del_banco_lasciato_non_torna_in_scorta(monkeypatch):
+    # Rilievo R79: un synth in uso quando il banco cambia, alla fine del suo
+    # brano, si chiude invece di restare in scorta sotto il banco vecchio.
+    finto = _FluidFinto()
+    monkeypatch.setattr(midi, "_fluid", lambda: finto)
+    monkeypatch.setattr(midi, "_SYNTH", {})
+    in_uso = midi._prendi_il_synth("vecchio.sf2")
+    midi.svuota_la_scorta(tranne="nuovo.sf2")
+    midi._rendi_il_synth("vecchio.sf2", in_uso)
+    assert "vecchio.sf2" not in midi._SYNTH and finto.chiusi == [in_uso[1]]
+    # Il banco ripreso torna a tenere i suoi synth in scorta.
+    ripreso = midi._prendi_il_synth("vecchio.sf2")
+    midi._rendi_il_synth("vecchio.sf2", ripreso)
+    assert midi._SYNTH["vecchio.sf2"] == [ripreso]
+    midi.svuota_la_scorta()

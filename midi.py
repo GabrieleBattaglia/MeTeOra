@@ -1,6 +1,6 @@
 # MeTeOra, i MIDI: FluidSynth con un banco di suoni General MIDI, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file. Nella 3.31.60 la ricerca dei banchi avvisa a tempo, ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI secondi. Nella 3.31.73 apri_flusso con sid.flusso_condiviso.
+# 03/10/2026: nasce con la tappa 8 (issue 16). Nella 1.67.4 solo i banchi General MIDI, e la cartella dei temporanei saltata. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.1.0 lo scaricamento di un banco qualunque, con l'impronta git, per i componenti aggiuntivi. Nella 3.31.22 un MIDI che FluidSynth non sa leggere da' errore invece del silenzio. Nella 3.31.27 lo scaricamento con scarica di GBUtils, e i banchi scaricati sul file. Nella 3.31.60 la ricerca dei banchi avvisa a tempo, ogni INTERVALLO_DELLA_RICERCA_DEI_BANCHI secondi. Nella 3.31.73 apri_flusso con sid.flusso_condiviso. Nella 3.31.74 il synth del banco lasciato si chiude.
 
 """I MIDI di MeTeOra (tappa 8, issue 16).
 
@@ -369,15 +369,42 @@ def _fluid():
 _SYNTH = {}
 _SYNTH_BLOCCO = threading.Lock()
 _SYNTH_TENUTI = 2
+# I banchi dei synth in uso, quanti per banco, e i banchi lasciati da
+# svuota_la_scorta e non piu' presi: un synth in uso di un banco lasciato,
+# alla fine del suo brano, si chiude invece di tornare in scorta, dove
+# restava fino al prossimo cambio di banco (3.31.74, rilievo R79).
+_IN_USO = {}
+_LASCIATI = set()
 
 
 def _prendi_il_synth(banco):
     """(settings, synth) con il banco caricato, dalla scorta o nuovo.
     OSError se il banco non si carica."""
     with _SYNTH_BLOCCO:
+        _LASCIATI.discard(banco)
+        _IN_USO[banco] = _IN_USO.get(banco, 0) + 1
         scorta = _SYNTH.get(banco)
         if scorta:
             return scorta.pop()
+    try:
+        return _nuovo_synth(banco)
+    except BaseException:
+        with _SYNTH_BLOCCO:
+            _non_piu_in_uso(banco)
+        raise
+
+
+def _non_piu_in_uso(banco):
+    """Un synth del banco non e' piu' in uso: da chiamare con il lucchetto."""
+    rimasti = _IN_USO.get(banco, 0) - 1
+    if rimasti > 0:
+        _IN_USO[banco] = rimasti
+    else:
+        _IN_USO.pop(banco, None)
+
+
+def _nuovo_synth(banco):
+    """(settings, synth) nuovi con il banco caricato; OSError se non si carica."""
     fs = _fluid()
     settings = fs.new_fluid_settings()
     fs.fluid_settings_setnum(settings, b"synth.sample-rate", float(sid.FREQUENZA))
@@ -396,10 +423,12 @@ def _rendi_il_synth(banco, coppia):
     """Rimette il synth nella scorta del suo banco, azzerato, o lo chiude."""
     _fluid().fluid_synth_system_reset(coppia[1])
     with _SYNTH_BLOCCO:
-        scorta = _SYNTH.setdefault(banco, [])
-        if len(scorta) < _SYNTH_TENUTI:
-            scorta.append(coppia)
-            return
+        _non_piu_in_uso(banco)
+        if banco not in _LASCIATI:
+            scorta = _SYNTH.setdefault(banco, [])
+            if len(scorta) < _SYNTH_TENUTI:
+                scorta.append(coppia)
+                return
     _chiudi_il_synth(coppia)
 
 
@@ -416,6 +445,7 @@ def svuota_la_scorta(tranne=None):
         da_chiudere = [coppia for banco, scorta in _SYNTH.items() if banco != tranne for coppia in scorta]
         for banco in [b for b in _SYNTH if b != tranne]:
             del _SYNTH[banco]
+        _LASCIATI.update(b for b in _IN_USO if b != tranne)
     for coppia in da_chiudere:
         _chiudi_il_synth(coppia)
 
