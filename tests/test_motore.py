@@ -1462,7 +1462,7 @@ def test_il_sottotitolo_che_sposta_solo_la_riga_vuota_non_si_ridice(avvisi):
         m._sottotitolo(lettore, "sub-text", " \nCaruso")
         assert detti[-1] == " \nCaruso"
         # Lo stesso nel lettore ombra dello speaker.
-        ombra = types.SimpleNamespace(_testo=None, _nuovo=False, numero=1, _al_testo=lambda _numero, testo: detti.append(testo))
+        ombra = types.SimpleNamespace(ritornelli=modulo._Ritornelli(), numero=1, _al_testo=lambda _numero, testo: detti.append(testo))
         detti.clear()
         for testo in (" \nfeci ma veramente", "feci ma veramente\n", "feci ma veramente\ncosì e poi"):
             modulo._Ombra._sottotitolo(ombra, "sub-text", testo)
@@ -2109,7 +2109,8 @@ def test_dopo_un_salto_l_ombra_ridice_il_sottotitolo():
     detti = []
     comandi = []
     mpv_finto = types.SimpleNamespace(pause=False, seeking=False, time_pos=12.1, command_async=lambda *argomenti: comandi.append(argomenti))
-    ombra = types.SimpleNamespace(pronto=True, mpv=mpv_finto, _testo="Caruso\n", _nuovo=False, numero=1, _al_testo=lambda _numero, testo: detti.append(testo))
+    ombra = types.SimpleNamespace(pronto=True, mpv=mpv_finto, ritornelli=modulo._Ritornelli(), numero=1, _al_testo=lambda _numero, testo: detti.append(testo))
+    ombra.ritornelli.testo = "Caruso\n"
     # Vicina allo speaker non salta, e la riga spostata non si ridice.
     modulo._Ombra.segui(ombra, 12.0, False)
     modulo._Ombra._sottotitolo(ombra, "sub-text", " \nCaruso")
@@ -2117,7 +2118,7 @@ def test_dopo_un_salto_l_ombra_ridice_il_sottotitolo():
     # Scostata piu' di SCARTO_DELL_OMBRA salta, e la riga si dice.
     mpv_finto.time_pos = 12.0 + modulo.SCARTO_DELL_OMBRA + 1.0
     modulo._Ombra.segui(ombra, 12.0, False)
-    assert comandi == [("seek", "12.000", "absolute+exact")] and ombra._testo is None
+    assert comandi == [("seek", "12.000", "absolute+exact")] and ombra.ritornelli.testo is None
     modulo._Ombra._sottotitolo(ombra, "sub-text", "Caruso\n")
     assert detti == ["Caruso\n"]
 
@@ -2674,3 +2675,23 @@ def test_un_avviso_che_solleva_non_ferma_il_sorvegliante(monkeypatch):
         assert scritte and "avviso rotto" in scritte[0]
     finally:
         m.chiudi()
+
+
+def test_le_parti_comuni_dei_lettori_in_un_posto_solo():
+    # Rilievo R78: i ritornelli dei sottotitoli, le opzioni di loadfile,
+    # l'avanzamento di sfumature e cali e la coda dei brani resi in RAM.
+    import inspect
+
+    import chip
+    import midi
+
+    ritornelli = modulo._Ritornelli()
+    assert ritornelli.testo_arrivato("Caruso") and ritornelli.inizio_arrivato(1.0) is None
+    assert ritornelli.inizio_arrivato(1.0 + modulo.RIPETIZIONE_MINIMA) == "Caruso"
+    assert modulo._opzioni_di_loadfile({"start": "1.000", "pause": "yes"}) == "start=1.000,pause=yes"
+    assert issubclass(modulo._Sfumatura, modulo._Avanzamento) and issubclass(modulo._Calo, modulo._Avanzamento)
+    assert "avanzamento" not in vars(modulo._Sfumatura) and "avanzamento" not in vars(modulo._Calo)
+    sorgente = inspect.getsource(modulo)
+    assert sorgente.count("for chiave, valore in") == 1 and sorgente.count("mpv.ShutdownError, SystemError") == 1
+    for classe in (midi.BranoMidi, chip.BranoChip):
+        assert "threading.Thread" not in inspect.getsource(classe.__init__)

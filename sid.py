@@ -1,6 +1,6 @@
 # MeTeOra, i SID: emulazione in tempo reale su sidshim.dll, resa in RAM, senza disco.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa. Nella 3.31.3 il file lo legge Python e sidshim riceve i byte; con una sidshim.dll di prima, il percorso nella pagina ANSI. Nella 3.31.21 il cancel del flusso, per i SID, i MIDI e le console. Nella 3.31.73 flusso_condiviso e le risorse chiuse negli errori.
+# 30/09/2026: passa dai prototipi al programma con la tappa 1. Nella 1.61.1 il riscaldamento, per il primo SID. Nella 1.62.0 l'attesa di un punto non ancora reso. Nella 1.62.2 apri_flusso, con la resa condivisa. Nella 3.31.3 il file lo legge Python e sidshim riceve i byte; con una sidshim.dll di prima, il percorso nella pagina ANSI. Nella 3.31.21 il cancel del flusso, per i SID, i MIDI e le console. Nella 3.31.73 flusso_condiviso e le risorse chiuse negli errori. Nella 3.31.77 _avvia_la_resa.
 
 """Motore SID in tempo reale su sidshim.dll: rendering a blocchi in RAM, senza disco."""
 import ctypes
@@ -109,11 +109,16 @@ class BranoSid:
             _dll.sid_chiudi(self._h)
             self._h = None
             raise OSError(errore.decode("latin-1"))
-        self.pronti = 0
+        self._avvia_la_resa("MeTeOra, resa del SID")
+
+    def _avvia_la_resa(self, nome_del_filo, pronti=0):
+        """La coda dei costruttori, per i SID, i MIDI e le console: lo stato
+        della resa e il filo che la fa (3.31.77, rilievo R78)."""
+        self.pronti = pronti
         self._fermo = False
         self._condizione = threading.Condition()
         self._partenza = time.perf_counter()
-        self._filo = threading.Thread(target=self._lavora, daemon=True)
+        self._filo = threading.Thread(target=self._lavora, name=nome_del_filo, daemon=True)
         self._filo.start()
 
     def secondi_pronti(self):

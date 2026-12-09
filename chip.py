@@ -25,7 +25,6 @@ import contextlib
 import ctypes
 import os
 import threading
-import time
 import zlib
 
 import numpy as np
@@ -246,12 +245,7 @@ class BranoChip(sid.BranoSid):
             # Senza questa chiamata libgme non sfuma: un -1 farebbe sfumare
             # il brano dal primo istante.
             gme.gme_set_fade_msecs(self._emu, inizio_della_dissolvenza, dissolvenza)
-        self.pronti = 0
-        self._fermo = False
-        self._condizione = threading.Condition()
-        self._partenza = time.perf_counter()
-        self._filo = threading.Thread(target=self._lavora, name="MeTeOra, resa della console", daemon=True)
-        self._filo.start()
+        self._avvia_la_resa("MeTeOra, resa della console")
 
     def _lavora(self):
         gme = _gme()

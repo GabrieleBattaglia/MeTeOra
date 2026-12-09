@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.77] - 2026-12-09
+
+- Le parti che i lettori avevano in copia stanno ora in un posto solo: i ritornelli dei sottotitoli, cioè il testo che sposta solo le righe vuote e il testo uguale che si ridice, comuni ai lettori e all'ombra dello speaker; le opzioni con cui si apre un brano, scritte in quattro punti; l'avanzamento comune alla sfumatura incrociata e alla dissolvenza di stop, pausa e ripresa; gli errori di una libmpv che si chiude, elencati in tre punti; e l'avvio della resa dei SID, dei MIDI e della musica delle console. La condivisione della resa fra più flussi l'aveva già unita la 3.31.73. Per chi usa MeTeOra non cambia niente: una correzione futura arriva a tutti i fratelli insieme, e non a uno solo. È il rilievo R78 della revisione 1 del codice.
+- La prova è in tests/test_motore.py: sul codice di prima falliva.
+
 ## [3.31.76] - 2026-12-09
 
 - Con la dissolvenza accesa, MeTeOra non controlla più la fine del brano 50 volte al secondo per tutto il brano, anche in pausa tutta la notte: lontano dalla fine guarda a metà del tempo che manca, al massimo una volta al secondo, e in pausa una volta al secondo; un salto, una pausa, un brano nuovo o la velocità cambiata lo fanno guardare subito. Vicino alla fine e durante le sfumature il passo resta quello di prima. E se un avviso del controllo solleva un errore, finisce nel registro e il controllo va avanti: prima si fermava, e per il resto della sessione non c'erano più sfumature. È il rilievo R81 della revisione 1 del codice.

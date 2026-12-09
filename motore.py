@@ -1,6 +1,6 @@
 # MeTeOra, il motore di riproduzione: libmpv, e i SID in tempo reale.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1, dai prototipi della tappa 0. Nella 1.51.0 la scheda audio della musica, letta e scelta. Nella 1.55.0 due lettori, velocita', tono, equalizzatore e dissolvenza incrociata (tappa 4, issue 15); nella 1.55.1 i comandi ai lettori diventano asincroni, e a fine brano la finestra non aspetta piu' il mezzo secondo in cui mpv svuota l'uscita. Nella 1.58.0 stop, pausa, ripresa, X da capo e marker sfumano con la dissolvenza accesa; nella 1.58.4 le discese arrivano allo zero prima di fermarsi. Nella 1.61.1 i SID partono prima. Nella 1.62.0 attesa_del_sid. Nella 1.62.2 due lettori sullo stesso SID ne condividono la resa. Nella 1.62.4 OPZIONI_DI_BASE, anche per la sonda dello schedario. Nella 1.63.0 il video in una finestra, le tracce e i sottotitoli (tappa 7). Nella 1.65.0 i MIDI resi da FluidSynth (tappa 8). Nella 1.66.0 la musica delle console con libgme. Nella 1.67.0 il file lasciato o rinominato per Rinomina file. Nella 1.82.0 il testo del karaoke come traccia in memoria, senza i .lrc caricati da mpv, e due sottotitoli uguali di fila detti tutti e due. Nella 1.83.0 il tempo che resta al sottotitolo, per la barra braille a blocchi. Nella 1.83.3 la durata vera di Musepack e DSF, da mutagen. Nella 1.93.0 i capitoli che libmpv vede. Nella 1.95.0 l'attenuazione, per la sfumatura del timer di spegnimento. Nella 1.96.0 il volume uniforme con ReplayGain. Nella 1.96.11 suona con a_volume_pieno. Nella 1.102.2 (issue 22) il ricampionamento con soxr, le bande compensate, il preamplificatore nella catena e il volume oltre 100 con il limitatore. Nella 1.102.3 rubberband quando velocita' o tono sono cambiati, con il tono fatto da lui (issue 20). Nella 1.116.0 alle_uscite, quando cambiano le uscite audio di mpv, e all_uscita_persa, quando il brano si ferma perche' l'uscita non si apre piu'. Nella 1.117.0 il lettore lontano, uno speaker Cast al posto delle schede, e converti_in_flac. Nella 2.7.0 sorgente_wav e passaggio_in_pcm, il WAV in RAM al posto del FLAC su disco. Nella 2.7.4 il WAV in RAM sempre a 16 bit, che lo speaker suona bene anche a 96 kHz. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 gli indirizzi in rete: il flusso di yt-dlp, con le intestazioni e l'audio a parte, anche per lo speaker. Nella 3.3.0 le dirette senza durata, riconosciute anche da sole, e il titolo in onda dai metadati ICY. Nella 3.5.0 caratteristiche(), per le registrazioni che si adattano alla sorgente. Nella 3.8.0 i sottotitoli dei siti, con sub-files. Nella 3.11.0 le dirette HTTP lette da diretta.py, con il protocollo diretta://, il titolo in onda da li' e il ripiego su libmpv. Nella 3.17.0 il testo del karaoke anche con lo speaker Cast, seguito dalla sua posizione. Nella 3.18.0 i blocchi del karaoke per la vista a tutto schermo. Nella 3.19.0 il lettore ombra dello speaker, per i sottotitoli dei video. Nella 3.26.9 i flussi dei siti chiesti a pezzi, il flusso rinnovato dal convertitore dello speaker, la posizione attesa dello speaker per la finestra e la chiusura che aspetta lo stop allo speaker. Nella 3.26.14 i sottotitoli dei siti con lo speaker letti dal loro file, le tracce dei siti aggiunte una alla volta sul PC, e il sottotitolo che sposta solo la riga vuota non si ridice. Nella 3.26.24 i sottotitoli dei siti con lo speaker dopo il rinnovo del flusso, il rinnovo con il video, e l'uscita che aspetta anche gli speaker lasciati. Nella 3.26.25 la fine anticipata di un file del disco o della rete, ripreso dal punto. Nella 3.28.0 il testo letto dai video karaoke anche per gli indirizzi e per l'ombra dello speaker. Nella 3.30.3 alle_tracce_lontane, l'avviso delle tracce dello speaker e del lettore ombra, che non dice che lo speaker ha aperto il brano. Nella 3.31.22 i flussi resi in RAM che non si aprono arrivano a python-mpv come ValueError. Nella 3.31.76 il sorvegliante con il passo lungo e gli avvisi protetti.
+# 30/09/2026: nasce con la tappa 1, dai prototipi della tappa 0. Nella 1.51.0 la scheda audio della musica, letta e scelta. Nella 1.55.0 due lettori, velocita', tono, equalizzatore e dissolvenza incrociata (tappa 4, issue 15); nella 1.55.1 i comandi ai lettori diventano asincroni, e a fine brano la finestra non aspetta piu' il mezzo secondo in cui mpv svuota l'uscita. Nella 1.58.0 stop, pausa, ripresa, X da capo e marker sfumano con la dissolvenza accesa; nella 1.58.4 le discese arrivano allo zero prima di fermarsi. Nella 1.61.1 i SID partono prima. Nella 1.62.0 attesa_del_sid. Nella 1.62.2 due lettori sullo stesso SID ne condividono la resa. Nella 1.62.4 OPZIONI_DI_BASE, anche per la sonda dello schedario. Nella 1.63.0 il video in una finestra, le tracce e i sottotitoli (tappa 7). Nella 1.65.0 i MIDI resi da FluidSynth (tappa 8). Nella 1.66.0 la musica delle console con libgme. Nella 1.67.0 il file lasciato o rinominato per Rinomina file. Nella 1.82.0 il testo del karaoke come traccia in memoria, senza i .lrc caricati da mpv, e due sottotitoli uguali di fila detti tutti e due. Nella 1.83.0 il tempo che resta al sottotitolo, per la barra braille a blocchi. Nella 1.83.3 la durata vera di Musepack e DSF, da mutagen. Nella 1.93.0 i capitoli che libmpv vede. Nella 1.95.0 l'attenuazione, per la sfumatura del timer di spegnimento. Nella 1.96.0 il volume uniforme con ReplayGain. Nella 1.96.11 suona con a_volume_pieno. Nella 1.102.2 (issue 22) il ricampionamento con soxr, le bande compensate, il preamplificatore nella catena e il volume oltre 100 con il limitatore. Nella 1.102.3 rubberband quando velocita' o tono sono cambiati, con il tono fatto da lui (issue 20). Nella 1.116.0 alle_uscite, quando cambiano le uscite audio di mpv, e all_uscita_persa, quando il brano si ferma perche' l'uscita non si apre piu'. Nella 1.117.0 il lettore lontano, uno speaker Cast al posto delle schede, e converti_in_flac. Nella 2.7.0 sorgente_wav e passaggio_in_pcm, il WAV in RAM al posto del FLAC su disco. Nella 2.7.4 il WAV in RAM sempre a 16 bit, che lo speaker suona bene anche a 96 kHz. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 gli indirizzi in rete: il flusso di yt-dlp, con le intestazioni e l'audio a parte, anche per lo speaker. Nella 3.3.0 le dirette senza durata, riconosciute anche da sole, e il titolo in onda dai metadati ICY. Nella 3.5.0 caratteristiche(), per le registrazioni che si adattano alla sorgente. Nella 3.8.0 i sottotitoli dei siti, con sub-files. Nella 3.11.0 le dirette HTTP lette da diretta.py, con il protocollo diretta://, il titolo in onda da li' e il ripiego su libmpv. Nella 3.17.0 il testo del karaoke anche con lo speaker Cast, seguito dalla sua posizione. Nella 3.18.0 i blocchi del karaoke per la vista a tutto schermo. Nella 3.19.0 il lettore ombra dello speaker, per i sottotitoli dei video. Nella 3.26.9 i flussi dei siti chiesti a pezzi, il flusso rinnovato dal convertitore dello speaker, la posizione attesa dello speaker per la finestra e la chiusura che aspetta lo stop allo speaker. Nella 3.26.14 i sottotitoli dei siti con lo speaker letti dal loro file, le tracce dei siti aggiunte una alla volta sul PC, e il sottotitolo che sposta solo la riga vuota non si ridice. Nella 3.26.24 i sottotitoli dei siti con lo speaker dopo il rinnovo del flusso, il rinnovo con il video, e l'uscita che aspetta anche gli speaker lasciati. Nella 3.26.25 la fine anticipata di un file del disco o della rete, ripreso dal punto. Nella 3.28.0 il testo letto dai video karaoke anche per gli indirizzi e per l'ombra dello speaker. Nella 3.30.3 alle_tracce_lontane, l'avviso delle tracce dello speaker e del lettore ombra, che non dice che lo speaker ha aperto il brano. Nella 3.31.22 i flussi resi in RAM che non si aprono arrivano a python-mpv come ValueError. Nella 3.31.76 il sorvegliante con il passo lungo e gli avvisi protetti. Nella 3.31.77 _Ritornelli, _Avanzamento, _opzioni_di_loadfile ed ERRORI_DI_LIBMPV.
 
 """Due lettori libmpv per tutti i formati.
 
@@ -590,12 +590,9 @@ class _Lettore:
         self.durata_vera = None
         self.karaoke_in_volo = False
         self.karaoke_da_rifare = False
-        # L'ultimo sottotitolo di testo visto, se e' arrivato dopo l'ultimo
-        # inizio, e l'ultimo inizio: servono a ridire due sottotitoli uguali
-        # di fila (1.82.0).
-        self.testo_visto = None
-        self.testo_nuovo = False
-        self.inizio_visto = None
+        # L'ultimo sottotitolo di testo visto e l'ultimo inizio: servono a
+        # ridire due sottotitoli uguali di fila (1.82.0).
+        self.ritornelli = _Ritornelli()
 
     def _apri_la_diretta(self, uri):
         """Una diretta letta da MeTeOra (3.11.0); il titolo in onda arriva dai
@@ -649,7 +646,7 @@ class _Lettore:
         self.dal_vivo, self.titolo_in_onda = brano.dal_vivo, None
         self.formato_imposto = brano.opzioni.get("demuxer-lavf-format")
         self.karaoke_in_volo = self.karaoke_da_rifare = False
-        self.testo_visto, self.testo_nuovo, self.inizio_visto = None, False, None
+        self.ritornelli = _Ritornelli()
         self.sottobrano, self.sottobrani = brano.sottobrano, brano.sottobrani
         self.voce = None
         self.pronto = self.finito = False
@@ -661,7 +658,7 @@ class _Lettore:
         self.imposta("volume", volume)
         self.imposta("af", af)
         self._metti_le_liste(brano)
-        opzioni = ",".join(f"{chiave}={valore}" for chiave, valore in brano.opzioni.items())
+        opzioni = _opzioni_di_loadfile(brano.opzioni)
         self.diretta = brano.indirizzo.startswith(f"{diretta.SCHEMA}://")
         self.indirizzo_vero = diretta.indirizzo_vero(brano.indirizzo) if self.diretta else None
         self.opzioni_caricate = opzioni
@@ -761,8 +758,8 @@ class _Ombra:
         self.numero = None
         self.pronto = False
         self._al_testo, self._al_caricamento = al_testo, al_caricamento
-        self._testo = self._inizio = self._karaoke = None
-        self._nuovo = False
+        self._karaoke = None
+        self.ritornelli = _Ritornelli()
         self.mpv = mpv.MPV(**{**OPZIONI_DI_BASE, "ao": "null", "keep_open": "yes", "mute": True})
         # I .lrc li legge karaoke.py, come per i lettori.
         with contextlib.suppress(Exception):
@@ -776,8 +773,7 @@ class _Ombra:
         dello speaker; karaoke_del_brano, (testo SubRip, titolo), diventa la
         sua traccia del karaoke, come per i lettori."""
         self.numero, self.pronto = numero, False
-        self._testo = self._inizio = None
-        self._nuovo = False
+        self.ritornelli = _Ritornelli()
         self._karaoke = karaoke_del_brano
         # I sottotitoli dei siti non passano piu' dall'ombra, che riscaricava
         # tutto l'audio: li legge dal loro file _sottotitoli_allo_speaker
@@ -789,7 +785,7 @@ class _Ombra:
         opzioni = dict(brano.opzioni)
         if posizione:
             opzioni["start"] = f"{posizione:.3f}"
-        self.mpv.command("loadfile", brano.indirizzo, "replace", "-1", ",".join(f"{chiave}={valore}" for chiave, valore in opzioni.items()))
+        self.mpv.command("loadfile", brano.indirizzo, "replace", "-1", _opzioni_di_loadfile(opzioni))
 
     def _evento(self, evento):
         if evento.event_id.value != mpv.MpvEventID.FILE_LOADED or self.numero is None:
@@ -814,7 +810,7 @@ class _Ombra:
             mia = self.mpv.time_pos
             if mia is None or abs(mia - posizione) > SCARTO_DELL_OMBRA:
                 # Come nei lettori: dopo un salto il sottotitolo si dice sempre.
-                self._testo = None
+                self.ritornelli.testo = None
                 self.mpv.command_async("seek", f"{posizione:.3f}", "absolute+exact")
         except Exception:  # noqa: BLE001 - una libmpv che cambia brano intanto
             return
@@ -822,19 +818,12 @@ class _Ombra:
     def _sottotitolo(self, _nome, testo):
         """Come nei lettori: non quello che sposta solo le righe vuote
         (Gabriele, 15 novembre 2026)."""
-        spostato = _solo_spostato(testo, self._testo)
-        self._testo, self._nuovo = testo, True
-        if testo and not spostato and self.numero is not None:
+        if self.ritornelli.testo_arrivato(testo) and self.numero is not None:
             self._al_testo(self.numero, testo)
 
     def _inizio_del_sottotitolo(self, _nome, inizio):
         """Un sottotitolo uguale al precedente si ridice, come nei lettori."""
-        ripeti = None
-        if inizio is not None:
-            if not self._nuovo and self._inizio is not None and inizio - self._inizio >= RIPETIZIONE_MINIMA:
-                ripeti = self._testo
-            self._inizio = inizio
-        self._nuovo = False
+        ripeti = self.ritornelli.inizio_arrivato(inizio)
         if ripeti and self.numero is not None:
             self._al_testo(self.numero, ripeti)
 
@@ -873,29 +862,77 @@ class _Ombra:
         self.mpv.terminate()
 
 
-class _Sfumatura:
+def _opzioni_di_loadfile(opzioni):
+    """Le opzioni di un brano come le vuole loadfile: chiave=valore, divise
+    da virgole (3.31.77, rilievo R78)."""
+    return ",".join(f"{chiave}={valore}" for chiave, valore in opzioni.items())
+
+
+# Le eccezioni di una libmpv che si chiude, o che cambia brano, mentre la si
+# legge (3.31.77, rilievo R78).
+ERRORI_DI_LIBMPV = (mpv.ShutdownError, SystemError, RuntimeError, ValueError, TypeError, AttributeError)
+
+
+class _Ritornelli:
+    """Il sottotitolo di testo visto e il suo inizio, per i lettori e per
+    l'ombra dello speaker: il testo che sposta solo le righe vuote non si
+    dice, e un testo uguale al precedente, cominciato almeno
+    RIPETIZIONE_MINIMA secondi dopo, si ridice (1.82.0; in una classe sola
+    dalla 3.31.77, rilievo R78). nuovo e' vero se il testo e' arrivato dopo
+    l'ultimo inizio."""
+
+    def __init__(self):
+        self.testo, self.nuovo, self.inizio = None, False, None
+
+    def testo_arrivato(self, testo):
+        """sub-text: vero se il testo va detto."""
+        spostato = _solo_spostato(testo, self.testo)
+        self.testo, self.nuovo = testo, True
+        return bool(testo) and not spostato
+
+    def inizio_arrivato(self, inizio):
+        """sub-start: il testo da ridire, o None."""
+        ripeti = None
+        if inizio is not None:
+            if not self.nuovo and self.inizio is not None and inizio - self.inizio >= RIPETIZIONE_MINIMA:
+                ripeti = self.testo
+            self.inizio = inizio
+        self.nuovo = False
+        return ripeti
+
+
+class _Avanzamento:
+    """Cio' che la sfumatura e il calo hanno in comune: la durata, decisa alla
+    prima lettura, il tempo trascorso e l'ultima posizione letta (3.31.77,
+    rilievo R78)."""
+
+    def __init__(self, ampiezza):
+        self.ampiezza = ampiezza
+        self.durata = None
+        self.trascorso = 0.0
+        self.ultima = None
+
+    def avanzamento(self):
+        if self.durata is None:
+            return 0.0
+        return 1.0 if self.durata <= 0 else min(1.0, self.trascorso / self.durata)
+
+
+class _Sfumatura(_Avanzamento):
     """Una dissolvenza in corso fra chi esce e chi entra. L'avanzamento si
     misura sulla posizione di chi entra, divisa per la velocita': la pausa
     la ferma, e un brano che tarda a partire non la fa cominciare. La durata
     si decide quando chi entra comincia a suonare."""
 
     def __init__(self, uscente, entrante, ampiezza=1.0):
-        self.uscente = uscente
-        self.entrante = entrante
         # L'ampiezza di chi esce quando la sfumatura comincia: 1, oppure meno
         # se usciva gia' da un'altra sfumatura.
-        self.ampiezza = ampiezza
-        self.durata = None
-        self.trascorso = 0.0
-        self.ultima = None
+        super().__init__(ampiezza)
+        self.uscente = uscente
+        self.entrante = entrante
         # Vero quando un passo ha gia' scritto la voce a zero per chi esce:
         # vedi _passo.
         self.zittita = False
-
-    def avanzamento(self):
-        if self.durata is None:
-            return 0.0
-        return 1.0 if self.durata <= 0 else min(1.0, self.trascorso / self.durata)
 
     def ampiezze(self):
         """Le ampiezze di chi esce e di chi entra, a potenza costante."""
@@ -903,7 +940,7 @@ class _Sfumatura:
         return self.ampiezza * math.cos(angolo), math.sin(angolo)
 
 
-class _Calo:
+class _Calo(_Avanzamento):
     """La voce di un lettore solo che scende fino al silenzio, o sale dal
     silenzio, con la dissolvenza accesa: per lo stop, la pausa e la ripresa
     (Gabriele, 2 ottobre 2026). Come la sfumatura, l'avanzamento si misura
@@ -911,22 +948,14 @@ class _Calo:
     alla prima lettura: la dissolvenza, ma non oltre cio' che resta al brano."""
 
     def __init__(self, lettore, sale, ampiezza):
-        self.lettore = lettore
-        self.sale = sale
         # L'ampiezza da cui parte: 1 a piena voce, 0 dalla pausa, o quella a
         # cui era arrivato un altro calo interrotto.
-        self.ampiezza = ampiezza
-        self.durata = None
-        self.trascorso = 0.0
-        self.ultima = None
+        super().__init__(ampiezza)
+        self.lettore = lettore
+        self.sale = sale
         # Vero quando un passo ha gia' scritto la voce a zero: vedi
         # _passo_dei_cali.
         self.zittito = False
-
-    def avanzamento(self):
-        if self.durata is None:
-            return 0.0
-        return 1.0 if self.durata <= 0 else min(1.0, self.trascorso / self.durata)
 
     def ampiezza_ora(self):
         angolo = self.avanzamento() * math.pi / 2
@@ -1518,8 +1547,7 @@ class Motore:
             pronto = threading.Event()
             lettore.register_event_callback(lambda evento: pronto.set() if evento.event_id.value in (
                 mpv.MpvEventID.FILE_LOADED, mpv.MpvEventID.END_FILE) else None)
-            opzioni = ",".join(f"{chiave}={valore}" for chiave, valore in brano.opzioni.items())
-            lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", opzioni)
+            lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", _opzioni_di_loadfile(brano.opzioni))
             pronto.wait(ATTESA_DELLA_DURATA)
             durata = float(lettore.duration) if lettore.duration else None
             # Una diretta, un flusso di rete che non si salta, come un MP3 di
@@ -1573,8 +1601,7 @@ class Motore:
             lettore.register_stream_protocol("chip", _apri_chip)
             lettore.register_stream_protocol("midi", apri_midi)
             lettore.register_event_callback(lambda evento: alla_fine() if evento.event_id.value == mpv.MpvEventID.END_FILE else None)
-            opzioni = ",".join(f"{chiave}={valore}" for chiave, valore in brano.opzioni.items())
-            lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", opzioni)
+            lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", _opzioni_di_loadfile(brano.opzioni))
         except Exception:
             lettore.terminate()
             raise
@@ -1886,7 +1913,7 @@ class Motore:
             self._attivo.imposta("af", self._catena())
             # Dopo un salto il sottotitolo di adesso si dice sempre, anche se
             # ha le righe di quello visto prima (_solo_spostato).
-            self._attivo.testo_visto = None
+            self._attivo.ritornelli.testo = None
             self._attivo.comando("seek", str(secondi), riferimento, "exact")
             self._cambiato()
 
@@ -1933,9 +1960,8 @@ class Motore:
         with self._blocco:
             if self._chiuso or lettore is not self._attivo:
                 return
-            spostato = _solo_spostato(testo, lettore.testo_visto)
-            lettore.testo_visto, lettore.testo_nuovo = testo, True
-        if testo and not spostato and self._ai_sottotitoli is not None:
+            da_dire = lettore.ritornelli.testo_arrivato(testo)
+        if da_dire and self._ai_sottotitoli is not None:
             self._ai_sottotitoli(testo)
 
     def _sottotitolo_a_immagini(self, lettore, _nome, inizio):
@@ -1950,12 +1976,7 @@ class Motore:
         with self._blocco:
             if self._chiuso or lettore is not self._attivo:
                 return
-            ripeti = None
-            if inizio is not None:
-                if not lettore.testo_nuovo and lettore.inizio_visto is not None and inizio - lettore.inizio_visto >= RIPETIZIONE_MINIMA:
-                    ripeti = lettore.testo_visto
-                lettore.inizio_visto = inizio
-            lettore.testo_nuovo = False
+            ripeti = lettore.ritornelli.inizio_arrivato(inizio)
         if inizio is not None and self._ai_sottotitoli_a_immagini is not None:
             self._ai_sottotitoli_a_immagini()
         if ripeti and self._ai_sottotitoli is not None:
@@ -2119,7 +2140,7 @@ class Motore:
         if stesso:
             try:
                 tracce = lettore.mpv.track_list or []
-            except (mpv.ShutdownError, SystemError, RuntimeError, ValueError, TypeError, AttributeError):
+            except ERRORI_DI_LIBMPV:
                 tracce = []
             mie = [t for t in tracce if t.get("type") == "sub" and (t.get("title") or "").startswith(karaoke.TITOLO)]
             with self._blocco:
@@ -2252,7 +2273,7 @@ class Motore:
                 return None
         try:
             elenco = lettore.mpv.track_list or []
-        except (mpv.ShutdownError, SystemError, RuntimeError, ValueError, TypeError, AttributeError):
+        except ERRORI_DI_LIBMPV:
             return None
         tracce = {"video": False, "audio": [], "sub": []}
         for traccia in elenco:
@@ -2807,7 +2828,7 @@ class Motore:
             for lettore in da_leggere:
                 try:
                     letture[lettore] = lettore.leggi()
-                except (mpv.ShutdownError, SystemError, RuntimeError, ValueError, TypeError, AttributeError):
+                except ERRORI_DI_LIBMPV:
                     letture[lettore] = (None, None)
             avvisi = []
             with self._blocco:

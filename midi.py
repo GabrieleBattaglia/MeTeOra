@@ -494,12 +494,7 @@ class BranoMidi(sid.BranoSid):
         if fs.fluid_player_get_status(self._player) != _SUONA and fs.fluid_player_get_total_ticks(self._player) <= 0:
             fs.fluid_player_stop(self._player)
             self._lascia_il_player(percorso)
-        self.pronti = primo
-        self._fermo = False
-        self._condizione = threading.Condition()
-        self._partenza = time.perf_counter()
-        self._filo = threading.Thread(target=self._lavora, name="MeTeOra, resa del MIDI", daemon=True)
-        self._filo.start()
+        self._avvia_la_resa("MeTeOra, resa del MIDI", primo)
 
     def _lascia_il_player(self, percorso):
         """Il MIDI non si apre: il player si chiude, il synth torna alla
