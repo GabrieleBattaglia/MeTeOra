@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.108] - 2026-12-09
+
+- Nel codice del karaoke il commento sul limite di lettura dice quello che il programma fa: di un file troppo grande legge l'inizio. Nessun cambiamento per chi usa MeTeOra. È il rilievo R117 della revisione 1 del codice.
+
 ## [3.31.107] - 2026-12-09
 
 - I registri preparati per il PUB tolgono anche il nome della cartella del profilo di Windows, lungo e corto, quando è diverso dal nome dell'utente, come succede dopo aver cambiato il nome dell'account. È il rilievo R115 della revisione 1 del codice.

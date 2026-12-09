@@ -1,6 +1,6 @@
 # MeTeOra, i testi del karaoke: MIDI e .kar, .lrc accanto al brano, SYLT dei tag ID3, fatti traccia di sottotitoli.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.82.0, per la tappa 10, punto e. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.17.0 Seguito, il testo detto seguendo la posizione dello speaker Cast. Nella 3.18.0 i blocchi del Seguito, per la vista del karaoke. Nella 3.26.14 il Seguito con i blocchi pronti, per i sottotitoli dei siti con lo speaker. Nella 3.28.0 la fonte dal video, i testi della cartella Testi (issue 51).
+# 04/10/2026: nasce con la 1.82.0, per la tappa 10, punto e. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.17.0 Seguito, il testo detto seguendo la posizione dello speaker Cast. Nella 3.18.0 i blocchi del Seguito, per la vista del karaoke. Nella 3.26.14 il Seguito con i blocchi pronti, per i sottotitoli dei siti con lo speaker. Nella 3.28.0 la fonte dal video, i testi della cartella Testi (issue 51). Nella 3.31.108 il commento del limite di lettura allineato.
 
 """I testi a tempo del karaoke (tappa 10, punto e).
 
@@ -50,7 +50,8 @@ MODI = ("riga", "strofa")
 DURATA_DELL_ULTIMA = 10.0
 # La durata minima di un blocco della traccia, in secondi.
 DURATA_MINIMA = 0.05
-# Un MIDI o un .lrc piu' grande non si legge.
+# Di un MIDI o di un .lrc si leggono al piu' questi byte, i primi: il resto
+# di un file piu' grande si ignora (3.31.108, rilievo R117).
 DIMENSIONE_MASSIMA = 16 << 20
 # Un MIDI con meno righe non ha un testo da karaoke: e' l'avviso del
 # copyright, o il titolo, messo fra le parole.
