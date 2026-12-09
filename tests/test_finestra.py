@@ -1489,6 +1489,25 @@ def test_w_va_a_un_tempo_anche_dalla_fine(finestra, monkeypatch, suoni_annotati)
     assert _premi(finestra, "w") == "-5:00 non è un tempo dentro il brano." and len(salti) == 3
 
 
+def test_w_non_salta_se_intanto_e_partito_un_altro_brano(finestra, monkeypatch, suoni_annotati):
+    # Rilievo R63: mentre il campo e' aperto il brano finisce e parte il
+    # seguente; il tempo era per quello di prima, e non si salta.
+    salti = []
+    brano = [r"C:\m\a.mp3"]
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda _self: brano[0]))
+    monkeypatch.setattr(type(finestra.motore), "durata", property(lambda _self: 252.0))
+    monkeypatch.setattr(finestra.motore, "vai_a", salti.append)
+
+    class Lento(_DialogoFinto):
+        def ShowModal(self):
+            brano[0] = r"C:\m\b.mp3"
+            return super().ShowModal()
+
+    monkeypatch.setattr(modulo, "DialogoTesto", Lento("4:00"))
+    assert _premi(finestra, "w") == "Mentre il campo era aperto è partito un altro brano: non salto."
+    assert salti == [] and suoni_annotati[-1] == "errore"
+
+
 class _DialogoFinto:
     """Un DialogoTesto, o un campo del filtro, che risponde da solo. Con piu'
     risposte le da' una per volta, ripetendo l'ultima."""
