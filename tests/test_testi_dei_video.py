@@ -136,3 +136,45 @@ def test_un_indice_rovinato_non_fa_sollevare_nessuno():
     assert testi_dei_video.pulisci() == 0
     with open(percorso, encoding="utf-8") as f:
         assert "youtube-AAAAAAAAAAA" not in json.load(f)["testi"]
+
+
+def test_cambiando_cartella_i_testi_passano_nella_nuova(tmp_path):
+    # Rilievo R116: la cartella Testi nuova partiva vuota, e i testi letti
+    # restavano nella vecchia. Ora passano; con due testi dello stesso video,
+    # resta il piu' completo.
+    altro = "https://www.youtube.com/watch?v=aaaaaaaaaaa"
+    terzo = "https://www.youtube.com/watch?v=bbbbbbbbbbb"
+    testi_dei_video.salva(URL, "Uno", 200.0, [(12.0, ["Vecchia"])], [(10.0, 60.0)])
+    testi_dei_video.salva(altro, "Due", 200.0, [(12.0, ["Poca"])], [(10.0, 20.0)])
+    testi_dei_video.salva(terzo, "Tre", 200.0, [(12.0, ["Corta"])], [(10.0, 20.0)])
+    vecchia = testi_dei_video.cartella()
+    nuova_base = tmp_path / "Altrove"
+    # La nuova ha gia' i suoi: per altro un testo piu' completo, per terzo
+    # uno meno completo.
+    testi_dei_video.imposta_la_cartella(str(nuova_base))
+    testi_dei_video.salva(altro, "Due", 200.0, [(12.0, ["Tanta"])], [(10.0, 150.0)])
+    testi_dei_video.salva(terzo, "Tre", 200.0, [(12.0, ["Cortissima"])], [(10.0, 12.0)])
+    testi_dei_video.imposta_la_cartella(os.path.dirname(vecchia))
+    assert testi_dei_video.cambia_la_cartella(str(nuova_base)) == 2
+    assert testi_dei_video.cartella() == str(nuova_base / "Testi")
+    assert [r.testo for r in testi_dei_video.righe(URL)] == ["Vecchia"]
+    assert [r.testo for r in testi_dei_video.righe(altro)] == ["Tanta"]
+    assert [r.testo for r in testi_dei_video.righe(terzo)] == ["Corta"]
+    assert not os.path.exists(vecchia)
+    # Tornare alla stessa cartella non fa niente.
+    assert testi_dei_video.cambia_la_cartella(str(nuova_base)) == 0
+
+
+def test_se_la_nuova_non_si_scrive_la_vecchia_resta(tmp_path, monkeypatch):
+    testi_dei_video.salva(URL, "Uno", 200.0, [(12.0, ["Riga"])], [(10.0, 60.0)])
+    vecchia = testi_dei_video.cartella()
+
+    def rifiuta(*_argomenti, **_opzioni):
+        raise PermissionError("negato")
+
+    vera = testi_dei_video.salvataggio.scrivi_testo
+    monkeypatch.setattr(testi_dei_video.salvataggio, "scrivi_testo", rifiuta)
+    assert testi_dei_video.cambia_la_cartella(str(tmp_path / "Altrove")) == 0
+    monkeypatch.setattr(testi_dei_video.salvataggio, "scrivi_testo", vera)
+    testi_dei_video.imposta_la_cartella(os.path.dirname(vecchia))
+    assert [r.testo for r in testi_dei_video.righe(URL)] == ["Riga"]

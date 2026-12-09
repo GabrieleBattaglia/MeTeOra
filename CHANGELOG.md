@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.118] - 2026-12-09
+
+- Cambiando la cartella delle registrazioni, i testi già letti dai video karaoke passano nella cartella Testi di quella nuova, invece di restare nella vecchia: i video già letti non si rileggono più da capo. Se la cartella nuova ha già i suoi testi, perché ci eri già stato, le due si uniscono e ogni video tiene il testo più completo. Le registrazioni restano dove sono, come prima. È il rilievo R116 della revisione 1 del codice, con la scelta di Gabriele.
+- Le prove sono in tests/test_testi_dei_video.py e in tests/test_registrazioni.py.
+
 ## [3.31.117] - 2026-12-09
 
 - Le console salvate provando MeTeOra dai sorgenti non compaiono più fra i file da aggiungere a git. Nessun cambiamento per chi usa MeTeOra. È il rilievo R129 della revisione 1 del codice.

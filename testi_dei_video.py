@@ -1,6 +1,6 @@
 # MeTeOra, la cartella Testi: i testi del karaoke letti dai video, tenuti per la volta dopo.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.98 le voci dell'indice riportate ai tipi attesi.
+# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.98 le voci dell'indice riportate ai tipi attesi. Nella 3.31.118 cambia_la_cartella porta i testi nella cartella nuova.
 
 """I testi del karaoke che karaoke_dal_video legge da un video, salvati.
 
@@ -16,6 +16,8 @@ Il video si riconosce cosi':
 - negli altri siti dall'indirizzo intero;
 - sul disco da percorso, dimensione e data: un file sostituito non si prende
   il testo vecchio.
+Cambiando la cartella delle registrazioni, cambia_la_cartella porta i testi
+in quella nuova (3.31.118, rilievo R116).
 Un testo non ascoltato da GIORNI giorni si toglie con pulisci, all'avvio,
 perche' la cartella non cresca per sempre. Mai un errore verso chi chiama:
 una cartella che non si scrive vuol dire un testo che non si salva.
@@ -61,6 +63,77 @@ def cartella():
     return os.path.join(_base or percorsi.percorso_dati("Registrazioni"), CARTELLA)
 
 
+def cambia_la_cartella(base):
+    """La cartella delle registrazioni cambiata nelle impostazioni: da qui i
+    testi nuovi vanno nella sua cartella Testi, e quelli della cartella di
+    prima ci passano. Prima la nuova partiva vuota, e i video gia' letti si
+    rileggevano da capo (3.31.118, rilievo R116, scelta di Gabriele). Se la
+    nuova ha gia' i suoi testi, le due si uniscono, e ogni video tiene il
+    testo piu' completo. Torna quanti testi sono passati; mai un errore: se
+    la scrittura nella nuova non riesce, la vecchia resta intatta."""
+    global _base
+    with _blocco:
+        vecchia = cartella()
+        _base = base or None
+        nuova = cartella()
+        if os.path.normcase(os.path.abspath(vecchia)) == os.path.normcase(os.path.abspath(nuova)):
+            return 0
+        return _sposta(vecchia, nuova)
+
+
+def _peso(dati):
+    """Quanto e' completo un testo: i secondi letti, poi le righe."""
+    return sum(fine - inizio for inizio, fine in unisci(dati["coperti"])), dati["righe"]
+
+
+def _sposta(vecchia, nuova):
+    """Porta i testi della cartella vecchia nella nuova, con _blocco preso.
+    Prima si scrive tutto nella nuova, indice compreso; solo dopo si toglie
+    dalla vecchia."""
+    vecchi = _leggi_l_indice(vecchia)
+    if not vecchi:
+        return 0
+    testi = _leggi_l_indice(nuova)
+    passati, scritti = [], 0
+    try:
+        for nome, dati in vecchi.items():
+            sorgente = os.path.join(vecchia, nome + ".lrc")
+            if not _NOME_DEL_FILE.match(nome + ".lrc") or not os.path.isfile(sorgente):
+                continue
+            presente = testi.get(nome)
+            if presente is not None and os.path.isfile(os.path.join(nuova, nome + ".lrc")) and _peso(presente) >= _peso(dati):
+                # Vince il testo della nuova, con l'ascolto piu' recente dei due.
+                presente["ascoltato"] = max(presente["ascoltato"], dati["ascoltato"])
+            else:
+                with open(sorgente, encoding="utf-8") as f:
+                    testo = f.read()
+                os.makedirs(nuova, exist_ok=True)
+                salvataggio.scrivi_testo(os.path.join(nuova, nome + ".lrc"), testo, coda=".nuovo", newline="\n")
+                if presente is not None:
+                    dati["ascoltato"] = max(presente["ascoltato"], dati["ascoltato"])
+                testi[nome] = dati
+                scritti += 1
+            passati.append(nome)
+        if not passati:
+            return 0
+        _scrivi_l_indice(testi, nuova)
+    except OSError:
+        # I file gia' scritti nella nuova, senza indice, li toglie pulisci.
+        return 0
+    for nome in passati:
+        with contextlib.suppress(OSError):
+            os.remove(os.path.join(vecchia, nome + ".lrc"))
+    rimasti = {nome: dati for nome, dati in vecchi.items() if nome not in passati}
+    with contextlib.suppress(OSError):
+        if rimasti:
+            _scrivi_l_indice(rimasti, vecchia)
+        else:
+            os.remove(os.path.join(vecchia, INDICE))
+            # La cartella vecchia si toglie se e' rimasta vuota.
+            os.rmdir(vecchia)
+    return scritti
+
+
 def chiave(percorso):
     """Il nome con cui il video sta nella cartella, o None se non si puo' dire,
     come un file che non c'e' piu'."""
@@ -83,9 +156,9 @@ def _oggi():
     return datetime.date.today().isoformat()
 
 
-def _indice_grezzo():
+def _indice_grezzo(cartella_dei_testi=None):
     try:
-        with open(os.path.join(cartella(), INDICE), encoding="utf-8") as f:
+        with open(os.path.join(cartella_dei_testi or cartella(), INDICE), encoding="utf-8") as f:
             dati = json.load(f)
     except (OSError, ValueError, RecursionError):
         return {}
@@ -93,11 +166,11 @@ def _indice_grezzo():
     return testi if isinstance(testi, dict) else {}
 
 
-def _leggi_l_indice():
+def _leggi_l_indice(cartella_dei_testi=None):
     """L'indice, con ogni voce riportata ai tipi attesi da _voce_pulita, e
     senza quelle che non si recuperano."""
     pulite = {}
-    for nome, dati in _indice_grezzo().items():
+    for nome, dati in _indice_grezzo(cartella_dei_testi).items():
         pulita = _voce_pulita(dati)
         if isinstance(nome, str) and pulita is not None:
             pulite[nome] = pulita
@@ -137,14 +210,15 @@ def _voce_pulita(dati):
     return pulita
 
 
-def _scrivi(nome, testo):
+def _scrivi(nome, testo, cartella_dei_testi=None):
     """Un file della cartella scritto per intero o per niente."""
-    os.makedirs(cartella(), exist_ok=True)
-    salvataggio.scrivi_testo(os.path.join(cartella(), nome), testo, coda=".nuovo", newline="\n")
+    cartella_dei_testi = cartella_dei_testi or cartella()
+    os.makedirs(cartella_dei_testi, exist_ok=True)
+    salvataggio.scrivi_testo(os.path.join(cartella_dei_testi, nome), testo, coda=".nuovo", newline="\n")
 
 
-def _scrivi_l_indice(testi):
-    _scrivi(INDICE, json.dumps({"versione": 1, "testi": testi}, ensure_ascii=False, indent=1))
+def _scrivi_l_indice(testi, cartella_dei_testi=None):
+    _scrivi(INDICE, json.dumps({"versione": 1, "testi": testi}, ensure_ascii=False, indent=1), cartella_dei_testi)
 
 
 def unisci(tratti):

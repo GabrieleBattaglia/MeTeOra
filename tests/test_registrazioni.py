@@ -2664,3 +2664,21 @@ def test_i_contenitori_in_un_modulo_loro():
     assert not hasattr(registrazioni.Registrazione, "parziale")
     assert "FLAC convertiti" not in lontano.LettoreLontano.chiudi.__doc__
     assert "ancora non lo usa" not in trasmissione.__doc__ and "lo decide" not in trasmissione.__doc__
+
+
+def test_cambiando_la_cartella_delle_registrazioni_i_testi_dei_video_la_seguono(finestra, monkeypatch, tmp_path):
+    # Rilievo R116, scelta di Gabriele: i testi gia' letti dai video karaoke
+    # passano nella cartella Testi della cartella nuova, in disparte.
+    import finestra as modulo
+    import testi_dei_video
+
+    monkeypatch.setattr(modulo, "DialogoDiCartella", _DialogoDiCartella)
+    monkeypatch.setattr(finestra, "_in_disparte", lambda lavoro, al_termine, nome=None, guasto=None: al_termine(lavoro()))
+    testi_dei_video.imposta_la_cartella(finestra._cartella_delle_registrazioni())
+    video = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    testi_dei_video.salva(video, "Canzone", 200.0, [(12.0, ["Riga"])], [(10.0, 60.0)])
+    scelta = tmp_path / "Le mie registrazioni"
+    _DialogoDiCartella.risposte[:] = [str(scelta)]
+    finestra._cambia_impostazione("cartella_registrazioni", None)
+    assert testi_dei_video.cartella() == str(scelta / "Testi")
+    assert [r.testo for r in testi_dei_video.righe(video)] == ["Riga"]
