@@ -67,7 +67,7 @@ def test_il_motore_dice_l_errore_invece_del_silenzio(tmp_path, banco):
 
     (tmp_path / "rotto.mid").write_bytes(b"MThd rotto")
     errori, finiti = [], threading.Event()
-    m = motore.Motore(alla_fine=lambda *_a: finiti.set(), all_errore=lambda *a: errori.append(a) or finiti.set(), ao="null")
+    m = motore.Motore(motore.Avvisi(alla_fine=lambda *_a: finiti.set(), all_errore=lambda *a: errori.append(a) or finiti.set()), ao="null")
     try:
         m.banco_midi = banco
         m.suona(str(tmp_path / "rotto.mid"))

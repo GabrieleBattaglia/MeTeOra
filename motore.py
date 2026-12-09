@@ -1,6 +1,6 @@
 # MeTeOra, il motore di riproduzione: libmpv, e i SID in tempo reale.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1, dai prototipi della tappa 0. Nella 1.51.0 la scheda audio della musica, letta e scelta. Nella 1.55.0 due lettori, velocita', tono, equalizzatore e dissolvenza incrociata (tappa 4, issue 15); nella 1.55.1 i comandi ai lettori diventano asincroni, e a fine brano la finestra non aspetta piu' il mezzo secondo in cui mpv svuota l'uscita. Nella 1.58.0 stop, pausa, ripresa, X da capo e marker sfumano con la dissolvenza accesa; nella 1.58.4 le discese arrivano allo zero prima di fermarsi. Nella 1.61.1 i SID partono prima. Nella 1.62.0 attesa_del_sid. Nella 1.62.2 due lettori sullo stesso SID ne condividono la resa. Nella 1.62.4 OPZIONI_DI_BASE, anche per la sonda dello schedario. Nella 1.63.0 il video in una finestra, le tracce e i sottotitoli (tappa 7). Nella 1.65.0 i MIDI resi da FluidSynth (tappa 8). Nella 1.66.0 la musica delle console con libgme. Nella 1.67.0 il file lasciato o rinominato per Rinomina file. Nella 1.82.0 il testo del karaoke come traccia in memoria, senza i .lrc caricati da mpv, e due sottotitoli uguali di fila detti tutti e due. Nella 1.83.0 il tempo che resta al sottotitolo, per la barra braille a blocchi. Nella 1.83.3 la durata vera di Musepack e DSF, da mutagen. Nella 1.93.0 i capitoli che libmpv vede. Nella 1.95.0 l'attenuazione, per la sfumatura del timer di spegnimento. Nella 1.96.0 il volume uniforme con ReplayGain. Nella 1.96.11 suona con a_volume_pieno. Nella 1.102.2 (issue 22) il ricampionamento con soxr, le bande compensate, il preamplificatore nella catena e il volume oltre 100 con il limitatore. Nella 1.102.3 rubberband quando velocita' o tono sono cambiati, con il tono fatto da lui (issue 20). Nella 1.116.0 alle_uscite, quando cambiano le uscite audio di mpv, e all_uscita_persa, quando il brano si ferma perche' l'uscita non si apre piu'. Nella 1.117.0 il lettore lontano, uno speaker Cast al posto delle schede, e converti_in_flac. Nella 2.7.0 sorgente_wav e passaggio_in_pcm, il WAV in RAM al posto del FLAC su disco. Nella 2.7.4 il WAV in RAM sempre a 16 bit, che lo speaker suona bene anche a 96 kHz. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 gli indirizzi in rete: il flusso di yt-dlp, con le intestazioni e l'audio a parte, anche per lo speaker. Nella 3.3.0 le dirette senza durata, riconosciute anche da sole, e il titolo in onda dai metadati ICY. Nella 3.5.0 caratteristiche(), per le registrazioni che si adattano alla sorgente. Nella 3.8.0 i sottotitoli dei siti, con sub-files. Nella 3.11.0 le dirette HTTP lette da diretta.py, con il protocollo diretta://, il titolo in onda da li' e il ripiego su libmpv. Nella 3.17.0 il testo del karaoke anche con lo speaker Cast, seguito dalla sua posizione. Nella 3.18.0 i blocchi del karaoke per la vista a tutto schermo. Nella 3.19.0 il lettore ombra dello speaker, per i sottotitoli dei video. Nella 3.26.9 i flussi dei siti chiesti a pezzi, il flusso rinnovato dal convertitore dello speaker, la posizione attesa dello speaker per la finestra e la chiusura che aspetta lo stop allo speaker. Nella 3.26.14 i sottotitoli dei siti con lo speaker letti dal loro file, le tracce dei siti aggiunte una alla volta sul PC, e il sottotitolo che sposta solo la riga vuota non si ridice. Nella 3.26.24 i sottotitoli dei siti con lo speaker dopo il rinnovo del flusso, il rinnovo con il video, e l'uscita che aspetta anche gli speaker lasciati. Nella 3.26.25 la fine anticipata di un file del disco o della rete, ripreso dal punto. Nella 3.28.0 il testo letto dai video karaoke anche per gli indirizzi e per l'ombra dello speaker. Nella 3.30.3 alle_tracce_lontane, l'avviso delle tracce dello speaker e del lettore ombra, che non dice che lo speaker ha aperto il brano. Nella 3.31.22 i flussi resi in RAM che non si aprono arrivano a python-mpv come ValueError. Nella 3.31.76 il sorvegliante con il passo lungo e gli avvisi protetti. Nella 3.31.77 _Ritornelli, _Avanzamento, _opzioni_di_loadfile ed ERRORI_DI_LIBMPV. Nella 3.31.79 l'ombra con il lucchetto dell'uso. Nella 3.31.85 titolo_per_lo_speaker. Nella 3.31.104 i blocchi del karaoke tenuti in memoria. Nella 3.31.126 i protocolli dei flussi con protocolli.registra, in una copia sola.
+# 30/09/2026: nasce con la tappa 1, dai prototipi della tappa 0. Nella 1.51.0 la scheda audio della musica, letta e scelta. Nella 1.55.0 due lettori, velocita', tono, equalizzatore e dissolvenza incrociata (tappa 4, issue 15); nella 1.55.1 i comandi ai lettori diventano asincroni, e a fine brano la finestra non aspetta piu' il mezzo secondo in cui mpv svuota l'uscita. Nella 1.58.0 stop, pausa, ripresa, X da capo e marker sfumano con la dissolvenza accesa; nella 1.58.4 le discese arrivano allo zero prima di fermarsi. Nella 1.61.1 i SID partono prima. Nella 1.62.0 attesa_del_sid. Nella 1.62.2 due lettori sullo stesso SID ne condividono la resa. Nella 1.62.4 OPZIONI_DI_BASE, anche per la sonda dello schedario. Nella 1.63.0 il video in una finestra, le tracce e i sottotitoli (tappa 7). Nella 1.65.0 i MIDI resi da FluidSynth (tappa 8). Nella 1.66.0 la musica delle console con libgme. Nella 1.67.0 il file lasciato o rinominato per Rinomina file. Nella 1.82.0 il testo del karaoke come traccia in memoria, senza i .lrc caricati da mpv, e due sottotitoli uguali di fila detti tutti e due. Nella 1.83.0 il tempo che resta al sottotitolo, per la barra braille a blocchi. Nella 1.83.3 la durata vera di Musepack e DSF, da mutagen. Nella 1.93.0 i capitoli che libmpv vede. Nella 1.95.0 l'attenuazione, per la sfumatura del timer di spegnimento. Nella 1.96.0 il volume uniforme con ReplayGain. Nella 1.96.11 suona con a_volume_pieno. Nella 1.102.2 (issue 22) il ricampionamento con soxr, le bande compensate, il preamplificatore nella catena e il volume oltre 100 con il limitatore. Nella 1.102.3 rubberband quando velocita' o tono sono cambiati, con il tono fatto da lui (issue 20). Nella 1.116.0 alle_uscite, quando cambiano le uscite audio di mpv, e all_uscita_persa, quando il brano si ferma perche' l'uscita non si apre piu'. Nella 1.117.0 il lettore lontano, uno speaker Cast al posto delle schede, e converti_in_flac. Nella 2.7.0 sorgente_wav e passaggio_in_pcm, il WAV in RAM al posto del FLAC su disco. Nella 2.7.4 il WAV in RAM sempre a 16 bit, che lo speaker suona bene anche a 96 kHz. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 gli indirizzi in rete: il flusso di yt-dlp, con le intestazioni e l'audio a parte, anche per lo speaker. Nella 3.3.0 le dirette senza durata, riconosciute anche da sole, e il titolo in onda dai metadati ICY. Nella 3.5.0 caratteristiche(), per le registrazioni che si adattano alla sorgente. Nella 3.8.0 i sottotitoli dei siti, con sub-files. Nella 3.11.0 le dirette HTTP lette da diretta.py, con il protocollo diretta://, il titolo in onda da li' e il ripiego su libmpv. Nella 3.17.0 il testo del karaoke anche con lo speaker Cast, seguito dalla sua posizione. Nella 3.18.0 i blocchi del karaoke per la vista a tutto schermo. Nella 3.19.0 il lettore ombra dello speaker, per i sottotitoli dei video. Nella 3.26.9 i flussi dei siti chiesti a pezzi, il flusso rinnovato dal convertitore dello speaker, la posizione attesa dello speaker per la finestra e la chiusura che aspetta lo stop allo speaker. Nella 3.26.14 i sottotitoli dei siti con lo speaker letti dal loro file, le tracce dei siti aggiunte una alla volta sul PC, e il sottotitolo che sposta solo la riga vuota non si ridice. Nella 3.26.24 i sottotitoli dei siti con lo speaker dopo il rinnovo del flusso, il rinnovo con il video, e l'uscita che aspetta anche gli speaker lasciati. Nella 3.26.25 la fine anticipata di un file del disco o della rete, ripreso dal punto. Nella 3.28.0 il testo letto dai video karaoke anche per gli indirizzi e per l'ombra dello speaker. Nella 3.30.3 alle_tracce_lontane, l'avviso delle tracce dello speaker e del lettore ombra, che non dice che lo speaker ha aperto il brano. Nella 3.31.22 i flussi resi in RAM che non si aprono arrivano a python-mpv come ValueError. Nella 3.31.76 il sorvegliante con il passo lungo e gli avvisi protetti. Nella 3.31.77 _Ritornelli, _Avanzamento, _opzioni_di_loadfile ed ERRORI_DI_LIBMPV. Nella 3.31.79 l'ombra con il lucchetto dell'uso. Nella 3.31.85 titolo_per_lo_speaker. Nella 3.31.104 i blocchi del karaoke tenuti in memoria. Nella 3.31.126 i protocolli dei flussi con protocolli.registra, in una copia sola. Nella 3.31.127 la conversione per lo speaker in funzioni di modulo, i testi dello speaker in _TestiLontani e gli avvisi in Avvisi.
 
 """Due lettori libmpv per tutti i formati.
 
@@ -49,11 +49,13 @@ scegliere fra quelle di dispositivi(); la sceglie schede_audio.applica.
 """
 
 import contextlib
+import dataclasses
 import functools
 import math
 import os
 import threading
 import time
+from collections.abc import Callable
 
 import librerie  # noqa: F401
 
@@ -992,67 +994,482 @@ class _Calo(_Avanzamento):
         return self.ampiezza * math.cos(angolo)
 
 
+# La conversione per lo speaker Cast (2.7.0): il WAV in RAM di un brano che
+# lo speaker non suona da se'. Fino alla 3.31.126 erano metodi del Motore;
+# dello stato dei lettori non usano niente, e il banco dei MIDI lo riceve
+# chi chiama (3.31.127, rilievo R82).
+
+
+def sorgente_wav(percorso, sottobrano=None, banco_midi=None):
+    """Il WAV in RAM del brano, per uno speaker Cast che non lo legge da
+    se' (2.7.0): una wav_in_ram.SorgenteWav, con la frequenza e i bit della
+    sorgente, che il convertitore comincia a riempire subito. Solleva
+    ValueError se la durata del brano non si sa, OSError se la pipe non
+    si crea."""
+    durata, frequenza, bit = formato_da_convertire(percorso, sottobrano, banco_midi)
+    if not durata:
+        raise ValueError(f"la durata di {percorso} non si sa")
+    emulato = sottobrano_risolto(percorso, sottobrano) is not None or bool(banco_midi and formati.e_midi(percorso))
+    return wav_in_ram.SorgenteWav(lambda secondi, uscita, alla_fine, frequenza, bit: passaggio_in_pcm(
+        percorso, sottobrano, secondi, uscita, alla_fine, frequenza, bit, banco_midi), durata, emulato, frequenza=frequenza, bit=bit)
+
+def durata_da_convertire(percorso, sottobrano=None, banco_midi=None):
+    """I secondi del brano da dichiarare nel WAV in RAM, o None."""
+    return formato_da_convertire(percorso, sottobrano, banco_midi)[0]
+
+def formato_da_convertire(percorso, sottobrano=None, banco_midi=None):
+    """(durata, frequenza, bit) del WAV in RAM del brano. I sottobrani e i
+    MIDI resi con il banco escono da MeTeOra a 48 kHz e 16 bit, con la
+    durata dal database o dalla mappa dei tempi con la coda. Gli altri
+    file si aprono in pausa con libmpv: la frequenza della sorgente,
+    portata a quelle che lo speaker suona, sempre a 16 bit, perche' i WAV
+    a 24 bit lo speaker li suona gracchianti (prova di Gabriele su
+    GabryBar del 5 novembre 2026, prototipi/prova_formati_wav.py); la
+    durata dei Musepack e dei DSF da mutagen. La durata e' None se non si
+    sa. Un indirizzo di un sito si apre con le opzioni del brano, come il
+    flusso a pezzi di YouTube, e con il flusso rinnovato se e' scaduto (15
+    novembre 2026): la sonda apriva YouTube a richiesta aperta, e
+    aspettava da 0,6 a 1,2 secondi invece di 0,1."""
+    risolto = sottobrano_risolto(percorso, sottobrano)
+    if risolto is not None:
+        return max(1.0, durata_del_sottobrano(percorso, risolto)), wav_in_ram.FREQUENZA, 16
+    if banco_midi and formati.e_midi(percorso):
+        return (midi.durata(percorso) or DURATA_DI_RISERVA_DEL_MIDI) + midi.CODA, wav_in_ram.FREQUENZA, 16
+    _flusso_per_il_convertitore(percorso)
+    brano = _Brano(percorso)
+    lettore = mpv.MPV(**{**OPZIONI_DI_BASE, "ao": "null", "pause": True})
+    try:
+        pronto = threading.Event()
+        lettore.register_event_callback(lambda evento: pronto.set() if evento.event_id.value in (
+            mpv.MpvEventID.FILE_LOADED, mpv.MpvEventID.END_FILE) else None)
+        lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", _opzioni_di_loadfile(brano.opzioni))
+        pronto.wait(ATTESA_DELLA_DURATA)
+        durata = float(lettore.duration) if lettore.duration else None
+        # Una diretta, un flusso di rete che non si salta, come un MP3 di
+        # Icecast aperto con Ctrl con V: libmpv da' come durata il pezzo
+        # gia' letto, e lo speaker ne suonava qualche secondo (revisione
+        # delle correzioni, 15 novembre 2026).
+        if durata and lettore.demuxer_via_network and not lettore.seekable:
+            durata = None
+        parametri = None
+        scadenza = time.monotonic() + ATTESA_DEL_FORMATO
+        while durata and parametri is None and time.monotonic() < scadenza:
+            parametri = lettore.audio_params
+            if parametri is None:
+                time.sleep(0.02)
+        traccia = next((t for t in (lettore.track_list or []) if t.get("type") == "audio" and t.get("selected")), {})
+    except Exception:  # noqa: BLE001 - un file che libmpv non apre non ha durata
+        return None, wav_in_ram.FREQUENZA, 16
+    finally:
+        lettore.terminate()
+    if formati.estensione(percorso) in DURATA_DA_MUTAGEN:
+        durata = _durata_da_mutagen(percorso) or durata
+    parametri = parametri or {}
+    frequenza = wav_in_ram.frequenza_della_sorgente(parametri.get("samplerate") or traccia.get("demux-samplerate"))
+    return durata, frequenza, 16
+
+def passaggio_in_pcm(percorso, sottobrano, inizio, uscita, alla_fine, frequenza=wav_in_ram.FREQUENZA, bit=16, banco_midi=None):
+    """Comincia a scrivere in uscita, di solito una pipe con nome, il brano
+    dai secondi inizio come PCM intero a 16 o 24 bit, stereo, alla
+    frequenza data, con libmpv in modo codifica: anche i SID, i MIDI e la musica delle
+    console, con i protocolli dei lettori, e di un video solo l'audio.
+    Senza filtri: con lo speaker equalizzatore, velocita' e tono non
+    valgono. Non blocca: alla_fine() arriva dal filo di libmpv quando ha
+    finito, anche per un errore. Torna il lettore, che si ferma con
+    terminate() (2.7.0). Un indirizzo di un sito il cui flusso e' scaduto
+    si rinnova prima con yt-dlp, qui, nel filo del convertitore (15
+    novembre 2026): ErroreIndirizzo se yt-dlp non lo trova."""
+    _flusso_per_il_convertitore(percorso)
+    brano = _Brano(percorso, sottobrano, inizio or None, banco_midi)
+
+    def apri_midi(uri):
+        secondi, percorso_del_midi = uri[len("midi://"):].split("/", 1)
+        return _non_si_apre(midi.apri_flusso, percorso_del_midi, banco_midi, float(secondi))
+
+    # A 24 bit il codificatore di FFmpeg vuole i campioni a 32 e ne tiene i 24 piu' alti.
+    a_24 = bit == 24
+    lettore = mpv.MPV(**{**OPZIONI_DI_BASE, "o": uscita, "of": "s24le" if a_24 else "s16le", "oac": "pcm_s24le" if a_24 else "pcm_s16le",
+        "audio_channels": "stereo", "audio_samplerate": frequenza, "audio_format": "s32" if a_24 else "s16"})
+    try:
+        protocolli.registra(lettore, "sid", _apri_sid)
+        protocolli.registra(lettore, "chip", _apri_chip)
+        protocolli.registra(lettore, "midi", apri_midi)
+        lettore.register_event_callback(lambda evento: alla_fine() if evento.event_id.value == mpv.MpvEventID.END_FILE else None)
+        lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", _opzioni_di_loadfile(brano.opzioni))
+    except Exception:
+        lettore.terminate()
+        raise
+    return lettore
+
+
+class _TestiLontani:
+    """I testi del brano che suona allo speaker Cast: il karaoke (3.17.0), i
+    sottotitoli dei video dal lettore ombra (3.19.0) e quelli dei siti letti
+    dal loro file (Gabriele, 15 novembre 2026), ciascuno seguito da un filo
+    finche' il suo brano suona. Fino alla 3.31.126 erano parte del Motore;
+    ne usano il lucchetto, gli avvisi, lo speaker in uso e il modo del
+    karaoke, e lo stato dei lettori non lo toccano (3.31.127, rilievo R82).
+    Gli attributi si leggono e si scrivono con il lucchetto del motore."""
+
+    def __init__(self, motore):
+        self._motore = motore
+        self._blocco = motore._blocco
+        # Il karaoke.Seguito del brano che suona allo speaker, e il numero del
+        # brano, che cresce a ogni brano nuovo e allo stop e ferma il filo che
+        # lo segue.
+        self.karaoke = None
+        self.numero = 0
+        # I sottotitoli del brano di un sito, letti dal loro file:
+        # [(indirizzi.Sottotitoli, karaoke.Seguito)], una coppia per traccia,
+        # o None.
+        self.sottotitoli = None
+        # Il lettore ombra, per i sottotitoli dei video: nasce al primo video
+        # che suona allo speaker.
+        self.ombra = None
+
+    def _serve(self, numero):
+        """Con il lucchetto: vero se il brano numero suona ancora allo speaker."""
+        return not self._motore._chiuso and numero == self.numero and self._motore._lontano is not None
+
+    def segui(self, percorso, brano=None, inizio=None):
+        """Un brano nuovo allo speaker (3.17.0): il suo testo del karaoke si
+        cerca in disparte, come per i lettori, perche' la ricerca puo'
+        aspettare una cartella di rete, e poi un filo lo segue. Un video sul
+        disco va invece al lettore ombra, che legge anche il testo del karaoke
+        accanto (3.19.0). Un brano di un sito con i sottotitoli, come un video
+        di YouTube, va a un filo che li scarica una volta e li segue come il
+        karaoke: l'ombra apriva il flusso una terza volta, e ne scaricava
+        tutto l'audio a raffica (Gabriele, 15 novembre 2026). Un brano di un
+        sito senza sottotitoli ha il suo testo salvato, se e' un video
+        karaoke gia' letto (3.28.3)."""
+        with self._blocco:
+            self.numero += 1
+            numero, self.karaoke, self.sottotitoli = self.numero, None, None
+        if not percorso:
+            return
+        if formati.e_indirizzo(percorso):
+            if brano is not None and brano.sottotitoli:
+                threading.Thread(target=self._sottotitoli_allo_speaker, args=(numero, percorso, brano.sottotitoli, brano.intestazioni),
+                    name="MeTeOra, sottotitoli dello speaker", daemon=True).start()
+            elif brano is not None and brano.senza_flusso:
+                threading.Thread(target=self._sottotitoli_dopo_il_rinnovo, args=(numero, percorso), name="MeTeOra, sottotitoli dello speaker",
+                    daemon=True).start()
+            else:
+                # Senza sottotitoli del sito, il testo letto da un video
+                # karaoke e salvato nella cartella Testi, se c'e' (3.28.3, dal
+                # collaudo di Gabriele: allo speaker non arrivava).
+                threading.Thread(target=self._karaoke_allo_speaker, args=(numero, percorso), name="MeTeOra, karaoke dello speaker", daemon=True).start()
+        elif brano is not None and formati.e_video(percorso):
+            threading.Thread(target=self._ombra_allo_speaker, args=(numero, brano, inizio), name="MeTeOra, ombra dello speaker", daemon=True).start()
+        else:
+            threading.Thread(target=self._karaoke_allo_speaker, args=(numero, percorso), name="MeTeOra, karaoke dello speaker", daemon=True).start()
+
+    def _ombra_allo_speaker(self, numero, brano, inizio):
+        """Nel suo filo: il lettore ombra apre il brano numero dello speaker e,
+        finche' quel brano suona, ne segue il punto ogni PASSO_DELL_OMBRA; poi
+        si ferma (Gabriele, 3.19.0)."""
+        with self._blocco:
+            if not self._serve(numero):
+                return
+            ombra = self.ombra
+            modo, anticipo = self._motore._karaoke
+        if ombra is None:
+            try:
+                ombra = _Ombra(self._testo_dell_ombra, self._ombra_caricata)
+            except Exception:  # noqa: BLE001 - senza l'ombra niente sottotitoli, il brano suona lo stesso
+                return
+            with self._blocco:
+                if self.ombra is None and not self._motore._chiuso:
+                    self.ombra = ombra
+                else:
+                    ombra.chiudi()
+                    ombra = self.ombra
+            if ombra is None:
+                return
+        # Un indirizzo ha il testo letto dal video, se c'e' (3.28.0).
+        fonte, righe = karaoke.cerca(brano.percorso)
+        testo = (karaoke.traccia(righe, modo, anticipo), karaoke.titolo(fonte)) if fonte is not None else None
+        try:
+            ombra.carica(numero, brano, inizio, testo)
+        except Exception:  # noqa: BLE001 - un brano che l'ombra non apre resta senza sottotitoli
+            return
+        try:
+            while True:
+                time.sleep(PASSO_DELL_OMBRA)
+                with self._blocco:
+                    lontano = self._motore._lontano
+                    if self._motore._chiuso or numero != self.numero or lontano is None:
+                        return
+                try:
+                    posizione = lontano.posizione if lontano.percorso == brano.percorso else None
+                    in_pausa = lontano.in_pausa
+                except Exception:  # noqa: BLE001 - uno speaker che sparisce non sa la posizione
+                    posizione, in_pausa = None, True
+                ombra.segui(posizione, in_pausa)
+        finally:
+            if not self._motore._chiuso:
+                ombra.ferma(numero)
+
+    def _testo_dell_ombra(self, numero, testo):
+        """Un sottotitolo del lettore ombra, nel suo filo: va ai sottotitoli
+        se e' del brano che suona allo speaker."""
+        with self._blocco:
+            vivo = self._serve(numero)
+        if vivo and self._motore._avvisi.ai_sottotitoli is not None:
+            self._motore._avvisi.ai_sottotitoli(testo)
+
+    def _ombra_caricata(self):
+        """Il lettore ombra ha aperto il brano: la finestra rilegge le tracce."""
+        self.avvisa_le_tracce()
+
+    def avvisa_le_tracce(self):
+        """Le tracce del brano dello speaker sono pronte, o il lettore ombra
+        l'ha aperto: l'avviso alle_tracce_lontane, o al_caricamento senza di
+        lui (3.30.3). Lo decide chi avvisa, non lo stato dello speaker, che
+        puo' cambiare fra il controllo e l'avviso (revisione della 3.30.3)."""
+        avviso = self._motore._avvisi.alle_tracce_lontane or self._motore._avvisi.al_caricamento
+        if avviso is not None:
+            avviso()
+
+    def ombra_attiva(self):
+        """Il lettore ombra, se ha aperto il brano che suona allo speaker; con il lucchetto."""
+        ombra = self.ombra
+        return ombra if ombra is not None and ombra.pronto and ombra.numero == self.numero and self._motore._lontano is not None else None
+
+    def lascia(self):
+        with self._blocco:
+            self.numero += 1
+            self.karaoke = self.sottotitoli = None
+
+    def _karaoke_allo_speaker(self, numero, percorso):
+        """Nel suo filo: il testo del karaoke del brano numero diventa la
+        traccia dello speaker, e la finestra rilegge le tracce, che la sceglie
+        con i sottotitoli accesi; poi, finche' quel brano suona allo speaker,
+        le sue righe vanno ai sottotitoli, dalla posizione che lo speaker dice
+        (Gabriele, 3.17.0)."""
+        fonte, righe = karaoke.cerca(percorso)
+        if fonte is None:
+            return
+        with self._blocco:
+            if not self._serve(numero):
+                return
+            seguito = karaoke.Seguito(fonte, righe, *self._motore._karaoke)
+            self.karaoke = seguito
+        self.avvisa_le_tracce()
+        self._segui_lo_speaker(numero, percorso, lambda: (seguito,))
+
+    def _sottotitoli_allo_speaker(self, numero, percorso, sottotitoli, intestazioni=()):
+        """Nel suo filo: le tracce dei sottotitoli del brano numero, di un
+        sito come YouTube, si scaricano una volta, pochi KB l'una, con le
+        intestazioni del sito, e diventano le tracce dello speaker, come la
+        traccia del karaoke; la finestra le rilegge, e con i sottotitoli
+        accesi sceglie la prima. Poi, finche' quel brano suona allo speaker,
+        i blocchi della traccia scelta vanno ai sottotitoli, dalla posizione
+        che lo speaker dice (Gabriele, 15 novembre 2026). Le tracce si danno
+        una alla volta, appena scaricate, e un filo a parte segue lo speaker
+        dalla prima: la prima, nella lingua di MeTeOra, quella che la finestra
+        sceglie, non aspetta le altre, che possono metterci fino a
+        indirizzi.ATTESA_DEI_SOTTOTITOLI l'una. La finestra le rilegge dopo la
+        prima e di nuovo dopo l'ultima, come sul PC (revisione del 15
+        novembre 2026). Una traccia che non si scarica, o non ha testo, resta
+        fuori; senza tracce non si segue niente."""
+
+        def serve():
+            with self._blocco:
+                return self._serve(numero)
+
+        date = 0
+        for traccia in sottotitoli:
+            if not serve():
+                return
+            try:
+                blocchi = _senza_ripetizioni(indirizzi.blocchi_del_webvtt(indirizzi.scarica_i_sottotitoli(traccia, intestazioni, serve=serve)))
+            except Exception:  # noqa: BLE001 - la rete fallisce in molti modi: la traccia resta fuori, il brano suona lo stesso
+                blocchi = []
+            if not blocchi:
+                continue
+            with self._blocco:
+                if not serve():
+                    return
+                # Una lista nuova a ogni traccia: chi ha letto quella di
+                # prima, come tracce(), la scorre fuori dal lucchetto.
+                self.sottotitoli = [*(self.sottotitoli or ()), (traccia, karaoke.Seguito(traccia, [], pronti=blocchi))]
+            date += 1
+            if date == 1:
+                threading.Thread(target=self._segui_lo_speaker, args=(numero, percorso, self._seguiti_dei_sottotitoli),
+                    name="MeTeOra, sottotitoli seguiti allo speaker", daemon=True).start()
+                self.avvisa_le_tracce()
+        if date > 1 and serve():
+            self.avvisa_le_tracce()
+
+    def _sottotitoli_dopo_il_rinnovo(self, numero, percorso):
+        """Nel suo filo: un brano di un sito partito allo speaker con il flusso
+        tenuto scaduto, come passando allo speaker dopo venti minuti, o con Y e
+        la dissolvenza accesa, che rifanno il brano. Il convertitore lo
+        rinnova da se', e i sottotitoli non partivano: il brano era senza
+        tracce finche' non si rifaceva con X. Qui si aspetta il flusso nuovo
+        che chiede il convertitore, senza chiamare yt-dlp: se yt-dlp non
+        riusciva, una seconda chiamata faceva aspettare il doppio lo speaker
+        prima dell'errore. Poi i sottotitoli si seguono come sempre (revisione
+        dell'unione, 15 novembre 2026)."""
+        fine = time.monotonic() + indirizzi.ATTESA + 10.0
+        while True:
+            with self._blocco:
+                if not self._serve(numero):
+                    return
+            flusso = indirizzi.pronto(percorso)
+            if flusso is not None:
+                break
+            if time.monotonic() >= fine:
+                return
+            time.sleep(0.25)
+        sottotitoli = getattr(flusso, "sottotitoli", ()) if flusso is not None else ()
+        if sottotitoli:
+            self._sottotitoli_allo_speaker(numero, percorso, sottotitoli, flusso.intestazioni)
+        else:
+            # Senza sottotitoli del sito, il testo salvato del video karaoke (3.28.3).
+            self._karaoke_allo_speaker(numero, percorso)
+
+    def _seguiti_dei_sottotitoli(self):
+        """Con il lucchetto: i karaoke.Seguito delle tracce dei sottotitoli
+        del sito arrivate fin qui."""
+        return [seguito for _traccia, seguito in self.sottotitoli or ()]
+
+    def _segui_lo_speaker(self, numero, percorso, seguiti):
+        """Nel filo di chi segue lo speaker: finche' il brano numero suona
+        allo speaker, ogni PASSO_DEL_KARAOKE_LONTANO i testi dei seguiti,
+        karaoke.Seguito, vanno ai sottotitoli, dalla posizione che lo speaker
+        dice; ne parla solo quello scelto. Per il karaoke (3.17.0) e per i
+        sottotitoli dei siti (Gabriele, 15 novembre 2026). seguiti(), con il
+        lucchetto, da' quelli di adesso: le tracce dei siti arrivano una
+        alla volta (revisione del 15 novembre 2026)."""
+        while True:
+            time.sleep(PASSO_DEL_KARAOKE_LONTANO)
+            with self._blocco:
+                lontano = self._motore._lontano
+                if self._motore._chiuso or numero != self.numero or lontano is None:
+                    return
+            try:
+                posizione = lontano.posizione if lontano.percorso == percorso else None
+            except Exception:  # noqa: BLE001 - uno speaker che sparisce non sa la posizione
+                posizione = None
+            with self._blocco:
+                if numero != self.numero:
+                    return
+                testi = [testo for seguito in seguiti() for testo in seguito.avanza(posizione)]
+            if self._motore._avvisi.ai_sottotitoli is not None:
+                for testo in testi:
+                    self._motore._avvisi.ai_sottotitoli(testo)
+
+    def resto(self, lontano):
+        """I secondi che restano al blocco scelto, del karaoke o della traccia
+        dei sottotitoli del sito, o al sottotitolo dell'ombra; None se non si
+        sa."""
+        with self._blocco:
+            seguito, ombra = self.karaoke, self.ombra_attiva()
+            seguito = next((s for _traccia, s in self.sottotitoli or () if s.scelto), seguito)
+        if ombra is not None:
+            return ombra.resto()
+        return seguito.resto(lontano.posizione) if seguito is not None and seguito.scelto else None
+
+    def tracce(self):
+        """Le tracce dei sottotitoli del brano dello speaker, come tracce() del
+        motore: dal lettore ombra, del sito con id da 1 in su, o il testo del
+        karaoke come una traccia."""
+        with self._blocco:
+            seguito, ombra, del_sito = self.karaoke, self.ombra_attiva(), self.sottotitoli
+        if ombra is not None:
+            # I sottotitoli del video, dal lettore ombra (3.19.0).
+            return {"video": False, "audio": [], "sub": ombra.tracce()}
+        if del_sito is not None:
+            return {"video": False, "audio": [], "sub": [{"id": numero, "type": "sub", "title": traccia.titolo, "lang": traccia.lingua or None,
+                "selected": scelta.scelto, "external": True, "image": False, "codec": "webvtt"} for numero, (traccia, scelta) in enumerate(del_sito, 1)]}
+        sub = [] if seguito is None else [{"id": 1, "type": "sub", "title": karaoke.titolo(seguito.fonte), "selected": seguito.scelto, "external": True,
+            "image": False, "codec": "subrip"}]
+        return {"video": False, "audio": [], "sub": sub}
+
+    def scegli(self, tipo, numero):
+        """Con il lucchetto: la traccia dei sottotitoli dell'ombra, del sito per
+        il suo id, o il testo del karaoke, scelto o no."""
+        ombra = self.ombra_attiva()
+        if tipo == "sid" and ombra is not None:
+            ombra.scegli(numero)
+        elif tipo == "sid" and self.sottotitoli is not None:
+            for posto, (_traccia, seguito) in enumerate(self.sottotitoli, 1):
+                seguito.scegli(str(numero) == str(posto))
+        elif tipo == "sid" and self.karaoke is not None:
+            self.karaoke.scegli(str(numero) != "no")
+
+
+@dataclasses.dataclass
+class Avvisi:
+    """Gli avvisi del motore, tutti facoltativi, dai suoi fili. Fino alla
+    3.31.126 erano tredici parametri del costruttore; ora si danno insieme
+    (3.31.127, rilievo R82).
+    alla_fine() quando un brano finisce da solo e non c'e' un seguente
+    preparato, o quando arriva in fondo in pausa, con un salto oltre la
+    fine, e allora il preparato si scarta; all_errore(percorso) quando un brano non si puo' aprire o
+    si interrompe per un errore; con la dissolvenza accesa,
+    chiedi_il_seguente() quando mancano la durata della dissolvenza piu'
+    ANTICIPO_DEL_SEGUENTE secondi alla fine del brano (chi lo riceve
+    risponde con prepara, o non risponde se non c'e' altro da suonare),
+    e al_passaggio(percorso, sottobrano) quando il brano preparato entra,
+    con la sfumatura o, se e' stato pronto troppo tardi, alla fine di
+    quello di prima. Gli avvisi arrivano dai fili del motore.
+    Dalla tappa 7: al_caricamento() quando un lettore ha aperto il suo
+    brano, e se ne possono leggere le tracce; ai_sottotitoli(testo) a
+    ogni sottotitolo nuovo del brano in corso. Dalla 1.80.0
+    ai_sottotitoli_a_immagini() quando comincia un sottotitolo del brano in
+    corso, anche di una traccia a immagini, che testo non ne ha. Dalla
+    1.83.0 al_salto() a ogni suona, stop e salto, nel filo di chi li
+    chiede: i testi in fila per il braille non valgono piu'. Dalla
+    1.116.0 alle_uscite() quando cambia l'elenco delle uscite audio di
+    mpv, per esempio con delle cuffie Bluetooth connesse o spente: mpv lo
+    tiene aggiornato da se', e l'avviso arriva dal suo filo; e
+    all_uscita_persa(percorso, sottobrano) quando il brano in corso si
+    ferma perche' mpv non riesce piu' ad aprire l'uscita audio: il file e'
+    sano, e chi riceve l'avviso puo' farlo ripartire su un'altra uscita.
+    Senza all_uscita_persa arriva all_errore, come prima. Dalla 3.3.0
+    al_titolo_in_onda(titolo) quando la radio in corso manda un titolo
+    nuovo nei suoi metadati, dal filo di mpv. Dalla 3.26.25
+    alla_fine_anticipata(percorso, sottobrano, secondi, riprende) quando
+    un file sul disco o in rete finisce piu' di FINE_ANTICIPATA secondi
+    prima della sua durata: con riprende la lettura si e' interrotta, e chi
+    riceve l'avviso lo fa ripartire da li'; senza, si e' fermato di nuovo
+    nello stesso punto, e arriva anche la fine del brano, come sempre.
+    Senza alla_fine_anticipata quella fine vale come le altre. Dalla
+    3.30.3 alle_tracce_lontane() quando, con lo speaker, il lettore ombra
+    ha aperto il brano o le tracce del karaoke e dei sottotitoli sono
+    pronte: se ne possono leggere le tracce, ma lo speaker puo' non avere
+    ancora aperto il brano, e lo dice solo il suo avviso. Senza
+    alle_tracce_lontane arriva al_caricamento, come prima."""
+
+    alla_fine: Callable | None = None
+    all_errore: Callable | None = None
+    chiedi_il_seguente: Callable | None = None
+    al_passaggio: Callable | None = None
+    al_caricamento: Callable | None = None
+    ai_sottotitoli: Callable | None = None
+    ai_sottotitoli_a_immagini: Callable | None = None
+    al_salto: Callable | None = None
+    alle_uscite: Callable | None = None
+    all_uscita_persa: Callable | None = None
+    al_titolo_in_onda: Callable | None = None
+    alla_fine_anticipata: Callable | None = None
+    alle_tracce_lontane: Callable | None = None
+
+
 class Motore:
-    def __init__(self, alla_fine=None, all_errore=None, ao="wasapi", volume=80, chiedi_il_seguente=None, al_passaggio=None, opzioni_mpv=None,
-            al_caricamento=None, ai_sottotitoli=None, ai_sottotitoli_a_immagini=None, al_salto=None, alle_uscite=None, all_uscita_persa=None,
-            al_titolo_in_onda=None, alla_fine_anticipata=None, alle_tracce_lontane=None):
-        """alla_fine() quando un brano finisce da solo e non c'e' un seguente
-        preparato, o quando arriva in fondo in pausa, con un salto oltre la
-        fine, e allora il preparato si scarta; all_errore(percorso) quando un brano non si puo' aprire o
-        si interrompe per un errore; con la dissolvenza accesa,
-        chiedi_il_seguente() quando mancano la durata della dissolvenza piu'
-        ANTICIPO_DEL_SEGUENTE secondi alla fine del brano (chi lo riceve
-        risponde con prepara, o non risponde se non c'e' altro da suonare),
-        e al_passaggio(percorso, sottobrano) quando il brano preparato entra,
-        con la sfumatura o, se e' stato pronto troppo tardi, alla fine di
-        quello di prima. Gli avvisi arrivano dai fili del motore.
-        opzioni_mpv: altre opzioni di mpv, uguali per i due lettori; servono
-        alle prove (ao_pcm_file e simili).
-        Dalla tappa 7: al_caricamento() quando un lettore ha aperto il suo
-        brano, e se ne possono leggere le tracce; ai_sottotitoli(testo) a
-        ogni sottotitolo nuovo del brano in corso. Dalla 1.80.0
-        ai_sottotitoli_a_immagini() quando comincia un sottotitolo del brano in
-        corso, anche di una traccia a immagini, che testo non ne ha. Dalla
-        1.83.0 al_salto() a ogni suona, stop e salto, nel filo di chi li
-        chiede: i testi in fila per il braille non valgono piu'. Dalla
-        1.116.0 alle_uscite() quando cambia l'elenco delle uscite audio di
-        mpv, per esempio con delle cuffie Bluetooth connesse o spente: mpv lo
-        tiene aggiornato da se', e l'avviso arriva dal suo filo; e
-        all_uscita_persa(percorso, sottobrano) quando il brano in corso si
-        ferma perche' mpv non riesce piu' ad aprire l'uscita audio: il file e'
-        sano, e chi riceve l'avviso puo' farlo ripartire su un'altra uscita.
-        Senza all_uscita_persa arriva all_errore, come prima. Dalla 3.3.0
-        al_titolo_in_onda(titolo) quando la radio in corso manda un titolo
-        nuovo nei suoi metadati, dal filo di mpv. Dalla 3.26.25
-        alla_fine_anticipata(percorso, sottobrano, secondi, riprende) quando
-        un file sul disco o in rete finisce piu' di FINE_ANTICIPATA secondi
-        prima della sua durata: con riprende la lettura si e' interrotta, e chi
-        riceve l'avviso lo fa ripartire da li'; senza, si e' fermato di nuovo
-        nello stesso punto, e arriva anche la fine del brano, come sempre.
-        Senza alla_fine_anticipata quella fine vale come le altre. Dalla
-        3.30.3 alle_tracce_lontane() quando, con lo speaker, il lettore ombra
-        ha aperto il brano o le tracce del karaoke e dei sottotitoli sono
-        pronte: se ne possono leggere le tracce, ma lo speaker puo' non avere
-        ancora aperto il brano, e lo dice solo il suo avviso. Senza
-        alle_tracce_lontane arriva al_caricamento, come prima."""
-        self._alla_fine = alla_fine
-        self._alle_tracce_lontane = alle_tracce_lontane
-        self._alla_fine_anticipata = alla_fine_anticipata
+    def __init__(self, avvisi=None, ao="wasapi", volume=80, opzioni_mpv=None):
+        """avvisi: un Avvisi, o None per nessun avviso. opzioni_mpv: altre
+        opzioni di mpv, uguali per i due lettori; servono alle prove
+        (ao_pcm_file e simili)."""
+        self._avvisi = avvisi or Avvisi()
         # L'ultima fine anticipata ripresa, (percorso, sottobrano, secondi),
         # per non riprendere senza fine un punto dove il file finisce; e l'ora
         # dell'ultimo salto, dopo il quale una fine e' una fine.
         self._ripresa_anticipata = None
         self._ultimo_salto = 0.0
-        self._all_errore = all_errore
-        self._chiedi_il_seguente = chiedi_il_seguente
-        self._al_passaggio = al_passaggio
-        self._al_caricamento = al_caricamento
-        self._ai_sottotitoli = ai_sottotitoli
-        self._al_titolo_in_onda = al_titolo_in_onda
-        self._ai_sottotitoli_a_immagini = ai_sottotitoli_a_immagini
-        self._al_salto = al_salto
-        self._alle_uscite = alle_uscite
-        self._all_uscita_persa = all_uscita_persa
         # Le uscite di mpv viste l'ultima volta, come coppie (name,
         # description): None finche' mpv non ha mandato la prima lettura.
         self._uscite_viste = None
@@ -1092,18 +1509,9 @@ class Motore:
         # Gli ultimi blocchi del karaoke calcolati, (righe, modo, anticipo,
         # blocchi): la vista li chiede ogni 100 ms (3.31.104, rilievo R112).
         self._blocchi_tenuti = None
-        # Il karaoke dello speaker (Gabriele, 3.17.0): il karaoke.Seguito del
-        # brano che suona allo speaker, e il numero del brano, che cresce a
-        # ogni brano nuovo e allo stop e ferma il filo che lo segue.
-        self._karaoke_lontano = None
-        self._brano_lontano = 0
-        # I sottotitoli del brano di un sito che suona allo speaker, letti dal
-        # loro file (Gabriele, 15 novembre 2026): [(indirizzi.Sottotitoli,
-        # karaoke.Seguito)], una coppia per traccia, o None.
-        self._sottotitoli_lontani = None
-        # Il lettore ombra dello speaker, per i sottotitoli dei video (3.19.0):
-        # nasce al primo video che suona allo speaker.
-        self._ombra = None
+        # I testi del brano che suona allo speaker: karaoke, sottotitoli dei
+        # siti e lettore ombra (3.31.127, rilievo R82).
+        self._testi_lontani = _TestiLontani(self)
         # Chi suona da' il titolo di un percorso, per lo speaker: una funzione
         # che torna il titolo o None (3.31.85, rilievo R90).
         self.titolo_per_lo_speaker = None
@@ -1135,7 +1543,7 @@ class Motore:
             lettore.mpv.observe_property("sub-text", functools.partial(self._sottotitolo, lettore))
             lettore.mpv.observe_property("sub-start", functools.partial(self._sottotitolo_a_immagini, lettore))
             lettore.mpv.observe_property("metadata", functools.partial(self._metadati, lettore))
-        if alle_uscite is not None:
+        if self._avvisi.alle_uscite is not None:
             # L'elenco e' lo stesso per i due lettori: basta guardarne uno.
             self._lettori[0].mpv.observe_property("audio-device-list", self._uscite_cambiate)
         self._sorvegliante = threading.Thread(target=self._sorveglia, name="MeTeOra, dissolvenza", daemon=True)
@@ -1175,7 +1583,7 @@ class Motore:
                     # video e il testo del karaoke, prima dell'avviso, che
                     # legge le tracce; e fuori dal blocco, perche' leggere in
                     # una cartella di rete puo' far aspettare.
-                    avviso = functools.partial(self._aggiungi_le_tracce, lettore, lettore.percorso, lettore._richieste, self._al_caricamento)
+                    avviso = functools.partial(self._aggiungi_le_tracce, lettore, lettore.percorso, lettore._richieste, self._avvisi.al_caricamento)
             elif identita == mpv.MpvEventID.END_FILE:
                 # Un brano sostituito o fermato finisce con il motivo STOP; e la
                 # fine di un brano gia' sostituito da un altro non conta.
@@ -1209,7 +1617,7 @@ class Motore:
         in rete, che suona senza sfumature, fuori dalla pausa e non subito
         dopo un salto. Gli indirizzi dei siti, le dirette, i sottobrani e i
         brani resi in RAM hanno le loro strade."""
-        if self._alla_fine_anticipata is None or lettore is not self._attivo or self._sfumatura is not None or self._pausa:
+        if self._avvisi.alla_fine_anticipata is None or lettore is not self._attivo or self._sfumatura is not None or self._pausa:
             return False
         if time.monotonic() - self._ultimo_salto < DOPO_UN_SALTO:
             return False
@@ -1230,7 +1638,7 @@ class Motore:
         if prima is not None and prima[:2] == (percorso, sottobrano) and abs(posizione - prima[2]) < FINE_ANTICIPATA:
             self._ripresa_anticipata = None
             fine = self._fine_del_brano(lettore, _FINE_NORMALE)
-            detto = functools.partial(self._alla_fine_anticipata, percorso, sottobrano, posizione, False)
+            detto = functools.partial(self._avvisi.alla_fine_anticipata, percorso, sottobrano, posizione, False)
             return (lambda: (detto(), fine())) if fine is not None else detto
         self._ripresa_anticipata = (percorso, sottobrano, posizione)
         lettore.percorso = None
@@ -1241,7 +1649,7 @@ class Motore:
         if self._calo is not None and lettore is self._calo.lettore:
             self._calo = None
         self._scarta_il_preparato()
-        return functools.partial(self._alla_fine_anticipata, percorso, sottobrano, posizione, True)
+        return functools.partial(self._avvisi.alla_fine_anticipata, percorso, sottobrano, posizione, True)
 
     def _fine_del_brano(self, lettore, motivo, uscita=False):
         """Un brano finito da solo o per un errore: restituisce l'avviso da dare
@@ -1272,9 +1680,9 @@ class Motore:
             # Chi entra non c'e' piu': si ferma anche chi usciva.
             self._chiudi_la_sfumatura()
         if motivo == _FINE_PER_ERRORE:
-            if uscita and self._all_uscita_persa is not None:
-                return functools.partial(self._all_uscita_persa, percorso, lettore.sottobrano)
-            return functools.partial(self._all_errore, percorso) if self._all_errore else None
+            if uscita and self._avvisi.all_uscita_persa is not None:
+                return functools.partial(self._avvisi.all_uscita_persa, percorso, lettore.sottobrano)
+            return functools.partial(self._avvisi.all_errore, percorso) if self._avvisi.all_errore else None
         if self._preparato is not None and self._pausa:
             # In pausa il brano arriva in fondo solo con un salto oltre la
             # fine: come senza la dissolvenza, il preparato si scarta e si
@@ -1282,7 +1690,7 @@ class Motore:
             self._scarta_il_preparato()
         if self._preparato is not None:
             return self._passa_al_preparato(sfumando=False)
-        return self._alla_fine
+        return self._avvisi.alla_fine
 
     # Il brano in corso.
 
@@ -1293,236 +1701,6 @@ class Motore:
         """Il lettore lontano in uso, un lontano.LettoreLontano, o None
         quando si suona sulle schede del PC."""
         return self._lontano
-
-    def _segui_il_karaoke_lontano(self, percorso, brano=None, inizio=None):
-        """Un brano nuovo allo speaker (3.17.0): il suo testo del karaoke si
-        cerca in disparte, come per i lettori, perche' la ricerca puo'
-        aspettare una cartella di rete, e poi un filo lo segue. Un video sul
-        disco va invece al lettore ombra, che legge anche il testo del karaoke
-        accanto (3.19.0). Un brano di un sito con i sottotitoli, come un video
-        di YouTube, va a un filo che li scarica una volta e li segue come il
-        karaoke: l'ombra apriva il flusso una terza volta, e ne scaricava
-        tutto l'audio a raffica (Gabriele, 15 novembre 2026). Un brano di un
-        sito senza sottotitoli ha il suo testo salvato, se e' un video
-        karaoke gia' letto (3.28.3)."""
-        with self._blocco:
-            self._brano_lontano += 1
-            numero, self._karaoke_lontano, self._sottotitoli_lontani = self._brano_lontano, None, None
-        if not percorso:
-            return
-        if formati.e_indirizzo(percorso):
-            if brano is not None and brano.sottotitoli:
-                threading.Thread(target=self._sottotitoli_allo_speaker, args=(numero, percorso, brano.sottotitoli, brano.intestazioni),
-                    name="MeTeOra, sottotitoli dello speaker", daemon=True).start()
-            elif brano is not None and brano.senza_flusso:
-                threading.Thread(target=self._sottotitoli_dopo_il_rinnovo, args=(numero, percorso), name="MeTeOra, sottotitoli dello speaker",
-                    daemon=True).start()
-            else:
-                # Senza sottotitoli del sito, il testo letto da un video
-                # karaoke e salvato nella cartella Testi, se c'e' (3.28.3, dal
-                # collaudo di Gabriele: allo speaker non arrivava).
-                threading.Thread(target=self._karaoke_allo_speaker, args=(numero, percorso), name="MeTeOra, karaoke dello speaker", daemon=True).start()
-        elif brano is not None and formati.e_video(percorso):
-            threading.Thread(target=self._ombra_allo_speaker, args=(numero, brano, inizio), name="MeTeOra, ombra dello speaker", daemon=True).start()
-        else:
-            threading.Thread(target=self._karaoke_allo_speaker, args=(numero, percorso), name="MeTeOra, karaoke dello speaker", daemon=True).start()
-
-    def _ombra_allo_speaker(self, numero, brano, inizio):
-        """Nel suo filo: il lettore ombra apre il brano numero dello speaker e,
-        finche' quel brano suona, ne segue il punto ogni PASSO_DELL_OMBRA; poi
-        si ferma (Gabriele, 3.19.0)."""
-        with self._blocco:
-            if self._chiuso or numero != self._brano_lontano or self._lontano is None:
-                return
-            ombra = self._ombra
-            modo, anticipo = self._karaoke
-        if ombra is None:
-            try:
-                ombra = _Ombra(self._testo_dell_ombra, self._ombra_caricata)
-            except Exception:  # noqa: BLE001 - senza l'ombra niente sottotitoli, il brano suona lo stesso
-                return
-            with self._blocco:
-                if self._ombra is None and not self._chiuso:
-                    self._ombra = ombra
-                else:
-                    ombra.chiudi()
-                    ombra = self._ombra
-            if ombra is None:
-                return
-        # Un indirizzo ha il testo letto dal video, se c'e' (3.28.0).
-        fonte, righe = karaoke.cerca(brano.percorso)
-        testo = (karaoke.traccia(righe, modo, anticipo), karaoke.titolo(fonte)) if fonte is not None else None
-        try:
-            ombra.carica(numero, brano, inizio, testo)
-        except Exception:  # noqa: BLE001 - un brano che l'ombra non apre resta senza sottotitoli
-            return
-        try:
-            while True:
-                time.sleep(PASSO_DELL_OMBRA)
-                with self._blocco:
-                    lontano = self._lontano
-                    if self._chiuso or numero != self._brano_lontano or lontano is None:
-                        return
-                try:
-                    posizione = lontano.posizione if lontano.percorso == brano.percorso else None
-                    in_pausa = lontano.in_pausa
-                except Exception:  # noqa: BLE001 - uno speaker che sparisce non sa la posizione
-                    posizione, in_pausa = None, True
-                ombra.segui(posizione, in_pausa)
-        finally:
-            if not self._chiuso:
-                ombra.ferma(numero)
-
-    def _testo_dell_ombra(self, numero, testo):
-        """Un sottotitolo del lettore ombra, nel suo filo: va ai sottotitoli
-        se e' del brano che suona allo speaker."""
-        with self._blocco:
-            vivo = not self._chiuso and numero == self._brano_lontano and self._lontano is not None
-        if vivo and self._ai_sottotitoli is not None:
-            self._ai_sottotitoli(testo)
-
-    def _ombra_caricata(self):
-        """Il lettore ombra ha aperto il brano: la finestra rilegge le tracce."""
-        self._avvisa_le_tracce_lontane()
-
-    def _avvisa_le_tracce_lontane(self):
-        """Le tracce del brano dello speaker sono pronte, o il lettore ombra
-        l'ha aperto: l'avviso alle_tracce_lontane, o al_caricamento senza di
-        lui (3.30.3). Lo decide chi avvisa, non lo stato dello speaker, che
-        puo' cambiare fra il controllo e l'avviso (revisione della 3.30.3)."""
-        avviso = self._alle_tracce_lontane or self._al_caricamento
-        if avviso is not None:
-            avviso()
-
-    def _ombra_attiva(self):
-        """Il lettore ombra, se ha aperto il brano che suona allo speaker; con il lucchetto."""
-        ombra = self._ombra
-        return ombra if ombra is not None and ombra.pronto and ombra.numero == self._brano_lontano and self._lontano is not None else None
-
-    def _lascia_il_karaoke_lontano(self):
-        with self._blocco:
-            self._brano_lontano += 1
-            self._karaoke_lontano = self._sottotitoli_lontani = None
-
-    def _karaoke_allo_speaker(self, numero, percorso):
-        """Nel suo filo: il testo del karaoke del brano numero diventa la
-        traccia dello speaker, e la finestra rilegge le tracce, che la sceglie
-        con i sottotitoli accesi; poi, finche' quel brano suona allo speaker,
-        le sue righe vanno ai sottotitoli, dalla posizione che lo speaker dice
-        (Gabriele, 3.17.0)."""
-        fonte, righe = karaoke.cerca(percorso)
-        if fonte is None:
-            return
-        with self._blocco:
-            if self._chiuso or numero != self._brano_lontano or self._lontano is None:
-                return
-            seguito = karaoke.Seguito(fonte, righe, *self._karaoke)
-            self._karaoke_lontano = seguito
-        self._avvisa_le_tracce_lontane()
-        self._segui_lo_speaker(numero, percorso, lambda: (seguito,))
-
-    def _sottotitoli_allo_speaker(self, numero, percorso, sottotitoli, intestazioni=()):
-        """Nel suo filo: le tracce dei sottotitoli del brano numero, di un
-        sito come YouTube, si scaricano una volta, pochi KB l'una, con le
-        intestazioni del sito, e diventano le tracce dello speaker, come la
-        traccia del karaoke; la finestra le rilegge, e con i sottotitoli
-        accesi sceglie la prima. Poi, finche' quel brano suona allo speaker,
-        i blocchi della traccia scelta vanno ai sottotitoli, dalla posizione
-        che lo speaker dice (Gabriele, 15 novembre 2026). Le tracce si danno
-        una alla volta, appena scaricate, e un filo a parte segue lo speaker
-        dalla prima: la prima, nella lingua di MeTeOra, quella che la finestra
-        sceglie, non aspetta le altre, che possono metterci fino a
-        indirizzi.ATTESA_DEI_SOTTOTITOLI l'una. La finestra le rilegge dopo la
-        prima e di nuovo dopo l'ultima, come sul PC (revisione del 15
-        novembre 2026). Una traccia che non si scarica, o non ha testo, resta
-        fuori; senza tracce non si segue niente."""
-
-        def serve():
-            with self._blocco:
-                return not self._chiuso and numero == self._brano_lontano and self._lontano is not None
-
-        date = 0
-        for traccia in sottotitoli:
-            if not serve():
-                return
-            try:
-                blocchi = _senza_ripetizioni(indirizzi.blocchi_del_webvtt(indirizzi.scarica_i_sottotitoli(traccia, intestazioni, serve=serve)))
-            except Exception:  # noqa: BLE001 - la rete fallisce in molti modi: la traccia resta fuori, il brano suona lo stesso
-                blocchi = []
-            if not blocchi:
-                continue
-            with self._blocco:
-                if not serve():
-                    return
-                # Una lista nuova a ogni traccia: chi ha letto quella di
-                # prima, come tracce(), la scorre fuori dal lucchetto.
-                self._sottotitoli_lontani = [*(self._sottotitoli_lontani or ()), (traccia, karaoke.Seguito(traccia, [], pronti=blocchi))]
-            date += 1
-            if date == 1:
-                threading.Thread(target=self._segui_lo_speaker, args=(numero, percorso, self._seguiti_dei_sottotitoli),
-                    name="MeTeOra, sottotitoli seguiti allo speaker", daemon=True).start()
-                self._avvisa_le_tracce_lontane()
-        if date > 1 and serve():
-            self._avvisa_le_tracce_lontane()
-
-    def _sottotitoli_dopo_il_rinnovo(self, numero, percorso):
-        """Nel suo filo: un brano di un sito partito allo speaker con il flusso
-        tenuto scaduto, come passando allo speaker dopo venti minuti, o con Y e
-        la dissolvenza accesa, che rifanno il brano. Il convertitore lo
-        rinnova da se', e i sottotitoli non partivano: il brano era senza
-        tracce finche' non si rifaceva con X. Qui si aspetta il flusso nuovo
-        che chiede il convertitore, senza chiamare yt-dlp: se yt-dlp non
-        riusciva, una seconda chiamata faceva aspettare il doppio lo speaker
-        prima dell'errore. Poi i sottotitoli si seguono come sempre (revisione
-        dell'unione, 15 novembre 2026)."""
-        fine = time.monotonic() + indirizzi.ATTESA + 10.0
-        while True:
-            with self._blocco:
-                if self._chiuso or numero != self._brano_lontano or self._lontano is None:
-                    return
-            flusso = indirizzi.pronto(percorso)
-            if flusso is not None:
-                break
-            if time.monotonic() >= fine:
-                return
-            time.sleep(0.25)
-        sottotitoli = getattr(flusso, "sottotitoli", ()) if flusso is not None else ()
-        if sottotitoli:
-            self._sottotitoli_allo_speaker(numero, percorso, sottotitoli, flusso.intestazioni)
-        else:
-            # Senza sottotitoli del sito, il testo salvato del video karaoke (3.28.3).
-            self._karaoke_allo_speaker(numero, percorso)
-
-    def _seguiti_dei_sottotitoli(self):
-        """Con il lucchetto: i karaoke.Seguito delle tracce dei sottotitoli
-        del sito arrivate fin qui."""
-        return [seguito for _traccia, seguito in self._sottotitoli_lontani or ()]
-
-    def _segui_lo_speaker(self, numero, percorso, seguiti):
-        """Nel filo di chi segue lo speaker: finche' il brano numero suona
-        allo speaker, ogni PASSO_DEL_KARAOKE_LONTANO i testi dei seguiti,
-        karaoke.Seguito, vanno ai sottotitoli, dalla posizione che lo speaker
-        dice; ne parla solo quello scelto. Per il karaoke (3.17.0) e per i
-        sottotitoli dei siti (Gabriele, 15 novembre 2026). seguiti(), con il
-        lucchetto, da' quelli di adesso: le tracce dei siti arrivano una
-        alla volta (revisione del 15 novembre 2026)."""
-        while True:
-            time.sleep(PASSO_DEL_KARAOKE_LONTANO)
-            with self._blocco:
-                lontano = self._lontano
-                if self._chiuso or numero != self._brano_lontano or lontano is None:
-                    return
-            try:
-                posizione = lontano.posizione if lontano.percorso == percorso else None
-            except Exception:  # noqa: BLE001 - uno speaker che sparisce non sa la posizione
-                posizione = None
-            with self._blocco:
-                if numero != self._brano_lontano:
-                    return
-                testi = [testo for seguito in seguiti() for testo in seguito.avanza(posizione)]
-            if self._ai_sottotitoli is not None:
-                for testo in testi:
-                    self._ai_sottotitoli(testo)
 
     def usa_il_lontano(self, lettore):
         """Passa al lettore lontano dato, o con None alle schede del PC. Il
@@ -1538,108 +1716,6 @@ class Motore:
                 self._lasciati = [*self._lasciati[-3:], prima]
         if prima is not None and prima is not lettore:
             prima.chiudi(attendi=False)
-
-    def sorgente_wav(self, percorso, sottobrano=None):
-        """Il WAV in RAM del brano, per uno speaker Cast che non lo legge da
-        se' (2.7.0): una wav_in_ram.SorgenteWav, con la frequenza e i bit della
-        sorgente, che il convertitore comincia a riempire subito. Solleva
-        ValueError se la durata del brano non si sa, OSError se la pipe non
-        si crea."""
-        durata, frequenza, bit = self.formato_da_convertire(percorso, sottobrano)
-        if not durata:
-            raise ValueError(f"la durata di {percorso} non si sa")
-        emulato = sottobrano_risolto(percorso, sottobrano) is not None or bool(self._banco_midi and formati.e_midi(percorso))
-        return wav_in_ram.SorgenteWav(lambda secondi, uscita, alla_fine, frequenza, bit: self.passaggio_in_pcm(
-            percorso, sottobrano, secondi, uscita, alla_fine, frequenza, bit), durata, emulato, frequenza=frequenza, bit=bit)
-
-    def durata_da_convertire(self, percorso, sottobrano=None):
-        """I secondi del brano da dichiarare nel WAV in RAM, o None."""
-        return self.formato_da_convertire(percorso, sottobrano)[0]
-
-    def formato_da_convertire(self, percorso, sottobrano=None):
-        """(durata, frequenza, bit) del WAV in RAM del brano. I sottobrani e i
-        MIDI resi con il banco escono da MeTeOra a 48 kHz e 16 bit, con la
-        durata dal database o dalla mappa dei tempi con la coda. Gli altri
-        file si aprono in pausa con libmpv: la frequenza della sorgente,
-        portata a quelle che lo speaker suona, sempre a 16 bit, perche' i WAV
-        a 24 bit lo speaker li suona gracchianti (prova di Gabriele su
-        GabryBar del 5 novembre 2026, prototipi/prova_formati_wav.py); la
-        durata dei Musepack e dei DSF da mutagen. La durata e' None se non si
-        sa. Un indirizzo di un sito si apre con le opzioni del brano, come il
-        flusso a pezzi di YouTube, e con il flusso rinnovato se e' scaduto (15
-        novembre 2026): la sonda apriva YouTube a richiesta aperta, e
-        aspettava da 0,6 a 1,2 secondi invece di 0,1."""
-        risolto = sottobrano_risolto(percorso, sottobrano)
-        if risolto is not None:
-            return max(1.0, durata_del_sottobrano(percorso, risolto)), wav_in_ram.FREQUENZA, 16
-        if self._banco_midi and formati.e_midi(percorso):
-            return (midi.durata(percorso) or DURATA_DI_RISERVA_DEL_MIDI) + midi.CODA, wav_in_ram.FREQUENZA, 16
-        _flusso_per_il_convertitore(percorso)
-        brano = _Brano(percorso)
-        lettore = mpv.MPV(**{**OPZIONI_DI_BASE, "ao": "null", "pause": True})
-        try:
-            pronto = threading.Event()
-            lettore.register_event_callback(lambda evento: pronto.set() if evento.event_id.value in (
-                mpv.MpvEventID.FILE_LOADED, mpv.MpvEventID.END_FILE) else None)
-            lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", _opzioni_di_loadfile(brano.opzioni))
-            pronto.wait(ATTESA_DELLA_DURATA)
-            durata = float(lettore.duration) if lettore.duration else None
-            # Una diretta, un flusso di rete che non si salta, come un MP3 di
-            # Icecast aperto con Ctrl con V: libmpv da' come durata il pezzo
-            # gia' letto, e lo speaker ne suonava qualche secondo (revisione
-            # delle correzioni, 15 novembre 2026).
-            if durata and lettore.demuxer_via_network and not lettore.seekable:
-                durata = None
-            parametri = None
-            scadenza = time.monotonic() + ATTESA_DEL_FORMATO
-            while durata and parametri is None and time.monotonic() < scadenza:
-                parametri = lettore.audio_params
-                if parametri is None:
-                    time.sleep(0.02)
-            traccia = next((t for t in (lettore.track_list or []) if t.get("type") == "audio" and t.get("selected")), {})
-        except Exception:  # noqa: BLE001 - un file che libmpv non apre non ha durata
-            return None, wav_in_ram.FREQUENZA, 16
-        finally:
-            lettore.terminate()
-        if formati.estensione(percorso) in DURATA_DA_MUTAGEN:
-            durata = _durata_da_mutagen(percorso) or durata
-        parametri = parametri or {}
-        frequenza = wav_in_ram.frequenza_della_sorgente(parametri.get("samplerate") or traccia.get("demux-samplerate"))
-        return durata, frequenza, 16
-
-    def passaggio_in_pcm(self, percorso, sottobrano, inizio, uscita, alla_fine, frequenza=wav_in_ram.FREQUENZA, bit=16):
-        """Comincia a scrivere in uscita, di solito una pipe con nome, il brano
-        dai secondi inizio come PCM intero a 16 o 24 bit, stereo, alla
-        frequenza data, con libmpv in modo codifica: anche i SID, i MIDI e la musica delle
-        console, con i protocolli dei lettori, e di un video solo l'audio.
-        Senza filtri: con lo speaker equalizzatore, velocita' e tono non
-        valgono. Non blocca: alla_fine() arriva dal filo di libmpv quando ha
-        finito, anche per un errore. Torna il lettore, che si ferma con
-        terminate() (2.7.0). Un indirizzo di un sito il cui flusso e' scaduto
-        si rinnova prima con yt-dlp, qui, nel filo del convertitore (15
-        novembre 2026): ErroreIndirizzo se yt-dlp non lo trova."""
-        _flusso_per_il_convertitore(percorso)
-        brano = _Brano(percorso, sottobrano, inizio or None, self._banco_midi)
-        banco = self._banco_midi
-
-        def apri_midi(uri):
-            secondi, percorso_del_midi = uri[len("midi://"):].split("/", 1)
-            return _non_si_apre(midi.apri_flusso, percorso_del_midi, banco, float(secondi))
-
-        # A 24 bit il codificatore di FFmpeg vuole i campioni a 32 e ne tiene i 24 piu' alti.
-        a_24 = bit == 24
-        lettore = mpv.MPV(**{**OPZIONI_DI_BASE, "o": uscita, "of": "s24le" if a_24 else "s16le", "oac": "pcm_s24le" if a_24 else "pcm_s16le",
-            "audio_channels": "stereo", "audio_samplerate": frequenza, "audio_format": "s32" if a_24 else "s16"})
-        try:
-            protocolli.registra(lettore, "sid", _apri_sid)
-            protocolli.registra(lettore, "chip", _apri_chip)
-            protocolli.registra(lettore, "midi", apri_midi)
-            lettore.register_event_callback(lambda evento: alla_fine() if evento.event_id.value == mpv.MpvEventID.END_FILE else None)
-            lettore.command("loadfile", _indirizzo_nel_lettore(lettore, brano), "replace", "-1", _opzioni_di_loadfile(brano.opzioni))
-        except Exception:
-            lettore.terminate()
-            raise
-        return lettore
 
     @property
     def in_corso(self):
@@ -1700,8 +1776,8 @@ class Motore:
         Con a_volume_pieno l'attenuazione torna a 1 per il brano nuovo, e chi
         esce sfumando parte dal punto in cui lei lo aveva portato: un brano
         scelto mentre il timer sfumava (1.96.11)."""
-        if self._al_salto is not None:
-            self._al_salto()
+        if self._avvisi.al_salto is not None:
+            self._avvisi.al_salto()
         brano = _Brano(percorso, sottobrano, inizio, self._banco_midi)
         if self._lontano is not None:
             titolo = None
@@ -1709,7 +1785,7 @@ class Motore:
                 with contextlib.suppress(Exception):
                     titolo = self.titolo_per_lo_speaker(percorso)
             self._lontano.suona(percorso, brano.sottobrano, brano.sottobrani, inizio, in_pausa, midi_reso=brano.indirizzo.startswith("midi://"), titolo=titolo)
-            self._segui_il_karaoke_lontano(percorso, brano, inizio)
+            self._testi_lontani.segui(percorso, brano, inizio)
             return
         with self._blocco:
             if self._chiuso:
@@ -1837,11 +1913,11 @@ class Motore:
         come coda, e il motore e' subito libero: in_corso vale None, e un
         brano avviato intanto parte senza aspettare la coda. Con uno speaker
         Cast si ferma lui, senza sfumare."""
-        if self._al_salto is not None:
-            self._al_salto()
+        if self._avvisi.al_salto is not None:
+            self._avvisi.al_salto()
         if self._lontano is not None:
             self._lontano.stop()
-            self._lascia_il_karaoke_lontano()
+            self._testi_lontani.lascia()
             return
         with self._blocco:
             attivo = self._attivo
@@ -1932,8 +2008,8 @@ class Motore:
 
     def _seek(self, secondi, riferimento):
         self._ultimo_salto = time.monotonic()
-        if self._al_salto is not None:
-            self._al_salto()
+        if self._avvisi.al_salto is not None:
+            self._avvisi.al_salto()
         if self._lontano is not None:
             if riferimento == "relative":
                 self._lontano.salta(secondi)
@@ -1967,7 +2043,7 @@ class Motore:
                 return
             prima, self._uscite_viste = self._uscite_viste, uscite
         if prima is not None and uscite != prima:
-            self._alle_uscite()
+            self._avvisi.alle_uscite()
 
     def _metadati(self, lettore, _nome, metadati):
         """metadata di un lettore, nel suo filo: il titolo in onda di una
@@ -1987,8 +2063,8 @@ class Motore:
             if self._chiuso or lettore is not self._attivo or not lettore.percorso or titolo == lettore.titolo_in_onda:
                 return
             lettore.titolo_in_onda = titolo
-        if titolo and self._al_titolo_in_onda is not None:
-            self._al_titolo_in_onda(titolo)
+        if titolo and self._avvisi.al_titolo_in_onda is not None:
+            self._avvisi.al_titolo_in_onda(titolo)
 
     def _sottotitolo(self, lettore, _nome, testo):
         """sub-text di un lettore, nel suo filo: conta solo quello del brano
@@ -1999,8 +2075,8 @@ class Motore:
             if self._chiuso or lettore is not self._attivo:
                 return
             da_dire = lettore.ritornelli.testo_arrivato(testo)
-        if da_dire and self._ai_sottotitoli is not None:
-            self._ai_sottotitoli(testo)
+        if da_dire and self._avvisi.ai_sottotitoli is not None:
+            self._avvisi.ai_sottotitoli(testo)
 
     def _sottotitolo_a_immagini(self, lettore, _nome, inizio):
         """sub-start di un lettore: un sottotitolo comincia. Conta solo per il
@@ -2015,10 +2091,10 @@ class Motore:
             if self._chiuso or lettore is not self._attivo:
                 return
             ripeti = lettore.ritornelli.inizio_arrivato(inizio)
-        if inizio is not None and self._ai_sottotitoli_a_immagini is not None:
-            self._ai_sottotitoli_a_immagini()
-        if ripeti and self._ai_sottotitoli is not None:
-            self._ai_sottotitoli(ripeti)
+        if inizio is not None and self._avvisi.ai_sottotitoli_a_immagini is not None:
+            self._avvisi.ai_sottotitoli_a_immagini()
+        if ripeti and self._avvisi.ai_sottotitoli is not None:
+            self._avvisi.ai_sottotitoli(ripeti)
 
     def resto_del_sottotitolo(self):
         """I secondi d'orologio che restano al sottotitolo mostrato adesso dal
@@ -2026,13 +2102,9 @@ class Motore:
         alla barra braille a blocchi, per dividerli fra i blocchi (1.83.0).
         Con uno speaker Cast, quelli del blocco del karaoke (3.17.0), o della
         traccia scelta dei sottotitoli del sito (Gabriele, 15 novembre 2026)."""
-        with self._blocco:
-            lontano, seguito, ombra = self._lontano, self._karaoke_lontano, self._ombra_attiva()
-            seguito = next((s for _traccia, s in self._sottotitoli_lontani or () if s.scelto), seguito)
-        if ombra is not None:
-            return ombra.resto()
+        lontano = self._lontano
         if lontano is not None:
-            return seguito.resto(lontano.posizione) if seguito is not None and seguito.scelto else None
+            return self._testi_lontani.resto(lontano)
         with self._blocco:
             lettore = self._attivo
             if self._chiuso or lettore.percorso is None or not lettore.pronto:
@@ -2207,8 +2279,8 @@ class Motore:
             if nuovo == self._karaoke:
                 return
             self._karaoke = nuovo
-            if self._karaoke_lontano is not None:
-                self._karaoke_lontano.imposta(*nuovo)
+            if self._testi_lontani.karaoke is not None:
+                self._testi_lontani.karaoke.imposta(*nuovo)
             for lettore in self._lettori:
                 if lettore.karaoke is None or not lettore.pronto:
                     continue
@@ -2294,17 +2366,7 @@ class Motore:
         if self._lontano is not None:
             if not self._lontano.percorso:
                 return None
-            with self._blocco:
-                seguito, ombra, del_sito = self._karaoke_lontano, self._ombra_attiva(), self._sottotitoli_lontani
-            if ombra is not None:
-                # I sottotitoli del video, dal lettore ombra (3.19.0).
-                return {"video": False, "audio": [], "sub": ombra.tracce()}
-            if del_sito is not None:
-                return {"video": False, "audio": [], "sub": [{"id": numero, "type": "sub", "title": traccia.titolo, "lang": traccia.lingua or None,
-                    "selected": scelta.scelto, "external": True, "image": False, "codec": "webvtt"} for numero, (traccia, scelta) in enumerate(del_sito, 1)]}
-            sub = [] if seguito is None else [{"id": 1, "type": "sub", "title": karaoke.titolo(seguito.fonte), "selected": seguito.scelto, "external": True,
-                "image": False, "codec": "subrip"}]
-            return {"video": False, "audio": [], "sub": sub}
+            return self._testi_lontani.tracce()
         with self._blocco:
             lettore = self._attivo
             if lettore.percorso is None or not lettore.pronto:
@@ -2329,7 +2391,7 @@ class Motore:
         (Gabriele, 3.18.0)."""
         with self._blocco:
             if self._lontano is not None:
-                seguito = self._karaoke_lontano
+                seguito = self._testi_lontani.karaoke
                 return seguito.blocchi if seguito is not None and self._lontano.percorso else None
             lettore = self._attivo
             if lettore.percorso is None or lettore.karaoke is None:
@@ -2354,14 +2416,7 @@ class Motore:
         15 novembre 2026)."""
         if self._lontano is not None:
             with self._blocco:
-                ombra = self._ombra_attiva()
-                if tipo == "sid" and ombra is not None:
-                    ombra.scegli(numero)
-                elif tipo == "sid" and self._sottotitoli_lontani is not None:
-                    for posto, (_traccia, seguito) in enumerate(self._sottotitoli_lontani, 1):
-                        seguito.scegli(str(numero) == str(posto))
-                elif tipo == "sid" and self._karaoke_lontano is not None:
-                    self._karaoke_lontano.scegli(str(numero) != "no")
+                self._testi_lontani.scegli(tipo, numero)
             return
         with self._blocco:
             self._attivo.imposta(tipo, numero)
@@ -2704,7 +2759,7 @@ class Motore:
             self._chiuso = True
             lontano, self._lontano = self._lontano, None
             lasciati, self._lasciati = self._lasciati, []
-            ombra, self._ombra = self._ombra, None
+            ombra, self._testi_lontani.ombra = self._testi_lontani.ombra, None
         if lontano is not None:
             with contextlib.suppress(Exception):
                 lontano.chiudi(attendi=False)
@@ -2829,9 +2884,9 @@ class Motore:
         self._attivo = entrante
         entrante.imposta("pause", self._pausa)
         self._cambiato()
-        if self._al_passaggio is None:
+        if self._avvisi.al_passaggio is None:
             return None
-        return functools.partial(self._al_passaggio, entrante.percorso, entrante.sottobrano)
+        return functools.partial(self._avvisi.al_passaggio, entrante.percorso, entrante.sottobrano)
 
     # Il sorvegliante della dissolvenza.
 
@@ -2996,8 +3051,8 @@ class Motore:
             soglia = self._dissolvenza + ANTICIPO_DEL_SEGUENTE
             if not self._chiesto and resto <= soglia:
                 self._chiesto = True
-                if self._chiedi_il_seguente is not None:
-                    return [self._chiedi_il_seguente]
+                if self._avvisi.chiedi_il_seguente is not None:
+                    return [self._avvisi.chiedi_il_seguente]
             if not self._chiesto:
                 self._allunga_il_passo(resto - soglia)
             return []

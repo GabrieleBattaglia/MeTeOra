@@ -106,7 +106,7 @@ def test_il_formato_si_riconosce_si_apre_si_salta_e_finisce(file_di_prova, esten
     # conosce, e per l'AAC grezzo il conto dei fotogrammi (1.62.4).
     assert DURATA_MINIMA <= schedario.leggi_scheda(percorso)["durata"] <= DURATA_MASSIMA, estensione
     finiti, errori = [], []
-    m = motore.Motore(ao="null", alla_fine=lambda: finiti.append(True), all_errore=errori.append)
+    m = motore.Motore(motore.Avvisi(alla_fine=lambda: finiti.append(True), all_errore=errori.append), ao="null")
     try:
         m.suona(percorso)
         assert _aspetta(lambda: (m.posizione or 0) > 0), estensione
@@ -130,7 +130,7 @@ def test_un_modulo_dei_tracker_ha_la_durata_e_suona(tmp_path):
     assert formati.supportato(str(percorso))
     assert schedario.leggi_scheda(str(percorso))["durata"] == pytest.approx(7.68, abs=0.01)
     finiti = []
-    m = motore.Motore(ao="null", alla_fine=lambda: finiti.append(True))
+    m = motore.Motore(motore.Avvisi(alla_fine=lambda: finiti.append(True)), ao="null")
     try:
         m.suona(str(percorso))
         assert _aspetta(lambda: (m.posizione or 0) > 0)

@@ -107,7 +107,7 @@ from filtro import COMMENTO, ErroreFiltro, Filtro, modello_della_console
 from impostazioni import PREDEFINITE, Impostazioni
 from lingua import N_, _, ngettext, plurale, tradotto
 from marcatori import Marcatori
-from motore import DURATA_SID_PREDEFINITA, VOLUME_MASSIMO, durata_del_sottobrano, sottobrano_risolto
+from motore import DURATA_SID_PREDEFINITA, VOLUME_MASSIMO, durata_del_sottobrano, passaggio_in_pcm, sorgente_wav, sottobrano_risolto
 from playlist import CRITERI, Archivio, Brano, Coda, Playlist, chiave_del_percorso, chiave_della_radio
 from precedenza import PRECEDENZA_AI_TASTI, Cedi
 from ricerca import (
@@ -1580,7 +1580,7 @@ class Finestra(wx.Frame):
         # errore, e riparte dal .nuovo salvato la volta prima, se c'e'
         # (3.31.12, rilievo R12).
         self.archivio.apri()
-        from motore import Motore
+        from motore import Avvisi, Motore
 
         # Le uscite audio che cambiano (1.116.0): l'attesa prima di
         # rileggerle, se un brano si e' fermato perche' la sua uscita non si
@@ -1600,8 +1600,8 @@ class Finestra(wx.Frame):
         self._assenza_dal = None
         # Gli avvisi del motore arrivano dai suoi fili: wx.CallAfter li porta
         # nel filo della finestra.
-        self.motore = Motore(alla_fine=lambda: wx.CallAfter(self._brano_finito),
-            all_errore=lambda p: wx.CallAfter(self._brano_in_errore, p), ao=ao, volume=self.impostazioni["volume"],
+        avvisi = Avvisi(alla_fine=lambda: wx.CallAfter(self._brano_finito),
+            all_errore=lambda p: wx.CallAfter(self._brano_in_errore, p),
             chiedi_il_seguente=lambda: wx.CallAfter(self._prepara_il_seguente),
             al_passaggio=lambda percorso, sottobrano: wx.CallAfter(self._passaggio, percorso, sottobrano),
             al_caricamento=lambda: wx.CallAfter(self._brano_caricato),
@@ -1615,6 +1615,7 @@ class Finestra(wx.Frame):
             al_titolo_in_onda=lambda titolo: wx.CallAfter(self._titolo_in_onda, titolo),
             alla_fine_anticipata=lambda percorso, sottobrano, secondi, riprende: wx.CallAfter(self._fine_anticipata, percorso, sottobrano, secondi,
                 riprende))
+        self.motore = Motore(avvisi, ao=ao, volume=self.impostazioni["volume"])
         # I flussi di YouTube rifiutati, e richiesti a yt-dlp (3.30.2), si
         # contano: l'avviso arriva dal filo che chiede il flusso.
         indirizzi.al_rifiuto = lambda: wx.CallAfter(self._statistiche.conta, "flussi_rifiutati")
@@ -14159,12 +14160,16 @@ class Finestra(wx.Frame):
         self._speaker_in_collegamento = voce["uuid"]
         if salva:
             self.scrivi(_("Mi collego a {nome}.").format(nome=voce["nome"]), "scheda_audio")
-        ricerca, converti = self._ricerca_cast, self.motore.sorgente_wav
-        motore = self.motore
+        ricerca = self._ricerca_cast
+
+        def converti(percorso, sottobrano=None):
+            # Con il banco dei MIDI di adesso: dalla 3.31.127 la conversione e'
+            # fatta di funzioni del modulo motore (rilievo R82).
+            return sorgente_wav(percorso, sottobrano, self.motore.banco_midi)
 
         def converti_dal_vivo(percorso, uscita, alla_fine):
             # L'audio delle TV per lo speaker, in PCM senza fine (3.12.0).
-            return motore.passaggio_in_pcm(percorso, None, None, uscita, alla_fine)
+            return passaggio_in_pcm(percorso, None, None, uscita, alla_fine, banco_midi=self.motore.banco_midi)
 
         avvisi = {
             "alla_fine": lambda: wx.CallAfter(self._brano_finito),

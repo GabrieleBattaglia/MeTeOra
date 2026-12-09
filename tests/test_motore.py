@@ -23,7 +23,7 @@ import numpy as np
 import pytest
 
 import motore as modulo
-from motore import Motore
+from motore import Avvisi, Motore
 
 FREQUENZA = 44100
 
@@ -106,7 +106,7 @@ def crea(avvisi):
     risposta a chiedi_il_seguente e' prepara(seguente), data subito."""
     creati = []
 
-    def nuovo(ao="null", seguente=None, **altri):
+    def nuovo(ao="null", seguente=None, volume=80, opzioni_mpv=None, **altri):
         m = None
 
         def chiedi():
@@ -114,8 +114,8 @@ def crea(avvisi):
             if seguente:
                 m.prepara(seguente)
 
-        m = Motore(alla_fine=avvisi("alla_fine"), all_errore=avvisi("all_errore"), ao=ao, chiedi_il_seguente=chiedi,
-            al_passaggio=avvisi("al_passaggio"), **altri)
+        m = Motore(Avvisi(alla_fine=avvisi("alla_fine"), all_errore=avvisi("all_errore"), chiedi_il_seguente=chiedi, al_passaggio=avvisi("al_passaggio"),
+            **altri), ao=ao, volume=volume, opzioni_mpv=opzioni_mpv)
         creati.append(m)
         return m
 
@@ -1028,7 +1028,7 @@ def test_ricontrollo_al_passaggio_passa_al_giusto(avvisi, tmp_path):
         avvisi("al_passaggio")(percorso, sottobrano)
         m.suona(giusto)
 
-    m = Motore(alla_fine=avvisi("alla_fine"), ao="null", chiedi_il_seguente=lambda: m.prepara(preparato), al_passaggio=al_passaggio)
+    m = Motore(Avvisi(alla_fine=avvisi("alla_fine"), chiedi_il_seguente=lambda: m.prepara(preparato), al_passaggio=al_passaggio), ao="null")
     try:
         m.dissolvenza = 1.0
         m.suona(primo)
@@ -1065,7 +1065,7 @@ def test_annullare_il_passaggio_lascia_finire_chi_esce(avvisi, tmp_path):
         avvisi("al_passaggio")(percorso, sottobrano)
         esiti.append(m.annulla_il_passaggio())
 
-    m = Motore(alla_fine=avvisi("alla_fine"), ao="null", chiedi_il_seguente=lambda: m.prepara(preparato), al_passaggio=al_passaggio)
+    m = Motore(Avvisi(alla_fine=avvisi("alla_fine"), chiedi_il_seguente=lambda: m.prepara(preparato), al_passaggio=al_passaggio), ao="null")
     try:
         m.dissolvenza = 1.0
         inizio = time.perf_counter()
@@ -1380,7 +1380,7 @@ def _video_con_sottotitoli(cartella):
 def test_tracce_e_sottotitoli_con_il_video_spento(avvisi, tmp_path):
     video = _video_con_sottotitoli(tmp_path)
     sottotitoli, caricati = [], []
-    m = Motore(ao="null", ai_sottotitoli=sottotitoli.append, al_caricamento=lambda: caricati.append(True))
+    m = Motore(Avvisi(ai_sottotitoli=sottotitoli.append, al_caricamento=lambda: caricati.append(True)), ao="null")
     try:
         assert m.tracce() is None
         m.suona(str(video))
@@ -1407,7 +1407,7 @@ def test_tracce_e_sottotitoli_con_il_video_spento(avvisi, tmp_path):
 def test_due_sottotitoli_uguali_di_fila_si_dicono_due_volte(avvisi):
     # 1.82.0: sub-text non cambia, sub-start si'; dopo un salto niente doppioni.
     detti, immagini = [], []
-    m = Motore(ao="null", ai_sottotitoli=detti.append, ai_sottotitoli_a_immagini=lambda: immagini.append(True))
+    m = Motore(Avvisi(ai_sottotitoli=detti.append, ai_sottotitoli_a_immagini=lambda: immagini.append(True)), ao="null")
     try:
         lettore = m._attivo
         m._sottotitolo(lettore, "sub-text", "Ritornello")
@@ -1443,7 +1443,7 @@ def test_il_sottotitolo_che_sposta_solo_la_riga_vuota_non_si_ridice(avvisi):
     # libmpv lo coglie qualche volta, e la finestra lo ridiceva come un
     # ritornello. Sono i testi veri di libmpv sul video di Superquark.
     detti = []
-    m = Motore(ao="null", ai_sottotitoli=detti.append)
+    m = Motore(Avvisi(ai_sottotitoli=detti.append), ao="null")
     try:
         lettore = m._attivo
         m._sottotitolo(lettore, "sub-text", " \nassai Ma tanto tanto bene")
@@ -1482,7 +1482,7 @@ def test_il_karaoke_di_un_lrc_accanto_al_brano(avvisi, tmp_path):
         w.writeframes(b"\0\0" * 8000 * 6)
     (tmp_path / "canzone.lrc").write_text("[00:01.00]Prima riga\n[00:02.00]Ritornello\n[00:03.00]Ritornello\n", encoding="utf-8")
     detti, caricati = [], []
-    m = Motore(ao="null", ai_sottotitoli=detti.append, al_caricamento=lambda: caricati.append(True))
+    m = Motore(Avvisi(ai_sottotitoli=detti.append, al_caricamento=lambda: caricati.append(True)), ao="null")
     try:
         m.suona(str(brano))
         assert _aspetta(lambda: caricati, 5)
@@ -1517,7 +1517,7 @@ def test_il_karaoke_di_un_brano_reso_in_ram(avvisi, tmp_path):
     shutil.copy(TURBO_OUTRUN, copia)
     (tmp_path / "Turbo_Outrun.lrc").write_text("[00:00.50]Prima riga\n[00:01.50]Seconda riga\n", encoding="utf-8")
     detti, caricati = [], []
-    m = Motore(ao="null", ai_sottotitoli=detti.append, al_caricamento=lambda: caricati.append(True))
+    m = Motore(Avvisi(ai_sottotitoli=detti.append, al_caricamento=lambda: caricati.append(True)), ao="null")
     try:
         m.suona(str(copia), 1)
         assert _aspetta(lambda: caricati, 10)
@@ -1759,7 +1759,7 @@ def test_i_sottotitoli_dei_video_con_lo_speaker(crea, avvisi, tmp_path):
     assert len(detti) == quanti
     # Lo stop ferma l'ombra; un brano che non e' un video non la usa.
     m.stop()
-    assert m.tracce() is None and _aspetta(lambda: m._ombra.numero is None)
+    assert m.tracce() is None and _aspetta(lambda: m._testi_lontani.ombra.numero is None)
     m.usa_il_lontano(None)
 
 
@@ -1801,7 +1801,7 @@ def test_i_sottotitoli_dei_siti_con_lo_speaker(crea, avvisi, monkeypatch):
         {"id": 1, "type": "sub", "title": "automatici", "lang": "it", "selected": False, "external": True, "image": False, "codec": "webvtt"},
         {"id": 2, "type": "sub", "title": "English", "lang": "en", "selected": False, "external": True, "image": False, "codec": "webvtt"}]
     # Ognuna si scarica una volta, con le intestazioni del flusso; l'ombra non nasce.
-    assert scaricati == [("it", ("User-Agent: di prova",)), ("de", ("User-Agent: di prova",)), ("en", ("User-Agent: di prova",))] and m._ombra is None
+    assert scaricati == [("it", ("User-Agent: di prova",)), ("de", ("User-Agent: di prova",)), ("en", ("User-Agent: di prova",))] and m._testi_lontani.ombra is None
     assert _aspetta(lambda: "al_caricamento" in avvisi.nomi())
     # Non scelta tace; scelta, dice il blocco in corso e poi quelli che
     # cominciano, senza il cue di 10 millesimi.
@@ -1826,7 +1826,7 @@ def test_i_sottotitoli_dei_siti_con_lo_speaker(crea, avvisi, monkeypatch):
     assert len(detti) == 3 and m.blocchi_del_karaoke() is None
     # Lo stop ferma il filo.
     m.stop()
-    assert m.tracce() is None and m._sottotitoli_lontani is None
+    assert m.tracce() is None and m._testi_lontani.sottotitoli is None
     m.usa_il_lontano(None)
 
 
@@ -1848,7 +1848,7 @@ def test_il_testo_salvato_dei_video_karaoke_con_lo_speaker(crea, avvisi, monkeyp
     m.usa_il_lontano(lontano)
     m.suona(pagina)
     assert _aspetta(lambda: (m.tracce() or {}).get("sub"))
-    assert m.tracce()["sub"][0]["title"] == "Testo del karaoke, dal video" and m._ombra is None
+    assert m.tracce()["sub"][0]["title"] == "Testo del karaoke, dal video" and m._testi_lontani.ombra is None
     m.scegli_traccia("sid", "1")
     lontano.posizione = 1.5
     assert _aspetta(lambda: detti == ["Prima riga\nSeconda riga"])
@@ -1922,7 +1922,7 @@ def test_i_sottotitoli_dei_siti_con_lo_speaker_arrivano_una_traccia_alla_volta(c
     m.stop()
     sblocca.set()
     time.sleep(0.3)
-    assert m._sottotitoli_lontani is None
+    assert m._testi_lontani.sottotitoli is None
     m.usa_il_lontano(None)
 
 
@@ -2037,7 +2037,7 @@ def test_i_sottotitoli_dei_siti_sul_pc_hanno_titolo_e_lingua(avvisi, tmp_path):
     tracce = [indirizzi.Sottotitoli(str(tmp_path / "it.vtt"), "it", "Italian (Original)", True), indirizzi.Sottotitoli(str(tmp_path / "de.vtt"), "de", "Deutsch")]
     indirizzi._tieni(pagina, False, indirizzi.Flusso(brano, sottotitoli=tracce))
     detti, caricati = [], []
-    m = Motore(ao="null", ai_sottotitoli=detti.append, al_caricamento=lambda: caricati.append(True))
+    m = Motore(Avvisi(ai_sottotitoli=detti.append, al_caricamento=lambda: caricati.append(True)), ao="null")
     try:
         m.suona(pagina)
         # L'avviso arriva dopo la prima traccia, e di nuovo dopo l'ultima.
@@ -2061,7 +2061,7 @@ def _sul_pc(blocchi):
     [(inizio, fine, testo)]: sub-text quando il testo cambia, anche vuoto fra
     due staccati, e sub-start a ogni cue, come li manda libmpv."""
     detti = []
-    m = Motore(ao="null", ai_sottotitoli=detti.append)
+    m = Motore(Avvisi(ai_sottotitoli=detti.append), ao="null")
     try:
         lettore, fine_di_prima, testo_di_prima = m._attivo, None, None
         for inizio, fine, testo in blocchi:
@@ -2130,10 +2130,9 @@ def test_la_sorgente_wav(crea, tmp_path):
     # libmpv.
     import wav_in_ram
 
-    m = crea()
     brano = _seno(tmp_path / "brano.wav", 3)
-    assert m.formato_da_convertire(brano) == (pytest.approx(3.0, abs=0.05), 44100, 16)
-    sorgente = m.sorgente_wav(brano)
+    assert modulo.formato_da_convertire(brano) == (pytest.approx(3.0, abs=0.05), 44100, 16)
+    sorgente = modulo.sorgente_wav(brano)
     try:
         assert not sorgente.emulato and (sorgente.frequenza, sorgente.bit) == (44100, 16)
         assert sorgente.dimensione == wav_in_ram.INTESTAZIONE + int(sorgente.durata * 44100) * 4
@@ -2157,8 +2156,8 @@ def test_la_sorgente_wav(crea, tmp_path):
         f.setframerate(96000)
         campioni = np.round(0.25 * 8388607 * np.sin(2 * np.pi * 440 * np.arange(96000 * 2) / 96000)).astype("<i4")
         f.writeframes(b"".join(int(c).to_bytes(4, "little", signed=True)[:3] for c in campioni))
-    assert m.formato_da_convertire(str(alto)) == (pytest.approx(2.0, abs=0.05), 96000, 16)
-    sorgente = m.sorgente_wav(str(alto))
+    assert modulo.formato_da_convertire(str(alto)) == (pytest.approx(2.0, abs=0.05), 96000, 16)
+    sorgente = modulo.sorgente_wav(str(alto))
     try:
         assert (sorgente.frequenza, sorgente.bit) == (96000, 16) and sorgente.dimensione == wav_in_ram.INTESTAZIONE + int(sorgente.durata * 96000) * 4
         richiesta = sorgente.nuova_richiesta()
@@ -2171,9 +2170,9 @@ def test_la_sorgente_wav(crea, tmp_path):
     finally:
         sorgente.chiudi()
     # Un file che non c'e' non ha durata, e la sorgente non si fa.
-    assert m.durata_da_convertire(str(tmp_path / "non_ce.wav")) is None
+    assert modulo.durata_da_convertire(str(tmp_path / "non_ce.wav")) is None
     with pytest.raises(ValueError):
-        m.sorgente_wav(str(tmp_path / "non_ce.wav"))
+        modulo.sorgente_wav(str(tmp_path / "non_ce.wav"))
 
 
 # Il ramo velocita (Gabriele, 15 novembre 2026): i salti con YouTube erano
@@ -2240,11 +2239,11 @@ def test_il_flusso_a_pezzi_arriva_a_libmpv_a_pezzi(crea, tmp_path):
         assert modulo._Brano(pagina, inizio=3.0).opzioni == {"start": "3.000", "curl-max-request-size": "65536"}
         m = crea()
         # La sonda dello speaker.
-        assert m.formato_da_convertire(pagina) == (pytest.approx(20.0, abs=0.1), 48000, 16)
+        assert modulo.formato_da_convertire(pagina) == (pytest.approx(20.0, abs=0.1), 48000, 16)
         assert chiesti and all(r and r.startswith("bytes=") and not r.endswith("-") for r in chiesti), chiesti
         # Il convertitore dello speaker, fino in fondo.
         chiesti.clear()
-        sorgente = m.sorgente_wav(pagina)
+        sorgente = modulo.sorgente_wav(pagina)
         try:
             richiesta = sorgente.nuova_richiesta()
             letti = bytearray()
@@ -2295,10 +2294,9 @@ def test_la_ripartenza_dopo_la_scadenza_rinnova_il_flusso(crea, tmp_path, monkey
         return indirizzi.Pagina(indirizzo, None, flusso=flusso)
 
     monkeypatch.setattr(indirizzi, "risolvi", risolvi)
-    m = crea()
     try:
         # Senza il flusso, la sonda lo chiede; con il flusso, la sorgente parte senza.
-        sorgente = m.sorgente_wav(pagina)
+        sorgente = modulo.sorgente_wav(pagina)
         assert rinnovi == [(pagina, False)]
         try:
             assert max(sorgente.leggi(wav_in_ram.INTESTAZIONE, 65536, sorgente.nuova_richiesta())) > 0
@@ -2312,7 +2310,7 @@ def test_la_ripartenza_dopo_la_scadenza_rinnova_il_flusso(crea, tmp_path, monkey
         finally:
             sorgente.chiudi()
         # Se yt-dlp non trova il flusso, la ripartenza e' un guasto, non silenzio.
-        sorgente = m.sorgente_wav(pagina)
+        sorgente = modulo.sorgente_wav(pagina)
         try:
             monkeypatch.setattr(indirizzi, "risolvi", lambda indirizzo, video=False: (_ for _ in ()).throw(indirizzi.ErroreIndirizzo("niente")))
             indirizzi.dimentica(pagina)
@@ -2337,9 +2335,8 @@ def test_le_ripartenze_del_wav_in_ram_non_lasciano_libmpv_vive(crea, tmp_path, m
 
     monkeypatch.setattr(wav_in_ram, "dimensione_della_finestra", lambda libera=None: 2**20 // 12 * 12)
     brano = _seno(tmp_path / "lungo.wav", 120, frequenza=8000)
-    m = crea()
     libmpv = vivi("MPVEventHandlerThread")
-    sorgente = m.sorgente_wav(brano)
+    sorgente = modulo.sorgente_wav(brano)
     try:
         for secondi in (30, 60, 90, 15, 105, 45, 75, 5):
             pezzo = sorgente.leggi(wav_in_ram.INTESTAZIONE + secondi * sorgente.al_secondo, 4096, sorgente.nuova_richiesta())
@@ -2583,11 +2580,10 @@ def test_la_diretta_convertita_chiusa_non_lascia_libmpv_vive(crea, tmp_path):
     def vivi(nome):
         return sum(1 for f in threading.enumerate() if f.name.startswith(nome))
 
-    m = crea()
     brano = _seno(tmp_path / "tv.wav", 60, frequenza=8000)
     libmpv = vivi("MPVEventHandlerThread")
     for _ in range(6):
-        flusso = wav_in_ram.FlussoPcm(lambda uscita, alla_fine: m.passaggio_in_pcm(brano, None, None, uscita, alla_fine))
+        flusso = wav_in_ram.FlussoPcm(lambda uscita, alla_fine: modulo.passaggio_in_pcm(brano, None, None, uscita, alla_fine))
         assert flusso.read(100).startswith(b"RIFF") and flusso.read(65536)
         # libmpv riempie la pipe e resta fermo a scrivere.
         time.sleep(0.3)

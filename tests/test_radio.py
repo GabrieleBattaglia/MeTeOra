@@ -145,7 +145,7 @@ def test_le_dirette_negli_indirizzi_e_nel_motore():
 def test_il_titolo_in_onda_dai_metadati():
     arrivati = []
     lettore = types.SimpleNamespace(percorso="http://x/radio.mp3", titolo_in_onda=None)
-    finto = types.SimpleNamespace(_blocco=threading.Lock(), _chiuso=False, _attivo=lettore, _al_titolo_in_onda=arrivati.append)
+    finto = types.SimpleNamespace(_blocco=threading.Lock(), _chiuso=False, _attivo=lettore, _avvisi=motore.Avvisi(al_titolo_in_onda=arrivati.append))
     finto._titolo_nuovo = lambda lettore, titolo: motore.Motore._titolo_nuovo(finto, lettore, titolo)
     motore.Motore._metadati(finto, lettore, "metadata", {"icy-name": "Radio", "icy-title": " Lucio Dalla - Caruso "})
     motore.Motore._metadati(finto, lettore, "metadata", {"icy-title": "Lucio Dalla - Caruso"})

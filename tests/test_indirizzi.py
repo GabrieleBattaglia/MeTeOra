@@ -1091,7 +1091,7 @@ def test_le_tracce_dello_speaker_non_chiudono_la_ripresa(finestra, con_ytdlp, mo
     monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: YOUTUBE))
     with monkeypatch.context() as m:
         m.setattr(modulo.wx, "CallAfter", lambda funzione, *argomenti: rimandati.append((funzione, argomenti)))
-        finestra.motore._avvisa_le_tracce_lontane()
+        finestra.motore._testi_lontani.avvisa_le_tracce()
     funzione, argomenti = rimandati.pop()
     assert (funzione, argomenti) == (finestra._brano_caricato, (False,))
     funzione(*argomenti)
@@ -1103,7 +1103,7 @@ def test_le_tracce_dello_speaker_non_chiudono_la_ripresa(finestra, con_ytdlp, mo
     monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda self: YOUTUBE))
     with monkeypatch.context() as m:
         m.setattr(modulo.wx, "CallAfter", lambda funzione, *argomenti: rimandati.append((funzione, argomenti)))
-        finestra.motore._al_caricamento()
+        finestra.motore._avvisi.al_caricamento()
     funzione, argomenti = rimandati.pop()
     assert (funzione, argomenti) == (finestra._brano_caricato, ())
     funzione(*argomenti)
