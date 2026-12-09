@@ -1,3 +1,7 @@
+# MeTeOra, prototipi: la velocita' del motore dei SID e la differenza fra i sottobrani.
+# Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
+# 29/09/2026: nasce con la tappa 0 del piano. Nella 3.31.116 l'intestazione (rilievo R128 della revisione 1).
+
 """Velocita del motore e differenza fra sottobrani."""
 import time
 

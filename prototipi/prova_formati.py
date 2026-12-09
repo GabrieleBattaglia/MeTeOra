@@ -1,3 +1,7 @@
+# MeTeOra, prototipi: quali formati apre libmpv, e con quale durata.
+# Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
+# 29/09/2026: nasce con la tappa 0 del piano. Nella 3.31.116 l'intestazione (rilievo R128 della revisione 1).
+
 """Tappa 0: quali formati apre libmpv, e con quale durata."""
 import os
 import sys

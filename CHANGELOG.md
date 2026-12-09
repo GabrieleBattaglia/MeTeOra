@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.116] - 2026-12-09
+
+- Le intestazioni degli autori sono complete in tutti i file Python: in quello delle statistiche e nelle sue prove mancava il modello, e cinque prototipi della tappa 0 non l'avevano. Nessun cambiamento per chi usa MeTeOra. È il rilievo R128 della revisione 1 del codice.
+
 ## [3.31.115] - 2026-12-09
 
 - Lo script che prepara l'ambiente di sviluppo aspetta i server al più un minuto, invece di restare fermo per sempre su una connessione che si impianta. Nessun cambiamento per chi usa MeTeOra. È il rilievo R127 della revisione 1 del codice; fissare MSYS2 e libgme a una versione precisa, con l'impronta, aspetta una scelta di Gabriele.

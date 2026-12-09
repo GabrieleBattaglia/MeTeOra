@@ -1,3 +1,7 @@
+# MeTeOra, prototipi: quali demuxer di FFmpeg ha la libmpv, per i formati delle console e dei moduli.
+# Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
+# 29/09/2026: nasce con la tappa 0 del piano. Nella 3.31.116 l'intestazione (rilievo R128 della revisione 1).
+
 
 import ambiente  # noqa: F401
 

@@ -1,3 +1,7 @@
+# MeTeOra, prototipi: lo zapping dei SID in tempo reale.
+# Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
+# 29/09/2026: nasce con la tappa 0 del piano. Nella 3.31.116 l'intestazione (rilievo R128 della revisione 1).
+
 """Zapping di SID in tempo reale: python prova_zapping.py <cartella o file .sid>"""
 import msvcrt
 import os

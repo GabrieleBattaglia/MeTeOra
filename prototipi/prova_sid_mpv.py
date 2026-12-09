@@ -1,3 +1,7 @@
+# MeTeOra, prototipi: i SID in tempo reale dentro libmpv, con un WAV virtuale servito dalla RAM.
+# Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
+# 29/09/2026: nasce con la tappa 0 del piano. Nella 3.31.116 l'intestazione (rilievo R128 della revisione 1).
+
 """SID in tempo reale dentro libmpv: flusso WAV virtuale servito dalla RAM, con seek."""
 import os
 import time
