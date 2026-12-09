@@ -4,7 +4,7 @@ Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
 ## [3.31.71] - 2026-12-09
 
-- Aprire un ramo con tutto ciò che contiene, con l'asterisco, tiene i rami da aprire in una fila fatta apposta per essere vuotata dal davanti, come le altre file della finestra: prima ogni passo costava quanto tutta la fila. Con i limiti di oggi non si sente; va nella direzione della issue 52. È il rilievo R74 della revisione 1 del codice.
+- Quando una playlist si apre tutta per suonare il suo primo brano, MeTeOra tiene i rami da aprire in una fila fatta apposta per essere vuotata dal davanti, come le altre file della finestra: prima ogni passo costava quanto tutta la fila. Con i limiti di oggi non si sente; va nella direzione della issue 52. È il rilievo R74 della revisione 1 del codice.
 - La prova è in tests/test_finestra.py: sul codice di prima falliva.
 
 ## [3.31.70] - 2026-12-09
