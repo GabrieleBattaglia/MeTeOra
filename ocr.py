@@ -1,6 +1,6 @@
 # MeTeOra, il riconoscimento dei caratteri: i sottotitoli a immagini e quelli impressi nel video, letti con Windows.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), dopo il banco su Roma. Nella 3.27.1 un ciclo asyncio per filo, non uno per lettura (issue 50). Nella 3.31.39 la bitmap con create_copy_from_buffer.
+# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), dopo il banco su Roma. Nella 3.27.1 un ciclo asyncio per filo, non uno per lettura (issue 50). Nella 3.31.39 la bitmap con create_copy_from_buffer. Nella 3.31.102 chiudi_il_ciclo.
 
 """Il riconoscimento dei caratteri di Windows (Windows.Media.Ocr), dai pacchetti
 winrt di PyPI: legge le scritte in un'immagine, nelle lingue installate in
@@ -144,6 +144,18 @@ def _ciclo():
     if ciclo is None or ciclo.is_closed():
         ciclo = _locale.ciclo = asyncio.new_event_loop()
     return ciclo
+
+
+def chiudi_il_ciclo():
+    """Chiude il ciclo asyncio del filo che chiama, se ne ha uno, e lascia
+    i suoi motori: da chiamare quando il filo che legge finisce. Prima il
+    ciclo restava aperto fino al garbage collector, con le sue maniglie di
+    Windows, a ogni lettura avviata e fermata (3.31.102, rilievo R110)."""
+    ciclo = getattr(_locale, "ciclo", None)
+    _locale.ciclo = None
+    _locale.motori = None
+    if ciclo is not None and not ciclo.is_closed():
+        ciclo.close()
 
 
 def scritte_della_differenza(con, senza):

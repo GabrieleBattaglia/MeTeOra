@@ -282,3 +282,20 @@ def test_la_bitmap_senza_metodi_deprecati():
     _language, alfa, formato, _software_bitmap, _engine, _scrittore = ocr._winrt()
     assert (bitmap.pixel_width, bitmap.pixel_height) == (4, 2)
     assert bitmap.bitmap_pixel_format == formato.BGRA8 and bitmap.bitmap_alpha_mode == alfa.PREMULTIPLIED
+
+
+def test_il_ciclo_del_filo_che_legge_si_chiude_alla_fine():
+    # Rilievo R110: il ciclo asyncio di ogni filo che legge restava aperto
+    # fino al garbage collector.
+    cicli = []
+
+    class Prova(sottotitoli_ocr._Lavoro):
+        def _lavora(self):
+            cicli.append(ocr._ciclo())
+
+    prova = Prova("prova").avvia()
+    prova.aspetta(5)
+    assert len(cicli) == 1 and cicli[0].is_closed()
+    ocr.chiudi_il_ciclo()
+    assert not ocr._ciclo().is_closed()
+    ocr.chiudi_il_ciclo()

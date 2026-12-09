@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.102] - 2026-12-09
+
+- Quando una lettura dei sottotitoli impressi, delle immagini o del testo di un karaoke dal video finisce, il suo filo chiude il ciclo che usava per il riconoscimento dei caratteri di Windows, invece di lasciarlo aperto con le sue risorse fino a quando Python fa pulizia. È il rilievo R110 della revisione 1 del codice.
+- La prova è in tests/test_ocr.py.
+
 ## [3.31.101] - 2026-12-09
 
 - Un valore assurdo, di migliaia di cifre, nel campo del colore della riga da cantare del karaoke dà la frase che spiega come si scrive il colore, invece di un errore interno. È il rilievo R109 della revisione 1 del codice.

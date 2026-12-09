@@ -1,6 +1,6 @@
 # MeTeOra, i sottotitoli fatti di immagini: le tracce dei DVD e dei Blu-ray, e quelli impressi nel video.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), con le decisioni di Gabriele del 4 ottobre 2026. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), con le decisioni di Gabriele del 4 ottobre 2026. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.102 il ciclo del filo si chiude alla fine.
 
 """La lettura dei sottotitoli che non sono testo, con il riconoscimento di ocr.
 
@@ -73,7 +73,7 @@ class _Lavoro:
 
     def __init__(self, nome):
         self._fermo = threading.Event()
-        self._filo = threading.Thread(target=self._lavora, name=f"MeTeOra, {nome}", daemon=True)
+        self._filo = threading.Thread(target=self._corri, name=f"MeTeOra, {nome}", daemon=True)
 
     def avvia(self):
         self._filo.start()
@@ -85,6 +85,14 @@ class _Lavoro:
     def aspetta(self, secondi=10):
         """Per le prove."""
         self._filo.join(secondi)
+
+    def _corri(self):
+        """Il lavoro del filo, e alla fine il ciclo asyncio del riconoscimento
+        chiuso (3.31.102, rilievo R110)."""
+        try:
+            self._lavora()
+        finally:
+            ocr.chiudi_il_ciclo()
 
     def _lavora(self):
         raise NotImplementedError
