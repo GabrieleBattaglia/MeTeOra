@@ -299,3 +299,12 @@ def test_il_ciclo_del_filo_che_legge_si_chiude_alla_fine():
     ocr.chiudi_il_ciclo()
     assert not ocr._ciclo().is_closed()
     ocr.chiudi_il_ciclo()
+
+
+def test_una_passata_con_altre_maiuscole_si_ritrova(tmp_path):
+    # Rilievo R114: il nome si confrontava con le maiuscole, su un disco che
+    # non le distingue.
+    video = tmp_path / "Film.mkv"
+    video.write_bytes(b"")
+    (tmp_path / "FILM.Impressi.it.srt").write_text("", encoding="utf-8")
+    assert sottotitoli_ocr.passate_esistenti(str(video)) == [str(tmp_path / "FILM.Impressi.it.srt")]

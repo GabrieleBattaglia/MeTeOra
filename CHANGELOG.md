@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.106] - 2026-12-09
+
+- Una lettura dei sottotitoli impressi già fatta si ritrova anche se il suo file è stato rinominato con altre maiuscole. È il rilievo R114 della revisione 1 del codice; la frase del guasto, che parla di sottotitoli fatti di immagini anche per gli impressi e per il karaoke, aspetta un testo nuovo.
+- La prova è in tests/test_ocr.py.
+
 ## [3.31.105] - 2026-12-09
 
 - La barra che dice la posizione prepara una volta sola gli strumenti di Windows che usa, invece di ripreparli sei volte al secondo finché è visibile. È il rilievo R113 della revisione 1 del codice.

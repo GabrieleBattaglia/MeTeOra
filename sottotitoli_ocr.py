@@ -1,6 +1,6 @@
 # MeTeOra, i sottotitoli fatti di immagini: le tracce dei DVD e dei Blu-ray, e quelli impressi nel video.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), con le decisioni di Gabriele del 4 ottobre 2026. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.102 il ciclo del filo si chiude alla fine.
+# 04/10/2026: nasce con la 1.80.0, dalla tappa 10 (punti a e b), con le decisioni di Gabriele del 4 ottobre 2026. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.102 il ciclo del filo si chiude alla fine. Nella 3.31.106 le passate esistenti senza badare alle maiuscole.
 
 """La lettura dei sottotitoli che non sono testo, con il riconoscimento di ocr.
 
@@ -60,10 +60,12 @@ def file_della_passata(video, lingua):
 
 def passate_esistenti(video):
     """I file .srt di una passata gia' fatta per il video, in qualsiasi lingua."""
-    base = os.path.basename(os.path.splitext(video)[0]) + SEGNO_DEL_FILE + "."
+    # Senza badare alle maiuscole, come il disco: una passata rinominata con
+    # altre maiuscole si ritrova (3.31.106, rilievo R114).
+    base = (os.path.basename(os.path.splitext(video)[0]) + SEGNO_DEL_FILE + ".").casefold()
     cartella = os.path.dirname(video) or "."
     try:
-        return sorted(os.path.join(cartella, n) for n in os.listdir(cartella) if n.startswith(base) and n.lower().endswith(".srt"))
+        return sorted(os.path.join(cartella, n) for n in os.listdir(cartella) if n.casefold().startswith(base) and n.lower().endswith(".srt"))
     except OSError:
         return []
 
