@@ -9062,18 +9062,15 @@ def test_i_dischi_non_salvati_si_salvano_all_uscita(finestra, pulizia_finta, mon
     assert json.loads((tmp_path / "MeTeOra - Dischi.json").read_text(encoding="utf-8")) == {modulo.pulizia.nome_del_computer(): {"lettere": {"F:": {"disco": "1A2B-3C4D"}}}}
 
 
-def test_i_dischi_hanno_le_copie_e_pulisci_i_dati_li_cancella(tmp_path, monkeypatch):
+def test_i_dischi_hanno_le_copie(tmp_path):
     # Le copie dell'avvio si fanno con l'elenco di finestra, in meteora.py e
-    # nel banco; pulisci_i_dati cancella anche i dischi.
+    # nel banco. Dalla 3.31.121 pulisci_i_dati non c'e' piu' (rilievo R125).
     import copie
-    import pulisci_i_dati
 
     assert modulo.FILE_DISCHI in modulo.FILE_CON_LE_COPIE
     (tmp_path / modulo.FILE_DISCHI).write_text("{}", encoding="utf-8")
     assert copie.ruota(str(tmp_path), modulo.FILE_CON_LE_COPIE) == []
     assert (tmp_path / copie.CARTELLA / f"{modulo.FILE_DISCHI}.1").is_file()
-    monkeypatch.setattr(pulisci_i_dati, "CARTELLA", str(tmp_path))
-    assert str(tmp_path / modulo.FILE_DISCHI) in pulisci_i_dati.da_cancellare()
 
 
 # Riconosci questo disco e la Sentinella (1.112.0).

@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.121] - 2026-12-09
+
+- pulisci_i_dati.py, lo script della 1.104.0 che si lanciava una volta per macchina perché i dati ripartissero da zero, esce dal progetto, come diceva la sua intestazione: i suoi dodici testi non stanno più nel catalogo dei traduttori. Nessun cambiamento per chi usa MeTeOra. È il rilievo R125 della revisione 1 del codice, con la scelta di Gabriele.
+
 ## [3.31.120] - 2026-12-09
 
 - Il README è allineato al programma: dice a che cosa serve la rete, con gli indirizzi dei siti, le radio, gli speaker Cast e i testi del karaoke; dice che accanto ai dati ci sono la cartella Registrazioni, da copiare insieme a loro, e i componenti scaricati, che MeTeOra riscarica da sé; e racconta in tre voci come sono fatti indirizzi, radio e registrazioni, speaker Cast e karaoke dei video. È il rilievo R124 della revisione 1 del codice, con i testi approvati da Gabriele.

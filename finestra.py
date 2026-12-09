@@ -1302,7 +1302,7 @@ MODULI_DI_METEORA = frozenset({
     "finestra", "formati", "importazione", "impostazioni", "indirizzi", "installazione", "istanza",
     "karaoke", "karaoke_dal_video", "lettore_di_rete", "librerie", "lingua", "lontano",
     "marcatori", "meteora", "midi", "motore", "ocr", "percorsi", "playlist", "posizioni", "precedenza",
-    "pub", "pulisci_i_dati", "pulizia", "questa_rete", "questo_pc", "radio", "registrazioni",
+    "pub", "pulizia", "questa_rete", "questo_pc", "radio", "registrazioni",
     "registro", "ricerca", "salvataggio", "schedario", "schede_audio", "setup_maker", "sid", "sintesi",
     "songlengths", "sottobrani", "sottotitoli_ocr", "statistiche", "suoni", "tag",
     "testi_dei_video", "trasmissione", "unione", "valori", "version", "video", "vista_karaoke",
