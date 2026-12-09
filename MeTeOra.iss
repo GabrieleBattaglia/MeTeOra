@@ -109,14 +109,24 @@ begin
 end;
 
 // I dati di MeTeOra: playlist, impostazioni, marker, posizioni, schedario,
-// registri, console salvate, copie, e FluidSynth e i banchi scaricati.
+// registri, console salvate, copie, la lingua scelta, il registro
+// dell'aggiornamento, e i componenti scaricati: FluidSynth, i banchi, yt-dlp
+// con le sue cartelle di passaggio e QuickJS (3.31.109, rilievo R118). Le
+// Registrazioni restano: sono musica dell'utente. Lo stesso elenco e' in
+// zip_maker.py, DATI_DI_UNA_PROVA.
 procedure CancellaIDati(const Cartella: String);
 begin
   CancellaIFile(Cartella, 'MeTeOra - *');
   CancellaIFile(Cartella, 'MeTeOra-V*.txt');
+  DeleteFile(Cartella + '\selected_language.json');
+  DeleteFile(Cartella + '\auto_updater_error.log');
   DelTree(Cartella + '\copie', True, True, True);
   DelTree(Cartella + '\fluidsynth', True, True, True);
   DelTree(Cartella + '\banchi', True, True, True);
+  DelTree(Cartella + '\yt-dlp', True, True, True);
+  DelTree(Cartella + '\yt-dlp.nuova', True, True, True);
+  DelTree(Cartella + '\yt-dlp.vecchia', True, True, True);
+  DelTree(Cartella + '\quickjs', True, True, True);
 end;
 
 // Le associazioni dei formati che MeTeOra scrive con la voce delle

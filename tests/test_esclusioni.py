@@ -58,3 +58,14 @@ def test_zip_maker_si_ferma_davanti_ai_dati_di_una_prova(tmp_path, monkeypatch, 
     assert zip_maker.main(str(tmp_path)) == 1 and len(compressi) == 1
     assert capsys.readouterr().out.strip().endswith(
         "Archivio non creato: accanto all'eseguibile ci sono dati di una prova: MeTeOra - Errori.log.1, quickjs. Ricompila, o toglili da dist.")
+
+
+def test_la_disinstallazione_cancella_tutti_i_dati_tranne_le_registrazioni():
+    # Rilievo R118: con Si' alla domanda restavano yt-dlp, QuickJS, la lingua
+    # scelta e il registro dell'aggiornamento, e con loro la cartella.
+    with open(os.path.join(RADICE, "MeTeOra.iss"), encoding="utf-8") as f:
+        testo = f.read()
+    procedura = re.search(r"procedure CancellaIDati\(.*?\nend;", testo, re.DOTALL).group(0)
+    tolti = set(re.findall(r"CancellaIFile\(Cartella, '([^']+)'\)", procedura))
+    tolti |= set(re.findall(r"(?:DelTree|DeleteFile)\(Cartella \+ '\\([^']+)'", procedura))
+    assert tolti == set(zip_maker.DATI_DI_UNA_PROVA) - {"Registrazioni"}

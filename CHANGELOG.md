@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.109] - 2026-12-09
+
+- Disinstallando MeTeOra e rispondendo Sì alla domanda sui dati, si tolgono anche yt-dlp e QuickJS, scaricati per suonare gli indirizzi in rete, la lingua scelta e il registro dell'aggiornamento automatico: prima restavano, decine di megabyte, e con loro la cartella del programma. Le Registrazioni restano, come prima. È il rilievo R118 della revisione 1 del codice; la domanda, che non dice che le registrazioni restano, aspetta un testo nuovo.
+- La prova è in tests/test_esclusioni.py.
+
 ## [3.31.108] - 2026-12-09
 
 - Nel codice del karaoke il commento sul limite di lettura dice quello che il programma fa: di un file troppo grande legge l'inizio. Nessun cambiamento per chi usa MeTeOra. È il rilievo R117 della revisione 1 del codice.
