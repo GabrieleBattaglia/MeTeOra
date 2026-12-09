@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.100] - 2026-12-09
+
+- I dettagli di una cartella con una giunzione che torna alla cartella stessa, o a una cartella sopra, non girano più in tondo: prima contavano gli stessi file decine di volte, fino a dove il percorso diventava troppo lungo. È il rilievo R108 della revisione 1 del codice.
+- La prova è in tests/test_dettagli.py, con una giunzione vera.
+
 ## [3.31.99] - 2026-12-09
 
 - I brani delle console si rendono al più per un'ora, circa 690 MB di memoria: un file rovinato che dichiara centinaia di ore non impegna più tutta la memoria. Se la memoria per la resa non c'è, il brano dice che libgme non lo suona, invece di dare un errore interno. E un file delle console sostituito sul disco si rilegge, invece di tenere le informazioni di quello vecchio fino alla chiusura. È il rilievo R107 della revisione 1 del codice.

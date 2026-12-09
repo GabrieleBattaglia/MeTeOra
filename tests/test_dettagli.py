@@ -5,6 +5,8 @@ import ctypes
 import os
 import time
 
+import pytest
+
 import dettagli
 from contatore import Contatore
 
@@ -108,3 +110,18 @@ def test_il_contatore_dimentica_senza_toccare_chi_sta_sopra(tmp_path):
     contatore.aspetta()
     contatore.dimentica(b, anche_sopra=False)
     assert contatore.files(b) is None and contatore.files(a) is not None and contatore.files(radice) is not None
+
+
+@pytest.mark.skipif(os.name != "nt", reason="le giunzioni sono di Windows")
+def test_una_giunzione_che_torna_indietro_si_percorre_una_volta(tmp_path):
+    # Rilievo R108: su Windows DirEntry.stat() da' disco e indice a zero, e
+    # la difesa dai giri era spenta: 2 file contati 128.
+    import _winapi
+
+    cartella = tmp_path / "musica"
+    (cartella / "sotto").mkdir(parents=True)
+    (cartella / "a.mp3").write_bytes(b"x")
+    (cartella / "sotto" / "b.mp3").write_bytes(b"y")
+    _winapi.CreateJunction(str(cartella), str(cartella / "sotto" / "giro"))
+    esito = dettagli.censisci(str(cartella))
+    assert esito["file"] == 2 and esito["sottocartelle"] == 1 and len(esito["suonabili"]) == 2

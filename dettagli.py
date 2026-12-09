@@ -1,6 +1,6 @@
 # MeTeOra, i dettagli dei contenitori: cartelle, unita', Questo PC e playlist, che F11 scrive nella console.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.77.0, chiesto da Gabriele: tutti i dati possibili del contenitore su cui si e'. Nella 1.104.1 lo 0.0% come le statistiche. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.58 dati_dell_unita da' anche codice_del_tipo, e UNITA_DI_RETE ha un nome.
+# 04/10/2026: nasce con la 1.77.0, chiesto da Gabriele: tutti i dati possibili del contenitore su cui si e'. Nella 1.104.1 lo 0.0% come le statistiche. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.58 dati_dell_unita da' anche codice_del_tipo, e UNITA_DI_RETE ha un nome. Nella 3.31.100 le giunzioni che tornano indietro si percorrono una volta.
 
 """I dettagli di un contenitore, raccolti fuori dal filo della finestra.
 
@@ -76,8 +76,14 @@ def censisci(cartella, fermo=None):
     esito = {"file": 0, "byte": 0, "suonabili": [], "byte_suonabili": 0, "dirette": 0, "sottocartelle": 0,
         "piu_recente": None, "illeggibili": 0, "interrotto": False, "errore": None}
     # Le cartelle gia' percorse, per non girare in tondo seguendo le
-    # giunzioni, che il contatore segue: (disco, indice) del file system.
+    # giunzioni, che il contatore segue: (disco, indice) del file system. Su
+    # Windows DirEntry.stat() li da' a zero, e la difesa era spenta: per le
+    # cartelle li chiede os.stat, una chiamata in piu' per cartella, e la
+    # cartella di partenza e' gia' vista (3.31.100, rilievo R108).
     viste = set()
+    with contextlib.suppress(OSError):
+        radice = os.stat(cartella)
+        viste.add((radice.st_dev, radice.st_ino))
     pila = [(cartella, True)]
     while pila:
         if fermo is not None and fermo():
@@ -101,9 +107,13 @@ def censisci(cartella, fermo=None):
                 continue
             nascosta = bool(getattr(info, "st_file_attributes", 0) & _NASCOSTO_O_DI_SISTEMA)
             if voce.is_dir():
-                if (info.st_dev, info.st_ino) in viste and info.st_ino:
+                try:
+                    vera = os.stat(voce.path)
+                except OSError:
                     continue
-                viste.add((info.st_dev, info.st_ino))
+                if vera.st_ino and (vera.st_dev, vera.st_ino) in viste:
+                    continue
+                viste.add((vera.st_dev, vera.st_ino))
                 esito["sottocartelle"] += 1
                 if attuale == cartella:
                     esito["dirette"] += 1
