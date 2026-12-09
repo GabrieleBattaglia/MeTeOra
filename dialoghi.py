@@ -1,6 +1,6 @@
 # MeTeOra, i dialoghi: il campo da una riga, la domanda con Si' e No, la finestra delle impostazioni, la scelta da una lista, la finestra dei marcatori, l'invito a offrire un caffe' e le statistiche.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 01/10/2026: nasce con la 1.51.0, per la finestra delle impostazioni (tappa 3, issue 14, piano 5.8); DialogoTesto arriva da finestra.py. Nella 1.66.36 la domanda con Sì e No, che si chiude con Esc. Nella 1.75.0 l'invito a offrire un caffe', come in Tornello. Nella 1.81.0 il filtro delle impostazioni. Nella 1.84.0 la proposta dell'aggiornamento. Nella 1.103.0 la finestra delle statistiche. Nella 1.119.0 la scelta da una lista con il filtro, per le destinazioni. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.29 GuardiaInvio di GBwx in tutti i dialoghi, per l'Invio tenuto giù.
+# 01/10/2026: nasce con la 1.51.0, per la finestra delle impostazioni (tappa 3, issue 14, piano 5.8); DialogoTesto arriva da finestra.py. Nella 1.66.36 la domanda con Sì e No, che si chiude con Esc. Nella 1.75.0 l'invito a offrire un caffe', come in Tornello. Nella 1.81.0 il filtro delle impostazioni. Nella 1.84.0 la proposta dell'aggiornamento. Nella 1.103.0 la finestra delle statistiche. Nella 1.119.0 la scelta da una lista con il filtro, per le destinazioni. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.29 GuardiaInvio di GBwx in tutti i dialoghi, per l'Invio tenuto giù. Nella 3.31.103 l'elenco delle impostazioni alto al piu' 16 righe.
 
 """I dialoghi di MeTeOra, fuori dalla finestra principale.
 
@@ -399,8 +399,11 @@ class FinestraImpostazioni(wx.Dialog):
         etichetta = wx.StaticText(pannello, label=_("Impostazioni. Invio cambia la voce, Esc chiude, Maiuscolo con Tab va al filtro."))
         self.lista = wx.ListBox(pannello, choices=[testo for _chiave, testo in voci], style=wx.LB_SINGLE)
         self.lista.SetName(_("Impostazioni"))
-        # Almeno tante righe quante sono le voci, misurate sul carattere.
-        self.lista.SetMinSize(wx.Size(-1, self.lista.GetCharHeight() * (len(voci) + 2)))
+        # Righe misurate sul carattere, al piu' 16 come in FinestraScelta:
+        # con tutte le voci, una cinquantina, coi caratteri grandi scorreva il
+        # pannello e non l'elenco, e la voce scelta usciva dalla vista
+        # (3.31.103, rilievo R111).
+        self.lista.SetMinSize(wx.Size(-1, self.lista.GetCharHeight() * (min(len(voci), 16) + 2)))
         chiudi = wx.Button(pannello, wx.ID_CANCEL, _("Chiudi"))
         sizer.Add(etichetta, 0, wx.ALL, 5)
         riga_del_filtro = wx.BoxSizer(wx.HORIZONTAL)

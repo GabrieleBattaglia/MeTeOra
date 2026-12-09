@@ -519,3 +519,14 @@ def test_la_finestra_delle_statistiche(genitore, monkeypatch):
             assert evento in suoni.EVENTI
     finally:
         dialogo.Destroy()
+
+
+def test_l_elenco_delle_impostazioni_e_alto_al_piu_16_righe(genitore):
+    # Rilievo R111: con tutte le voci, una cinquantina, l'elenco era alto
+    # quanto loro, e scorreva il pannello invece dell'elenco.
+    voci = [(f"voce{n}", f"Voce {n}: {n}") for n in range(50)]
+    dialogo = dialoghi.FinestraImpostazioni(genitore, voci, lambda _chiave, _d: None)
+    try:
+        assert dialogo.lista.GetMinSize().height == dialogo.lista.GetCharHeight() * 18
+    finally:
+        dialogo.Destroy()

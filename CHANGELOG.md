@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.103] - 2026-12-09
+
+- Nella finestra delle impostazioni l'elenco delle voci è alto al più sedici righe e scorre da sé, come negli altri elenchi da scegliere: con tutte le voci e i caratteri grandi di Windows prima scorreva l'intera finestra, e chi guarda lo schermo accanto perdeva di vista la voce scelta. NVDA legge come prima. È il rilievo R111 della revisione 1 del codice.
+- La prova è in tests/test_dialoghi.py.
+
 ## [3.31.102] - 2026-12-09
 
 - Quando una lettura dei sottotitoli impressi, delle immagini o del testo di un karaoke dal video finisce, il suo filo chiude il ciclo che usava per il riconoscimento dei caratteri di Windows, invece di lasciarlo aperto con le sue risorse fino a quando Python fa pulizia. È il rilievo R110 della revisione 1 del codice.
