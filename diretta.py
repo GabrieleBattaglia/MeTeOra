@@ -34,6 +34,7 @@ import time
 import urllib.parse
 import urllib.request
 
+import formati
 import version
 
 # Il protocollo dei lettori di libmpv, e il suo indirizzo: diretta://, poi
@@ -75,7 +76,7 @@ def da_leggere(indirizzo):
     non una lista o una diretta a pezzi, come le m3u8, e non un indirizzo
     gia' lasciato a libmpv."""
     indirizzo = str(indirizzo or "")
-    parti = urllib.parse.urlsplit(indirizzo)
+    parti = formati.parti_dell_indirizzo(indirizzo)
     return (parti.scheme in ("http", "https") and bool(parti.hostname) and not parti.path.lower().endswith(DA_LIBMPV)
         and indirizzo not in _a_libmpv)
 

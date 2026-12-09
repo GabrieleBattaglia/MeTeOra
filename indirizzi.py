@@ -100,7 +100,7 @@ def dagli_appunti(testo):
     attorno si tolgono."""
     parole = [parola.strip("<>\"'()[]") for parola in (testo or "").split()]
     for parola in parole:
-        if formati.e_indirizzo(parola) and urllib.parse.urlsplit(parola).hostname:
+        if formati.e_indirizzo(parola) and formati.parti_dell_indirizzo(parola).hostname:
             return parola
     for parola in parole:
         indirizzo = _senza_https(parola)
@@ -122,7 +122,7 @@ def _senza_https(parola):
     if not (dominio.isalpha() and len(dominio) >= 2) or not (barra or nome.lower().startswith("www.")):
         return None
     indirizzo = "https://" + parola
-    return indirizzo if urllib.parse.urlsplit(indirizzo).hostname else None
+    return indirizzo if formati.parti_dell_indirizzo(indirizzo).hostname else None
 
 
 def indirizzo_scritto(testo):
@@ -141,14 +141,14 @@ def indirizzo_scritto(testo):
 
 def sito(indirizzo):
     """Il nome del sito di un indirizzo, senza www: youtube.com."""
-    nome = urllib.parse.urlsplit(indirizzo).hostname or indirizzo
+    nome = formati.parti_dell_indirizzo(indirizzo).hostname or indirizzo
     return nome.removeprefix("www.")
 
 
 def diretto(indirizzo):
     """Vero per un indirizzo che porta a un file che libmpv sa suonare da se',
     come un .mp3 o un .ogg: non serve yt-dlp."""
-    nome = urllib.parse.urlsplit(indirizzo).path
+    nome = formati.parti_dell_indirizzo(indirizzo).path
     return formati.supportato(nome) or formati.estensione(nome) == ".m3u8"
 
 

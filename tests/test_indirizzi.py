@@ -1497,3 +1497,15 @@ def test_solo_le_cifre_da_0_a_9(tmp_path):
     pagina = statistiche.Pagina(s, "", None, None, {}, {}, {})
     assert pagina.descrizione_del_tasto("²") == "" and pagina.descrizione_del_tasto("Maiuscolo con ³") == ""
     assert pagina.descrizione_del_tasto("3") == "una delle prime dieci playlist"
+
+
+def test_un_indirizzo_con_la_parentesi_quadra_spaiata_non_e_un_indirizzo():
+    # Rilievo R86: urlsplit solleva ValueError; ora l'indirizzo non vale, e
+    # Ctrl con V dice che negli appunti non c'e' un indirizzo.
+    import diretta
+
+    assert indirizzi.dagli_appunti("guarda http://[abc/x") is None
+    assert indirizzi.dagli_appunti("http://[abc/x e poi https://www.rai.it/radio") == "https://www.rai.it/radio"
+    assert indirizzi.indirizzo_scritto("http://[abc/x") is None and indirizzi.dagli_appunti("http://rai.it:porta/x") is None
+    assert indirizzi.sito("http://[abc/x") == "http://[abc/x" and not indirizzi.diretto("http://[abc/x.mp3")
+    assert not diretta.da_leggere("http://[abc/x")
