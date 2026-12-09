@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.79] - 2026-12-09
+
+- Il lettore ombra, quello che con uno speaker Cast legge i sottotitoli di un video del disco, non si chiude più mentre il suo filo gli sta chiedendo la posizione: all'uscita la chiusura aspetta la domanda in corso, e dopo non ne parte nessun'altra. Prima, in una finestra di microsecondi, la libreria poteva essere distrutta sotto una lettura, con un comportamento non definito proprio all'uscita. È il rilievo R84 della revisione 1 del codice.
+- La prova è in tests/test_motore.py: sul codice di prima falliva.
+
 ## [3.31.78] - 2026-12-09
 
 - Il sorgente C++ di sidshim, la piccola libreria dei SID, ha ora l'intestazione con gli autori e la sua storia, come tutti i sorgenti Python; la DLL non cambia e non va ricompilata. E la descrizione della ricerca dei banchi dei suoni dice il vero: le cartelle nascoste, come AppData e ProgramData, si visitano, perché un programma può tenerci i suoi banchi; prima diceva che si saltavano. Per chi usa MeTeOra non cambia niente. È il rilievo R83 della revisione 1 del codice.

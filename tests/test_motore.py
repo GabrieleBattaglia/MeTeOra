@@ -2109,7 +2109,7 @@ def test_dopo_un_salto_l_ombra_ridice_il_sottotitolo():
     detti = []
     comandi = []
     mpv_finto = types.SimpleNamespace(pause=False, seeking=False, time_pos=12.1, command_async=lambda *argomenti: comandi.append(argomenti))
-    ombra = types.SimpleNamespace(pronto=True, mpv=mpv_finto, ritornelli=modulo._Ritornelli(), numero=1, _al_testo=lambda _numero, testo: detti.append(testo))
+    ombra = types.SimpleNamespace(pronto=True, mpv=mpv_finto, ritornelli=modulo._Ritornelli(), numero=1, _uso=threading.Lock(), _chiusa=False, _al_testo=lambda _numero, testo: detti.append(testo))
     ombra.ritornelli.testo = "Caruso\n"
     # Vicina allo speaker non salta, e la riga spostata non si ridice.
     modulo._Ombra.segui(ombra, 12.0, False)
@@ -2695,3 +2695,46 @@ def test_le_parti_comuni_dei_lettori_in_un_posto_solo():
     assert sorgente.count("for chiave, valore in") == 1 and sorgente.count("mpv.ShutdownError, SystemError") == 1
     for classe in (midi.BranoMidi, chip.BranoChip):
         assert "threading.Thread" not in inspect.getsource(classe.__init__)
+
+
+class _MpvLento:
+    """Una libmpv che si ferma dentro la lettura della posizione."""
+
+    pause = False
+    seeking = False
+
+    def __init__(self):
+        self.dentro, self.via, self.fatti = threading.Event(), threading.Event(), []
+
+    @property
+    def time_pos(self):
+        self.dentro.set()
+        self.via.wait(5)
+        self.fatti.append("letto")
+        return 12.0
+
+    def command_async(self, *_argomenti):
+        pass
+
+    def terminate(self):
+        self.fatti.append("terminate")
+
+
+def test_l_ombra_non_si_chiude_sotto_una_lettura():
+    # Rilievo R84: chiudi aspetta la lettura in corso del filo dell'ombra, e
+    # dopo nessuna lettura parte piu'.
+    lento = _MpvLento()
+    ombra = types.SimpleNamespace(pronto=True, mpv=lento, ritornelli=modulo._Ritornelli(), numero=1, _uso=threading.Lock(), _chiusa=False)
+    seguito = threading.Thread(target=modulo._Ombra.segui, args=(ombra, 12.0, False), daemon=True)
+    seguito.start()
+    assert lento.dentro.wait(5)
+    chiusura = threading.Thread(target=modulo._Ombra.chiudi, args=(ombra,), daemon=True)
+    chiusura.start()
+    chiusura.join(0.2)
+    assert lento.fatti == []
+    lento.via.set()
+    seguito.join(5)
+    chiusura.join(5)
+    assert lento.fatti == ["letto", "terminate"]
+    modulo._Ombra.segui(ombra, 12.0, False)
+    assert lento.fatti == ["letto", "terminate"]
