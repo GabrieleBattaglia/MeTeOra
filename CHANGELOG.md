@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.91] - 2026-12-09
+
+- Nelle classifiche delle statistiche, un video di un sito o una radio si chiamano con il loro titolo, invece della coda dell'indirizzo, come watch?v=abc o stream; senza titolo, con il nome del sito. Vale per i brani ascoltati più volte e più a lungo, il brano più ascoltato, il più lungo e il più breve ascoltati fino alla fine e quello con più marker. È il rilievo R97 della revisione 1 del codice.
+- La prova è in tests/test_statistiche.py: sul codice di prima falliva.
+
 ## [3.31.90] - 2026-12-09
 
 - Nel programma compilato, se il file degli errori non si riesce a scrivere, per esempio perché un altro programma lo tiene aperto mentre va ruotato, la traccia che ne nasce non rientra più nel registro all'infinito: prima poteva finire in un errore di ricorsione che fermava il lavoro in corso. È il rilievo R96 della revisione 1 del codice.

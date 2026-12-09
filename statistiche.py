@@ -1,6 +1,6 @@
 # MeTeOra, le statistiche: ogni sorta di conti, raccolti mentre lo si usa, e la pagina che li racconta.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (UltraCode).
-# 17/10/2026: nasce con la 1.103.0, chiesta da Gabriele: piu' dati ci sono, piu' e' contento. Nella 1.104.0 le righe che elencano voci tengono solo quelle diverse da zero, le percentuali uniformi, gli anni futuri dei tag ignorati, le date sempre con il giorno della settimana, e i brani dello storico tolti dalla pulizia all'avvio o rinominati, con i conti della pulizia nella salute. Nella 1.105.0 i nomi di Dove sono, il comando dell'apostrofo, e del suo suono. Nella 1.109.0 le playlist ordinate, invertite, mescolate e rimesse nell'ordine di prima. Nella 1.110.0 quelli della durata residua, Maiuscolo con l'apostrofo. Nella 1.112.0, nella salute, anche le unita' saltate dalla pulizia perche' usate da dischi diversi o perche' il disco che rispondeva non si riconosceva, i dischi riconosciuti a mano e le lettere rese contese dalla Sentinella. Nella 1.113.0 le playlist importate da un M3U o da un PLS, riaperte e rilette. Nella 1.113.5 il campo modificate, perche' la finestra scriva il file solo quando qualcosa e' cambiato davvero. Nella 1.116.0 i nomi delle schede audio che se ne vanno e tornano. Nella 1.119.0 le uscite: la scelta che va e torna, i brani ripresi, gli speaker Cast e l'assenza piu' lunga (issue 31). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 i brani dei siti fra i formati, e la riga degli indirizzi in rete. Nella 3.3.0 le radio fra i formati, la riga delle radio, e i componenti aggiuntivi e la lingua. Nella 3.5.0 la riga delle registrazioni, e i nomi dei loro eventi. Nella 3.7.0 le righe lette da sole e i nomi della famiglia di F10. Nella 3.8.0 i capitoli detti suonando. Nella 3.9.0 la riga della ricerca dei contenuti. Nella 3.9.2 la sezione Le registrazioni, con media, dirette e puntate, formati e primati. Nella 3.10.0 gli altri risultati e le altre radio chiesti. Nella 3.11.6 i punti rotti tolti alle radio ripetute a uno speaker. Nella 3.12.0 le TV convertite per lo speaker. Nella 3.13.0 le cartelle delle registrazioni cambiate; nella 3.13.2 le registrazioni rimaste a parti separate. Nella 3.14.0 le aperture della cartella delle registrazioni. Nella 3.15.0 le registrazioni senza perdita per profondità. Nella 3.16.0 le ricerche passate a YouTube Music; nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.17.0 le righe del karaoke con lo speaker. Nella 3.18.0 la vista del karaoke a tutto schermo, aperta e nascosta. Nella 3.19.0 le righe con lo speaker, del karaoke o dei video; nella 3.19.1 i sottotitoli che scorrono non ridetti. Nella 3.26.0 le righe dell'attesa, delle riprove, dei marker, degli avvisi, dei salvataggi, della chiusura e degli aggiornamenti rimandati e dei recuperi. Nella 3.26.9 la riga dei salti allo speaker uniti e senza risposta. Nella 3.26.14 quella dei sottotitoli dei siti letti con lo speaker dal loro file. Nella 3.26.15 i tasti veri dei marker tolti. Nella 3.26.25 la riga delle letture interrotte e riprese. Nella 3.30.2 i flussi rifiutati da YouTube e richiesti. Nella 3.30.3 le riprese dei brani dei siti richieste e fallite. Nella 3.31.0 i File aperti. Nella 3.31.13 le righe delle radici tenute e liberate. Nella 3.31.17 quelle delle cartelle lette con le sottocartelle e dei passi della chiusura non riusciti. Nella 3.31.40 solo le cifre da 0 a 9 nei tasti.
+# 17/10/2026: nasce con la 1.103.0, chiesta da Gabriele: piu' dati ci sono, piu' e' contento. Nella 1.104.0 le righe che elencano voci tengono solo quelle diverse da zero, le percentuali uniformi, gli anni futuri dei tag ignorati, le date sempre con il giorno della settimana, e i brani dello storico tolti dalla pulizia all'avvio o rinominati, con i conti della pulizia nella salute. Nella 1.105.0 i nomi di Dove sono, il comando dell'apostrofo, e del suo suono. Nella 1.109.0 le playlist ordinate, invertite, mescolate e rimesse nell'ordine di prima. Nella 1.110.0 quelli della durata residua, Maiuscolo con l'apostrofo. Nella 1.112.0, nella salute, anche le unita' saltate dalla pulizia perche' usate da dischi diversi o perche' il disco che rispondeva non si riconosceva, i dischi riconosciuti a mano e le lettere rese contese dalla Sentinella. Nella 1.113.0 le playlist importate da un M3U o da un PLS, riaperte e rilette. Nella 1.113.5 il campo modificate, perche' la finestra scriva il file solo quando qualcosa e' cambiato davvero. Nella 1.116.0 i nomi delle schede audio che se ne vanno e tornano. Nella 1.119.0 le uscite: la scelta che va e torna, i brani ripresi, gli speaker Cast e l'assenza piu' lunga (issue 31). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 i brani dei siti fra i formati, e la riga degli indirizzi in rete. Nella 3.3.0 le radio fra i formati, la riga delle radio, e i componenti aggiuntivi e la lingua. Nella 3.5.0 la riga delle registrazioni, e i nomi dei loro eventi. Nella 3.7.0 le righe lette da sole e i nomi della famiglia di F10. Nella 3.8.0 i capitoli detti suonando. Nella 3.9.0 la riga della ricerca dei contenuti. Nella 3.9.2 la sezione Le registrazioni, con media, dirette e puntate, formati e primati. Nella 3.10.0 gli altri risultati e le altre radio chiesti. Nella 3.11.6 i punti rotti tolti alle radio ripetute a uno speaker. Nella 3.12.0 le TV convertite per lo speaker. Nella 3.13.0 le cartelle delle registrazioni cambiate; nella 3.13.2 le registrazioni rimaste a parti separate. Nella 3.14.0 le aperture della cartella delle registrazioni. Nella 3.15.0 le registrazioni senza perdita per profondità. Nella 3.16.0 le ricerche passate a YouTube Music; nella 3.16.1 le anteprime di SoundCloud tolte. Nella 3.17.0 le righe del karaoke con lo speaker. Nella 3.18.0 la vista del karaoke a tutto schermo, aperta e nascosta. Nella 3.19.0 le righe con lo speaker, del karaoke o dei video; nella 3.19.1 i sottotitoli che scorrono non ridetti. Nella 3.26.0 le righe dell'attesa, delle riprove, dei marker, degli avvisi, dei salvataggi, della chiusura e degli aggiornamenti rimandati e dei recuperi. Nella 3.26.9 la riga dei salti allo speaker uniti e senza risposta. Nella 3.26.14 quella dei sottotitoli dei siti letti con lo speaker dal loro file. Nella 3.26.15 i tasti veri dei marker tolti. Nella 3.26.25 la riga delle letture interrotte e riprese. Nella 3.30.2 i flussi rifiutati da YouTube e richiesti. Nella 3.30.3 le riprese dei brani dei siti richieste e fallite. Nella 3.31.0 i File aperti. Nella 3.31.13 le righe delle radici tenute e liberate. Nella 3.31.17 quelle delle cartelle lette con le sottocartelle e dei passi della chiusura non riusciti. Nella 3.31.40 solo le cifre da 0 a 9 nei tasti. Nella 3.31.91 i nomi degli indirizzi nelle classifiche.
 
 """Le statistiche di MeTeOra (1.103.0).
 
@@ -1152,6 +1152,18 @@ class Pagina:
             self._tag[percorso] = (scheda.get("tag") or {}, scheda.get("durata"))
         return self._tag[percorso]
 
+    def nome(self, percorso):
+        """Il nome di un brano nelle classifiche: di un file il suo nome; di
+        un indirizzo in rete il titolo della scheda, e senza il nome del sito,
+        invece della coda dell'indirizzo, come watch?v=abc (3.31.91, rilievo
+        R97)."""
+        if not formati.e_indirizzo(percorso):
+            return _nome(percorso)
+        titolo = self.tag(percorso)[0].get("titolo")
+        if titolo:
+            return str(titolo)
+        return formati.parti_dell_indirizzo(percorso).hostname or _nome(percorso)
+
     def avviati(self):
         return int(sum(self.d["modi"].values()))
 
@@ -1238,7 +1250,7 @@ class Pagina:
         primo = self.brani_per_volte()[:1]
         if primo:
             percorso, voce = primo[0]
-            righe.append(_("Il brano più ascoltato: {nome}, {volte}.").format(nome=_nome(percorso), volte=_volte(int(voce.get("volte", 0)))))
+            righe.append(_("Il brano più ascoltato: {nome}, {volte}.").format(nome=self.nome(percorso), volte=_volte(int(voce.get("volte", 0)))))
         righe.append(_("Marker messi: {messi}; eliminati: {eliminati}.").format(messi=self.e("marker_messo"), eliminati=self.marker_eliminati()))
         return righe
 
@@ -1494,11 +1506,11 @@ class Pagina:
     def le_classifiche(self):
         righe = []
         righe += self.classifica(_("I {posti} brani ascoltati più volte").format(posti=POSTI), self.brani_per_volte(),
-            lambda p, v: f"{_nome(p)}{self.di_chi(p)}: {_volte(int(v.get('volte', 0)))}, {durata(v.get('secondi', 0))}.")
+            lambda p, v: f"{self.nome(p)}{self.di_chi(p)}: {_volte(int(v.get('volte', 0)))}, {durata(v.get('secondi', 0))}.")
         per_tempo = sorted(((p, v) for p, v in self.d["brani"].items() if v.get("secondi")), key=lambda pv: (-pv[1]["secondi"], pv[0]))
         righe += self.classifica(_("I {posti} brani ascoltati più a lungo").format(posti=POSTI), per_tempo,
             # Traduttori: nome è il nome di un file; di_chi è vuoto o l'autore, come «, di Rob Hubbard»; volte come «3 volte».
-            lambda p, v: _("{nome}{di_chi}: {durata}, in {volte}.").format(nome=_nome(p), di_chi=self.di_chi(p), durata=durata(v["secondi"]),
+            lambda p, v: _("{nome}{di_chi}: {durata}, in {volte}.").format(nome=self.nome(p), di_chi=self.di_chi(p), durata=durata(v["secondi"]),
                 volte=_volte(int(v.get("volte", 0)))))
         tempo_dei_brani = sum(v.get("secondi", 0) for v in self.d["brani"].values())
         for chiave, titolo, senza in (("autore", _("I {posti} autori più ascoltati, dai tag").format(posti=POSTI), _("Senza autore nei tag")),
@@ -1652,10 +1664,10 @@ class Pagina:
             righe.append(_("La pausa più lunga: {durata}, {quando}.").format(durata=durata(r["pausa_piu_lunga"]["valore"]),
                 quando=data_e_ora(r["pausa_piu_lunga"]["quando"])))
         if "finito_piu_lungo" in r:
-            righe.append(_("Il brano più lungo ascoltato fino alla fine: {nome}, {durata}.").format(nome=_nome(r["finito_piu_lungo"].get("cosa", "")),
+            righe.append(_("Il brano più lungo ascoltato fino alla fine: {nome}, {durata}.").format(nome=self.nome(r["finito_piu_lungo"].get("cosa", "")),
                 durata=durata(r["finito_piu_lungo"]["valore"])))
         if "finito_piu_breve" in r:
-            righe.append(_("Il brano più breve ascoltato fino alla fine: {nome}, {durata}.").format(nome=_nome(r["finito_piu_breve"].get("cosa", "")),
+            righe.append(_("Il brano più breve ascoltato fino alla fine: {nome}, {durata}.").format(nome=self.nome(r["finito_piu_breve"].get("cosa", "")),
                 durata=durata(r["finito_piu_breve"]["valore"])))
         if "volume_piu_alto" in r:
             righe.append(_("Il volume più alto: {volume}, {quando}.").format(volume=r["volume_piu_alto"]["valore"], quando=data_e_ora(r["volume_piu_alto"]["quando"])))
@@ -1729,7 +1741,7 @@ class Pagina:
         con_marker = sorted(((p, v) for p, v in self.d["brani"].items() if v.get("marker")), key=lambda pv: (-pv[1]["marker"], pv[0]))
         if con_marker:
             p, v = con_marker[0]
-            righe.append(_("Il brano con più marker messi: {nome}, {n}.").format(nome=_nome(p), n=int(v["marker"])))
+            righe.append(_("Il brano con più marker messi: {nome}, {n}.").format(nome=self.nome(p), n=int(v["marker"])))
         return righe
 
     # 13.

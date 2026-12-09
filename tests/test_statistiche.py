@@ -699,3 +699,20 @@ def test_le_righe_delle_letture_e_della_chiusura(tmp_path):
     righe = _pagina(s).la_salute()
     assert "Cartelle lette con le sottocartelle: 3, di cui interrotte con V: 1." in righe
     assert "Passi della chiusura non riusciti: 2." in righe
+
+
+def test_nelle_classifiche_un_indirizzo_ha_il_suo_titolo(tmp_path):
+    # Rilievo R97: un video di un sito si chiamava watch?v=abc; ora ha il
+    # titolo della scheda, e senza il nome del sito.
+    s, o = _nuove(tmp_path)
+    video, radio = "https://www.youtube.com/watch?v=abc", "http://icestreaming.rai.it/3.mp3"
+    for percorso in (video, radio):
+        s.brano_avviato(percorso)
+        _passi(s, o, _suona(percorso), 3)
+    schede = {video: {"tag": {"titolo": "Caruso"}}}
+    pagina = _pagina(s, scheda=schede.get)
+    righe = pagina.le_classifiche()
+    assert any(r.startswith("1. Caruso") or r.startswith("2. Caruso") for r in righe)
+    assert any("icestreaming.rai.it" in r and r[:1].isdecimal() for r in righe)
+    assert not any("watch?v=abc" in r for r in righe)
+    assert pagina.nome("E:\\musica\\a.mp3") == "a.mp3"
