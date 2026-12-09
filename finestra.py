@@ -11437,7 +11437,7 @@ class Finestra(wx.Frame):
         genitore = self._genitore_valido(genitore)
         if not trovati:
             self._riscontro("ricerca_finita", _("Nei dischi non ho trovato banchi di suoni General MIDI."))
-            if self._conferma(_("Scarico FluidR3 GM, il banco storico di FluidSynth, circa {mega} MB?").format(mega=midi.FLUIDR3_DIMENSIONE // 1_000_000), "MIDI", genitore):
+            if self._conferma(_("Scarico FluidR3 GM, il banco storico di FluidSynth, circa {mega} MB?").format(mega=round(midi.FLUIDR3_DIMENSIONE / 1048576, 1)), "MIDI", genitore):
                 self._scarica_fluidr3(dopo, genitore)
             else:
                 self._annullato(MIDI_DA_PREPARARE)
@@ -11449,7 +11449,7 @@ class Finestra(wx.Frame):
         """La lista dei banchi trovati, con in fondo lo scaricamento dei banchi
         liberi che mancano (3.1.0: prima solo FluidR3)."""
         # Traduttori: un banco di suoni trovato: nome, dimensione e cartella.
-        righe = [_("{nome}, {dimensione}, in {cartella}").format(nome=os.path.splitext(os.path.basename(p))[0], dimensione=midi.dimensione_da_leggere(d),
+        righe = [_("{nome}, {dimensione}, in {cartella}").format(nome=os.path.splitext(os.path.basename(p))[0], dimensione=dettagli.dimensione(d),
             cartella=os.path.dirname(p)) for p, d in trovati]
         da_scaricare = [b for b in componenti.BANCHI if not b.presente()]
         righe += [self._riga_dello_scaricamento(b) for b in da_scaricare]
@@ -11465,8 +11465,8 @@ class Finestra(wx.Frame):
             self._usa_il_banco(trovati[indice][0], dopo, genitore)
 
     def _riga_dello_scaricamento(self, banco):
-        # Traduttori: la riga che scarica un banco di suoni, come Scarica FluidR3 GM, circa 148 MB.
-        return _("Scarica {nome}, circa {peso}").format(nome=banco.nome, peso=midi.dimensione_da_leggere(banco.peso))
+        # Traduttori: la riga che scarica un banco di suoni, come Scarica FluidR3 GM, circa 141.5 MB.
+        return _("Scarica {nome}, circa {peso}").format(nome=banco.nome, peso=dettagli.dimensione(banco.peso))
 
     def _scarica_fluidr3(self, dopo=None, genitore=None):
         self._installa_il_componente(componenti.FLUIDR3, genitore, dopo)
@@ -11903,7 +11903,7 @@ class Finestra(wx.Frame):
         suo lucchetto: un'unione in corso non ferma la finestra."""
         # Traduttori: una registrazione, come Rai Radio 3, 12:34, 11.5 MB.
         return _("{nome}, {durata}, {peso}").format(nome=registrazione.titolo, durata=tempo(registrazione.secondi),
-            peso=midi.dimensione_da_leggere(registrazione.byte))
+            peso=dettagli.dimensione(registrazione.byte))
 
     def _frase_dei_salvataggi(self):
         """Le registrazioni che si chiudono in disparte, con a che punto e' il
@@ -12481,7 +12481,7 @@ class Finestra(wx.Frame):
             testo = _("La registrazione di {registrazione} si sta ricollegando alla sorgente.").format(registrazione=self._frase_della_registrazione(reg))
         elif reg.stato == "in_corso":
             # Traduttori: l'avviso dei dieci minuti di una registrazione, come Registro Rai Radio 3: 1:20:00, 75 MB.
-            testo = _("Registro {nome}: {durata}, {peso}.").format(nome=reg.titolo, durata=tempo(reg.secondi), peso=midi.dimensione_da_leggere(reg.byte))
+            testo = _("Registro {nome}: {durata}, {peso}.").format(nome=reg.titolo, durata=tempo(reg.secondi), peso=dettagli.dimensione(reg.byte))
         elif reg.motivo == "sorgente":
             testo = _("La registrazione di {registrazione} aspetta che la sorgente torni a suonare.").format(registrazione=self._frase_della_registrazione(reg))
         else:
@@ -13433,7 +13433,7 @@ class Finestra(wx.Frame):
         if indirizzi.ytdlp_presente():
             return True
         mancano = [componenti.YT_DLP] + ([] if componenti.QUICKJS.presente() else [componenti.QUICKJS])
-        peso = midi.dimensione_da_leggere(sum(c.peso for c in mancano))
+        peso = dettagli.dimensione(sum(c.peso for c in mancano))
         if len(mancano) == 2:
             domanda = _("Per aprire gli indirizzi dei siti serve yt-dlp, e per YouTube anche QuickJS: in tutto circa {peso}. Li scarico?").format(peso=peso)
         else:
@@ -13703,7 +13703,7 @@ class Finestra(wx.Frame):
 
     def _riga_del_componente(self, componente):
         """La riga di un componente nella lista: nome, stato, uso, licenza e peso."""
-        nome, uso, licenza, peso = componente.nome, componente.uso, componente.licenza, midi.dimensione_da_leggere(componente.peso)
+        nome, uso, licenza, peso = componente.nome, componente.uso, componente.licenza, dettagli.dimensione(componente.peso)
         versione = componente.versione()
         if versione:
             # Traduttori: il nome di un componente con la sua versione, come yt-dlp 2026.10.26.
@@ -13719,7 +13719,7 @@ class Finestra(wx.Frame):
 
     def _azioni_del_componente(self, componente):
         """Le azioni di un componente, come (riga, funzione(componente, genitore))."""
-        peso = midi.dimensione_da_leggere(componente.peso)
+        peso = dettagli.dimensione(componente.peso)
         if not componente.presente():
             return [(_("Installa, circa {peso}").format(peso=peso), self._installa_il_componente)]
         azioni = []
@@ -13762,7 +13762,7 @@ class Finestra(wx.Frame):
         self._componente_in_arrivo = componente
         if componente.midi:
             self._midi_in_preparazione = True
-        self._riscontro("scaricamento_avviato", _("Scarico {nome}, circa {peso}.").format(nome=componente.nome, peso=midi.dimensione_da_leggere(componente.peso)))
+        self._riscontro("scaricamento_avviato", _("Scarico {nome}, circa {peso}.").format(nome=componente.nome, peso=dettagli.dimensione(componente.peso)))
         decimi = [0]
 
         def avanza(scaricati, totale):
@@ -13812,7 +13812,7 @@ class Finestra(wx.Frame):
         """Toglie un componente, dopo la conferma. Se era il banco dei MIDI, i
         MIDI restano senza banco, che si sceglie al prossimo MIDI."""
         domanda = _("Tolgo {nome}? Si libera circa {peso}, e si può installare di nuovo da qui.").format(nome=componente.nome,
-            peso=midi.dimensione_da_leggere(componente.peso))
+            peso=dettagli.dimensione(componente.peso))
         if not self._conferma(domanda, _("Componenti aggiuntivi"), self._genitore_valido(genitore)):
             self._annullato(_("{nome}: niente di cambiato.").format(nome=componente.nome))
             return

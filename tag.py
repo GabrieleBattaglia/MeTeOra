@@ -1,6 +1,6 @@
 # MeTeOra, i tag dei file: letti, scritti e cancellati con mutagen.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 10, punto d. Nella 1.70.0 il blocco INFO dei WAV. Nella 1.83.3 TAK, DSF e DFF, e l'AUTHOR dei Speex. Nella 1.113.2 l'APEv2 dei TTA anche per lo schedario: comuni_del_file lo unisce all'ID3, con con_l_ape(). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
+# 03/10/2026: nasce con la tappa 10, punto d. Nella 1.70.0 il blocco INFO dei WAV. Nella 1.83.3 TAK, DSF e DFF, e l'AUTHOR dei Speex. Nella 1.113.2 l'APEv2 dei TTA anche per lo schedario: comuni_del_file lo unisce all'ID3, con con_l_ape(). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.123 la dimensione delle copertine come in F11.
 
 """I tag dei file audio e video, con mutagen (tappa 10, 1.69.0).
 
@@ -32,7 +32,7 @@ import os
 import re
 import struct
 
-from lingua import _, plurale
+from lingua import _
 
 # I dieci tag comuni, nell'ordine in cui si mostrano.
 # Traduttori: i nomi dei tag dei file audio e video.
@@ -210,10 +210,11 @@ def _sola_lettura(chiave, nome, descrizione):
 
 
 def _dimensione(byte):
-    if byte >= 1000:
-        # Traduttori: una dimensione in kilobyte.
-        return _("{kilobyte} KB").format(kilobyte=max(1, round(byte / 1000)))
-    return plurale(byte, "{n} byte", "{n} byte")
+    """La dimensione di una copertina, come in F11, a 1024 byte per KB
+    (3.31.123, rilievo R100, scelta di Gabriele)."""
+    import dettagli
+
+    return dettagli.dimensione(byte)
 
 
 def leggi(percorso):

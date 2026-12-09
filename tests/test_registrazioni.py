@@ -770,12 +770,12 @@ def test_registrare_una_radio(finestra, con_registrazioni, suoni_annotati):
     assert _premi(finestra, "r", maiuscolo=True) == "Registro Rai Radio 3, in MP3 a 128 kbps, stereo, 44.1 kHz. Ctrl con R la ferma."
     reg = _Finta.create[-1]
     assert suoni_annotati[-1] == "registrazione_avviata" and reg.flusso.dal_vivo and reg.dal_vivo and reg.comandi == ["avvia"]
-    assert _premi(finestra, "r").startswith("Registro Rai Radio 3, 12:34, 12 MB, in MP3")
+    assert _premi(finestra, "r").startswith("Registro Rai Radio 3, 12:34, 11.0 MB, in MP3")
     assert _premi(finestra, "r", maiuscolo=True).startswith("Registrazione in pausa: Rai Radio 3, 12:34") and suoni_annotati[-1] == "registrazione_in_pausa"
     assert reg.motivo == "mano"
     assert _premi(finestra, "r").startswith("Registrazione in pausa")
     assert _premi(finestra, "r", maiuscolo=True).startswith("Registrazione ripresa") and reg.comandi[-2:] == [("pausa", True), ("pausa", False)]
-    assert _premi(finestra, "r", ctrl=True).startswith("Registrazione finita: Rai Radio 3, 12:34, 12 MB") and suoni_annotati[-1] == "registrazione_fermata"
+    assert _premi(finestra, "r", ctrl=True).startswith("Registrazione finita: Rai Radio 3, 12:34, 11.0 MB") and suoni_annotati[-1] == "registrazione_fermata"
     assert finestra._registrazione is None and reg.comandi[-1] == "ferma" and not finestra._in_chiusura
     conti = finestra._statistiche.dati["conti"]
     assert conti["registrazioni_avviate"] == 1 and conti["registrazioni_finite"] == 1 and conti["secondi_registrati"] == 754
@@ -787,8 +787,8 @@ def test_registrare_una_radio(finestra, con_registrazioni, suoni_annotati):
     assert [finestra.albero.GetItemText(v) for v in finestra._figli(finestra.nodo_registrazioni)] == ["Rai Radio 3.mp3"]
     # La sezione Le registrazioni delle statistiche (3.9.2).
     righe = statistiche.Pagina(finestra._statistiche, "", None, None, {}, {}, {}).le_registrazioni()
-    assert righe[0] == "Registrazioni avviate: 1, di cui partite dall'attesa di Alt con R 0; file prodotti: 1, con 12 minuti e 34 secondi e 12 MB."
-    assert "In media una registrazione dura 12 minuti e 34 secondi e pesa 12 MB." in righe
+    assert righe[0] == "Registrazioni avviate: 1, di cui partite dall'attesa di Alt con R 0; file prodotti: 1, con 12 minuti e 34 secondi e 11.0 MB."
+    assert "In media una registrazione dura 12 minuti e 34 secondi e pesa 11.0 MB." in righe
     assert "Dalle dirette, come le radio: 1; dalle puntate e dai video, che finiscono da soli: 0." in righe
     assert "Per formato: MP3 1." in righe and any(r.startswith("La registrazione più lunga: 12 minuti e 34 secondi, di Rai Radio 3") for r in righe)
     assert not any(r.startswith("Registrazioni avviate") for r in statistiche.Pagina(finestra._statistiche, "", None, None, {}, {}, {}).le_playlist())
@@ -885,8 +885,8 @@ def test_l_attesa_segue_la_sorgente_senza_i_silenzi(finestra, con_registrazioni,
     suonati = len(suoni_annotati)
     finestra._guarda_le_registrazioni()
     assert reg.comandi[-1] == ("pausa", True) and reg.motivo == "sorgente" and len(suoni_annotati) == suonati
-    assert finestra._righe[-1].startswith("La registrazione di Rai Radio 3, 12:34, 12 MB aspetta che la sorgente torni a suonare.")
-    assert _premi(finestra, "r").startswith("La registrazione di Rai Radio 3, 12:34, 12 MB aspetta che la sorgente torni a suonare.")
+    assert finestra._righe[-1].startswith("La registrazione di Rai Radio 3, 12:34, 11.0 MB aspetta che la sorgente torni a suonare.")
+    assert _premi(finestra, "r").startswith("La registrazione di Rai Radio 3, 12:34, 11.0 MB aspetta che la sorgente torni a suonare.")
     finestra._guarda_le_registrazioni()
     assert reg.comandi[-1] == ("pausa", True)
     stato["in_pausa"] = False
@@ -1104,10 +1104,10 @@ def test_i_marker_e_gli_avvisi_senza_suono(finestra, con_registrazioni, suoni_an
     assert finestra._righe[-1].startswith("Registro Rai Radio 3, marker 4")
     con_registrazioni.orologio[0] += 1
     finestra._guarda_le_registrazioni()
-    assert finestra._righe[-1].startswith("Registro Rai Radio 3: 12:34, 12 MB.")
+    assert finestra._righe[-1].startswith("Registro Rai Radio 3: 12:34, 11.0 MB.")
     con_registrazioni.orologio[0] += 600
     finestra._guarda_le_registrazioni()
-    assert finestra._righe[-1].startswith("Registro Rai Radio 3: 12:34, 12 MB.") and finestra._righe[-2].startswith("Registro Rai Radio 3, marker 4")
+    assert finestra._righe[-1].startswith("Registro Rai Radio 3: 12:34, 11.0 MB.") and finestra._righe[-2].startswith("Registro Rai Radio 3, marker 4")
     # Ctrl con R chiude e spegne l'attesa; riaccesa con niente che suona, avvisa lei.
     _premi(finestra, "r", ctrl=True)
     con_registrazioni.stato["in_corso"] = None
@@ -1139,7 +1139,7 @@ def test_i_marker_finiscono_sul_file_registrato(finestra, con_registrazioni, mon
         return reg.percorso
 
     reg.ferma = ferma
-    assert _premi(finestra, "r", ctrl=True).startswith("Registrazione finita: Rai Radio 3, 12:34, 12 MB, con 3 marker.")
+    assert _premi(finestra, "r", ctrl=True).startswith("Registrazione finita: Rai Radio 3, 12:34, 11.0 MB, con 3 marker.")
     k = finestra._chiave_dei_marker(reg.percorso, leggi=True)
     assert k.endswith("|3.000") and [(m["tempo"], m["nome"]) for m in finestra.marcatori.elenco(k)] == [(0.0, "Radio 3 Suite"), (1.5, "M1"), (2.0, "Mina - Azzurro")]
     assert finestra._statistiche.dati["conti"]["marker_delle_registrazioni"] == 3
@@ -2247,14 +2247,14 @@ def test_r_e_gli_avvisi_dicono_il_ricollegamento_e_la_pausa_a_mano(finestra, con
     reg = _Finta.create[-1]
     monkeypatch.setattr(modulo.wx, "CallLater", lambda _ms, funzione, *argomenti: None)
     reg.cade()
-    assert _premi(finestra, "r").startswith("La registrazione di Rai Radio 3, 12:34, 12 MB si sta ricollegando alla sorgente.")
+    assert _premi(finestra, "r").startswith("La registrazione di Rai Radio 3, 12:34, 11.0 MB si sta ricollegando alla sorgente.")
     con_registrazioni.orologio[0] += 600
     finestra._guarda_le_registrazioni()
-    assert finestra._righe[-1].startswith("La registrazione di Rai Radio 3, 12:34, 12 MB si sta ricollegando alla sorgente.")
+    assert finestra._righe[-1].startswith("La registrazione di Rai Radio 3, 12:34, 11.0 MB si sta ricollegando alla sorgente.")
     assert _premi(finestra, "r", maiuscolo=True).startswith("Registrazione in pausa: Rai Radio 3") and reg.motivo == "mano"
     con_registrazioni.orologio[0] += 600
     finestra._guarda_le_registrazioni()
-    assert finestra._righe[-1].startswith("Registrazione in pausa: Rai Radio 3, 12:34, 12 MB. Maiuscolo con R riprende.")
+    assert finestra._righe[-1].startswith("Registrazione in pausa: Rai Radio 3, 12:34, 11.0 MB. Maiuscolo con R riprende.")
 
 
 def test_l_aggiornamento_aspetta_le_registrazioni(finestra, con_registrazioni, monkeypatch, suoni_annotati):

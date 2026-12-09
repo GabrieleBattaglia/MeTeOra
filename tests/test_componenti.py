@@ -130,10 +130,10 @@ def test_la_voce_componenti_installa_un_banco_e_lo_usa(finestra, monkeypatch, su
     titolo, righe = scelta.aperture[0]
     assert titolo == "Componenti aggiuntivi" and righe[0].startswith("FluidSynth, installato: il sintetizzatore che suona i MIDI")
     assert righe[2] == ("GeneralUser GS, da installare: un banco di suoni General MIDI leggero e curato, di S. Christian Collins. "
-        "Licenza uso libero, anche nei programmi, circa 32 MB.")
-    assert scelta.aperture[1] == ("GeneralUser GS", ["Installa, circa 32 MB"])
+        "Licenza uso libero, anche nei programmi, circa 30.8 MB.")
+    assert scelta.aperture[1] == ("GeneralUser GS", ["Installa, circa 30.8 MB"])
     testi = [_senza_ora(r) for r in finestra._righe]
-    assert "Scarico GeneralUser GS, circa 32 MB." in testi and "GeneralUser GS: 50%." in testi and "GeneralUser GS scaricato." in testi
+    assert "Scarico GeneralUser GS, circa 30.8 MB." in testi and "GeneralUser GS: 50%." in testi and "GeneralUser GS scaricato." in testi
     banco = str(tmp_path / "scaricati" / "GeneralUser-GS.sf2")
     assert finestra.impostazioni["banco_midi"] == banco and _ultima(finestra) == "I MIDI suonano con il banco GeneralUser-GS.sf2."
     assert lista.righe["componenti"].startswith("Componenti aggiuntivi: ")
@@ -157,7 +157,7 @@ def test_un_banco_in_uso_si_toglie_e_i_midi_restano_senza(finestra, monkeypatch,
     lista = _ListaFinta()
     finestra._cambia_impostazione("componenti", lista)
     assert scelta.aperture[1] == ("GeneralUser GS", ["Togli"])
-    assert domande == ["Tolgo GeneralUser GS? Si libera circa 32 MB, e si può installare di nuovo da qui."]
+    assert domande == ["Tolgo GeneralUser GS? Si libera circa 30.8 MB, e si può installare di nuovo da qui."]
     assert not os.path.exists(banco) and finestra.impostazioni["banco_midi"] == ""
     assert _ultima(finestra) == "GeneralUser GS tolto. I MIDI non hanno più un banco: si sceglie al prossimo MIDI."
     assert lista.righe["banco_midi"] == "Banco dei suoni MIDI: nessuno, si sceglie al primo MIDI"

@@ -72,7 +72,10 @@ def test_e_un_banco(tmp_path):
     assert midi.e_un_banco(banco_di_prova(tmp_path / "piano.sf2", general_midi=False)) and not midi.general_midi(str(tmp_path / "piano.sf2"))
     (tmp_path / "corto.sf2").write_bytes(b"RIFF\0\0\0\0sfbk" + bytes(20))
     assert not midi.general_midi(str(tmp_path / "corto.sf2"))
-    assert (midi.dimensione_da_leggere(4_200_000), midi.dimensione_da_leggere(148_398_306), midi.dimensione_da_leggere(200_000)) == ("4.2 MB", "148 MB", "0.2 MB")
+    # Dalla 3.31.123 i pesi dei banchi si dicono come in F11, a 1024 (rilievo R100).
+    import dettagli
+
+    assert (dettagli.dimensione(4_200_000), dettagli.dimensione(148_398_306), dettagli.dimensione(200_000)) == ("4.0 MB", "141.5 MB", "195.3 KB")
     (tmp_path / "falso.sf2").write_bytes(b"RIFF\0\0\0\0WAVEfmt ")
     assert not midi.e_un_banco(str(tmp_path / "falso.sf2"))
     assert not midi.e_un_banco(str(tmp_path / "manca.sf2"))

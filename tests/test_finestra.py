@@ -5720,8 +5720,8 @@ def test_il_primo_midi_scarica_fluidsynth_cerca_i_banchi_e_poi_suona(finestra, m
     finestra._suona(pl, pl.brani[0])
     assert "Scarico FluidSynth e cerco nei dischi" in domande[0] and stato["scaricati"] == ["fluidsynth"]
     titolo, righe, _partenza = scelta.aperture[0]
-    assert titolo == "Banco dei suoni MIDI" and righe == [f"Banco, 30 MB, in {tmp_path}", "Scarica FluidR3 GM, circa 148 MB", "Scarica GeneralUser GS, circa 32 MB",
-        "Scarica MS Basic, circa 51 MB"]
+    assert titolo == "Banco dei suoni MIDI" and righe == [f"Banco, 28.6 MB, in {tmp_path}", "Scarica FluidR3 GM, circa 141.5 MB", "Scarica GeneralUser GS, circa 30.8 MB",
+        "Scarica MS Basic, circa 48.9 MB"]
     for evento in ("scaricamento_avviato", "scaricamento_finito", "ricerca_avviata", "ricerca_finita", "impostazione_cambiata"):
         assert evento in suoni_annotati
     assert finestra.impostazioni["banco_midi"] == banco and _salvate(finestra)["banco_midi"] == banco and stato["banco"] == banco

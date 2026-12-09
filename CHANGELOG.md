@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.123] - 2026-12-09
+
+- Le dimensioni si dicono dappertutto come in F11 e come in Esplora risorse: 1024 byte per KB, l'unità adatta e un decimale. Prima registrazioni, banchi dei MIDI, componenti e statistiche contavano a un milione di byte per MB, e le copertine nei tag a mille per KB, così lo stesso file era 148 MB in un posto e 141.5 MB in un altro. Ora FluidR3 GM è circa 141.5 MB, GeneralUser GS 30.8, MS Basic 48.9, FluidSynth 2.6, yt-dlp 22.8 e QuickJS 1.8; il manuale e il README dicono gli stessi numeri. È il rilievo R100 della revisione 1 del codice, con la scelta di Gabriele.
+- Le prove sono in tests/test_midi.py, tests/test_tag.py, tests/test_registrazioni.py, tests/test_componenti.py e tests/test_finestra.py.
+
 ## [3.31.122] - 2026-12-09
 
 - Lo schedario non rilegge più a ogni avvio i file di cui non si sa la durata e i file AAC: li rilegge una volta, e poi solo se il file cambia. Prima, in una raccolta con molti AAC o file rovinati, ogni avvio rifaceva lo stesso lavoro lungo sul disco. Un file la cui durata non si è letta, per esempio per una cartella di rete lenta, resta senza durata finché non cambia. È il rilievo R102 della revisione 1 del codice, con la scelta di Gabriele.

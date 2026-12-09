@@ -80,7 +80,7 @@ def test_i_tag_non_comuni_e_la_versione_di_id3(file_muti, tmp_path):
     id3.save(v2_version=3)
     altri = {t["nome"]: t for t in tag.leggi(percorso)[10:]}
     assert altri["REPLAYGAIN_TRACK_GAIN"]["valore"] == "-6.5 dB" and altri["REPLAYGAIN_TRACK_GAIN"]["testo"]
-    assert altri["Copertina"] == {"chiave": "~APIC:", "nome": "Copertina", "valore": "immagine di 5 KB", "testo": False}
+    assert altri["Copertina"] == {"chiave": "~APIC:", "nome": "Copertina", "valore": "immagine di 5.0 KB", "testo": False}
     tag.scrivi(percorso, altri["REPLAYGAIN_TRACK_GAIN"]["chiave"], "-3 dB")
     tag.scrivi(percorso, "titolo", "Sempre la 2.3")
     assert ID3(percorso).version[:2] == (2, 3)

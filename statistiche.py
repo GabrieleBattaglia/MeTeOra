@@ -300,10 +300,11 @@ DALLE_RADIO = "dalle radio"
 # Le parole.
 
 def _peso(byte):
-    """Un peso da dire, come 11.5 MB (3.5.0)."""
-    import midi
+    """Un peso da dire, come 11.5 MB (3.5.0): dalla 3.31.123 come in F11, a
+    1024 byte per KB (rilievo R100, scelta di Gabriele)."""
+    import dettagli
 
-    return midi.dimensione_da_leggere(byte)
+    return dettagli.dimensione(byte)
 
 
 def _volte(n):

@@ -100,17 +100,6 @@ def _preset_general_midi(dati):
     return len(programmi) == 128 and batteria
 
 
-def dimensione_da_leggere(byte):
-    """La dimensione di un banco in MB: con un decimale sotto i 10 MB, il punto
-    come separatore, perche' sotto il mezzo MB l'arrotondamento dava 0 MB."""
-    mega = byte / 1_000_000
-    if mega < 10:
-        # Traduttori: la dimensione di un banco di suoni in megabyte, con un decimale dopo il punto.
-        return _("{mega:.1f} MB").format(mega=mega)
-    # Traduttori: la dimensione di un banco di suoni in megabyte, senza decimali.
-    return _("{mega} MB").format(mega=round(mega))
-
-
 # Ogni quanti secondi, al piu', la ricerca dei banchi dice a che punto e':
 # come la lettura delle cartelle, ogni dieci. Fino alla 3.31.59 lo diceva
 # ogni 2000 cartelle, e su un disco veloce la console letta da sola

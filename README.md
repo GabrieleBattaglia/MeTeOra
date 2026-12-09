@@ -23,7 +23,7 @@ MeTeOra non è firmato digitalmente, come molti programmi liberi scritti da una 
 - Niente da installare per Vulkan: la riproduzione chiede la sua libreria, vulkan-1.dll, anche senza video. Di solito la portano i driver della scheda video; dove manca, per esempio su una macchina virtuale, MeTeOra usa una copia di scorta che ha con sé.
 - Per guardare i video, una scheda video con i suoi driver. Con il video spento, dei video si sente solo l'audio.
 - Uno screen reader, NVDA o JAWS, che ricevono anche i sottotitoli e il karaoke, in voce e in braille. Senza screen reader, li legge la voce di Windows.
-- La rete serve per l'aggiornamento automatico; per gli indirizzi dei siti, come YouTube, con yt-dlp e QuickJS, che MeTeOra scarica la prima volta che servono; per le radio, gli speaker Cast e i testi del karaoke cercati in rete; e la prima volta che suoni un MIDI, per scaricare FluidSynth e, se lo chiedi, il banco di suoni FluidR3 GM, di circa 148 MB.
+- La rete serve per l'aggiornamento automatico; per gli indirizzi dei siti, come YouTube, con yt-dlp e QuickJS, che MeTeOra scarica la prima volta che servono; per le radio, gli speaker Cast e i testi del karaoke cercati in rete; e la prima volta che suoni un MIDI, per scaricare FluidSynth e, se lo chiedi, il banco di suoni FluidR3 GM, di circa 141.5 MB.
 
 ## Aggiornamenti e dati
 
