@@ -1,6 +1,6 @@
 # MeTeOra, la cartella Testi: i testi del karaoke letti dai video, tenuti per la volta dopo.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa.
+# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa.  Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
 
 """I testi del karaoke che karaoke_dal_video legge da un video, salvati.
 
@@ -31,6 +31,7 @@ import threading
 
 import formati
 import percorsi
+import salvataggio
 
 # Dove stanno i testi, dentro la cartella delle registrazioni.
 CARTELLA = "Testi"
@@ -94,11 +95,7 @@ def _leggi_l_indice():
 def _scrivi(nome, testo):
     """Un file della cartella scritto per intero o per niente."""
     os.makedirs(cartella(), exist_ok=True)
-    percorso = os.path.join(cartella(), nome)
-    provvisorio = percorso + ".nuovo"
-    with open(provvisorio, "w", encoding="utf-8", newline="\n") as f:
-        f.write(testo)
-    os.replace(provvisorio, percorso)
+    salvataggio.scrivi_testo(os.path.join(cartella(), nome), testo, coda=".nuovo", newline="\n")
 
 
 def _scrivi_l_indice(testi):

@@ -1,6 +1,6 @@
 # MeTeOra, le impostazioni: i valori che il programma ricorda fra un avvio e l'altro.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.34.0 le righe della console. Nella 1.51.0 caratteri, colori e scheda audio, e i limiti controllati alla lettura del file. Nella 1.51.2 un file con un JSON che non e' un dizionario non ferma l'avvio. Nella 1.55.0 velocita', tono, bande dell'equalizzatore e dissolvenza (tappa 4, issue 15). Nella 1.59.0 la riproduzione casuale (issue 17). Nella 1.61.0 il modello della riproduzione casuale. Nella 1.63.0 video, sottotitoli letti e sintesi (tappa 7). Nella 1.64.0 i percorsi di rete scritti a mano. Nella 1.65.0 il banco dei suoni MIDI. Nella 1.66.36 un file illeggibile non si sovrascrive: si salva accanto, con .nuovo. Nella 1.82.0 destinazione, karaoke e anticipo del karaoke. Nella 1.83.0 celle della barra braille e tempo minimo di lettura. Nella 1.84.0 la versione dell'ultimo avvio. Nella 1.102.2 il volume di partenza e' 100, il livello originale dei file (issue 22). Nella 1.111.0 lo stato della selezione per lo screen reader, acceso di partenza (issue 21). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il segnalibro sugli Indirizzi e il giorno del controllo di yt-dlp. Nella 3.4.0 il segnalibro sui Preferiti in rete. Nella 3.5.0 il formato e la qualita' delle registrazioni. Nella 3.6.0 la scheda degli effetti. Nella 3.7.0 la console letta. Nella 3.13.0 la cartella delle registrazioni. Nella 3.15.0 bit, frequenza e canali delle registrazioni. Nella 3.20.0 la dimensione e il colore della vista del karaoke. Nella 3.31.4 il segnalibro di una radio porta i suoi dati, e quello di un indirizzo diretto il suo segno. Nella 3.31.9 la ripresa salvata ha il suo controllo. Nella 3.31.13 radici_da_pulire.
+# 30/09/2026: nasce con la tappa 1. Nella 1.34.0 le righe della console. Nella 1.51.0 caratteri, colori e scheda audio, e i limiti controllati alla lettura del file. Nella 1.51.2 un file con un JSON che non e' un dizionario non ferma l'avvio. Nella 1.55.0 velocita', tono, bande dell'equalizzatore e dissolvenza (tappa 4, issue 15). Nella 1.59.0 la riproduzione casuale (issue 17). Nella 1.61.0 il modello della riproduzione casuale. Nella 1.63.0 video, sottotitoli letti e sintesi (tappa 7). Nella 1.64.0 i percorsi di rete scritti a mano. Nella 1.65.0 il banco dei suoni MIDI. Nella 1.66.36 un file illeggibile non si sovrascrive: si salva accanto, con .nuovo. Nella 1.82.0 destinazione, karaoke e anticipo del karaoke. Nella 1.83.0 celle della barra braille e tempo minimo di lettura. Nella 1.84.0 la versione dell'ultimo avvio. Nella 1.102.2 il volume di partenza e' 100, il livello originale dei file (issue 22). Nella 1.111.0 lo stato della selezione per lo screen reader, acceso di partenza (issue 21). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il segnalibro sugli Indirizzi e il giorno del controllo di yt-dlp. Nella 3.4.0 il segnalibro sui Preferiti in rete. Nella 3.5.0 il formato e la qualita' delle registrazioni. Nella 3.6.0 la scheda degli effetti. Nella 3.7.0 la console letta. Nella 3.13.0 la cartella delle registrazioni. Nella 3.15.0 bit, frequenza e canali delle registrazioni. Nella 3.20.0 la dimensione e il colore della vista del karaoke. Nella 3.31.4 il segnalibro di una radio porta i suoi dati, e quello di un indirizzo diretto il suo segno. Nella 3.31.9 la ripresa salvata ha il suo controllo. Nella 3.31.13 radici_da_pulire.  Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
 
 """Le impostazioni, in un file JSON accanto al programma.
 
@@ -23,6 +23,7 @@ import os
 from GBsintesi import DESTINAZIONI
 from GBsintesi import USCITE as USCITE_DELLA_SINTESI
 
+import salvataggio
 from karaoke import MODI as MODI_DEL_KARAOKE
 from lingua import _
 from valori import (
@@ -419,7 +420,4 @@ class Impostazioni(dict):
             self[chiave] = valore
 
     def salva(self):
-        provvisorio = self.percorso + ".tmp"
-        with open(provvisorio, "w", encoding="utf-8") as f:
-            json.dump(dict(self), f, ensure_ascii=False, indent=1)
-        os.replace(provvisorio, self.percorso)
+        salvataggio.scrivi_json(self.percorso, dict(self), indent=1)

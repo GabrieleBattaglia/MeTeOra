@@ -1,6 +1,6 @@
 # MeTeOra, la pulizia all'avvio: quali dei file che MeTeOra conosce non ci sono piu' sul disco.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/10/2026: nasce con la 1.104.0, perche' schedario, playlist, Preferiti, marker, punti da riprendere e statistiche non si portino dietro per sempre i file spariti. Nella 1.112.0 la protezione dei dischi: la pulizia riconosce il disco di ogni lettera, anche di quelle fatte con subst, e salta una lettera usata da dischi diversi o con un disco che non riconosce, e tutte quando il file dei dischi non si legge; poi Riconosci questo disco, il controllo dei dischi quando MeTeOra usa un file, con la Sentinella, e i dischi di ogni computer tenuti a parte; infine il conto delle voci per la conferma di Riconosci questo disco, e il MachineGuid accanto al nome del computer. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 norm lascia gli indirizzi in rete come sono. Nella 3.31.13 la soglia che tiene una radice con troppe voci mancanti.
+# 19/10/2026: nasce con la 1.104.0, perche' schedario, playlist, Preferiti, marker, punti da riprendere e statistiche non si portino dietro per sempre i file spariti. Nella 1.112.0 la protezione dei dischi: la pulizia riconosce il disco di ogni lettera, anche di quelle fatte con subst, e salta una lettera usata da dischi diversi o con un disco che non riconosce, e tutte quando il file dei dischi non si legge; poi Riconosci questo disco, il controllo dei dischi quando MeTeOra usa un file, con la Sentinella, e i dischi di ogni computer tenuti a parte; infine il conto delle voci per la conferma di Riconosci questo disco, e il MachineGuid accanto al nome del computer. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 norm lascia gli indirizzi in rete come sono. Nella 3.31.13 la soglia che tiene una radice con troppe voci mancanti.  Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
 
 """La pulizia all'avvio, la parte senza wx.
 
@@ -110,6 +110,7 @@ from ctypes import wintypes
 import formati
 import questa_rete
 import ricerca
+import salvataggio
 from lingua import _
 
 # I codici di Windows con cui una cartella dice di non esserci: il file e il
@@ -1139,8 +1140,5 @@ class Dischi:
             if self.guid or self._guid_del_file:
                 suoi["guid"] = self.guid or self._guid_del_file
             tutti[self.computer] = suoi
-        provvisorio = self.percorso + ".tmp"
-        with open(provvisorio, "w", encoding="utf-8") as f:
-            json.dump(tutti, f, ensure_ascii=False, indent=1, sort_keys=True)
-        os.replace(provvisorio, self.percorso)
+        salvataggio.scrivi_json(self.percorso, tutti, indent=1, sort_keys=True)
         self.modificati = False

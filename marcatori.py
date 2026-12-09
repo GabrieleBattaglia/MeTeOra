@@ -1,6 +1,6 @@
 # MeTeOra, i marker: punti con un nome dentro un brano, salvati in un file JSON.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 01/10/2026: nasce con la 1.39.0, tappa 3, issue 12 e 14. Nella 1.51.0 l'elenco di tutti i marker, Cancella tutto, l'esportazione e l'importazione. Nella 1.67.0 i marker seguono un file rinominato. Nella 1.104.0 si tolgono i percorsi dei file spariti, e le voci che restano senza, se lo schedario non conosce una copia del file altrove. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.40 solo le cifre da 0 a 9 nei nomi automatici.
+# 01/10/2026: nasce con la 1.39.0, tappa 3, issue 12 e 14. Nella 1.51.0 l'elenco di tutti i marker, Cancella tutto, l'esportazione e l'importazione. Nella 1.67.0 i marker seguono un file rinominato. Nella 1.104.0 si tolgono i percorsi dei file spariti, e le voci che restano senza, se lo schedario non conosce una copia del file altrove. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.40 solo le cifre da 0 a 9 nei nomi automatici.  Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
 
 """I marker dei brani.
 
@@ -25,6 +25,7 @@ import json
 import math
 import os
 
+import salvataggio
 from lingua import _
 
 # Entro questa distanza la posizione e' quella di un marker: il motore, in
@@ -213,10 +214,7 @@ class Marcatori:
             self._nomi.add(str(voce["file"]).casefold())
 
     def salva(self):
-        provvisorio = self.percorso + ".tmp"
-        with open(provvisorio, "w", encoding="utf-8") as f:
-            json.dump({"versione": 1, "marcatori": self.voci}, f, ensure_ascii=False, indent=1)
-        os.replace(provvisorio, self.percorso)
+        salvataggio.scrivi_json(self.percorso, {"versione": 1, "marcatori": self.voci}, indent=1)
         self.modificato = False
 
     def forse(self, percorso):
@@ -454,11 +452,7 @@ class Marcatori:
     def scrivi_esportazione(dati, percorso):
         """Scrive i dati di esporta nel file, come salva: prima in .tmp, poi
         al suo posto. Un OSError lo intercetta chi chiama."""
-        percorso = os.fspath(percorso)
-        provvisorio = percorso + ".tmp"
-        with open(provvisorio, "w", encoding="utf-8") as f:
-            json.dump(dati, f, ensure_ascii=False, indent=1)
-        os.replace(provvisorio, percorso)
+        salvataggio.scrivi_json(percorso, dati, indent=1)
 
     @staticmethod
     def leggi_esportazione(percorso):

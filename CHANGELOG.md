@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.92] - 2026-12-09
+
+- I file dei dati, cioè playlist, marker e loro esportazioni, impostazioni, statistiche, schedario, posizioni, dischi, l'annotazione delle parti delle registrazioni e l'indice dei testi dei video, si portano davvero sul disco prima di prendere il posto di quelli vecchi: prima una caduta di corrente subito dopo un salvataggio poteva lasciare il file nuovo vuoto o pieno di zeri. Il salvataggio, che era riscritto in nove moduli, sta in un modulo solo, salvataggio.py, e una scrittura fallita non lascia più il file provvisorio accanto. È il rilievo R98 della revisione 1 del codice.
+- Le prove sono in tests/test_salvataggio.py.
+
 ## [3.31.91] - 2026-12-09
 
 - Nelle classifiche delle statistiche, un video di un sito o una radio si chiamano con il loro titolo, invece della coda dell'indirizzo, come watch?v=abc o stream; senza titolo, con il nome del sito. Vale per i brani ascoltati più volte e più a lungo, il brano più ascoltato, il più lungo e il più breve ascoltati fino alla fine e quello con più marker. È il rilievo R97 della revisione 1 del codice.
