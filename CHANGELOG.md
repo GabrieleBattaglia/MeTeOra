@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.66] - 2026-12-09
+
+- Alt con Q, gli ultimi secondi del brano: se si è già dentro quegli ultimi secondi il salto torna indietro, e la console diceva «Indietro a» ma suonava il suono dell'avanti. Ora il suono è quello dell'indietro, come le parole. È il rilievo R69 della revisione 1 del codice.
+- La prova è in tests/test_finestra.py: sul codice di prima falliva.
+
 ## [3.31.65] - 2026-12-09
 
 - La domanda «c'è un dialogo aperto?», che MeTeOra si fa prima di aprire il video o il karaoke, di cambiare la plancia dopo la pulizia o di riconoscere un disco, sta in un posto solo, con la chiamata a Windows dichiarata per bene, invece che in cinque copie sulla libreria condivisa di ctypes. Per chi usa MeTeOra non cambia niente. È il rilievo R67 della revisione 1 del codice.

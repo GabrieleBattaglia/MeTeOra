@@ -10969,6 +10969,20 @@ def test_q_dice_il_punto_e_va_alla_fine_e_all_inizio(finestra, monkeypatch):
     assert _premi(finestra, "q", ctrl=True, alt=True) == "Indietro a 0:00 di 3:00."
     assert salti == [140.0, -170.0]
 
+
+def test_alt_q_dentro_gli_ultimi_secondi_suona_l_indietro(finestra, monkeypatch, suoni_annotati):
+    # Rilievo R69: gia' dentro gli ultimi secondi Alt con Q torna indietro, e
+    # il suono e' quello dell'indietro, come le parole.
+    stato = {"posizione": 175.0}
+    monkeypatch.setattr(type(finestra.motore), "in_corso", property(lambda _self: r"C:\m\a.mp3"))
+    monkeypatch.setattr(type(finestra.motore), "posizione", property(lambda _self: stato["posizione"]))
+    monkeypatch.setattr(type(finestra.motore), "durata", property(lambda _self: 180.0))
+    monkeypatch.setattr(finestra.motore, "salta", lambda secondi: stato.update(posizione=stato["posizione"] + secondi))
+    finestra.coda.imposta(None, Brano(r"C:\m\a.mp3"))
+    assert _premi(finestra, "q", alt=True) == "Indietro a 2:50 di 3:00."
+    assert suoni_annotati[-1] == "indietro"
+
+
 def test_la_voce_lingua(finestra, monkeypatch, suoni_annotati):
     """La voce Lingua della 3.0.0: con il solo italiano la lista con lui, e
     la scelta lo dice; con piu' lingue la lista, e la scelta vale dal riavvio."""
