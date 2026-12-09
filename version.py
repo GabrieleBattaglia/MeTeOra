@@ -2,5 +2,5 @@
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
 
 VERSION = "3.31.127"
-DATE = "8 dicembre 2026"
+DATE = "9 dicembre 2026"
 AUTHOR = "Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode)"

@@ -4,6 +4,8 @@ Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
 ## [3.31.127] - 2026-12-09
 
+Pubblicata il 9 dicembre 2026, con l'installatore e lo zip: l'undicesima release, che porta agli utenti la revisione 1 del codice, dalla 3.31.1 alla 3.31.127: 129 rilievi, fra difetti corretti, finestra più pronta, dati più al sicuro e codice in ordine, con le licenze di GBUtils V329.
+
 - Dentro: il motore è riordinato, senza cambiare niente per chi usa MeTeOra. La classe Motore passa da quasi duemila righe a circa milleseicento, in tre passi. La conversione per lo speaker Cast diventa funzioni del modulo. I testi del brano che suona allo speaker passano in una classe a parte: il karaoke, i sottotitoli dei siti e il lettore ombra dei video. I tredici avvisi del costruttore diventano un oggetto solo, Avvisi. È il rilievo R82 della revisione 1 del codice, con la scelta di Gabriele.
 - Le prove di tests/test_motore.py, tests/test_formati.py, tests/test_midi_rovinato.py, tests/test_indirizzi.py e tests/test_radio.py seguono le forme nuove.
 
