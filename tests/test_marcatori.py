@@ -468,3 +468,25 @@ def test_la_pulizia_chiede_le_copie_solo_quando_servono(tmp_path):
     # Una copia che e' fra i mancanti non salva la voce.
     assert archivio.togli_i_mancanti({_norm(a), _norm(copia)}, altre) == (1, 2, [K_A]) and domande == [("a.mp3", 50.0, None)]
     assert archivio.voci == {} and archivio.voci_salvate == 0
+
+
+def test_un_indirizzo_non_dipende_dalla_cartella_di_lavoro(tmp_path, monkeypatch):
+    # Rilievo R99: le copie di _norm facevano abspath anche di un indirizzo,
+    # che finiva attaccato alla cartella di lavoro, anche nella chiave dei
+    # marker di un indirizzo senza durata.
+    import formati
+    import playlist
+    import posizioni
+    import pulizia
+    import schedario
+    import statistiche
+
+    indirizzo = "https://www.example.com/watch?v=AbC"
+    chiavi = set()
+    for cartella in (tmp_path, tmp_path.parent):
+        monkeypatch.chdir(cartella)
+        chiavi.add(marcatori.chiave(indirizzo, None))
+    assert chiavi == {f"percorso|{indirizzo}"}
+    assert formati.norm(indirizzo) == indirizzo and pulizia.norm is formati.norm
+    for modulo in (posizioni, schedario, playlist, marcatori, statistiche):
+        assert not hasattr(modulo, "_norm"), modulo.__name__

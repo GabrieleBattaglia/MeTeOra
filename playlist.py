@@ -1,6 +1,6 @@
 # MeTeOra, le playlist: brani, playlist, archivio e coda di riproduzione.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista. Nella 3.31.8 ERRORI_DEL_FILE, e l'archivio che si riempie tutto insieme. Nella 3.31.12 Archivio.apri, che rilegge il .nuovo. Nella 3.31.70 chiave_della_radio, per le Recenti. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
+# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista. Nella 3.31.8 ERRORI_DEL_FILE, e l'archivio che si riempie tutto insieme. Nella 3.31.12 Archivio.apri, che rilegge il .nuovo. Nella 3.31.70 chiave_della_radio, per le Recenti. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm.
 
 """Il modello dei dati, senza finestre e senza suono.
 
@@ -235,13 +235,6 @@ def mescolati(brani, mescola=random.shuffle, in_cima=None):
     return primo + altri
 
 
-def _norm(percorso):
-    """Il percorso come si confronta: assoluto e, su Windows, con le
-    maiuscole e le barre di sistema. E' la forma degli insiemi di percorsi
-    spariti che arrivano dalla pulizia (1.104.0)."""
-    return os.path.normcase(os.path.abspath(percorso))
-
-
 def _origine(dati):
     """L'origine di una playlist importata, come la scrive il file dei dati:
     il percorso, la data e la dimensione del file M3U o PLS al momento
@@ -418,7 +411,7 @@ class Playlist:
             return []
         tolti, restano = [], []
         for b in self.brani:
-            (tolti if _norm(b.percorso) in spariti else restano).append(b)
+            (tolti if formati.norm(b.percorso) in spariti else restano).append(b)
         if tolti:
             self.brani[:] = restano
         return tolti
@@ -613,8 +606,8 @@ class Archivio:
     def dall_origine(self, percorso):
         """La playlist importata dal file M3U o PLS percorso, anche se poi e'
         stata rinominata, o None (1.113.0)."""
-        chiave = _norm(percorso)
-        return next((p for p in self.playlist if p.origine and _norm(p.origine["percorso"]) == chiave), None)
+        chiave = formati.norm(percorso)
+        return next((p for p in self.playlist if p.origine and formati.norm(p.origine["percorso"]) == chiave), None)
 
     def percorsi(self):
         """I percorsi dei brani di tutte le playlist e dei Preferiti, cosi'

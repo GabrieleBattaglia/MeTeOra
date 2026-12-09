@@ -1,6 +1,6 @@
 # MeTeOra, i formati: quali file il programma sa suonare.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.65.0 i MIDI e i tracker a parte, nella 1.66.0 la musica delle console. Nella 1.82.0 testo_srt, da sottotitoli_ocr.py, per la passata e il karaoke. Nella 1.104.0 i formati campionati, per le durate credibili dello schedario. Nella 1.113.0 le playlist di altri programmi, a parte. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 gli indirizzi in rete, che non hanno l'estensione di un formato. Nella 3.31.81 parti_dell_indirizzo.
+# 30/09/2026: nasce con la tappa 1. Nella 1.65.0 i MIDI e i tracker a parte, nella 1.66.0 la musica delle console. Nella 1.82.0 testo_srt, da sottotitoli_ocr.py, per la passata e il karaoke. Nella 1.104.0 i formati campionati, per le durate credibili dello schedario. Nella 1.113.0 le playlist di altri programmi, a parte. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 gli indirizzi in rete, che non hanno l'estensione di un formato. Nella 3.31.81 parti_dell_indirizzo. Nella 3.31.93 norm, da pulizia.py.
 
 """Le estensioni dei file supportati.
 
@@ -50,6 +50,17 @@ PLAYLIST = frozenset({".m3u", ".m3u8", ".pls"})
 # di un formato, anche quando l'indirizzo finisce con .mid o .sid, perche'
 # non si aprono come i file del disco.
 INDIRIZZI = ("http://", "https://")
+
+
+def norm(percorso):
+    """La forma in cui MeTeOra confronta i percorsi: assoluta, in minuscolo e
+    con le barre di Windows. Un indirizzo in rete resta com'e' (3.2.0): non
+    e' un file, le sue maiuscole contano, e abspath lo attaccava alla
+    cartella di lavoro. Fino alla 3.31.92 cinque moduli ne avevano una copia
+    senza gli indirizzi; dalla 3.31.93 e' una sola, qui (rilievo R99)."""
+    if e_indirizzo(percorso):
+        return percorso
+    return os.path.normcase(os.path.abspath(percorso))
 
 
 def e_indirizzo(percorso):

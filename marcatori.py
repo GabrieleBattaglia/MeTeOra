@@ -1,6 +1,6 @@
 # MeTeOra, i marker: punti con un nome dentro un brano, salvati in un file JSON.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 01/10/2026: nasce con la 1.39.0, tappa 3, issue 12 e 14. Nella 1.51.0 l'elenco di tutti i marker, Cancella tutto, l'esportazione e l'importazione. Nella 1.67.0 i marker seguono un file rinominato. Nella 1.104.0 si tolgono i percorsi dei file spariti, e le voci che restano senza, se lo schedario non conosce una copia del file altrove. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.40 solo le cifre da 0 a 9 nei nomi automatici. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
+# 01/10/2026: nasce con la 1.39.0, tappa 3, issue 12 e 14. Nella 1.51.0 l'elenco di tutti i marker, Cancella tutto, l'esportazione e l'importazione. Nella 1.67.0 i marker seguono un file rinominato. Nella 1.104.0 si tolgono i percorsi dei file spariti, e le voci che restano senza, se lo schedario non conosce una copia del file altrove. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.40 solo le cifre da 0 a 9 nei nomi automatici. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm.
 
 """I marker dei brani.
 
@@ -25,6 +25,7 @@ import json
 import math
 import os
 
+import formati
 import salvataggio
 from lingua import _
 
@@ -49,8 +50,11 @@ TOLLERANZA_DELLA_DURATA = 0.0005
 
 
 def chiave(percorso, durata, sottobrano=None):
-    """La chiave dei marker di un file, o di un suo sottobrano."""
-    base = f"{os.path.basename(percorso).casefold()}|{durata:.3f}" if durata else f"percorso|{os.path.normcase(os.path.abspath(percorso))}"
+    """La chiave dei marker di un file, o di un suo sottobrano. Senza la
+    durata, il percorso con formati.norm: un indirizzo resta com'e', e non
+    dipende piu' dalla cartella da cui e' partito MeTeOra (3.31.93, rilievo
+    R99)."""
+    base = f"{os.path.basename(percorso).casefold()}|{durata:.3f}" if durata else f"percorso|{formati.norm(percorso)}"
     return f"{base}|{sottobrano}" if sottobrano else base
 
 
@@ -71,12 +75,6 @@ def _durata_valida(durata):
     maggiore di zero, altrimenti None."""
     numero = _numero(durata)
     return numero if numero is not None and numero > 0 else None
-
-
-def _norm(percorso):
-    """Il percorso come si confronta, come nella chiave: assoluto e, su
-    Windows, con le maiuscole e le barre di sistema (1.104.0)."""
-    return os.path.normcase(os.path.abspath(percorso))
 
 
 def _percorso_della_chiave(k):
@@ -111,7 +109,7 @@ def _ordine(k, voce):
     return (not percorsi, cartella, _nome_del_file(k, voce).casefold(), sottobrano if isinstance(sottobrano, int) else 0, k)
 
 
-def indice_delle_copie(schede, mancanti, norm=_norm):
+def indice_delle_copie(schede, mancanti, norm=formati.norm):
     """La funzione altre_copie di Marcatori.togli_i_mancanti (1.104.0).
     schede e' il dizionario percorso -> scheda dello schedario, una copia
     come quella di Schedario.istantanea(), e mancanti l'insieme dei file
@@ -162,7 +160,7 @@ def _copie_vive(k, voce, mancanti, altre_copie):
     copie, viste = [], set()
     for percorso in altre_copie(parti[0], durata, sottobrano) or []:
         percorso = str(percorso)
-        forma = _norm(percorso)
+        forma = formati.norm(percorso)
         if forma not in mancanti and forma not in viste:
             viste.add(forma)
             copie.append(percorso)
@@ -329,7 +327,7 @@ class Marcatori:
         voci_tolte, marker_tolti, toccate = 0, 0, []
         for k, voce in list(self.voci.items()):
             percorsi = [str(p) for p in voce.get("percorsi") or []]
-            restano = [p for p in percorsi if _norm(p) not in mancanti]
+            restano = [p for p in percorsi if formati.norm(p) not in mancanti]
             dalla_chiave = _percorso_della_chiave(k)
             if percorsi and not restano and not dalla_chiave and altre_copie is not None:
                 copie = _copie_vive(k, voce, mancanti, altre_copie)
@@ -338,7 +336,7 @@ class Marcatori:
                     self.voci_salvate += 1
                     toccate.append(k)
                     continue
-            if (percorsi and not restano) or (dalla_chiave and _norm(dalla_chiave) in mancanti):
+            if (percorsi and not restano) or (dalla_chiave and formati.norm(dalla_chiave) in mancanti):
                 del self.voci[k]
                 voci_tolte += 1
                 marker_tolti += len(voce.get("marker") or [])

@@ -1,6 +1,6 @@
 # MeTeOra, le posizioni dei file lunghi: audiolibri e film riprendono dal punto in cui li si e' lasciati.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.92.0, tappa 12 e del piano. Nella 1.103.0 quante sono, per le statistiche. Nella 1.104.0 i punti dei file spariti si tolgono, e seguono Rinomina file. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
+# 04/10/2026: nasce con la 1.92.0, tappa 12 e del piano. Nella 1.103.0 quante sono, per le statistiche. Nella 1.104.0 i punti dei file spariti si tolgono, e seguono Rinomina file. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm.
 
 """Le posizioni dei file lunghi (1.92.0).
 
@@ -17,18 +17,12 @@ le posizioni sono comode, non preziose, e le copie dei dati le tengono.
 import contextlib
 import datetime
 import json
-import os
 
+import formati
 import salvataggio
 
 MARGINE = 30.0
 MASSIME = 1000
-
-
-def _norm(percorso):
-    """Il percorso come si confronta: assoluto e, su Windows, con le
-    maiuscole e le barre di sistema (1.104.0)."""
-    return os.path.normcase(os.path.abspath(percorso))
 
 
 def _quando(punto):
@@ -84,7 +78,7 @@ class Posizioni:
         """Toglie i punti dei file mancanti, un insieme di percorsi gia'
         normalizzati con normcase e abspath, e restituisce quanti ne ha
         tolti (1.104.0). Non salva: salva chi chiama."""
-        via = [p for p in self._punti if _norm(p) in mancanti] if mancanti else []
+        via = [p for p in self._punti if formati.norm(p) in mancanti] if mancanti else []
         for p in via:
             del self._punti[p]
         if via:
@@ -99,9 +93,9 @@ class Posizioni:
         perche' Rinomina file rifiuta un nome che esiste: si toglie sempre,
         anche se il file rinominato non ha un punto. Vero se qualcosa e'
         cambiato (Gabriele, 19 ottobre 2026, 1.104.0)."""
-        stesso, arrivo = _norm(vecchio), _norm(nuovo)
-        suoi = [p for p in self._punti if _norm(p) == stesso]
-        superati = [p for p in self._punti if _norm(p) == arrivo] if arrivo != stesso else []
+        stesso, arrivo = formati.norm(vecchio), formati.norm(nuovo)
+        suoi = [p for p in self._punti if formati.norm(p) == stesso]
+        superati = [p for p in self._punti if formati.norm(p) == arrivo] if arrivo != stesso else []
         if not superati and suoi in ([], [nuovo]):
             return False
         for p in superati:
