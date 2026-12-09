@@ -1201,6 +1201,18 @@ def test_lo_spegnimento_che_non_aspetta_salva_le_parti(finestra, con_registrazio
     finestra.Close(force=True)
     assert reg.comandi[-1] == "in fretta" and finestra._chiusa
     assert finestra._statistiche.dati["conti"]["registrazioni_salvate_alla_chiusura"] == 1
+    # Rilievo R71: conta come le altre registrazioni finite, una volta sola.
+    assert finestra._statistiche.dati["conti"]["registrazioni_finite"] == 1 and reg.detta
+
+
+def test_l_eliminazione_fermata_da_un_errore_non_si_conta(finestra, con_registrazioni):
+    # Rilievo R71: l'eliminazione che lascia i file non sale fra le eliminate.
+    _suona_la_radio(finestra, con_registrazioni)
+    finestra._comando_registra()
+    reg = _Finta.create[-1]
+    finestra._registrazione_eliminata(reg, OSError("file in uso"))
+    assert finestra._statistiche.dati["conti"].get("registrazioni_eliminate", 0) == 0
+    assert finestra._righe[-1].startswith("La registrazione di Rai Radio 3 è fermata, ma i suoi file non si eliminano tutti")
 
 
 def test_una_radio_caduta_e_le_impostazioni_delle_registrazioni(finestra, con_registrazioni, suoni_annotati):

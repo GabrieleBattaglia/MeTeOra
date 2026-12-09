@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.68] - 2026-12-09
+
+- Statistiche delle registrazioni: una registrazione salvata in fretta allo spegnimento di Windows, o a una chiusura che non si può rimandare, ora conta come le altre fra le registrazioni finite, con i suoi secondi, i byte, il formato e i primati; prima contava solo fra quelle salvate alla chiusura. E un'eliminazione con Alt e Maiuscolo con R fermata a metà da un errore, che lascia i file, non sale più fra le registrazioni eliminate. È il rilievo R71 della revisione 1 del codice.
+- Le prove sono in tests/test_registrazioni.py: sul codice di prima fallivano tutte e due.
+
 ## [3.31.67] - 2026-12-09
 
 - Le due chiusure che MeTeOra fa da sé, quella dopo il salvataggio delle registrazioni e quella per l'aggiornamento, aspettano che un dialogo aperto si chiuda, come già facevano il video, la fine della pulizia e il riconoscimento dei dischi: prima la finestra si distruggeva sotto il dialogo, con il rischio di un errore proprio all'uscita, raccontato poi al prossimo avvio come una caduta. Se per l'aggiornamento il dialogo resta aperto più di 25 secondi, il programma che lo installa ha smesso di aspettare: MeTeOra resta aperto e dice «Aggiornamento rimandato: te lo ripropongo al prossimo avvio.». È il rilievo R70 della revisione 1 del codice.
