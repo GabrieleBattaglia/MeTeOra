@@ -1,6 +1,6 @@
 # MeTeOra, la trasmissione agli apparecchi Cast: la parte comune a tutte le strade del Chromecast.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scelga la strada: il programma ancora non lo usa. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo. Nella 3.31.23 l'apparecchio che non risponde si chiude anche con il RequestTimeout di pychromecast 14. Nella 3.31.40 solo le cifre da 0 a 9 nelle richieste. Nella 3.31.84 i gettoni negli indirizzi, il 404 e il timeout.
+# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scelga la strada: il programma ancora non lo usa. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo. Nella 3.31.23 l'apparecchio che non risponde si chiude anche con il RequestTimeout di pychromecast 14. Nella 3.31.40 solo le cifre da 0 a 9 nelle richieste. Nella 3.31.84 i gettoni negli indirizzi, il 404 e il timeout. Nella 3.31.86 un indirizzo nuovo a ogni pubblicazione.
 
 """Gli apparecchi Cast: Chromecast, speaker Google, soundbar e televisori con
 Chromecast integrato, e i gruppi di altoparlanti di Google Home.
@@ -473,7 +473,6 @@ class Server:
         self._al_registro = al_registro
         self._blocco = threading.Lock()
         self._file = {}
-        self._numeri = {}
         self._sorgenti = {}
         # Le sorgenti si contano sempre in avanti: un indirizzo non torna mai a
         # un brano nuovo, e gli stati di quello di prima non si confondono.
@@ -490,18 +489,18 @@ class Server:
         return f"http://{indirizzo}:{porta}"
 
     def pubblica_file(self, percorso):
-        """L'indirizzo da cui l'apparecchio prende il file; lo stesso file ha
-        sempre lo stesso indirizzo. L'estensione resta in fondo, perche' il
-        Chromecast la guarda."""
+        """L'indirizzo da cui l'apparecchio prende il file. L'estensione resta
+        in fondo, perche' il Chromecast la guarda. Ogni pubblicazione ha un
+        indirizzo nuovo, come le sorgenti: lo stesso file rimandato mentre
+        suona ancora non si confonde con il giro di prima, i cui stati, con lo
+        stesso indirizzo, sembravano del brano nuovo (3.31.86, rilievo R91)."""
         percorso = os.path.abspath(percorso)
         with self._blocco:
-            numero = self._numeri.get(percorso)
-            if numero is None:
-                # Un gettone a caso, non un numero in fila: chi sta sulla
-                # rete, o una pagina aperta in un browser, non indovina i
-                # file pubblicati (3.31.84, rilievo R89).
-                numero = self._numeri[percorso] = _gettone()
-                self._file[numero] = percorso
+            # Un gettone a caso, non un numero in fila: chi sta sulla rete, o
+            # una pagina aperta in un browser, non indovina i file pubblicati
+            # (3.31.84, rilievo R89).
+            numero = _gettone()
+            self._file[numero] = percorso
         return f"{self.base}/file/{numero}{os.path.splitext(percorso)[1].lower()}"
 
     def pubblica_sorgente(self, sorgente, estensione=".wav"):
@@ -535,7 +534,6 @@ class Server:
         """Toglie tutto cio' che e' stato pubblicato: da qui in poi 404."""
         with self._blocco:
             self._file.clear()
-            self._numeri.clear()
             self._sorgenti.clear()
             self._flussi.clear()
 

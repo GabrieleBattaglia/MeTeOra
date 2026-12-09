@@ -283,8 +283,10 @@ def test_server_dei_file(server, tmp_path):
     brano.write_bytes(contenuto)
     indirizzo = server.pubblica_file(str(brano))
     assert indirizzo.startswith(server.base + "/file/") and indirizzo.endswith(".flac")
-    # Lo stesso file ha sempre lo stesso indirizzo.
-    assert server.pubblica_file(str(brano)) == indirizzo
+    # Rilievo R91: lo stesso file rimandato ha un indirizzo nuovo, e quello di
+    # prima risponde ancora.
+    di_nuovo = server.pubblica_file(str(brano))
+    assert di_nuovo != indirizzo and di_nuovo.endswith(".flac") and _leggi(di_nuovo)[2] == contenuto
     stato, intestazioni, corpo = _leggi(indirizzo, "HEAD")
     assert stato == 200 and corpo == b"" and intestazioni["Content-Length"] == str(len(contenuto))
     assert intestazioni["Content-Type"] == "audio/flac" and intestazioni["Accept-Ranges"] == "bytes"

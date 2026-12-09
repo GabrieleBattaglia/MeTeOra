@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.86] - 2026-12-09
+
+- Ogni volta che un file va allo speaker Cast ha un indirizzo nuovo, come già i brani convertiti: rimandando lo stesso file mentre suona ancora, gli avvisi dello speaker sul giro di prima non si confondono più con quelli del giro nuovo, che potevano far dire per sbaglio che lo speaker era stato interrotto da fuori. È il rilievo R91 della revisione 1 del codice.
+- La prova è in tests/test_trasmissione.py: sul codice di prima falliva.
+
 ## [3.31.85] - 2026-12-09
 
 - Lo speaker Cast mostra il titolo del brano, sul televisore, sul display e nell'app Google Home: per un video di un sito o per una radio il loro titolo, invece della coda dell'indirizzo, come watch?v=abc o stream. Un brano senza titolo mostra il nome del file, come prima. È il rilievo R90 della revisione 1 del codice.
