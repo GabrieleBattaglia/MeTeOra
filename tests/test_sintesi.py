@@ -99,3 +99,8 @@ def test_la_voce_di_windows_si_apre_anche_senza_l_elenco_delle_voci(monkeypatch)
     assert _CREA_VERA("nvda") is None
     monkeypatch.setattr(win32com.client.dynamic, "Dispatch", lambda nome: (_ for _ in ()).throw(OSError("niente SAPI")))
     assert _CREA_VERA("sapi5") is None
+
+
+def test_un_uscita_nuova_di_gbsintesi_si_legge_con_la_sua_chiave():
+    # Rilievo R66: un'uscita che GBsintesi aggiunge non ferma le impostazioni.
+    assert sintesi.nome("nvda") == "NVDA" and sintesi.nome("orca") == "orca"

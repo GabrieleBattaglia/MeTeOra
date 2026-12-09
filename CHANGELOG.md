@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.64] - 2026-12-09
+
+- Le impostazioni della sintesi dei sottotitoli non si fermano più se GBUtils, la libreria comune dei programmi di Gabriele, aggiunge un'uscita della sintesi che MeTeOra non conosce ancora: la si legge con il suo nome tecnico, invece di dare un errore. Oggi, con NVDA, JAWS e la voce di Windows, non cambia niente. È il rilievo R66 della revisione 1 del codice.
+- La prova è in tests/test_sintesi.py: sul codice di prima falliva.
+
 ## [3.31.63] - 2026-12-09
 
 - Vai al tempo, con W: se mentre il campo è aperto il brano finisce e ne parte un altro, MeTeOra non salta più nel brano nuovo con la durata di quello vecchio, che poteva far rifiutare o accettare a torto il tempo scritto e dire una durata sbagliata. Ora dice «Mentre il campo era aperto è partito un altro brano: non salto.», la frase approvata da Gabriele il 9 dicembre 2026, sul modello di quella del volume scritto. La durata, poi, si rilegge dopo il campo, perché può essere arrivata intanto. È il rilievo R63 della revisione 1 del codice.
