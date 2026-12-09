@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.67] - 2026-12-09
+
+- Le due chiusure che MeTeOra fa da sé, quella dopo il salvataggio delle registrazioni e quella per l'aggiornamento, aspettano che un dialogo aperto si chiuda, come già facevano il video, la fine della pulizia e il riconoscimento dei dischi: prima la finestra si distruggeva sotto il dialogo, con il rischio di un errore proprio all'uscita, raccontato poi al prossimo avvio come una caduta. Se per l'aggiornamento il dialogo resta aperto più di 25 secondi, il programma che lo installa ha smesso di aspettare: MeTeOra resta aperto e dice «Aggiornamento rimandato: te lo ripropongo al prossimo avvio.». È il rilievo R70 della revisione 1 del codice.
+- La prova è in tests/test_finestra.py: sul codice di prima la finestra si chiudeva con il dialogo aperto.
+
 ## [3.31.66] - 2026-12-09
 
 - Alt con Q, gli ultimi secondi del brano: se si è già dentro quegli ultimi secondi il salto torna indietro, e la console diceva «Indietro a» ma suonava il suono dell'avanti. Ora il suono è quello dell'indietro, come le parole. È il rilievo R69 della revisione 1 del codice.

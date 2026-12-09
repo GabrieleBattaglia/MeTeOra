@@ -6961,6 +6961,30 @@ def test_l_aggiornamento_nella_finestra(finestra, monkeypatch, suoni_annotati):
     assert finestra.chiusa and inviti == []
 
 
+def test_le_chiusure_da_sole_aspettano_il_dialogo_aperto(finestra, monkeypatch):
+    # Rilievo R70: con un dialogo aperto la chiusura per l'aggiornamento e
+    # quella dopo il salvataggio delle registrazioni aspettano; l'aggiornamento
+    # oltre ATTESA_DELL_AGGIORNAMENTO si rimanda, e MeTeOra resta aperto.
+    rimandate, adesso = [], [100.0]
+    monkeypatch.setattr(modulo, "_finestra_abilitata", lambda _h: 0)
+    monkeypatch.setattr(modulo.wx, "CallLater", lambda attesa, funzione, *argomenti: rimandate.append(funzione))
+    monkeypatch.setattr(finestra, "_orologio_delle_registrazioni", lambda: adesso[0])
+    finestra.chiudi_per_aggiornare()
+    assert not finestra.chiusa and rimandate == [finestra.chiudi_per_aggiornare]
+    adesso[0] += modulo.ATTESA_DELL_AGGIORNAMENTO + 1
+    finestra.chiudi_per_aggiornare()
+    assert not finestra.chiusa and len(rimandate) == 1 and finestra._aggiornamento_chiesto is None
+    assert _ultima(finestra) == "Aggiornamento rimandato: te lo ripropongo al prossimo avvio."
+    monkeypatch.setattr(finestra, "_da_salvare", lambda: False)
+    finestra._chiusura_chiesta = "normale"
+    try:
+        finestra._prosegui_la_chiusura()
+        assert not finestra.chiusa and rimandate[-1] == finestra._prosegui_la_chiusura
+        assert not _ultima(finestra).startswith("Registrazioni salvate")
+    finally:
+        finestra._chiusura_chiesta = None
+
+
 def test_dopo_l_aggiornamento_la_console_lo_dice(app, tmp_path):
     import json
 
