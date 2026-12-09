@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.69] - 2026-12-09
+
+- Le scelte da una lista delle impostazioni, come i sottotitoli impressi e il modello della riproduzione casuale, passano tutte dallo stesso codice, che ora accetta un titolo, delle righe già pronte e una frase dell'annullamento propri: prima quelle due erano copie riscritte riga per riga. Per chi usa MeTeOra non cambia niente. È il rilievo R72 della revisione 1 del codice.
+- La prova è in tests/test_finestra.py: sul codice di prima falliva.
+
 ## [3.31.68] - 2026-12-09
 
 - Statistiche delle registrazioni: una registrazione salvata in fretta allo spegnimento di Windows, o a una chiusura che non si può rimandare, ora conta come le altre fra le registrazioni finite, con i suoi secondi, i byte, il formato e i primati; prima contava solo fra quelle salvate alla chiusura. E un'eliminazione con Alt e Maiuscolo con R fermata a metà da un errore, che lascia i file, non sale più fra le registrazioni eliminate. È il rilievo R71 della revisione 1 del codice.

@@ -1385,6 +1385,23 @@ def test_impostazioni_modello_della_riproduzione_casuale(finestra, monkeypatch, 
     assert _ultima(finestra) == "Modello della riproduzione casuale non cambiato." and finestra.impostazioni["modello_casuale"] == "totale"
 
 
+def test_le_scelte_da_una_lista_in_un_posto_solo(finestra, monkeypatch, suoni_annotati):
+    # Rilievo R72: impressi e modello casuale passano da _scegli_da_una_lista,
+    # con il loro titolo e la loro frase dell'annullamento.
+    import inspect
+
+    for metodo in (finestra._scegli_come_leggere_gli_impressi, finestra._scegli_il_modello_casuale):
+        assert "FinestraScelta" not in inspect.getsource(metodo)
+    scelta = _SceltaFinta(1)
+    monkeypatch.setattr(modulo, "FinestraScelta", scelta)
+    finestra._scegli_come_leggere_gli_impressi(None)
+    assert scelta.aperture[0][0] == "Sottotitoli impressi" and finestra.impostazioni["impressi"] == list(modulo.MODI_DEGLI_IMPRESSI)[1]
+    assert _ultima(finestra).startswith("I sottotitoli impressi ora sono ")
+    monkeypatch.setattr(modulo, "FinestraScelta", _SceltaFinta(None))
+    finestra._scegli_come_leggere_gli_impressi(None)
+    assert _ultima(finestra) == "Sottotitoli impressi non cambiati."
+
+
 def test_ricerca_globale(finestra, monkeypatch, suoni_annotati, tmp_path):
     from filtro import Filtro
 
