@@ -1,17 +1,16 @@
 # MeTeOra, la trasmissione agli apparecchi Cast: la parte comune a tutte le strade del Chromecast.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scelga la strada: il programma ancora non lo usa. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo. Nella 3.31.23 l'apparecchio che non risponde si chiude anche con il RequestTimeout di pychromecast 14. Nella 3.31.40 solo le cifre da 0 a 9 nelle richieste. Nella 3.31.84 i gettoni negli indirizzi, il 404 e il timeout. Nella 3.31.86 un indirizzo nuovo a ogni pubblicazione.
+# 22/10/2026: nasce con la tappa 15 b del piano, prima che Gabriele scegliesse la strada. Nella 1.117.0 la usa lontano.py: il brano in pausa, l'indirizzo negli stati, il muto, la connessione che non risponde e quella che cade. Nella 2.7.0 gli M4B letti da se', e le sorgenti a intervalli per il WAV in RAM. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.26.9 senza_risposta, i salti che lo speaker non conferma in tempo. Nella 3.31.23 l'apparecchio che non risponde si chiude anche con il RequestTimeout di pychromecast 14. Nella 3.31.40 solo le cifre da 0 a 9 nelle richieste. Nella 3.31.84 i gettoni negli indirizzi, il 404 e il timeout. Nella 3.31.86 un indirizzo nuovo a ogni pubblicazione. Nella 3.31.88 la docstring aggiornata alla strada scelta.
 
 """Gli apparecchi Cast: Chromecast, speaker Google, soundbar e televisori con
 Chromecast integrato, e i gruppi di altoparlanti di Google Home.
 
-Qui c'e' cio' che serve a tutte e tre le strade del prototipo
-(prototipi/chromecast.py): i formati che il Chromecast legge da se', la
-ricerca degli apparecchi sulla rete, il server da cui prendono i file e i
-flussi, e la connessione con il telecomando. Come suonare, mandando il
-brano, convertendolo prima in FLAC o trasmettendo l'uscita, lo decide
-Gabriele dopo le misure di casa, e da quella scelta dipende anche dove gli
-apparecchi compaiono nell'interfaccia.
+Qui c'e' cio' che serve a lontano.py, il lettore degli apparecchi: i
+formati che il Chromecast legge da se', la ricerca degli apparecchi sulla
+rete, il server da cui prendono i file, le sorgenti e i flussi, e la
+connessione con il telecomando. La strada scelta da Gabriele (1.117.0)
+manda il brano com'e' se il Chromecast lo legge, altrimenti convertito da
+MeTeOra; le radio passano come flussi.
 pychromecast si importa solo dentro le funzioni: se manca, disponibile() lo
 dice e il resto di MeTeOra non se ne accorge.
 Niente finestre e niente suoni: gli avvisi arrivano dai fili della ricerca,
@@ -248,6 +247,7 @@ class Apparecchio:
         return dict(self._ultimo) if self._ultimo else None
 
     def aggiorna(self):
+        # La chiamano solo le prove (revisione 1, rilievo R93).
         """Chiede all'apparecchio lo stato di adesso, che arriva poi con
         allo_stato: senza, lo stato e' l'ultimo che l'apparecchio ha mandato
         da se'."""
@@ -531,6 +531,7 @@ class Server:
         return f"{self.base}/flusso/{urllib.parse.quote(nome)}"
 
     def ritira(self):
+        # La chiamano solo le prove (revisione 1, rilievo R93).
         """Toglie tutto cio' che e' stato pubblicato: da qui in poi 404."""
         with self._blocco:
             self._file.clear()

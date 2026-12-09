@@ -27,6 +27,7 @@ import mpv
 import indirizzi
 import motore
 import statistiche
+import unione
 from playlist import Brano
 
 RADIO = "http://icestreaming.rai.it/3.mp3"
@@ -511,7 +512,7 @@ def test_secondi_e_byte_non_aspettano_l_unione(tmp_path, monkeypatch):
     prendevano il lucchetto che ferma tiene per tutta l'unione. Ora si
     leggono subito, e l'avanzamento dice a che punto e'."""
     reg = _a_parti(tmp_path, "mp3", [(2.0, 0.0, []), (2.0, 1.0, [])], nome="lenta")
-    vera, via, dentro = registrazioni._accoda, threading.Event(), threading.Event()
+    vera, via, dentro = unione.accoda, threading.Event(), threading.Event()
 
     def lenta(parti, uscita, formato, avanza, fermata):
         avanza(0.4)
@@ -519,7 +520,7 @@ def test_secondi_e_byte_non_aspettano_l_unione(tmp_path, monkeypatch):
         via.wait(10)
         return vera(parti, uscita, formato, avanza, fermata)
 
-    monkeypatch.setattr(registrazioni, "_accoda", lenta)
+    monkeypatch.setattr(unione, "accoda", lenta)
     filo = threading.Thread(target=reg.ferma, daemon=True)
     filo.start()
     assert dentro.wait(10)
@@ -590,7 +591,7 @@ def test_le_parti_che_non_si_uniscono_restano_file(tmp_path, monkeypatch):
     def rotta(*_argomenti):
         raise OSError("le parti della registrazione non si uniscono")
 
-    monkeypatch.setattr(registrazioni, "_accoda", rotta)
+    monkeypatch.setattr(unione, "accoda", rotta)
     percorso = reg.ferma()
     assert reg.parti_separate == [f"{base} parte 1.mp3", f"{base} parte 2.mp3"] and percorso == reg.parti_separate[0]
     assert all(os.path.exists(f) for f in reg.parti_separate) and not os.path.exists(uno) and not os.path.exists(due) and reg.secondi == pytest.approx(5.0)
@@ -1608,7 +1609,7 @@ def test_la_rete_che_si_pianta_non_perde_i_secondi(tmp_path, monkeypatch):
     assert finita.wait(30)
     with open(mp3.percorso, "rb") as f:
         dati = f.read()
-    i = registrazioni._lunghezza_id3(dati)
+    i = unione._lunghezza_id3(dati)
     # Solo i fotogrammi audio, senza ID3 ne' Info, come una radio: 8000 byte al secondo.
     audio = dati[i + registrazioni.diretta._testa(dati, i)[0]:]
     presa = socket.socket()
@@ -1667,7 +1668,7 @@ def test_la_registrazione_riconosce_da_se_una_diretta(tmp_path):
     with open(sorgente.percorso, "rb") as f:
         dati = f.read()
     # Solo i fotogrammi audio, come una radio: con l'intestazione Info libmpv sa la durata.
-    i = registrazioni._lunghezza_id3(dati)
+    i = unione._lunghezza_id3(dati)
     audio = dati[i + registrazioni.diretta._testa(dati, i)[0]:]
     porta = _server_icy(audio, 4000, [["Primo"]], riserva=4)
     indirizzo = f"http://127.0.0.1:{porta}/stream"
@@ -1814,24 +1815,24 @@ def test_il_flac_non_chiuso_si_conta_dai_fotogrammi(tmp_path, bit):
     with open(reg.percorso, "rb") as f:
         dati = f.read()
     veri = mutagen.flac.FLAC(reg.percorso).info.total_samples
-    frequenza, campioni, dichiarati, fine, posto = registrazioni._flac(dati)
+    frequenza, campioni, dichiarati, fine, posto = unione._flac(dati)
     assert (frequenza, campioni, dichiarati, fine) == (44100, veri, veri, len(dati))
     # Come dopo un crollo: i campioni dichiarati e l'impronta a zero.
     campo = int.from_bytes(dati[posto:posto + 8], "big") & ~0xFFFFFFFFF
     aperto = dati[:posto] + campo.to_bytes(8, "big") + bytes(16) + dati[posto + 24:]
-    assert registrazioni._flac(aperto)[:4] == (44100, veri, 0, len(dati))
+    assert unione._flac(aperto)[:4] == (44100, veri, 0, len(dati))
     # L'ultimo fotogramma monco non si conta, e fine dice dove comincia.
-    _f, interi, _d, fine, _p = registrazioni._flac(aperto[:-300])
+    _f, interi, _d, fine, _p = unione._flac(aperto[:-300])
     assert 0 < interi < veri and fine < len(aperto) - 300
     parte = tmp_path / "aperta.flac"
     parte.write_bytes(aperto[:-300])
     assert mutagen.flac.FLAC(parte).info.total_samples == 0
     assert registrazioni._audio_della_parte(str(parte), "flac") == pytest.approx(interi / 44100)
-    assert registrazioni._chiudi_il_flac(str(parte)) and os.path.getsize(parte) == fine
+    assert unione.chiudi_il_flac(str(parte)) and os.path.getsize(parte) == fine
     assert mutagen.flac.FLAC(parte).info.total_samples == interi and _durata(parte)[0] == pytest.approx(interi / 44100, abs=0.05)
     # Chiusa, non si tocca piu'.
     prima = parte.read_bytes()
-    assert registrazioni._chiudi_il_flac(str(parte)) and parte.read_bytes() == prima
+    assert unione.chiudi_il_flac(str(parte)) and parte.read_bytes() == prima
     # Senza un fotogramma intero non si chiude; e un file che non e' un FLAC lo dice.
     i = 4
     while True:
@@ -1841,11 +1842,11 @@ def test_il_flac_non_chiuso_si_conta_dai_fotogrammi(tmp_path, bit):
             break
     vuota = tmp_path / "vuota.flac"
     vuota.write_bytes(aperto[:i + 100])
-    assert not registrazioni._chiudi_il_flac(str(vuota)) and registrazioni._audio_della_parte(str(vuota), "flac") == 0.0
+    assert not unione.chiudi_il_flac(str(vuota)) and registrazioni._audio_della_parte(str(vuota), "flac") == 0.0
     altra = tmp_path / "altra.flac"
     altra.write_bytes(b"RIFF" + bytes(100))
     with pytest.raises(ValueError):
-        registrazioni._chiudi_il_flac(str(altra))
+        unione.chiudi_il_flac(str(altra))
 
 
 def test_il_recupero_non_butta_una_parte_che_non_si_conta(tmp_path):
@@ -1873,7 +1874,7 @@ def test_un_flac_che_non_si_chiude_non_si_unisce(tmp_path, monkeypatch):
     chiusa legge solo l'inizio e poi dice di aver finito: se la parte non si
     chiude l'unione non si fa, e le parti diventano file separati (3.31.1)."""
     reg = _a_parti(tmp_path, "flac", [(1.0, 0.0, []), (1.0, 0.0, [])], nome="aperta")
-    monkeypatch.setattr(registrazioni, "_chiudi_il_flac", lambda percorso: False)
+    monkeypatch.setattr(unione, "chiudi_il_flac", lambda percorso: False)
     reg.stato = "finita"
     reg.ferma()
     assert len(reg.parti_separate) == 2 and all(os.path.getsize(percorso) > 0 for percorso in reg.parti_separate)
@@ -2649,3 +2650,17 @@ def test_il_ramo_delle_registrazioni_regge_un_file_che_sparisce(finestra, monkey
     monkeypatch.setattr(os.path, "getmtime", data)
     pl = finestra._playlist_delle_registrazioni()
     assert [b.nome_del_file for b in pl.brani] == ["nuova.mp3", "vecchia.mp3", "sparita.mp3"]
+
+
+def test_i_contenitori_in_un_modulo_loro():
+    # Rilievo R93: la scrittura a mano dei contenitori sta in unione.py, e
+    # registrazioni.py la chiama; la proprieta' parziale, che nessuno usava,
+    # non c'e' piu'.
+    import lontano
+    import trasmissione
+
+    assert not hasattr(registrazioni, "_accoda") and not hasattr(registrazioni, "_flac")
+    assert callable(unione.accoda) and issubclass(unione.DaRiscrivere, Exception)
+    assert not hasattr(registrazioni.Registrazione, "parziale")
+    assert "FLAC convertiti" not in lontano.LettoreLontano.chiudi.__doc__
+    assert "ancora non lo usa" not in trasmissione.__doc__ and "lo decide" not in trasmissione.__doc__
