@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.98] - 2026-12-09
+
+- Un indice dei testi letti dai video rovinato, a mano o da una versione futura, non fa più fallire l'apertura dei video né ferma la pulizia dei testi: ogni voce si riporta ai valori attesi, e quelle che non si recuperano si lasciano. È il rilievo R106 della revisione 1 del codice.
+- La prova è in tests/test_testi_dei_video.py.
+
 ## [3.31.97] - 2026-12-09
 
 - Con più di 1000 punti da riprendere, un punto del file delle posizioni con un momento scritto a mano in modo strano, vuoto o come numero, non fa più fallire il salvataggio a ogni minuto: vale come il più vecchio, come nel resto del modulo. È il rilievo R105 della revisione 1 del codice.

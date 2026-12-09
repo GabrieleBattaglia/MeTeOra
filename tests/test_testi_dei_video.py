@@ -115,3 +115,24 @@ def test_una_cartella_che_non_si_scrive_non_solleva(monkeypatch, tmp_path):
 def test_i_tratti_uniti(tratti, unione):
     assert testi_dei_video.unisci(tratti) == [tuple(map(float, t)) for t in unione]
     assert testi_dei_video.coperto(unione, 1) and not testi_dei_video.coperto(unione, 10)
+
+
+def test_un_indice_rovinato_non_fa_sollevare_nessuno():
+    # Rilievo R106: i valori dell'indice si usavano senza guardarne il tipo.
+    testi_dei_video.salva(URL, "Caruso", 200.0, [(1.0, ["Qui dove il mare luccica"])], [(0.0, 50.0)])
+    nome = testi_dei_video.chiave(URL)
+    percorso = os.path.join(testi_dei_video.cartella(), testi_dei_video.INDICE)
+    with open(percorso, encoding="utf-8") as f:
+        indice = json.load(f)
+    indice["testi"][nome].update({"durata": "lunga", "righe": "tante", "coperti": [[1], ["a", "b"], [10, 5], [0, 20]], "ascoltato": 5,
+        "archivio": ["x"]})
+    indice["testi"]["youtube-AAAAAAAAAAA"] = "non un dizionario"
+    with open(percorso, "w", encoding="utf-8") as f:
+        json.dump(indice, f)
+    voce = testi_dei_video.voce(URL)
+    assert voce["coperti"] == [(0.0, 20.0)] and voce["durata"] == 0.0 and voce["righe"] == 0 and voce["archivio"] == ""
+    testi_dei_video.ascoltato(URL)
+    assert testi_dei_video.salva(URL, "Caruso", 200.0, [(60.0, ["Ti voglio bene assai"])], [(50.0, 70.0)])["righe"] == 2
+    assert testi_dei_video.pulisci() == 0
+    with open(percorso, encoding="utf-8") as f:
+        assert "youtube-AAAAAAAAAAA" not in json.load(f)["testi"]

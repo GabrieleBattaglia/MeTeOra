@@ -1,6 +1,6 @@
 # MeTeOra, la cartella Testi: i testi del karaoke letti dai video, tenuti per la volta dopo.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync.
+# 19/11/2026: nasce con la 3.28.0, con la lettura del testo dei video karaoke (issue 51), dalla proposta di Gabriele del 19 novembre 2026. Nella 3.31.5 voce prende la durata vera del video, se chi chiama la sa. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.98 le voci dell'indice riportate ai tipi attesi.
 
 """I testi del karaoke che karaoke_dal_video legge da un video, salvati.
 
@@ -25,6 +25,7 @@ import contextlib
 import datetime
 import hashlib
 import json
+import math
 import os
 import re
 import threading
@@ -82,14 +83,58 @@ def _oggi():
     return datetime.date.today().isoformat()
 
 
-def _leggi_l_indice():
+def _indice_grezzo():
     try:
         with open(os.path.join(cartella(), INDICE), encoding="utf-8") as f:
             dati = json.load(f)
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return {}
     testi = dati.get("testi") if isinstance(dati, dict) else None
     return testi if isinstance(testi, dict) else {}
+
+
+def _leggi_l_indice():
+    """L'indice, con ogni voce riportata ai tipi attesi da _voce_pulita, e
+    senza quelle che non si recuperano."""
+    pulite = {}
+    for nome, dati in _indice_grezzo().items():
+        pulita = _voce_pulita(dati)
+        if isinstance(nome, str) and pulita is not None:
+            pulite[nome] = pulita
+    return pulite
+
+
+def _numero(valore):
+    """Il valore come float se e' un numero finito, altrimenti None."""
+    if isinstance(valore, bool) or not isinstance(valore, (int, float)):
+        return None
+    try:
+        numero = float(valore)
+    except OverflowError:
+        return None
+    return numero if math.isfinite(numero) else None
+
+
+def _voce_pulita(dati):
+    """Una voce dell'indice con i tipi che chi la usa si aspetta: testi per
+    origine, titolo, archivio, creato e ascoltato, un numero per durata e
+    righe, coppie di numeri per i tratti coperti; None se non e' un
+    dizionario. Un indice rovinato a mano o da una versione futura faceva
+    sollevare voce a ogni video aperto, e fermava la pulizia: l'intestazione
+    promette mai un errore verso chi chiama (3.31.98, rilievo R106)."""
+    if not isinstance(dati, dict):
+        return None
+    coperti = []
+    for tratto in dati.get("coperti") if isinstance(dati.get("coperti"), list) else []:
+        if isinstance(tratto, (list, tuple)) and len(tratto) == 2:
+            inizio, fine = _numero(tratto[0]), _numero(tratto[1])
+            if inizio is not None and fine is not None and fine >= inizio:
+                coperti.append([inizio, fine])
+    durata = _numero(dati.get("durata"))
+    righe_del_testo = _numero(dati.get("righe"))
+    pulita = {chiave: dati[chiave] if isinstance(dati.get(chiave), str) else "" for chiave in ("origine", "titolo", "archivio", "creato", "ascoltato")}
+    pulita.update({"durata": max(0.0, durata or 0.0), "coperti": coperti, "righe": max(0, int(righe_del_testo or 0))})
+    return pulita
 
 
 def _scrivi(nome, testo):
@@ -252,8 +297,11 @@ def pulisci(oggi=None):
     limite = (oggi - datetime.timedelta(days=GIORNI)).isoformat()
     tolti = 0
     with _blocco:
+        grezzi = _indice_grezzo()
         testi = _leggi_l_indice()
-        vecchi = [nome for nome, dati in testi.items() if not isinstance(dati, dict) or (dati.get("ascoltato") or "") < limite]
+        # Le voci che non si recuperano sono gia' fuori da testi, e l'indice
+        # si riscrive senza di loro.
+        vecchi = [nome for nome, dati in testi.items() if dati["ascoltato"] < limite]
         for nome in vecchi:
             del testi[nome]
         try:
@@ -267,7 +315,7 @@ def pulisci(oggi=None):
                     tolti += 1
                 except OSError:
                     pass
-        if vecchi:
+        if vecchi or len(testi) + len(vecchi) != len(grezzi):
             with contextlib.suppress(OSError):
                 _scrivi_l_indice(testi)
     return tolti
