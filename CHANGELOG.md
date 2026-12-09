@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.120] - 2026-12-09
+
+- Il README è allineato al programma: dice a che cosa serve la rete, con gli indirizzi dei siti, le radio, gli speaker Cast e i testi del karaoke; dice che accanto ai dati ci sono la cartella Registrazioni, da copiare insieme a loro, e i componenti scaricati, che MeTeOra riscarica da sé; e racconta in tre voci come sono fatti indirizzi, radio e registrazioni, speaker Cast e karaoke dei video. È il rilievo R124 della revisione 1 del codice, con i testi approvati da Gabriele.
+
 ## [3.31.119] - 2026-12-09
 
 - Se all'avvio arriva un aggiornamento mentre è aperto un altro MeTeOra.exe, per esempio una lettura di una cartella di rete rimasta appesa o una copia portatile, MeTeOra lo dice e lo propone al prossimo avvio. Prima l'aggiornamento accettato non riusciva, e MeTeOra restava chiuso, con una riga nel registro dell'aggiornamento come sola traccia. Le statistiche contano gli aggiornamenti rimandati così. È il rilievo R120 della revisione 1 del codice, con la scelta di Gabriele; la correzione nello script dell'aggiornamento è la issue 71 di GBUtils.
