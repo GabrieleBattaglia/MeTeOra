@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.122] - 2026-12-09
+
+- Lo schedario non rilegge più a ogni avvio i file di cui non si sa la durata e i file AAC: li rilegge una volta, e poi solo se il file cambia. Prima, in una raccolta con molti AAC o file rovinati, ogni avvio rifaceva lo stesso lavoro lungo sul disco. Un file la cui durata non si è letta, per esempio per una cartella di rete lenta, resta senza durata finché non cambia. È il rilievo R102 della revisione 1 del codice, con la scelta di Gabriele.
+- La prova è in tests/test_moduli.py.
+
 ## [3.31.121] - 2026-12-09
 
 - pulisci_i_dati.py, lo script della 1.104.0 che si lanciava una volta per macchina perché i dati ripartissero da zero, esce dal progetto, come diceva la sua intestazione: i suoi dodici testi non stanno più nel catalogo dei traduttori. Nessun cambiamento per chi usa MeTeOra. È il rilievo R125 della revisione 1 del codice, con la scelta di Gabriele.

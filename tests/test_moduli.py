@@ -669,3 +669,26 @@ def test_un_file_strano_non_ferma_lo_schedario(tmp_path, monkeypatch):
         time.sleep(0.05)
     assert s.in_attesa() == 0 and s.scheda(buono) is not None and s.scheda(strano) is None
     assert s.leggi_subito(strano) is None
+
+
+def test_schedario_rilegge_le_schede_senza_durata_una_volta_sola(tmp_path):
+    # Rilievo R102, scelta di Gabriele: le schede senza durata e quelle degli
+    # AAC si rileggevano a ogni avvio. Con il segno della lettura restano;
+    # quelle di prima, senza segno, si rileggono un'ultima volta.
+    from schedario import VERSIONE_DEL_FILE, VERSIONE_DELLA_LETTURA, Schedario, leggi_scheda
+
+    vuota = {"dim": 4_000_000, "mod": 1.0, "tag": {}, "sottobrani": None, "durate_sid": None}
+    segnata = {**vuota, "letta_v": VERSIONE_DELLA_LETTURA}
+    archivio = tmp_path / "schede.json"
+    archivio.write_text(json.dumps({"versione": VERSIONE_DEL_FILE, "schede": {
+        r"C:\m\muto.opus": {**segnata, "durata": None}, r"C:\m\conto.aac": {**segnata, "durata": 200.0},
+        r"C:\m\vecchio.opus": {**vuota, "durata": None}, r"C:\m\vecchio.aac": {**vuota, "durata": 200.0},
+        r"C:\m\rotto.opus": {**segnata, "durata": 1.4e12}}}), encoding="utf-8")
+    s = Schedario(str(archivio))
+    s.carica()
+    assert s.scheda(r"C:\m\muto.opus")["durata"] is None and s.scheda(r"C:\m\conto.aac")["durata"] == 200.0
+    assert s.scheda(r"C:\m\vecchio.opus") is None and s.scheda(r"C:\m\vecchio.aac") is None and s.scheda(r"C:\m\rotto.opus") is None
+    # Una lettura che non trova la durata mette il segno; una che la trova no.
+    rotto = tmp_path / "rotto.opus"
+    rotto.write_bytes(b"niente di buono")
+    assert leggi_scheda(str(rotto)).get("letta_v") == VERSIONE_DELLA_LETTURA
