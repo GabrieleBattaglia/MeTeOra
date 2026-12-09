@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.110] - 2026-12-09
+
+- Se il canale con cui una copia nuova di MeTeOra passa i file a quella già aperta è tenuto da un altro programma, MeTeOra parte lo stesso: prima, con un programma che non rispondeva, la copia nuova restava appesa senza finestra, e con uno che rispondeva in un altro modo MeTeOra non partiva. E un guasto che si ripete nell'ascolto delle copie nuove non tiene più occupato il processore. È il rilievo R119 della revisione 1 del codice.
+- La prova è in tests/test_istanza.py.
+
 ## [3.31.109] - 2026-12-09
 
 - Disinstallando MeTeOra e rispondendo Sì alla domanda sui dati, si tolgono anche yt-dlp e QuickJS, scaricati per suonare gli indirizzi in rete, la lingua scelta e il registro dell'aggiornamento automatico: prima restavano, decine di megabyte, e con loro la cartella del programma. Le Registrazioni restano, come prima. È il rilievo R118 della revisione 1 del codice; la domanda, che non dice che le registrazioni restano, aspetta un testo nuovo.

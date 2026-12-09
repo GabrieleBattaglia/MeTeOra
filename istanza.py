@@ -1,6 +1,6 @@
 # MeTeOra, l'istanza unica: la seconda copia passa i file alla prima e si chiude.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.96.11 la sveglia dell'ascolto senza stretta di mano. Nella 1.97.0 il mutex che l'installatore riconosce. Nella 2.0.3 ferma sblocca il filo prima di chiudere il Listener (issue 36). Nella 3.31.0 l'ascolto subito, con avvia e consegna_a: le copie partite insieme da Esplora risorse diventano una.
+# 04/10/2026: nasce con la 1.91.0, tappa 12 d del piano. Nella 1.96.11 la sveglia dell'ascolto senza stretta di mano. Nella 1.97.0 il mutex che l'installatore riconosce. Nella 2.0.3 ferma sblocca il filo prima di chiudere il Listener (issue 36). Nella 3.31.0 l'ascolto subito, con avvia e consegna_a: le copie partite insieme da Esplora risorse diventano una. Nella 3.31.110 la stretta di mano con un tempo massimo e la chiave sbagliata presa.
 
 """L'istanza unica di MeTeOra (1.91.0).
 
@@ -10,7 +10,10 @@ finestra: con manda() passa i percorsi alla prima, attraverso una pipe con
 nome di Windows, le permette di venire in primo piano e si chiude. La prima
 copia, con Ascolto, riceve i percorsi in un filo suo e li consegna a chi
 ascolta, che li porta nel filo della finestra.
-La pipe e' per utente, e chiede una chiave: un altro programma non ci parla.
+La pipe e' per utente, e chiede una chiave, che pero' si ricava dal nome
+della pipe: protegge dagli errori, non da un programma che voglia parlarci.
+La protezione vera e' che la pipe, creata senza attributi di sicurezza, si
+apre in scrittura solo dallo stesso utente (3.31.110, rilievo R119).
 Sul filo passano solo byte JSON, non oggetti di Python: niente pickle, che
 eseguirebbe codice di chi scrive. La variabile d'ambiente METEORA_ISTANZA
 cambia il nome della pipe, per le prove e i banchi: cosi' non parlano con
@@ -36,6 +39,7 @@ import os
 import threading
 import time
 from ctypes import wintypes
+from multiprocessing import AuthenticationError
 from multiprocessing.connection import Client, Listener
 
 # AllowSetForegroundWindow: qualunque processo, cioe' la prima copia.
@@ -48,6 +52,11 @@ LIMITE_DEGLI_SBLOCCHI = 40
 # quindi di solito basta il primo tentativo.
 ATTESA_DELLA_PRIMA = 5.0
 PASSO_DELL_ATTESA = 0.05
+# Quanti secondi al piu' dura la stretta di mano con la prima copia: Client
+# aspetta la sfida senza tempo massimo, e una pipe di un altro programma che
+# accetta e tace lasciava la copia nuova appesa, senza finestra (3.31.110,
+# rilievo R119).
+TEMPO_DELLA_STRETTA = 3.0
 
 
 def nome():
@@ -83,13 +92,42 @@ def _chiave(nome_della_pipe):
     return hashlib.sha256(f"MeTeOra {nome_della_pipe}".encode()).digest()
 
 
-def manda(percorsi, nome_della_pipe=None):
+def _connetti(nome_della_pipe, limite):
+    """La connessione con chi tiene la pipe, stretta di mano compresa, o None
+    se non riesce: anche con una chiave che non va, che solleva
+    AuthenticationError, o se la stretta dura piu' di limite secondi. Allora
+    il filo che aspetta resta indietro, e chiude da se' la connessione se mai
+    arriva (3.31.110, rilievo R119)."""
+    esito = {}
+    serratura = threading.Lock()
+
+    def prova():
+        try:
+            connessione = Client(nome_della_pipe, family="AF_PIPE", authkey=_chiave(nome_della_pipe))
+        except (OSError, EOFError, AuthenticationError):
+            return
+        with serratura:
+            if esito.get("lasciata"):
+                with contextlib.suppress(Exception):
+                    connessione.close()
+                return
+            esito["connessione"] = connessione
+
+    filo = threading.Thread(target=prova, name="MeTeOra, istanza unica, stretta di mano", daemon=True)
+    filo.start()
+    filo.join(limite)
+    with serratura:
+        esito["lasciata"] = True
+        return esito.get("connessione")
+
+
+def manda(percorsi, nome_della_pipe=None, limite=TEMPO_DELLA_STRETTA):
     """Se un MeTeOra e' gia' aperto, gli passa i percorsi, anche nessuno, che
-    lo porta solo in primo piano, e torna vero; falso se non ce n'e' uno."""
+    lo porta solo in primo piano, e torna vero; falso se non ce n'e' uno, o
+    se chi tiene la pipe non risponde come MeTeOra entro limite secondi."""
     nome_della_pipe = nome_della_pipe or nome()
-    try:
-        connessione = Client(nome_della_pipe, family="AF_PIPE", authkey=_chiave(nome_della_pipe))
-    except (OSError, EOFError):
+    connessione = _connetti(nome_della_pipe, limite)
+    if connessione is None:
         return False
     with contextlib.suppress(Exception):
         ctypes.windll.user32.AllowSetForegroundWindow(_ASFW_ANY)
@@ -164,6 +202,9 @@ class Ascolto:
             except Exception:  # noqa: BLE001 - una copia che si presenta male, o la chiave sbagliata
                 if self._fermo:
                     return
+                # Un guasto che si ripete non fa girare il filo a vuoto
+                # (3.31.110, rilievo R119).
+                time.sleep(PASSO_DELL_ATTESA)
                 continue
             with connessione, contextlib.suppress(Exception):
                 messaggio = json.loads(connessione.recv_bytes(1 << 20).decode("utf-8"))

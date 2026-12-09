@@ -5,6 +5,7 @@
 """La pipe ha un nome solo per la prova, mai quello del MeTeOra che magari e'
 aperto; il registro di Windows e' finto, in memoria: niente di vero si tocca."""
 
+import contextlib
 import ctypes
 import os
 import threading
@@ -339,3 +340,32 @@ def test_l_installatore_toglie_prima_la_cartella_interna():
     inizio = righe.index("[InstallDelete]")
     sezione = [r for r in righe[inizio + 1:righe.index("[Files]")] if r and not r.startswith(";")]
     assert sezione == ['Type: filesandordirs; Name: "{app}\\_internal"', 'Type: filesandordirs; Name: "{app}\\_internal_vecchio"']
+
+
+def test_una_pipe_d_altri_non_blocca_la_copia_nuova():
+    # Rilievo R119: una pipe con un'altra chiave dava AuthenticationError,
+    # che manda non prendeva, e una pipe che accetta e tace lasciava Client
+    # ad aspettare la sfida per sempre.
+    from multiprocessing.connection import Listener
+
+    for chiave in (b"un'altra chiave", None):
+        nome = _nome_di_prova()
+        altro = Listener(nome, family="AF_PIPE", authkey=chiave)
+        accettate = []
+
+        def accetta(altro=altro, accettate=accettate):
+            # Con la chiave sbagliata accept solleva, di proposito.
+            with contextlib.suppress(Exception):
+                accettate.append(altro.accept())
+
+        filo = threading.Thread(target=accetta, daemon=True)
+        filo.start()
+        try:
+            partenza = time.monotonic()
+            assert istanza.manda(["a.mp3"], nome, limite=1.0) is False
+            assert time.monotonic() - partenza < 5
+        finally:
+            filo.join(5)
+            for connessione in accettate:
+                connessione.close()
+            altro.close()
