@@ -1385,6 +1385,14 @@ def test_impostazioni_modello_della_riproduzione_casuale(finestra, monkeypatch, 
     assert _ultima(finestra) == "Modello della riproduzione casuale non cambiato." and finestra.impostazioni["modello_casuale"] == "totale"
 
 
+def test_una_radio_con_l_uuid_vuoto_torna_in_cima_alle_recenti(finestra):
+    # Rilievo R73: una radio senza uuid gia' fra le Recenti si riconosce, e la
+    # console dice che torna in cima, non che entra.
+    finestra.archivio.metti_la_radio(Brano("http://x/a", titolo="Radio A", radio={"uuid": ""}))
+    finestra._radio_tenuta(None, Brano("http://x/a", titolo="Radio A", radio={"uuid": ""}))
+    assert _ultima(finestra) == "Radio A: un minuto di ascolto di fila, torna in cima alle Recenti."
+
+
 def test_le_scelte_da_una_lista_in_un_posto_solo(finestra, monkeypatch, suoni_annotati):
     # Rilievo R72: impressi e modello casuale passano da _scegli_da_una_lista,
     # con il loro titolo e la loro frase dell'annullamento.

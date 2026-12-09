@@ -108,7 +108,7 @@ from impostazioni import PREDEFINITE, Impostazioni
 from lingua import N_, _, ngettext, plurale, tradotto
 from marcatori import Marcatori
 from motore import DURATA_SID_PREDEFINITA, VOLUME_MASSIMO, durata_del_sottobrano, sottobrano_risolto
-from playlist import CRITERI, Archivio, Brano, Coda, Playlist, chiave_del_percorso
+from playlist import CRITERI, Archivio, Brano, Coda, Playlist, chiave_del_percorso, chiave_della_radio
 from precedenza import PRECEDENZA_AI_TASTI, Cedi
 from ricerca import (
     UNITA_CD,
@@ -12837,8 +12837,8 @@ class Finestra(wx.Frame):
         """Una radio ascoltata per un minuto di fila (3.10.2): in cima alle
         Recenti, che il ramo Radio mostra quando si riapre. La console lo
         dice, tranne per una radio che suona proprio dalle Recenti."""
-        chiave = brano.radio.get("uuid") or brano.percorso
-        gia = any((b.radio or {}).get("uuid", b.percorso) == chiave for b in self.archivio.radio.brani)
+        chiave = chiave_della_radio(brano)
+        gia = any(chiave_della_radio(b) == chiave for b in self.archivio.radio.brani)
         if pl is self.archivio.radio:
             # Sale subito, e la coda continua nell'ordine di prima (3.11.4).
             self.coda.ricorda_l_ordine()

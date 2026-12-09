@@ -445,3 +445,13 @@ def test_una_radio_entra_fra_le_recenti_dopo_un_minuto(finestra, con_le_radio, m
     assert finestra._righe[-1].startswith("Rai Radio 3: un minuto di ascolto di fila, ora è fra le Recenti.") and suoni_annotati[-1] == "sorgente_tenuta"
     assert finestra._statistiche.dati["conti"]["radio_tenute"] == 1 and not finestra.archivio.indirizzi.brani
     monkeypatch.undo()
+
+
+def test_una_radio_con_l_uuid_vuoto_si_riconosce_fra_le_recenti(tmp_path):
+    # Rilievo R73: la radio che entra e quelle che ci sono si confrontano con
+    # la stessa chiave, anche con un uuid vuoto.
+    archivio = Archivio(str(tmp_path / "Playlist.json"))
+    archivio.carica()
+    archivio.metti_la_radio(Brano("http://x/a", titolo="A", radio={"uuid": ""}))
+    archivio.metti_la_radio(Brano("http://x/a", titolo="A", radio={"uuid": ""}))
+    assert [b.percorso for b in archivio.radio.brani] == ["http://x/a"]

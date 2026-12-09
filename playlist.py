@@ -1,6 +1,6 @@
 # MeTeOra, le playlist: brani, playlist, archivio e coda di riproduzione.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista. Nella 3.31.8 ERRORI_DEL_FILE, e l'archivio che si riempie tutto insieme. Nella 3.31.12 Archivio.apri, che rilegge il .nuovo.
+# 30/09/2026: nasce con la tappa 1. Nella 1.2.0 il sottobrano dei SID, nella 1.3.0 il loop A-B, nella 1.6.0 i Preferiti, nella 1.8.0 il filtro. Nella 1.59.0 Coda.altri, per la riproduzione casuale. Nella 1.104.0 si tolgono i brani dei file spariti, per la pulizia all'avvio. Nella 1.109.0 Ordina, Inverti l'ordine, Mescola e Ordine di prima. Nella 1.113.0 l'origine delle playlist importate da un M3U o da un PLS di altri programmi. Nella 1.113.1 un file con piu' sottobrani di cui nessuno ha la durata va in fondo con i brani senza durata, non in cima come se durasse zero (issue 24). Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo dei brani dei siti, Brano.copia, e gli Indirizzi nell'archivio, con le playlist dei siti. Nella 3.3.0 le radio e gli indirizzi diretti nei brani, e le radio ascoltate di recente. Nella 3.4.0 i Preferiti in rete, con preferiti_per, e gli indirizzi dei Preferiti di prima che ci passano da soli (issue 41). Nella 3.8.2 cento radio recenti. Nella 3.9.0 cento Indirizzi. Nella 3.11.4 Coda.ricorda_l_ordine e Coda.da_capo, per il brano corrente che sale in cima alla sua lista. Nella 3.31.8 ERRORI_DEL_FILE, e l'archivio che si riempie tutto insieme. Nella 3.31.12 Archivio.apri, che rilegge il .nuovo. Nella 3.31.70 chiave_della_radio, per le Recenti.
 
 """Il modello dei dati, senza finestre e senza suono.
 
@@ -52,6 +52,14 @@ INDIRIZZI_MASSIMI = 100
 ERRORI_DEL_FILE = (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError)
 # Le chiavi di una radio di radio-browser in un brano, con il loro tipo.
 _CHIAVI_DELLA_RADIO = {"uuid": str, "paese": str, "codec": str, "bitrate": int, "generi": str}
+
+
+def chiave_della_radio(brano):
+    """Come si riconosce una radio fra le Recenti: l'uuid di radio-browser,
+    se c'e' ed e' pieno, se no l'indirizzo. La stessa forma per la radio che
+    entra e per quelle che ci sono: prima, con un uuid vuoto, le due forme
+    davano chiavi diverse (3.31.70, rilievo R73)."""
+    return (brano.radio or {}).get("uuid") or brano.percorso
 
 
 def _radio(dati):
@@ -590,8 +598,8 @@ class Archivio:
         """Una radio ascoltata va in cima alle recenti, senza doppioni della
         stessa radio; le piu' vecchie oltre RADIO_RECENTI escono. Torna il
         brano che resta in cima (3.3.0)."""
-        chiave = brano.radio["uuid"] if brano.radio else brano.percorso
-        vecchio = next((b for b in self.radio.brani if (b.radio or {}).get("uuid", b.percorso) == chiave), None)
+        chiave = chiave_della_radio(brano)
+        vecchio = next((b for b in self.radio.brani if chiave_della_radio(b) == chiave), None)
         if vecchio is not None:
             self.radio.brani.remove(vecchio)
             vecchio.percorso, vecchio.titolo, vecchio.radio = brano.percorso, brano.titolo or vecchio.titolo, brano.radio or vecchio.radio

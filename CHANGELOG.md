@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.70] - 2026-12-09
+
+- Una radio ascoltata per un minuto che è già fra le Recenti si riconosce sempre, anche senza il codice di radio-browser: la console dice che torna in cima alle Recenti, e non più che ci entra. La radio che entra e quelle che ci sono si confrontano ora con la stessa chiave, in un posto solo, anche dove le Recenti tolgono i doppioni. Con le radio di radio-browser, che il codice l'hanno sempre, non cambia niente. È il rilievo R73 della revisione 1 del codice.
+- Le prove sono in tests/test_finestra.py, che sul codice di prima falliva, e in tests/test_radio.py.
+
 ## [3.31.69] - 2026-12-09
 
 - Le scelte da una lista delle impostazioni, come i sottotitoli impressi e il modello della riproduzione casuale, passano tutte dallo stesso codice, che ora accetta un titolo, delle righe già pronte e una frase dell'annullamento propri: prima quelle due erano copie riscritte riga per riga. Per chi usa MeTeOra non cambia niente. È il rilievo R72 della revisione 1 del codice.
