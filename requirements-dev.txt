@@ -2,6 +2,8 @@
 # Il catalogo dei testi e le traduzioni (3.0.0): strumenti\cataloghi.py usa pybabel e polib.
 babel
 polib
+# Le prove (3.31.113, rilievo R123: era fra i pacchetti del programma).
+pytest
 # Il validatore e il pacchetto.
 ruff
 pyinstaller

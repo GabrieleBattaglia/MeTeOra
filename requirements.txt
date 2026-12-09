@@ -14,4 +14,12 @@ winrt-Windows.Foundation
 winrt-Windows.Foundation.Collections
 # Gli apparecchi Cast, tappa 15 b del piano (22 ottobre 2026): trasmissione.py e il suo prototipo.
 pychromecast
-pytest
+# Arrivano anche con accessible-output2 e pychromecast, ma MeTeOra li importa
+# da se' (3.31.113, rilievo R123): requests in aggiornamento.py, pywin32 in
+# questa_rete.py, zeroconf in trasmissione.py.
+requests
+pywin32
+zeroconf
+# I suoni di GBUtils, che il README nominava a parole.
+sounddevice
+scipy

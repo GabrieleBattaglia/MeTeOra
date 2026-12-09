@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.113] - 2026-12-09
+
+- requirements.txt dice tutti i pacchetti che MeTeOra importa: si aggiungono requests, pywin32 e zeroconf, che prima arrivavano solo con altri pacchetti, e sounddevice e scipy, che servono ai suoni di GBUtils. pytest passa in requirements-dev.txt, e il README dice di installare anche quello. Nessun cambiamento per chi usa MeTeOra. È il rilievo R123 della revisione 1 del codice; le versioni restano libere.
+
 ## [3.31.112] - 2026-12-09
 
 - La ricetta di compilazione lascia fuori la lingua di prova del collaudo, che altrimenti sarebbe comparsa fra le lingue con ogni testo preceduto dal segno di paragrafo, e trova le traduzioni, le librerie e la licenza nella propria cartella anche se la compilazione parte da un'altra. È il rilievo R122 della revisione 1 del codice.

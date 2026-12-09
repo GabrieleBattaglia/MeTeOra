@@ -50,12 +50,13 @@ Le librerie native non stanno nel repository. Servono Python 3.14, 7-Zip install
 
 ```
 pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python strumenti/prepara_ambiente.py
 ```
 
 Lo script scarica libmpv, scarica MSYS2 in versione portatile se non c'è, compila la DLL dei SID, installa libgme con pacman e mette tutto nella cartella `lib`. Se MSYS2 è già su disco, la variabile `METEORA_MSYS2` gli dice dove trovarlo.
 
-Serve anche GBUtils, la libreria comune di Gabriele, che non è un pacchetto di pip: si clona https://github.com/GabrieleBattaglia/GBUtils e si aggiunge la sua cartella a PYTHONPATH. Le sue dipendenze che MeTeOra usa, sounddevice, scipy e requests, si installano con pip.
+Serve anche GBUtils, la libreria comune di Gabriele, che non è un pacchetto di pip: si clona https://github.com/GabrieleBattaglia/GBUtils e si aggiunge la sua cartella a PYTHONPATH. Le sue dipendenze che MeTeOra usa, sounddevice, scipy e requests, sono in requirements.txt; pytest, ruff, PyInstaller e gli strumenti delle traduzioni in requirements-dev.txt.
 
 Poi MeTeOra si avvia con `python meteora.py`, e le prove con `python -m pytest`: le finestre delle prove nascono su un desktop di Windows nascosto e gli effetti sonori tacciono.
 
