@@ -1,6 +1,6 @@
 # MeTeOra, la pulizia all'avvio: quali dei file che MeTeOra conosce non ci sono piu' sul disco.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 19/10/2026: nasce con la 1.104.0, perche' schedario, playlist, Preferiti, marker, punti da riprendere e statistiche non si portino dietro per sempre i file spariti. Nella 1.112.0 la protezione dei dischi: la pulizia riconosce il disco di ogni lettera, anche di quelle fatte con subst, e salta una lettera usata da dischi diversi o con un disco che non riconosce, e tutte quando il file dei dischi non si legge; poi Riconosci questo disco, il controllo dei dischi quando MeTeOra usa un file, con la Sentinella, e i dischi di ogni computer tenuti a parte; infine il conto delle voci per la conferma di Riconosci questo disco, e il MachineGuid accanto al nome del computer. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 norm lascia gli indirizzi in rete come sono. Nella 3.31.13 la soglia che tiene una radice con troppe voci mancanti. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 norm e' formati.norm.
+# 19/10/2026: nasce con la 1.104.0, perche' schedario, playlist, Preferiti, marker, punti da riprendere e statistiche non si portino dietro per sempre i file spariti. Nella 1.112.0 la protezione dei dischi: la pulizia riconosce il disco di ogni lettera, anche di quelle fatte con subst, e salta una lettera usata da dischi diversi o con un disco che non riconosce, e tutte quando il file dei dischi non si legge; poi Riconosci questo disco, il controllo dei dischi quando MeTeOra usa un file, con la Sentinella, e i dischi di ogni computer tenuti a parte; infine il conto delle voci per la conferma di Riconosci questo disco, e il MachineGuid accanto al nome del computer. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 norm lascia gli indirizzi in rete come sono. Nella 3.31.13 la soglia che tiene una radice con troppe voci mancanti. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 norm e' formati.norm. Nella 3.31.94 il giro con ricerca.sorvegliato.
 
 """La pulizia all'avvio, la parte senza wx.
 
@@ -493,36 +493,17 @@ def _giro_sorvegliato(radice, fermo, cedi, attesa):
     lettura in corso si annulla, in un altro filo perche' anche l'annullamento
     puo' restare fermo, e si solleva ricerca.NonRisponde; il filo lasciato
     smette prima della cartella dopo. fermo, se diventa vero mentre si
-    aspetta, fa tornare subito con None."""
-    esito = []
-    passo = [time.monotonic()]
+    aspetta, fa tornare subito con None. Dalla 3.31.94 con
+    ricerca.sorvegliato (rilievo R101)."""
     lasciato = threading.Event()
-
-    def al_passo():
-        passo[0] = time.monotonic()
-
-    def gira():
-        try:
-            esito.append(_giro(radice, lambda: lasciato.is_set() or fermo(), cedi, al_passo, protetta=False))
-        except Exception as errore:  # noqa: BLE001 - torna a chi aspetta, che lo solleva
-            esito.append(errore)
-
-    filo = threading.Thread(target=gira, name="MeTeOra, pulizia in rete", daemon=True)
-    filo.start()
-    while filo.is_alive() and not fermo() and time.monotonic() - passo[0] < attesa:
-        filo.join(0.1)
-    if filo.is_alive():
-        lasciato.set()
-        threading.Thread(target=ricerca.annulla_la_lettura, args=(filo,), name="MeTeOra, annullamento in rete", daemon=True).start()
-        if fermo():
-            return None
-        raise ricerca.NonRisponde(radice.nome)
-    if not esito:
+    esito = ricerca.sorvegliato(lambda al_passo: _giro(radice, lambda: lasciato.is_set() or fermo(), cedi, al_passo, protetta=False), attesa,
+        radice.nome, "MeTeOra, pulizia in rete", fermo, lasciato.set)
+    if esito is ricerca.FERMATO:
+        return None
+    if esito is ricerca.INTERROTTO:
         # Traduttori: il giro della pulizia all'avvio su una radice di rete, come \\server\musica.
         raise OSError(_("Il giro di {radice} si e' interrotto.").format(radice=radice.nome))
-    if isinstance(esito[0], Exception):
-        raise esito[0]
-    return esito[0]
+    return esito
 
 
 def _vera(radice, elenchi, cartella, memoria):

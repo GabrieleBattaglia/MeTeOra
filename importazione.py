@@ -1,6 +1,6 @@
 # MeTeOra, l'importazione delle playlist di altri programmi: M3U, M3U8 e PLS.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 20/10/2026: nasce con la 1.113.0, tappa 14 g del piano. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.3.0 gli indirizzi http e https si tengono, con il loro titolo.
+# 20/10/2026: nasce con la 1.113.0, tappa 14 g del piano. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.3.0 gli indirizzi http e https si tengono, con il loro titolo. Nella 3.31.94 la lettura con ricerca.sorvegliato.
 
 """L'importazione delle playlist di altri programmi, la parte senza wx.
 
@@ -46,8 +46,6 @@ cose. Le regole, decise con Gabriele il 20 ottobre 2026:
 import ntpath
 import os
 import re
-import threading
-import time
 from collections import Counter
 from urllib.parse import unquote, urlsplit
 
@@ -318,32 +316,13 @@ def _leggi_sorvegliato(percorso, attesa):
     blocco, la lettura si annulla, in un altro filo perche' anche
     l'annullamento puo' restare fermo, e si solleva ricerca.NonRisponde.
     Con il Samba dell'Iliadbox una lettura puo' restare appesa per venti
-    minuti, e con lei tutta la coda delle importazioni."""
-    esito = []
-    passo = [time.monotonic()]
-
-    def al_passo():
-        passo[0] = time.monotonic()
-
-    def leggi_qui():
-        try:
-            esito.append(_leggi_il_file(percorso, al_passo))
-        except Exception as errore:  # noqa: BLE001 - torna a chi aspetta, che lo solleva
-            esito.append(errore)
-
-    filo = threading.Thread(target=leggi_qui, name="MeTeOra, lettura della playlist", daemon=True)
-    filo.start()
-    while filo.is_alive() and time.monotonic() - passo[0] < attesa:
-        filo.join(0.1)
-    if filo.is_alive():
-        threading.Thread(target=ricerca.annulla_la_lettura, args=(filo,), name="MeTeOra, annullamento in rete", daemon=True).start()
-        raise ricerca.NonRisponde(ntpath.dirname(percorso))
-    if not esito:
+    minuti, e con lei tutta la coda delle importazioni. Dalla 3.31.94 con
+    ricerca.sorvegliato (rilievo R101)."""
+    esito = ricerca.sorvegliato(lambda al_passo: _leggi_il_file(percorso, al_passo), attesa, ntpath.dirname(percorso), "MeTeOra, lettura della playlist")
+    if esito is ricerca.INTERROTTO:
         # Il messaggio arriva nella console, dopo Non riesco a leggere.
         raise OSError(_("La lettura di {percorso} si e' interrotta.").format(percorso=percorso))
-    if isinstance(esito[0], Exception):
-        raise esito[0]
-    return esito[0]
+    return esito
 
 
 def leggi(percorso, attesa=ricerca.ATTESA_IN_RETE):

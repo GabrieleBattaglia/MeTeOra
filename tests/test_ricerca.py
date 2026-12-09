@@ -492,3 +492,33 @@ def test_aggiorna_su_questo_pc_rifa_il_conto_in_corso(contenuto_finto, monkeypat
     conta.aspetta(10)
     assert sorted(conta.files(_sotto("Video"))) == [_sotto("Video", "Gate", "g.mkv"), _sotto("Video", "Sub", "s.mkv")]
     assert _sotto("Video") not in conta.parziali
+
+
+def test_il_lavoro_sorvegliato_scritto_una_volta(monkeypatch):
+    # Rilievo R101: ricerca, importazione e pulizia passano da sorvegliato.
+    import threading
+
+    import importazione
+    import pulizia
+    import schedario
+
+    assert ricerca.sorvegliato(lambda al_passo: (al_passo(), 7)[1], 1, "x", "prova") == 7
+    with pytest.raises(ValueError):
+        ricerca.sorvegliato(lambda _al_passo: int("a"), 1, "x", "prova")
+    via, lasciati, annullati = threading.Event(), [], []
+    monkeypatch.setattr(ricerca, "annulla_la_lettura", lambda filo: (annullati.append(filo), via.set()))
+    with pytest.raises(ricerca.NonRisponde):
+        ricerca.sorvegliato(lambda _al_passo: via.wait(5), 0.2, "\\\\server", "prova", al_lascio=lambda: lasciati.append(1))
+    assert lasciati == [1] and via.wait(5) and len(annullati) == 1
+    via.clear()
+    assert ricerca.sorvegliato(lambda _al_passo: via.wait(5), 30, "x", "prova", fermo=lambda: True) is ricerca.FERMATO
+    via.set()
+    for modulo in (importazione, pulizia):
+        with open(modulo.__file__, encoding="utf-8") as f:
+            sorgente = f.read()
+        assert "ricerca.sorvegliato(" in sorgente and "filo.join(0.1)" not in sorgente, modulo.__name__
+    # La durata di un sottobrano, una regola sola.
+    scheda = {"durata": 100.0, "durate_sid": [10.0, None, 30.0]}
+    assert schedario.durata_della_scheda(scheda) == 100.0 and schedario.durata_della_scheda(scheda, 3) == 30.0
+    assert schedario.durata_della_scheda(scheda, 2) is None and schedario.durata_della_scheda(scheda, 4) is None
+    assert schedario.durata_della_scheda(None, 1) is None and schedario.durata_della_scheda({"durate_sid": "rotto"}, 1) is None

@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.94] - 2026-12-09
+
+- Riordino interno, senza cambiamenti per chi usa MeTeOra. La lettura sorvegliata in un filo, che lascia una cartella di rete che non risponde, era scritta tre volte, nella ricerca, nell'importazione delle playlist e nella pulizia all'avvio: ora è una funzione sola, in ricerca.py. Così la regola della durata di un sottobrano, che era in quattro moduli, è una funzione sola dello schedario. È il rilievo R101 della revisione 1 del codice.
+- La prova è in tests/test_ricerca.py.
+
 ## [3.31.93] - 2026-12-09
 
 - I marker di un indirizzo in rete di cui non si sa la durata non dipendono più dalla cartella da cui è partito MeTeOra: prima la loro chiave si portava dietro quella cartella, e partendo per esempio da Esplora risorse invece che dal collegamento non si ritrovavano. Marker di questo tipo salvati prima restano nel file con la chiave vecchia. Il modo di confrontare i percorsi, che cinque moduli si riscrivevano e solo la pulizia faceva bene per gli indirizzi, è uno solo, in formati.py. È il rilievo R99 della revisione 1 del codice.

@@ -1,6 +1,6 @@
 # MeTeOra, i marker: punti con un nome dentro un brano, salvati in un file JSON.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 01/10/2026: nasce con la 1.39.0, tappa 3, issue 12 e 14. Nella 1.51.0 l'elenco di tutti i marker, Cancella tutto, l'esportazione e l'importazione. Nella 1.67.0 i marker seguono un file rinominato. Nella 1.104.0 si tolgono i percorsi dei file spariti, e le voci che restano senza, se lo schedario non conosce una copia del file altrove. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.40 solo le cifre da 0 a 9 nei nomi automatici. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm.
+# 01/10/2026: nasce con la 1.39.0, tappa 3, issue 12 e 14. Nella 1.51.0 l'elenco di tutti i marker, Cancella tutto, l'esportazione e l'importazione. Nella 1.67.0 i marker seguono un file rinominato. Nella 1.104.0 si tolgono i percorsi dei file spariti, e le voci che restano senza, se lo schedario non conosce una copia del file altrove. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.31.40 solo le cifre da 0 a 9 nei nomi automatici. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm. Nella 3.31.94 schedario.durata_della_scheda.
 
 """I marker dei brani.
 
@@ -27,6 +27,7 @@ import os
 
 import formati
 import salvataggio
+import schedario
 from lingua import _
 
 # Entro questa distanza la posizione e' quella di un marker: il motore, in
@@ -129,12 +130,7 @@ def indice_delle_copie(schede, mancanti, norm=formati.norm):
         for percorso, scheda in indice.get(str(nome).casefold(), ()):
             if not isinstance(scheda, dict):
                 continue
-            if sottobrano:
-                durate = scheda.get("durate_sid")
-                sua = durate[sottobrano - 1] if isinstance(durate, list) and 0 < sottobrano <= len(durate) else None
-            else:
-                sua = scheda.get("durata")
-            sua = _durata_valida(sua)
+            sua = _durata_valida(schedario.durata_della_scheda(scheda, sottobrano))
             if sua is not None and abs(sua - durata) < TOLLERANZA_DELLA_DURATA and norm(percorso) not in mancanti:
                 copie.append(percorso)
         return copie

@@ -1,6 +1,6 @@
 # MeTeOra, il filtro delle playlist: dal testo scritto da chi ascolta a una funzione che dice si' o no a ogni brano.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.8.0, issue 2. Nella 1.34.0 i commenti col dollaro e la grammatica della ricerca nella console. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo e il sito dei brani dei siti, dove cercano i termini. Nella 3.31.40 solo le cifre da 0 a 9.
+# 30/09/2026: nasce con la 1.8.0, issue 2. Nella 1.34.0 i commenti col dollaro e la grammatica della ricerca nella console. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni. Nella 3.2.0 il titolo e il sito dei brani dei siti, dove cercano i termini. Nella 3.31.40 solo le cifre da 0 a 9. Nella 3.31.94 schedario.durata_della_scheda.
 
 """Il filtro delle playlist.
 
@@ -35,6 +35,7 @@ import re
 import unicodedata
 
 import formati
+import schedario
 from lingua import _
 
 OPERATORI = ("<=", ">=", "<", ">", "=")
@@ -232,12 +233,7 @@ def _comando(lettera, operatore, valore, testo):
 
 
 def _durata(brano, scheda):
-    if not scheda:
-        return None
-    if brano.sottobrano:
-        durate = scheda.get("durate_sid")
-        return durate[brano.sottobrano - 1] if durate and brano.sottobrano <= len(durate) else None
-    return scheda.get("durata")
+    return schedario.durata_della_scheda(scheda, brano.sottobrano)
 
 
 def dove_cercare(brano, scheda):

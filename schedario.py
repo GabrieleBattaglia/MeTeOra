@@ -1,6 +1,6 @@
 # MeTeOra, lo schedario: durata, dimensione e tag dei file, ricordati fra un avvio e l'altro.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco. Nella 3.31.8 un file di un'altra forma fa ripartire dallo schedario vuoto. Nella 3.31.32 il salvataggio con json.dumps e, a coda vuota, in disparte. Nella 3.31.40 solo le cifre da 0 a 9 nell'anno. Nella 3.31.89 un file strano non ferma il filo. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm.
+# 30/09/2026: nasce con la 1.7.0, per le durate delle playlist (issue 4) e poi per il filtro (issue 2). Nella 1.62.4 le durate da libmpv per i formati che mutagen non conosce, e quella esatta dell'AAC grezzo. Nella 1.66.0 le schede della musica delle console, con i sottobrani. Nella 1.67.0 la scheda segue un file rinominato. Nella 1.69.0 i tag letti con tag.py, anche di WAV, AIFF, WMA e TTA. Nella 1.83.1 le variazioni delle schede, per i totali delle cartelle, e il filo che cede il passo alla finestra. Nella 1.103.0 la copia delle schede per le statistiche. Nella 1.103.1 le durate da una settimana in su non si tengono. Nella 1.104.0 le durate troppo lunghe per il peso di un file campionato non si tengono, togli() leva le schede dei file che mancano, e rinomina() trova la scheda anche con le maiuscole diverse. Nella 1.109.0 la traccia e il disco, per Ordina. Nella 1.112.0 letto() dice i file letti, per il controllo dei dischi. Nella 1.113.2 l'APEv2 dei TTA, unito all'ID3 da tag.py, e le loro schede si rileggono. Nella 3.2.0 le schede degli indirizzi in rete, che porta chi li apre e che non si leggono dal disco. Nella 3.31.8 un file di un'altra forma fa ripartire dallo schedario vuoto. Nella 3.31.32 il salvataggio con json.dumps e, a coda vuota, in disparte. Nella 3.31.40 solo le cifre da 0 a 9 nell'anno. Nella 3.31.89 un file strano non ferma il filo. Nella 3.31.92 il salvataggio passa da salvataggio.py, con fsync. Nella 3.31.93 formati.norm al posto di _norm. Nella 3.31.94 durata_della_scheda.
 
 """Lo schedario dei file.
 
@@ -202,6 +202,19 @@ def _senza_capitoli(percorso, scheda):
     letta prima che lo schedario li leggesse (1.93.0)."""
     return (formati.estensione(percorso) in CON_I_CAPITOLI and scheda.get("tag_v", 0) < VERSIONE_CON_I_CAPITOLI
         and (scheda.get("durata") or 0) >= DURATA_CON_I_CAPITOLI)
+
+
+def durata_della_scheda(scheda, sottobrano=None):
+    """La durata di un brano dalla sua scheda: per un sottobrano quella in
+    durate_sid, se c'e'; altrimenti la durata del file. None se non si sa, o
+    se la scheda non e' un dizionario. La regola era scritta in quattro
+    moduli (3.31.94, rilievo R101)."""
+    if not isinstance(scheda, dict):
+        return None
+    if sottobrano:
+        durate = scheda.get("durate_sid")
+        return durate[sottobrano - 1] if isinstance(durate, list) and 0 < sottobrano <= len(durate) else None
+    return scheda.get("durata")
 
 
 def _scheda_o_niente(percorso):
@@ -451,13 +464,7 @@ class Schedario:
     def durata(self, brano):
         """La durata di un brano in secondi, dalla scheda; None se non si sa.
         Per un sottobrano di un SID e' la durata di quel sottobrano."""
-        scheda = self.schede.get(brano.percorso)
-        if scheda is None:
-            return None
-        if brano.sottobrano:
-            durate = scheda.get("durate_sid")
-            return durate[brano.sottobrano - 1] if durate and brano.sottobrano <= len(durate) else None
-        return scheda.get("durata")
+        return durata_della_scheda(self.schede.get(brano.percorso), brano.sottobrano)
 
     def istantanea(self):
         """Una copia delle schede, presa sotto il lucchetto: le statistiche

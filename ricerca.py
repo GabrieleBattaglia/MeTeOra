@@ -1,6 +1,6 @@
 # MeTeOra, la ricerca globale: cerca con il filtro in tutte le playlist e in tutte le unita'.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: nasce con la 1.15.0, issue 10. Nella 1.23.0 l'albero della provenienza dei risultati; nella 1.34.6 i risultati cestinati escono dal ramo. Nella 3.2.0 i risultati tengono il titolo dei brani dei siti.
+# 30/09/2026: nasce con la 1.15.0, issue 10. Nella 1.23.0 l'albero della provenienza dei risultati; nella 1.34.6 i risultati cestinati escono dal ramo. Nella 3.2.0 i risultati tengono il titolo dei brani dei siti. Nella 3.31.94 sorvegliato.
 # Nella 1.73.0 la ricerca ovunque anche in rete, dopo i dischi, con le letture di rete a tempo. Nella 1.104.0 l'annullamento delle letture di rete diventa pubblico, per la pulizia all'avvio. Nella 2.7.0 anche tipo_di_unita, per l'apertura di massa della plancia. Nella 2.7.2 le letture di rete dal lettore di rete, in un processo a parte. Nella 3.0.0 i testi passano da lingua.py, per le traduzioni.
 
 """La ricerca in tutto MeTeOra.
@@ -176,39 +176,64 @@ def leggi_in_rete(cartella, fermo=None, attesa=None):
     return _leggi_in_un_filo(cartella, fermo, attesa)
 
 
-def _leggi_in_un_filo(cartella, fermo, attesa):
-    """La lettura in un filo a parte, fino alla 2.7.1: se per attesa secondi
-    non arriva nemmeno una voce, la lettura si annulla, in un altro filo
-    perche' anche l'annullamento puo' restare fermo, e si solleva
-    NonRisponde; una cartella grande che risponde a blocchi non scade.
-    fermo, se c'e', si chiede mentre si aspetta: vero, e si torna subito con
-    ([], []). La usano la ricerca, il contatore e la plancia (1.77.1)."""
+# Gli esiti di sorvegliato che non sono quelli del lavoro: fermato da chi
+# aspettava, o il filo finito senza un esito.
+FERMATO = object()
+INTERROTTO = object()
+
+
+def sorvegliato(lavoro, attesa, chi, nome_del_filo, fermo=None, al_lascio=None):
+    """lavoro(al_passo) in un filo a parte, sorvegliato: lavoro chiama
+    al_passo a ogni pezzo che va avanti, e se per attesa secondi non lo
+    chiama, il lavoro si lascia: al_lascio, se c'e', glielo dice, la lettura
+    in corso si annulla, in un altro filo perche' anche l'annullamento puo'
+    restare fermo, e si solleva NonRisponde(chi). fermo, se c'e', si chiede
+    mentre si aspetta: vero, e si torna FERMATO. Torna l'esito del lavoro, o
+    ne rilancia l'eccezione, o INTERROTTO se il filo e' finito senza esito.
+    Lo schema era scritto tre volte, qui, in importazione e in pulizia
+    (3.31.94, rilievo R101)."""
     esito = []
     passo = [time.monotonic()]
 
     def al_passo():
         passo[0] = time.monotonic()
 
-    def leggi():
+    def lavora():
         try:
-            esito.append(questo_pc.contenuto(cartella, al_passo=al_passo))
+            esito.append(lavoro(al_passo))
         except Exception as errore:  # noqa: BLE001 - torna a chi aspetta, che lo solleva
             esito.append(errore)
 
-    filo = threading.Thread(target=leggi, name="MeTeOra, lettura in rete", daemon=True)
+    filo = threading.Thread(target=lavora, name=nome_del_filo, daemon=True)
     filo.start()
     while filo.is_alive() and not (fermo is not None and fermo()) and time.monotonic() - passo[0] < attesa:
         filo.join(0.1)
     if filo.is_alive():
+        if al_lascio is not None:
+            al_lascio()
         threading.Thread(target=annulla_la_lettura, args=(filo,), name="MeTeOra, annullamento in rete", daemon=True).start()
         if fermo is not None and fermo():
-            return [], []
-        raise NonRisponde(cartella)
+            return FERMATO
+        raise NonRisponde(chi)
     if not esito:
-        raise OSError(_("La lettura di {cartella} si e' interrotta.").format(cartella=cartella))
+        return INTERROTTO
     if isinstance(esito[0], Exception):
         raise esito[0]
     return esito[0]
+
+
+def _leggi_in_un_filo(cartella, fermo, attesa):
+    """La lettura in un filo a parte, fino alla 2.7.1, con sorvegliato: se
+    per attesa secondi non arriva nemmeno una voce si solleva NonRisponde;
+    una cartella grande che risponde a blocchi non scade. fermo, se c'e', si
+    chiede mentre si aspetta: vero, e si torna subito con ([], []). La usano
+    la ricerca, il contatore e la plancia (1.77.1)."""
+    esito = sorvegliato(lambda al_passo: questo_pc.contenuto(cartella, al_passo=al_passo), attesa, cartella, "MeTeOra, lettura in rete", fermo)
+    if esito is FERMATO:
+        return [], []
+    if esito is INTERROTTO:
+        raise OSError(_("La lettura di {cartella} si e' interrotta.").format(cartella=cartella))
+    return esito
 
 
 class Ricerca:
