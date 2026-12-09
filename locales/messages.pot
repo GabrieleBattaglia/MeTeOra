@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: MeTeOra 3.31.76\n"
+"Project-Id-Version: MeTeOra 3.31.84\n"
 "Report-Msgid-Bugs-To: https://github.com/GabrieleBattaglia/MeTeOra/issues"
 "\n"
-"POT-Creation-Date: 2026-12-09 10:29+0100\n"
+"POT-Creation-Date: 2026-12-09 10:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2139,7 +2139,7 @@ msgstr ""
 #. Traduttori: il titolo della traccia di sottotitoli scritta dalla passata dei
 #. sottotitoli impressi nel video.
 #: finestra.py:988 finestra.py:1007 finestra.py:10857 finestra.py:13841
-#: motore.py:2008
+#: motore.py:2054
 msgid "Sottotitoli impressi"
 msgstr ""
 
@@ -9939,21 +9939,21 @@ msgstr ""
 
 #. Traduttori: una voce del tipo di file nella finestra Apri file; fra
 #. parentesi i modelli dei nomi, come *.mp3;*.flac.
-#: formati.py:121
+#: formati.py:135
 #, python-brace-format
 msgid "File multimediali ({modelli})"
 msgstr ""
 
 #. Traduttori: una voce del tipo di file nelle finestre dei file; fra parentesi
 #. i modelli dei nomi, come *.m3u;*.pls.
-#: formati.py:133
+#: formati.py:147
 #, python-brace-format
 msgid "Playlist ({modelli})"
 msgstr ""
 
 #. Traduttori: l'ultima voce del tipo di file nelle finestre dei file; (*.*) e'
 #. il modello di tutti i nomi.
-#: formati.py:138
+#: formati.py:152
 msgid "Tutti i file (*.*)"
 msgstr ""
 
@@ -10083,59 +10083,59 @@ msgstr ""
 
 #. Traduttori: il titolo di una traccia di sottotitoli di un sito fatti dal
 #. sito stesso, come quelli di YouTube, e tradotti da lui in un'altra lingua.
-#: indirizzi.py:441
+#: indirizzi.py:454
 msgid "automatici, tradotti"
 msgstr ""
 
-#: indirizzi.py:441
+#: indirizzi.py:454
 msgid "automatici"
 msgstr ""
 
 #. Traduttori: il titolo di una traccia di sottotitoli di un sito quando il
 #. sito non le da' un nome.
-#: indirizzi.py:443
+#: indirizzi.py:456
 msgid "del sito"
 msgstr ""
 
-#: indirizzi.py:505
+#: indirizzi.py:518
 msgid "il sito non dà un flusso da suonare"
 msgstr ""
 
-#: indirizzi.py:926
+#: indirizzi.py:939
 #, python-brace-format
 msgid "YouTube ha rifiutato il flusso {volte} volte di fila; riprova fra poco"
 msgstr ""
 
-#: indirizzi.py:951
+#: indirizzi.py:964
 msgid "è una playlist, non un brano"
 msgstr ""
 
-#: indirizzi.py:974
+#: indirizzi.py:987
 msgid "GitHub non dice l'ultima versione di yt-dlp"
 msgstr ""
 
-#: indirizzi.py:998
+#: indirizzi.py:1017
 #, python-brace-format
 msgid "la release {versione} di yt-dlp non ha l'impronta di {nome}"
 msgstr ""
 
-#: indirizzi.py:1001
+#: indirizzi.py:1020
 msgid "lo zip di yt-dlp scaricato non è quello atteso"
 msgstr ""
 
-#: indirizzi.py:1009
+#: indirizzi.py:1040
 msgid "nello zip di yt-dlp manca yt-dlp.exe"
 msgstr ""
 
-#: indirizzi.py:1032
+#: indirizzi.py:1070
 msgid "yt-dlp è al lavoro: si toglie fra poco"
 msgstr ""
 
-#: indirizzi.py:1048
+#: indirizzi.py:1086
 msgid "QuickJS scaricato non è quello atteso"
 msgstr ""
 
-#: indirizzi.py:1059
+#: indirizzi.py:1104
 msgid "yt-dlp lo sta usando: si toglie fra poco"
 msgstr ""
 
@@ -10337,25 +10337,25 @@ msgstr ""
 msgid "{mega} MB"
 msgstr ""
 
-#: midi.py:235
+#: midi.py:237
 #, python-brace-format
 msgid "solo indirizzi https: {url}"
 msgstr ""
 
-#: midi.py:266
+#: midi.py:268
 msgid "lo zip di FluidSynth scaricato non è quello atteso"
 msgstr ""
 
-#: midi.py:280
+#: midi.py:282
 msgid "nello zip di FluidSynth mancano le DLL attese"
 msgstr ""
 
-#: midi.py:316
+#: midi.py:318
 #, python-brace-format
 msgid "{url}: il file non è {banco}"
 msgstr ""
 
-#: midi.py:322
+#: midi.py:324
 #, python-brace-format
 msgid "nessuna fonte di {banco} risponde"
 msgstr ""
@@ -14843,13 +14843,13 @@ msgid "Il blocco INFO di {nome} è rovinato: resta com'era."
 msgstr ""
 
 #. Traduttori: uuid e' il codice che identifica uno speaker Cast nella rete.
-#: trasmissione.py:166
+#: trasmissione.py:167
 #, python-brace-format
 msgid "apparecchio {uuid} non trovato"
 msgstr ""
 
 #. Traduttori: nome e' quello di uno speaker Cast.
-#: trasmissione.py:218
+#: trasmissione.py:219
 #, python-brace-format
 msgid "{nome} non risponde"
 msgstr ""
