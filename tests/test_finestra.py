@@ -10032,7 +10032,7 @@ def test_ordina_tiene_aperti_il_sid_e_il_brano_con_i_marker(finestra, monkeypatc
     suonati = _finto_motore(finestra, monkeypatch)
     sid = os.path.join(r"C:\m", "s.sid")
     monkeypatch.setitem(songlengths._intestazioni, sid, {"titolo": "S", "autore": "X", "copyright": "", "sottobrani": 3, "iniziale": 1})
-    monkeypatch.setitem(songlengths._database_della_cartella, r"C:\m", None)
+    monkeypatch.setitem(songlengths._database_della_cartella, r"C:\m", (None, songlengths.time.monotonic()))
     pl = _playlist_con_le_schede(finestra, "Rock", [("d.mp3", None), ("s.sid", None), ("c.mp3", None)])
     d, s, c = pl.brani
     finestra.marcatori.aggiungi(finestra._chiave_dei_marker(c.percorso), 0.5, c.percorso)

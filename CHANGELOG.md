@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.72] - 2026-12-09
+
+- Le durate dei SID reggono un database Songlengths.md5 rovinato e i dischi che vanno e vengono. Una riga che non si legge, come una durata del vecchio formato con il segno fra parentesi, si salta: prima fermava il database intero, e nessun SID della collezione partiva, senza che la console dicesse perché. Se il database o il file non si leggono, vale la durata predefinita di tre minuti invece di un errore. E un errore di lettura passeggero, come una cartella di rete che dorme, non si ricorda più fino al riavvio: l'intestazione del SID si rilegge la volta dopo, e una cartella dove il database non si è trovato si riguarda dopo un minuto. È il rilievo R75 della revisione 1 del codice.
+- La prova è in tests/test_moduli.py: sul codice di prima falliva.
+
 ## [3.31.71] - 2026-12-09
 
 - Quando una playlist si apre tutta per suonare il suo primo brano, MeTeOra tiene i rami da aprire in una fila fatta apposta per essere vuotata dal davanti, come le altre file della finestra: prima ogni passo costava quanto tutta la fila. Con i limiti di oggi non si sente; va nella direzione della issue 52. È il rilievo R74 della revisione 1 del codice.

@@ -613,3 +613,31 @@ def test_openblas_a_un_filo_prima_di_numpy(monkeypatch):
         sorgente = f.read()
     prima = sorgente[:sorgente.index('os.environ.setdefault("OPENBLAS_NUM_THREADS"')]
     assert set(re.findall(r"^\s*(?:import|from)\s+(\w+)", prima, re.MULTILINE)) <= {"os", "sys"}
+
+
+def test_songlengths_regge_le_righe_rovinate_e_gli_errori_passeggeri(tmp_path, monkeypatch):
+    # Rilievo R75: una riga che non si legge si salta, un errore di lettura
+    # non si ricorda, e durate_del_file torna None invece di sollevare.
+    documenti = tmp_path / "DOCUMENTS"
+    documenti.mkdir()
+    sid = tmp_path / "a.sid"
+    sid.write_bytes(b"PSID" + bytes(200))
+    impronta = songlengths.md5_file(str(sid))
+    (documenti / "Songlengths.md5").write_text("[Database]\nffff=3:57(G)\n" + impronta + "=1:02 0:30.5\n", encoding="latin-1")
+    assert songlengths.durate_del_file(str(sid)) == [62.0, 30.5]
+    rotto = tmp_path / "rotto"
+    rotto.mkdir()
+    (rotto / "DOCUMENTS").mkdir()
+    (rotto / "DOCUMENTS" / "Songlengths.md5").write_text("x=1:00\n", encoding="latin-1")
+    altro = rotto / "b.sid"
+    altro.write_bytes(b"PSID" + bytes(200))
+    vera = songlengths.md5_file
+    monkeypatch.setattr(songlengths, "md5_file", lambda _p: (_ for _ in ()).throw(OSError("rete addormentata")))
+    assert songlengths.durate_del_file(str(altro)) is None
+    monkeypatch.setattr(songlengths, "md5_file", vera)
+    assert songlengths.durate_del_file(str(altro)) is None and str(altro) in songlengths._durate_per_file
+    lettura = songlengths.leggi_intestazione
+    monkeypatch.setattr(songlengths, "leggi_intestazione", lambda _p: (_ for _ in ()).throw(OSError("rete addormentata")))
+    assert songlengths.info_del_sid(str(altro)) is None
+    monkeypatch.setattr(songlengths, "leggi_intestazione", lettura)
+    assert str(altro) not in songlengths._intestazioni

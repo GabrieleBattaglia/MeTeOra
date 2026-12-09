@@ -1,6 +1,6 @@
 # MeTeOra, le durate dei SID dal database Songlengths di HVSC.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 30/09/2026: passa dai prototipi al programma con la tappa 1, con la memoria dei database letti.
+# 30/09/2026: passa dai prototipi al programma con la tappa 1, con la memoria dei database letti. Nella 3.31.72 regge le righe rovinate e gli errori passeggeri.
 
 """Durate dei SID dal database Songlengths.md5 di HVSC.
 
@@ -9,6 +9,7 @@ Ogni riga dati ha la forma md5=m:ss[.mmm] m:ss ... una durata per sottobrano.
 """
 import hashlib
 import os
+import time
 
 
 def durata_in_secondi(testo):
@@ -26,7 +27,13 @@ def carica(percorso_md5):
             if not riga or riga.startswith((";", "[")):
                 continue
             chiave, _uguale, valori = riga.partition("=")
-            tabella[chiave.lower()] = [durata_in_secondi(v) for v in valori.split()]
+            # Una riga che non si legge, come una durata del formato vecchio
+            # con il segno fra parentesi, si salta: prima fermava il database
+            # intero, e nessun SID della collezione partiva (3.31.72, rilievo R75).
+            try:
+                tabella[chiave.lower()] = [durata_in_secondi(v) for v in valori.split()]
+            except ValueError:
+                continue
     return tabella
 
 
@@ -64,8 +71,12 @@ def info_del_sid(percorso):
         try:
             info = leggi_intestazione(percorso)
             _intestazioni[percorso] = info if info["sottobrani"] >= 1 else None
-        except (OSError, ValueError):
+        except ValueError:
             _intestazioni[percorso] = None
+        except OSError:
+            # Un errore di lettura puo' passare, come una cartella di rete che
+            # dorme: non si ricorda, e la volta dopo si riprova (3.31.72, rilievo R75).
+            return None
     return _intestazioni[percorso]
 
 
@@ -89,7 +100,8 @@ def trova_database(percorso_sid):
 
 # I database gia' letti, per percorso, e il database di ogni cartella gia'
 # cercata: una collezione intera ne ha uno solo, e leggerlo costa qualche
-# decimo di secondo.
+# decimo di secondo. Per la cartella, il database e l'ora della ricerca.
+MEMORIA_DELLA_CARTELLA_SENZA_DATABASE = 60.0
 _tabelle = {}
 _database_della_cartella = {}
 _durate_per_file = {}
@@ -98,16 +110,24 @@ _durate_per_file = {}
 def durate_del_file(percorso_sid):
     """Le durate dei sottobrani di un SID, cercando da solo il database della
     sua collezione; None se il file non sta in una collezione o non e' nel
-    database."""
+    database, e anche se il database o il file non si leggono: vale allora
+    la durata predefinita (3.31.72, rilievo R75)."""
     cartella = os.path.dirname(os.path.abspath(percorso_sid))
-    if cartella not in _database_della_cartella:
-        _database_della_cartella[cartella] = trova_database(percorso_sid)
-    database = _database_della_cartella[cartella]
+    # Una cartella senza database si ricorda per un poco soltanto: una
+    # cartella di rete che dorme non nasconde il database fino al riavvio.
+    ricordato = _database_della_cartella.get(cartella)
+    if ricordato is None or (ricordato[0] is None and time.monotonic() - ricordato[1] > MEMORIA_DELLA_CARTELLA_SENZA_DATABASE):
+        ricordato = _database_della_cartella[cartella] = (trova_database(percorso_sid), time.monotonic())
+    database = ricordato[0]
     if database is None:
         return None
-    if database not in _tabelle:
-        _tabelle[database] = carica(database)
-    # L'impronta del file si calcola una volta sola per sessione.
-    if percorso_sid not in _durate_per_file:
-        _durate_per_file[percorso_sid] = durate(percorso_sid, _tabelle[database])
+    try:
+        if database not in _tabelle:
+            _tabelle[database] = carica(database)
+        # L'impronta del file si calcola una volta sola per sessione.
+        if percorso_sid not in _durate_per_file:
+            _durate_per_file[percorso_sid] = durate(percorso_sid, _tabelle[database])
+    except OSError:
+        # Non si ricorda: un errore di lettura puo' passare.
+        return None
     return _durate_per_file[percorso_sid]
