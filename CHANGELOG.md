@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.89] - 2026-12-09
+
+- Un file che fa inciampare la lettura dei dettagli in un modo imprevisto non ferma più lo schedario: prima i file dopo di lui restavano senza durata, e i totali delle cartelle a metà, fino al riavvio. Ora l'errore va nel registro con il nome del file, e la lettura prosegue con gli altri. È il rilievo R94 della revisione 1 del codice.
+- La prova è in tests/test_moduli.py: sul codice di prima falliva.
+
 ## [3.31.88] - 2026-12-09
 
 - Riordino interno, senza cambiamenti per chi usa MeTeOra. La scrittura dei file delle registrazioni senza ricodificare, cioè MP3, AAC, WAV, Opus e la chiusura del FLAC rimasto aperto, sta in un modulo suo, unione.py: registrazioni.py passa da quasi 2000 a 1370 righe. Tolta una proprietà che nessuno usava, segnate le funzioni che usano solo le prove, aggiornati i testi di lontano.py e trasmissione.py rimasti indietro, e in _apri_la_parte le opzioni di libmpv e quelle di loadfile hanno due nomi diversi. È il rilievo R93 della revisione 1 del codice.

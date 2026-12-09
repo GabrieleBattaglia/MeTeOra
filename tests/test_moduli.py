@@ -641,3 +641,31 @@ def test_songlengths_regge_le_righe_rovinate_e_gli_errori_passeggeri(tmp_path, m
     assert songlengths.info_del_sid(str(altro)) is None
     monkeypatch.setattr(songlengths, "leggi_intestazione", lettura)
     assert str(altro) not in songlengths._intestazioni
+
+
+def test_un_file_strano_non_ferma_lo_schedario(tmp_path, monkeypatch):
+    # Rilievo R94: un errore che non e' OSError faceva morire il filo, e i
+    # file dopo restavano in coda; ora va nel registro e il filo prosegue.
+    import time
+
+    import schedario
+
+    vera = schedario.leggi_scheda
+    strano, buono = str(tmp_path / "strano.mp3"), str(tmp_path / "buono.mp3")
+    for p in (strano, buono):
+        with open(p, "wb") as f:
+            f.write(b"\0" * 64)
+
+    def leggi(percorso):
+        if percorso == strano:
+            raise ValueError("invalid literal")
+        return vera(percorso)
+
+    monkeypatch.setattr(schedario, "leggi_scheda", leggi)
+    s = schedario.Schedario(str(tmp_path / "MeTeOra - Schedario.json"))
+    s.chiedi([strano, buono])
+    limite = time.monotonic() + 10
+    while s.in_attesa() and time.monotonic() < limite:
+        time.sleep(0.05)
+    assert s.in_attesa() == 0 and s.scheda(buono) is not None and s.scheda(strano) is None
+    assert s.leggi_subito(strano) is None
