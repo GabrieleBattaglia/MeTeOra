@@ -710,6 +710,9 @@ FINE_DEL_MAZZO = object()
 
 # Su quanti file insieme si leggono e si modificano i tag.
 MASSIMO_DI_FILE_PER_I_TAG = 1000
+# Da quanti file la scrittura di un tag si annuncia nella console: la
+# finestra resta ferma finche' non ha finito (3.31.124, rilievo R53).
+FILE_PER_L_ANNUNCIO_DEI_TAG = 20
 # La frase dei MIDI lasciati da preparare, con un No a una delle domande.
 MIDI_DA_PREPARARE = _("I MIDI restano da preparare: si può fare anche dalle impostazioni, con Banco dei suoni MIDI.")
 # Da quanti secondi d'attesa in su la console dice che il SID, il MIDI o il
@@ -5158,12 +5161,17 @@ class Finestra(wx.Frame):
         return os.path.basename(percorsi[0]) if len(percorsi) == 1 else plurale(len(percorsi), "{n} file", "{n} file")
 
     def _voci_dei_tag(self, percorsi):
-        """Le voci Leggi i tag e Tag del menu, per i file di cui MeTeOra sa
-        scrivere i tag; nessuna per gli altri."""
+        """Le voci Leggi i tag e Modifica i tag del menu, per i file di cui
+        MeTeOra sa scrivere i tag; nessuna per gli altri. I tag si leggono
+        solo alla scelta, come nel menu della selezione: fino alla 3.31.123
+        il sottomenu Tag li leggeva mentre il menu si apriva, e su una
+        cartella di rete lenta il menu tardava (rilievo R53, scelta di
+        Gabriele)."""
         percorsi = [p for p in percorsi if tag.modificabile(p)]
         if not percorsi:
             return []
-        return [(_("Leggi i tag"), lambda: self._leggi_i_tag(percorsi)), (_("Tag"), self._sottomenu_dei_tag(percorsi))]
+        return [(_("Leggi i tag"), lambda: self._leggi_i_tag(percorsi)),
+            (_("Modifica i tag"), lambda: self._apri_il_menu(self._sottomenu_dei_tag(percorsi), self._voce_di_lavoro()))]
 
     def _sottomenu_dei_tag(self, percorsi):
         """Il sottomenu Tag: una voce per tag, "Titolo: Love Song", che con
@@ -5493,11 +5501,30 @@ class Finestra(wx.Frame):
             # deve cancellare il tag da tutti.
             self._annullato(_("Tag {nome} non cambiato.").format(nome=nome))
             return
-        scritti, errori = 0, []
+        if len(percorsi) >= FILE_PER_L_ANNUNCIO_DEI_TAG:
+            # Traduttori: prima di scrivere un tag in molti file, come Scrivo il tag Album in 240 file.
+            self.scrivi(_("Scrivo il tag {nome} in {n} file: ci vuole qualche secondo.").format(nome=nome, n=len(percorsi)))
+        errori = []
+        with wx.BusyCursor():
+            scritti = self._scrivi_il_tag(percorsi, t["chiave"], valore, errori)
+        if not scritti:
+            self._riscontro("errore", " ".join(errori))
+            return
+        chi = self._di_chi(percorsi) if scritti == len(percorsi) else ngettext("{n} file su {totale}", "{n} file su {totale}", scritti).format(n=scritti, totale=len(percorsi))
+        self._statistiche.conta("file_dei_tag_cambiati", scritti)
+        testo = _("{nome} di {chi}: {valore}.").format(nome=nome, chi=chi, valore=valore) if valore else _("Tag {nome} cancellato da {chi}.").format(nome=nome, chi=chi)
+        self._riscontro("tag_cambiato" if valore else "tag_cancellato", " ".join([testo, *errori]))
+        self._aggiorna_etichette()
+
+    def _scrivi_il_tag(self, percorsi, chiave, valore, errori):
+        """Scrive il tag in ogni file, e dice in quanti ci e' riuscita; gli
+        errori finiscono in errori. Un brano che suona si ferma un istante e
+        riparte dal suo punto (3.31.124, rilievo R53)."""
+        scritti = 0
         for percorso in percorsi:
             ripresa = self._lascia_il_file(percorso)
             try:
-                tag.scrivi(percorso, t["chiave"], valore)
+                tag.scrivi(percorso, chiave, valore)
                 scritti += 1
             except tag.ErroreTag as e:
                 errori.append(str(e))
@@ -5507,14 +5534,7 @@ class Finestra(wx.Frame):
                     self.motore.suona(percorso, sottobrano, inizio=posizione, in_pausa=in_pausa)
             # Lo schedario rilegge i tag, per il filtro e la ricerca.
             self.schedario.leggi_subito(percorso)
-        if not scritti:
-            self._riscontro("errore", " ".join(errori))
-            return
-        chi = self._di_chi(percorsi) if scritti == len(percorsi) else ngettext("{n} file su {totale}", "{n} file su {totale}", scritti).format(n=scritti, totale=len(percorsi))
-        self._statistiche.conta("file_dei_tag_cambiati", scritti)
-        testo = _("{nome} di {chi}: {valore}.").format(nome=nome, chi=chi, valore=valore) if valore else _("Tag {nome} cancellato da {chi}.").format(nome=nome, chi=chi)
-        self._riscontro("tag_cambiato" if valore else "tag_cancellato", " ".join([testo, *errori]))
-        self._aggiorna_etichette()
+        return scritti
 
     def _al_cestino(self, voce):
         """Maiuscolo+Canc: il file del brano va nel cestino di Windows, e il

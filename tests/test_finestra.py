@@ -1831,14 +1831,23 @@ def test_i_tag_con_f11_e_il_sottomenu(finestra, monkeypatch, suoni_annotati, tmp
     _tasto(finestra, codice=wx.WXK_F11)
     righe = [_senza_ora(r) for r in finestra._righe]
     assert "Tag di canzone.wav." in righe and "Titolo: vuoto." in righe and suoni_annotati[-1] == "tag_letti"
-    # Il menu del brano ha Leggi i tag e il sottomenu Tag, una voce per tag.
+    # Il menu del brano ha Leggi i tag e Modifica i tag, che legge i tag
+    # solo alla scelta e apre il loro menu, una voce per tag (rilievo R53).
+    menu_dei_tag, letture = [], []
+    monkeypatch.setattr(finestra, "_apri_il_menu", lambda voci_del_menu, _voce: menu_dei_tag.append(voci_del_menu))
+    leggi_insieme = modulo.tag.leggi_insieme
+    monkeypatch.setattr(modulo.tag, "leggi_insieme", lambda percorsi: letture.append(percorsi) or leggi_insieme(percorsi))
     voci = dict(finestra._voci_del_menu(finestra._dati(prima)))
-    assert "Leggi i tag" in voci and voci["Tag"][0][0] == "Titolo: vuoto"
+    assert "Leggi i tag" in voci and "Tag" not in voci and not letture
+    voci["Modifica i tag"]()
+    voci = {"Tag": menu_dei_tag[-1]}
+    assert letture and voci["Tag"][0][0] == "Titolo: vuoto"
     monkeypatch.setattr(modulo, "DialogoTesto", _DialogoFinto("Ballata & co"))
     voci["Tag"][0][1]()
     assert _ultima(finestra) == "Titolo di canzone.wav: Ballata & co." and suoni_annotati[-2:] == ["domanda", "tag_cambiato"]
     assert finestra.schedario.scheda(canzone)["tag"]["titolo"] == "Ballata & co"
-    voci = dict(finestra._voci_del_menu(finestra._dati(prima)))
+    dict(finestra._voci_del_menu(finestra._dati(prima)))["Modifica i tag"]()
+    voci = {"Tag": menu_dei_tag[-1]}
     assert voci["Tag"][0][0] == "Titolo: Ballata & co"
     menu = wx.Menu()
     finestra._riempi_menu(menu, voci["Tag"][:1])
@@ -1879,6 +1888,8 @@ def test_i_tag_con_f11_e_il_sottomenu(finestra, monkeypatch, suoni_annotati, tmp
     assert _ultima(finestra) == "Album di 2 file: Raccolta." and suoni_annotati[-1] == "tag_cambiato"
     assert [next(t["valore"] for t in tag.leggi(p) if t["chiave"] == "album") for p in (canzone, altra)] == ["Raccolta", "Raccolta"]
     # Maiuscolo+F11 apre subito il menu dei tag.
+    # Da qui il menu si apre davvero, fino a PopupMenu.
+    monkeypatch.delattr(finestra, "_apri_il_menu")
     aperti = []
     monkeypatch.setattr(finestra.albero, "PopupMenu", lambda menu, posizione: aperti.append([v.GetItemLabelText() for v in menu.GetMenuItems()]))
     finestra._azzera_la_selezione()
@@ -12133,3 +12144,22 @@ def test_con_un_altro_meteora_aperto_l_aggiornamento_si_rimanda(finestra, monkey
     assert _ultima(finestra) == ("C'è MeTeOra 3.32.0: te lo propongo al prossimo avvio, perché un altro MeTeOra.exe è ancora aperto, "
         "forse una lettura di rete rimasta appesa, e l'aggiornamento non riuscirebbe.")
     assert finestra._statistiche.dati["conti"]["aggiornamenti_rimandati_per_un_altro_meteora"] == 1
+
+
+def test_la_scrittura_di_un_tag_su_molti_file_si_annuncia(finestra, monkeypatch):
+    # Rilievo R53, scelta di Gabriele: da FILE_PER_L_ANNUNCIO_DEI_TAG file in
+    # su, prima di scrivere, la console dice in quanti; sotto, niente.
+    scritti = []
+    monkeypatch.setattr(modulo.tag, "scrivi", lambda percorso, chiave, valore: scritti.append(percorso))
+    monkeypatch.setattr(finestra.schedario, "leggi_subito", lambda _percorso: None)
+    monkeypatch.setattr(modulo, "DialogoTesto", _DialogoFinto("Raccolta"))
+    album = {"nome": "Album", "chiave": "album", "valore": "", "testo": True}
+    pochi = [rf"C:\m\{n}.mp3" for n in range(modulo.FILE_PER_L_ANNUNCIO_DEI_TAG - 1)]
+    finestra._cambia_tag(pochi, album)
+    righe = [_senza_ora(r) for r in finestra._righe]
+    assert not any(r.startswith("Scrivo il tag") for r in righe) and righe[-1] == "Album di 19 file: Raccolta."
+    molti = [rf"C:\m\{n}.mp3" for n in range(modulo.FILE_PER_L_ANNUNCIO_DEI_TAG)]
+    finestra._cambia_tag(molti, album)
+    righe = [_senza_ora(r) for r in finestra._righe]
+    assert righe[-2:] == ["Scrivo il tag Album in 20 file: ci vuole qualche secondo.", "Album di 20 file: Raccolta."]
+    assert len(scritti) == 39

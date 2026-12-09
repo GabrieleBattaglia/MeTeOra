@@ -853,7 +853,7 @@ kbd {
 <li>Togli dalla playlist: come Canc, toglie il brano, e il fuoco va al brano che seguiva, o a quello prima, o alla playlist se è rimasta vuota. Se il brano era il punto A del loop, il loop si toglie.</li>
 <li>Aggiungi ai preferiti: come F4.</li>
 <li>Rinomina file: cambia il nome del file sul disco, spiegato qui sotto.</li>
-<li>Leggi i tag e Tag: solo per i formati di cui MeTeOra sa scrivere i tag; il capitolo I tag li spiega.</li>
+<li>Leggi i tag e Modifica i tag: solo per i formati di cui MeTeOra sa scrivere i tag; il capitolo I tag li spiega.</li>
 <li>Manda nel cestino: come Maiuscolo con Canc.</li>
 </ul>
 <h4>Rinomina file</h4>
@@ -963,7 +963,7 @@ kbd {
 <li>Il menu di Questo PC ha Aggiorna, che dimentica i conti di tutte le cartelle e ricarica le unità, per esempio dopo aver inserito una chiavetta, e Leggi i dettagli, come F11.</li>
 <li>Il menu di un'unità o di una cartella ha Riproduci, Crea playlist da qui, Aggiungi alla playlist, con il sottomenu delle playlist, Aggiorna, che rilegge la cartella e rifà i suoi conti, e Leggi i dettagli, come F11.</li>
 <li>Su un'unità che la pulizia all'avvio salta per il disco che risponde, cioè contesa, il menu ha anche Riconosci questo disco, subito dopo Aggiorna: dopo una conferma, che dice quante voci la pulizia toglierà, la lettera diventa del disco che risponde adesso, come spiega La pulizia all'avvio.</li>
-<li>Il menu di un file ha Riproduci, Aggiungi alla playlist, Aggiungi ai preferiti, Rinomina file, Leggi i tag e Tag per i formati di cui MeTeOra scrive i tag, e Manda nel cestino.</li>
+<li>Il menu di un file ha Riproduci, Aggiungi alla playlist, Aggiungi ai preferiti, Rinomina file, Leggi i tag e Modifica i tag per i formati di cui MeTeOra scrive i tag, e Manda nel cestino.</li>
 <li>Il menu di un sottobrano ha Riproduci, Aggiungi alla playlist e Aggiungi ai preferiti.</li>
 </ul>
 <h3 id="cartella-temporanea">Una cartella come playlist temporanea</h3>
@@ -1472,9 +1472,9 @@ kbd {
 <p>I tag sono le informazioni scritte dentro un file: titolo, artista, album, anno e così via. MeTeOra li legge e li modifica per i formati elencati più avanti; i filtri e le ricerche li usano.</p>
 <h3 id="tag-leggere">Leggere i tag</h3>
 <p>F11, o Leggi i tag nel menu di un brano o di un file, scrive nella console i tag del brano o del file selezionato, e ci porta il fuoco: prima la riga Tag di, con il nome del file, poi una riga per tag. Vengono prima i dieci comuni, cioè titolo, artista, album, artista dell'album, anno, genere, traccia, disco, compositore e commento, anche quando sono vuoti, e poi gli altri che il file ha, in ordine di nome, come il programma che lo ha codificato o il guadagno di ReplayGain.</p>
-<p>F11 vale solo per i formati di cui MeTeOra scrive i tag. Su un file di un altro formato, come un SID, un MIDI, un modulo dei tracker, un MKV o un AVI, e su una voce che non è un brano o un file, come un sottobrano o un marker, la console ricorda di scegliere un brano o un file audio o video; per questo nel menu di quei file le voci Leggi i tag e Tag non ci sono.</p>
+<p>F11 vale solo per i formati di cui MeTeOra scrive i tag. Su un file di un altro formato, come un SID, un MIDI, un modulo dei tracker, un MKV o un AVI, e su una voce che non è un brano o un file, come un sottobrano o un marker, la console ricorda di scegliere un brano o un file audio o video; per questo nel menu di quei file le voci Leggi i tag e Modifica i tag non ci sono.</p>
 <h3 id="tag-modificare">Modificare i tag</h3>
-<p>Il sottomenu Tag del menu di un brano o di un file, o Maiuscolo con F11, che lo apre subito, ha una voce per tag con il suo valore, come Titolo: Love Song, o vuoto; un valore più lungo di ottanta caratteri finisce con tre punti. Invio su una voce chiede il valore nuovo, con quello di adesso già selezionato, e il tag si scrive subito nel file; la console lo dice. Un campo vuoto lo cancella; Esc, o lo stesso valore, lo lasciano com'era.</p>
+<p>Il menu dei tag, che si apre con Modifica i tag nel menu di un brano o di un file, o subito con Maiuscolo con F11, ha una voce per tag con il suo valore, come Titolo: Love Song, o vuoto; un valore più lungo di ottanta caratteri finisce con tre punti. Invio su una voce chiede il valore nuovo, con quello di adesso già selezionato, e il tag si scrive subito nel file; la console lo dice. Un campo vuoto lo cancella; Esc, o lo stesso valore, lo lasciano com'era.</p>
 <ul>
 <li>L'anno si scrive con quattro cifre, 1999, o come data: 1999-05, 1999-05-21, anche con l'ora, come 1999-05-21 07:00.</li>
 <li>Traccia e disco si scrivono come numero, 3, o con il totale dopo la barra, 3/12.</li>
@@ -1484,7 +1484,7 @@ kbd {
 </ul>
 <p>Un brano che suona si ferma un istante mentre i suoi tag si scrivono, e riparte dal suo punto. Dopo la scrittura lo schedario rilegge il file, così il filtro e la ricerca trovano subito il valore nuovo.</p>
 <h3 id="tag-piu-file">I tag di più file insieme</h3>
-<p>Con più voci selezionate, Leggi i tag e Modifica i tag, nel menu della selezione, e così F11 e Maiuscolo con F11, valgono per tutti i file della selezione di cui MeTeOra scrive i tag, mentre i file degli altri formati si saltano. Con più di mille file adatti non si fa niente, e la console dice quanti ne ha la selezione. Compaiono solo i tag che i file hanno tutti. Dove i valori sono diversi la voce dice valori diversi, il campo parte vuoto, e quello che scrivi va in tutti, per esempio lo stesso album a un disco intero. Svuotare un tag con valori diversi chiede conferma, con No come risposta predefinita, perché quei valori si perdono.</p>
+<p>Con più voci selezionate, Leggi i tag e Modifica i tag, nel menu della selezione, e così F11 e Maiuscolo con F11, valgono per tutti i file della selezione di cui MeTeOra scrive i tag, mentre i file degli altri formati si saltano. Con più di mille file adatti non si fa niente, e la console dice quanti ne ha la selezione. Compaiono solo i tag che i file hanno tutti. Dove i valori sono diversi la voce dice valori diversi, il campo parte vuoto, e quello che scrivi va in tutti, per esempio lo stesso album a un disco intero. Da venti file in su, prima di scrivere, la console dice in quanti file scrive, perché ci vuole qualche secondo. Svuotare un tag con valori diversi chiede conferma, con No come risposta predefinita, perché quei valori si perdono.</p>
 <h3 id="tag-wav">Il blocco INFO dei WAV</h3>
 <p>I WAV hanno anche il blocco INFO, quello che leggono Esplora risorse e molti programmi di Windows. MeTeOra lo legge, prende da lì i tag comuni che ID3 non ha, e mostra gli altri campi, come Copyright e Programma, che si leggono e si modificano. Titolo, artista, album, anno, genere, commento e traccia si scrivono nei due posti. Nel blocco INFO il testo va nella codifica di Windows, e un carattere che quella codifica non ha, come una lettera di un altro alfabeto, fa scrivere il campo in UTF-8: MeTeOra lo rilegge giusto. Un WAV con la struttura irregolare, per esempio una registrazione interrotta, non si tocca, e la console lo dice.</p>
 <h3 id="tag-formati">I formati con i tag</h3>

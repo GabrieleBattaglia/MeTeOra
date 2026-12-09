@@ -2,6 +2,12 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.124] - 2026-12-09
+
+- Nel menu di un brano o di un file, al posto del sottomenu Tag c'è la voce Modifica i tag, come nel menu della selezione: con Invio apre il menu dei tag, come Maiuscolo con F11. Prima il menu leggeva i tag dal disco mentre si apriva, e su una cartella di rete lenta tardava quanto la lettura; ora i tag si leggono solo quando li chiedi.
+- La scrittura di un tag in molti file non ferma più la finestra in silenzio: da 20 file in su, prima di scrivere, la console dice per esempio «Scrivo il tag Album in 240 file: ci vuole qualche secondo.», e durante la scrittura il cursore è quello occupato. Il manuale lo dice.
+- È il rilievo R53 della revisione 1 del codice, con le scelte di Gabriele. Le prove sono in tests/test_finestra.py.
+
 ## [3.31.123] - 2026-12-09
 
 - Le dimensioni si dicono dappertutto come in F11 e come in Esplora risorse: 1024 byte per KB, l'unità adatta e un decimale. Prima registrazioni, banchi dei MIDI, componenti e statistiche contavano a un milione di byte per MB, e le copertine nei tag a mille per KB, così lo stesso file era 148 MB in un posto e 141.5 MB in un altro. Ora FluidR3 GM è circa 141.5 MB, GeneralUser GS 30.8, MS Basic 48.9, FluidSynth 2.6, yt-dlp 22.8 e QuickJS 1.8; il manuale e il README dicono gli stessi numeri. È il rilievo R100 della revisione 1 del codice, con la scelta di Gabriele.
