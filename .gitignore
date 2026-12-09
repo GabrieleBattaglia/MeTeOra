@@ -44,3 +44,5 @@ selected_language.json
 locales/prova/
 # I registri per il PUB (2.4.0), il file da allegare che Chiedi aiuto al PUB scrive accanto ai dati.
 MeTeOra - Registri per il PUB.txt
+# Le console salvate (3.31.117, rilievo R129), che il salvataggio della console scrive accanto ai dati, come MeTeOra-V3_31_0-data.txt.
+MeTeOra-V*.txt

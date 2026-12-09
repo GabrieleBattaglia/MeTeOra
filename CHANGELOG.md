@@ -2,6 +2,10 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.117] - 2026-12-09
+
+- Le console salvate provando MeTeOra dai sorgenti non compaiono più fra i file da aggiungere a git. Nessun cambiamento per chi usa MeTeOra. È il rilievo R129 della revisione 1 del codice.
+
 ## [3.31.116] - 2026-12-09
 
 - Le intestazioni degli autori sono complete in tutti i file Python: in quello delle statistiche e nelle sue prove mancava il modello, e cinque prototipi della tappa 0 non l'avevano. Nessun cambiamento per chi usa MeTeOra. È il rilievo R128 della revisione 1 del codice.
