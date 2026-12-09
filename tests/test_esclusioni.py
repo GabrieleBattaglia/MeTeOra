@@ -10,6 +10,8 @@ import glob
 import os
 import re
 
+import pytest
+
 import zip_maker
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -69,3 +71,24 @@ def test_la_disinstallazione_cancella_tutti_i_dati_tranne_le_registrazioni():
     tolti = set(re.findall(r"CancellaIFile\(Cartella, '([^']+)'\)", procedura))
     tolti |= set(re.findall(r"(?:DelTree|DeleteFile)\(Cartella \+ '\\([^']+)'", procedura))
     assert tolti == set(zip_maker.DATI_DI_UNA_PROVA) - {"Registrazioni"}
+
+
+def test_la_ricetta_lascia_fuori_la_lingua_di_prova(tmp_path, monkeypatch):
+    # Rilievo R122: ogni cartella di locales con un messages.mo entrava nel
+    # pacchetto, anche locales\prova del collaudo, e la ricetta guardava la
+    # cartella corrente invece della sua.
+    pytest.importorskip("PyInstaller")
+    for lingua in ("en", "prova"):
+        cartella = tmp_path / "locales" / lingua / "LC_MESSAGES"
+        cartella.mkdir(parents=True)
+        (cartella / "messages.mo").write_bytes(b"")
+    with open(os.path.join(RADICE, "MeTeOra.spec"), encoding="utf-8") as f:
+        ricetta = f.read()
+    # Lanciata da un'altra cartella, senza locales.
+    altrove = tmp_path / "altrove"
+    altrove.mkdir()
+    monkeypatch.chdir(altrove)
+    spazio = {"SPECPATH": str(tmp_path)}
+    exec(compile(ricetta[:ricetta.index("a = Analysis(")], "MeTeOra.spec", "exec"), spazio)  # noqa: S102 - la ricetta, fino a Analysis
+    lingue = {destinazione for _sorgente, destinazione in spazio["datas"] if destinazione.startswith("locales")}
+    assert lingue == {os.path.join("locales", "en", "LC_MESSAGES")}

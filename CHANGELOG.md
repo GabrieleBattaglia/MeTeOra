@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.112] - 2026-12-09
+
+- La ricetta di compilazione lascia fuori la lingua di prova del collaudo, che altrimenti sarebbe comparsa fra le lingue con ogni testo preceduto dal segno di paragrafo, e trova le traduzioni, le librerie e la licenza nella propria cartella anche se la compilazione parte da un'altra. È il rilievo R122 della revisione 1 del codice.
+- La prova è in tests/test_esclusioni.py.
+
 ## [3.31.111] - 2026-12-09
 
 - Togliendo MeTeOra dalle associazioni dei file, una voce del registro di Windows che non si lascia cancellare, per esempio per i permessi cambiati da un programma di pulizia, resta dov'è e il resto si toglie: prima MeTeOra si bloccava per sempre. È il rilievo R121 della revisione 1 del codice.

@@ -17,6 +17,14 @@ import shutil
 import GBUtils
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
+# La cartella della ricetta, che PyInstaller da' in SPECPATH: i percorsi che
+# la ricetta guarda da se' partono da li', non dalla cartella corrente
+# (3.31.112, rilievo R122). Quelli dei datas li risolve gia' PyInstaller.
+_RADICE = SPECPATH  # noqa: F821 - lo definisce PyInstaller
+# La lingua di prova del collaudo, che strumenti/cataloghi.py prova scrive in
+# locales e il .gitignore ignora: non entra nella release (3.31.112).
+_LINGUA_DI_PROVA = "prova"
+
 datas = [
     ("manuale.html", "."),
     ("CHANGELOG.md", "."),
@@ -27,9 +35,10 @@ datas = [
 datas += collect_data_files("accessible_output2", include_py_files=False)
 # Le traduzioni compilate (3.0.0), che lingua.py cerca in locales: solo i
 # messages.mo, non il modello ne' i .po dei traduttori.
-for _lingua in sorted(os.listdir("locales")) if os.path.isdir("locales") else []:
+_LOCALES = os.path.join(_RADICE, "locales")
+for _lingua in sorted(os.listdir(_LOCALES)) if os.path.isdir(_LOCALES) else []:
     _mo = os.path.join("locales", _lingua, "LC_MESSAGES", "messages.mo")
-    if os.path.isfile(_mo):
+    if _lingua != _LINGUA_DI_PROVA and os.path.isfile(os.path.join(_RADICE, _mo)):
         datas.append((_mo, os.path.join("locales", _lingua, "LC_MESSAGES")))
 
 # Fuori dal pacchetto (1.85.0): le DLL proprietarie di accessible_output2, di
@@ -83,7 +92,7 @@ a.binaries = [voce for voce in a.binaries if _dentro(voce)]
 # raccoglie le dipendenze anche alla radice di _internal, doppie, per circa
 # 5,6 MB. sidshim.dll e libgme.dll si caricano con il percorso intero, e
 # Windows cerca le loro dipendenze nella loro cartella (1.97.9).
-_LIB = os.path.normcase(os.path.abspath("lib"))
+_LIB = os.path.normcase(os.path.abspath(os.path.join(_RADICE, "lib")))
 a.binaries = [voce for voce in a.binaries
     if not (os.path.dirname(voce[0]) == "" and os.path.normcase(os.path.dirname(os.path.abspath(voce[1]))) == _LIB)]
 a.datas = [voce for voce in a.datas if _dentro(voce)]
@@ -112,5 +121,5 @@ coll = COLLECT(
 
 # Accanto all'eseguibile, dove chi riceve il pacchetto li trova.
 _pacchetto = os.path.join(DISTPATH, "MeTeOra")  # noqa: F821 - lo definisce PyInstaller
-shutil.copyfile("LICENSE", os.path.join(_pacchetto, "LICENSE"))
-shutil.copytree("licenze", os.path.join(_pacchetto, "licenze"), dirs_exist_ok=True)
+shutil.copyfile(os.path.join(_RADICE, "LICENSE"), os.path.join(_pacchetto, "LICENSE"))
+shutil.copytree(os.path.join(_RADICE, "licenze"), os.path.join(_pacchetto, "licenze"), dirs_exist_ok=True)
