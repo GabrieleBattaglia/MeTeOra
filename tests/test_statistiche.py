@@ -716,3 +716,25 @@ def test_nelle_classifiche_un_indirizzo_ha_il_suo_titolo(tmp_path):
     assert any("icestreaming.rai.it" in r and r[:1].isdecimal() for r in righe)
     assert not any("watch?v=abc" in r for r in righe)
     assert pagina.nome("E:\\musica\\a.mp3") == "a.mp3"
+
+
+def test_una_scrittura_fallita_lascia_le_statistiche_da_salvare(tmp_path, monkeypatch):
+    # Rilievo R103: il segno si azzerava prima di scrivere, e un disco pieno
+    # le lasciava credere salvate.
+    import salvataggio
+
+    s, _o = _nuove(tmp_path)
+    s.conta("finiti")
+    assert s.modificate
+
+    def pieno(*_argomenti, **_opzioni):
+        raise OSError("disco pieno")
+
+    monkeypatch.setattr(salvataggio, "scrivi_testo", pieno)
+    with pytest.raises(OSError):
+        s.salva()
+    assert s.modificate
+    guasti = []
+    s.salva_in_disparte(al_guasto=guasti.append)
+    s._scrittura.join(5)
+    assert len(guasti) == 1 and s.modificate

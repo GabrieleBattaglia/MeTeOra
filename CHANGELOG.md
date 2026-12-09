@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.95] - 2026-12-09
+
+- Se il salvataggio delle statistiche non riesce, per esempio con il disco pieno, le statistiche restano da salvare e si riprova alla volta dopo, come già per lo schedario: prima si credevano salvate fino al cambiamento successivo. È il rilievo R103 della revisione 1 del codice.
+- La prova è in tests/test_statistiche.py.
+
 ## [3.31.94] - 2026-12-09
 
 - Riordino interno, senza cambiamenti per chi usa MeTeOra. La lettura sorvegliata in un filo, che lascia una cartella di rete che non risponde, era scritta tre volte, nella ricerca, nell'importazione delle playlist e nella pulizia all'avvio: ora è una funzione sola, in ricerca.py. Così la regola della durata di un sottobrano, che era in quattro moduli, è una funzione sola dello schedario. È il rilievo R101 della revisione 1 del codice.
