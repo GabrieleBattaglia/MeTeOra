@@ -117,6 +117,15 @@ def test_un_errore_http_non_apre_la_diretta():
         diretta.Lettura(f"http://127.0.0.1:{porta}/niente")
 
 
+def test_un_indirizzo_con_spazi_e_accenti_si_apre():
+    # Rilievo R85: il percorso e la domanda si codificano, e cio' che e' gia'
+    # codificato resta com'e'.
+    porta, richieste = _server([b"HTTP/1.0 200 OK\r\n\r\n" + b"b" * 10])
+    lettura = diretta.Lettura(f"http://127.0.0.1:{porta}/radio città/flusso%20uno.mp3?nome=è bello&x=1")
+    lettura.close()
+    assert richieste[0].startswith("GET /radio%20citt%C3%A0/flusso%20uno.mp3?nome=%C3%A8%20bello&x=1 HTTP/1.1")
+
+
 def test_chiusa_non_legge_piu():
     porta, _richieste = _server([b"HTTP/1.0 200 OK\r\n\r\n" + b"b" * 10])
     lettura = diretta.Lettura(f"http://127.0.0.1:{porta}/stream")

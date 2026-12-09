@@ -2,6 +2,11 @@
 
 Tutti i cambiamenti e le novità introdotte nelle versioni di MeTeOra.
 
+## [3.31.80] - 2026-12-09
+
+- Una radio il cui indirizzo ha uno spazio o una lettera accentata, anche dopo un rinvio, si apre con la lettura di MeTeOra: il percorso della richiesta si codifica, e ciò che è già codificato resta com'è. Prima la richiesta falliva: sul PC la radio passava alla lettura di libmpv per tutta la sessione, perdendo quella nata per le distorsioni della issue 46 e i titoli letti da MeTeOra, e sullo speaker Cast non suonava affatto. È il rilievo R85 della revisione 1 del codice.
+- La prova è in tests/test_diretta.py: sul codice di prima falliva.
+
 ## [3.31.79] - 2026-12-09
 
 - Il lettore ombra, quello che con uno speaker Cast legge i sottotitoli di un video del disco, non si chiude più mentre il suo filo gli sta chiedendo la posizione: all'uscita la chiusura aspetta la domanda in corso, e dopo non ne parte nessun'altra. Prima, in una finestra di microsecondi, la libreria poteva essere distrutta sotto una lettura, con un comportamento non definito proprio all'uscita. È il rilievo R84 della revisione 1 del codice.

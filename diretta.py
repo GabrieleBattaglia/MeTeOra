@@ -1,6 +1,6 @@
 # MeTeOra, le dirette lette da MeTeOra: le radio HTTP passate a libmpv senza la sua lettura di rete.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 12/11/2026: nasce con la 3.11.0, issue 46, con le correzioni della rilettura di un sottoagente. Nella 3.11.1 il tipo, per lo speaker Cast. Nella 3.11.6 il filtro dei fotogrammi MP3 e AAC per lo speaker. Nella 3.12.0 le liste con il video riconosciute. Nella 3.31.40 solo le cifre da 0 a 9 nel codice della risposta.
+# 12/11/2026: nasce con la 3.11.0, issue 46, con le correzioni della rilettura di un sottoagente. Nella 3.11.1 il tipo, per lo speaker Cast. Nella 3.11.6 il filtro dei fotogrammi MP3 e AAC per lo speaker. Nella 3.12.0 le liste con il video riconosciute. Nella 3.31.40 solo le cifre da 0 a 9 nel codice della risposta. Nella 3.31.80 percorso_della_richiesta.
 
 """Le dirette HTTP lette da MeTeOra (issue 46, 3.11.0).
 
@@ -50,6 +50,12 @@ FINESTRA_DELLE_RIPROVE = 60.0
 # La pausa prima di ricollegarsi, che cresce a ogni riprova, fino a due secondi.
 PAUSA_DELLE_RIPROVE = 0.5
 RINVII = 6
+# I caratteri che il percorso e la domanda di una richiesta tengono come
+# sono: i riservati e il percento, cosi' quelli gia' codificati restano
+# intatti. Gli altri, come uno spazio o una lettera accentata, si codificano:
+# http.client li rifiutava, e la radio passava a libmpv per tutta la sessione
+# sul PC, o non suonava allo speaker (3.31.80, rilievo R85).
+_RISERVATI = "/%:@!$&'()*+,;=?[]~"
 # Le estensioni delle liste e delle dirette a pezzi, e i tipi delle liste,
 # che restano a libmpv.
 DA_LIBMPV = (".m3u8", ".m3u", ".pls", ".mpd", ".xspf", ".asx")
@@ -306,6 +312,16 @@ class Fotogrammi:
         return None
 
 
+def percorso_della_richiesta(parti):
+    """Il percorso e la domanda di un indirizzo diviso da urlsplit, come li
+    vuole http.client: codificati, con _RISERVATI intatti (3.31.80, rilievo
+    R85)."""
+    percorso = urllib.parse.quote(parti.path or "/", safe=_RISERVATI)
+    if parti.query:
+        percorso += "?" + urllib.parse.quote(parti.query, safe=_RISERVATI)
+    return percorso
+
+
 def _contesto_tls():
     """Come libmpv, che di serie non verifica i certificati: molte radio li
     hanno scaduti, autofirmati o con la catena incompleta."""
@@ -394,8 +410,7 @@ class Lettura:
             if parti.username:
                 credenziali = f"{urllib.parse.unquote(parti.username)}:{urllib.parse.unquote(parti.password or '')}"
                 intestazioni["Authorization"] = "Basic " + base64.b64encode(credenziali.encode("utf-8")).decode("ascii")
-            percorso = (parti.path or "/") + (f"?{parti.query}" if parti.query else "")
-            connessione.request("GET", percorso, headers=intestazioni)
+            connessione.request("GET", percorso_della_richiesta(parti), headers=intestazioni)
             risposta = connessione.getresponse()
             dove = risposta.getheader("Location")
             if risposta.status in (301, 302, 303, 307, 308) and dove:
