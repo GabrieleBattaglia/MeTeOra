@@ -223,3 +223,33 @@ def test_il_motore_suona_un_vgm(tmp_path):
         assert m.sottobrano == 1 and isinstance(m._attivo.flusso.brano, chip.BranoChip)
     finally:
         m.chiudi()
+
+
+def test_un_file_che_dichiara_ore_si_rende_al_piu_per_un_ora(tmp_path, monkeypatch):
+    # Rilievo R107: la durata dichiarata non aveva tetto, e il vettore della
+    # resa si prende su di lei; un MemoryError non era OSError; e un file
+    # sostituito teneva le informazioni vecchie.
+    import types
+
+    finto = types.SimpleNamespace(length=2_000_000_000, loop_length=0, play_length=0, fade_length=0)
+    assert chip._durata_di(finto)[0] == chip.DURATA_MASSIMA
+    finto = types.SimpleNamespace(length=0, loop_length=1, play_length=2_000_000_000, fade_length=0)
+    secondi, inizio, dissolvenza = chip._durata_di(finto)
+    assert secondi == chip.DURATA_MASSIMA and inizio + dissolvenza == chip.DURATA_MASSIMA * 1000
+
+    def senza_memoria(*_argomenti, **_opzioni):
+        raise MemoryError
+
+    percorso = nsf_di_prova(tmp_path / "prova.nsf")
+    monkeypatch.setattr(chip.np, "zeros", senza_memoria)
+    with pytest.raises(OSError, match="libgme non suona"):
+        chip.BranoChip(percorso, 1, 10.0)
+    monkeypatch.undo()
+    assert sottobrani.info(percorso)["sottobrani"] == 3
+    nsf_di_prova(tmp_path / "altro.nsf")
+    with open(tmp_path / "altro.nsf", "rb") as f:
+        altro = f.read()
+    with open(percorso, "wb") as f:
+        f.write(altro + b"\0" * 7)
+    assert sottobrani.info(percorso)["sottobrani"] == 3
+    assert len([chiave for chiave in chip._INFORMAZIONI if chiave[0] == percorso]) == 2

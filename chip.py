@@ -1,6 +1,6 @@
 # MeTeOra, la musica delle console: libgme, resa in RAM come i SID.
 # Autori: Gabriele Battaglia (IZ4APU) & ClaudIA (Claude Opus 5.5, UltraCode).
-# 03/10/2026: nasce con la tappa 8. Nella 1.113.1 le informazioni di un file di cui libgme non legge nessun brano hanno titolo, autore e copyright vuoti, e lo schedario non cade piu' (issue 24). Nella 3.31.3 il file lo legge Python e libgme riceve i byte, cosi' si aprono anche le cartelle con lettere accentate. Nella 3.31.73 apri_flusso con sid.flusso_condiviso.
+# 03/10/2026: nasce con la tappa 8. Nella 1.113.1 le informazioni di un file di cui libgme non legge nessun brano hanno titolo, autore e copyright vuoti, e lo schedario non cade piu' (issue 24). Nella 3.31.3 il file lo legge Python e libgme riceve i byte, cosi' si aprono anche le cartelle con lettere accentate. Nella 3.31.73 apri_flusso con sid.flusso_condiviso. Nella 3.31.99 la durata resa ha un tetto, e le informazioni seguono il file.
 
 """La musica delle console con libgme, Game Music Emu (tappa 8).
 
@@ -39,6 +39,10 @@ CODA = 1.0
 # Il file piu' pesante che si legge per darlo a libgme, anche dopo aver
 # tolto gzip: i file delle console pesano da pochi KB a qualche MB.
 PESO_MASSIMO = 64 << 20
+# La durata piu' lunga che si rende in RAM, circa 690 MB: un file rovinato
+# puo' dichiarare centinaia di ore, e il vettore della resa si prende sulla
+# durata (3.31.99, rilievo R107).
+DURATA_MASSIMA = 3600.0
 # libgme apre un file solo per leggerne le informazioni con questa frequenza.
 _SOLO_INFORMAZIONI = -1
 
@@ -164,14 +168,18 @@ def _m3u_del_file(percorso):
 
 def _durata_di(info):
     """(secondi totali, millisecondi a cui comincia la dissolvenza, o -1 se
-    il brano finisce da se', millisecondi della dissolvenza)."""
+    il brano finisce da se', millisecondi della dissolvenza). I secondi
+    totali al piu' DURATA_MASSIMA, e la dissolvenza dentro di loro."""
     if info.length > 0 and info.loop_length == 0:
         # Il file dice che il brano finisce, senza ritornello.
-        return info.length / 1000 + CODA, -1, 0
-    dissolvenza = info.fade_length if info.fade_length > 0 else round(DISSOLVENZA * 1000)
-    return (info.play_length + dissolvenza) / 1000, info.play_length, dissolvenza
+        return min(info.length / 1000 + CODA, DURATA_MASSIMA), -1, 0
+    dissolvenza = min(info.fade_length if info.fade_length > 0 else round(DISSOLVENZA * 1000), round(DURATA_MASSIMA * 1000))
+    inizio = min(info.play_length, round(DURATA_MASSIMA * 1000) - dissolvenza)
+    return (inizio + dissolvenza) / 1000, inizio, dissolvenza
 
 
+# Le informazioni lette, per (percorso, dimensione, data): un file
+# sostituito sul disco si rilegge (3.31.99, rilievo R107).
 _INFORMAZIONI = {}
 _INFORMAZIONI_BLOCCO = threading.Lock()
 
@@ -183,9 +191,14 @@ def info(percorso):
     non legge il file. Titolo, autore, copyright e sistema vengono dal primo
     brano che libgme legge, e restano vuoti se non ne legge nessuno, come con
     un .m3u che nomina solo brani che il file non ha (issue 24)."""
+    try:
+        stato = os.stat(percorso)
+    except OSError:
+        return None
+    chiave = (percorso, stato.st_size, stato.st_mtime_ns)
     with _INFORMAZIONI_BLOCCO:
-        if percorso in _INFORMAZIONI:
-            return _INFORMAZIONI[percorso]
+        if chiave in _INFORMAZIONI:
+            return _INFORMAZIONI[chiave]
     risultato = None
     if presente():
         gme = _gme()
@@ -216,7 +229,7 @@ def info(percorso):
             finally:
                 gme.gme_delete(emu)
     with _INFORMAZIONI_BLOCCO:
-        _INFORMAZIONI[percorso] = risultato
+        _INFORMAZIONI[chiave] = risultato
     return risultato
 
 
@@ -231,8 +244,13 @@ class BranoChip(sid.BranoSid):
     def __init__(self, percorso, traccia, secondi):
         gme = _gme()
         # Il vettore prima dell'emulatore, come i SID e i MIDI (3.31.73, rilievo R76).
-        self.totale = int(secondi * sid.FREQUENZA) * sid.CANALI
-        self.dati = np.zeros(self.totale, dtype=np.int16)
+        self.totale = int(min(secondi, DURATA_MASSIMA) * sid.FREQUENZA) * sid.CANALI
+        try:
+            self.dati = np.zeros(self.totale, dtype=np.int16)
+        except MemoryError as e:
+            # Non e' OSError: diventava un errore interno al posto della frase
+            # che dice che il brano non suona (3.31.99, rilievo R107).
+            raise OSError(f"libgme non suona il brano {traccia} di {percorso}: {e or type(e).__name__}") from e
         self._emu, self._byte = _apri(percorso, sid.FREQUENZA)
         errore = gme.gme_start_track(self._emu, traccia - 1)
         puntatore = ctypes.POINTER(_Info)()

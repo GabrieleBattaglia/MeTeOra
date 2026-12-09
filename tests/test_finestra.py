@@ -10918,13 +10918,16 @@ def test_file_delle_console_con_un_sottobrano_senza_durata(finestra, monkeypatch
     # libgme puo' non sapere la durata di un sottobrano: la plancia somma
     # quelle note e dice a parte quanti ne restano senza, come per le
     # cartelle, invece di cadere con la somma di un None. Il file non c'e':
-    # le sue informazioni si mettono in memoria al posto di quelle di libgme.
+    # le sue informazioni prendono il posto di quelle di libgme. Dalla
+    # 3.31.99 la memoria di chip e' legata a dimensione e data del file, che
+    # qui non c'e' (rilievo R107).
     import chip
 
     gioco = os.path.join(r"C:\m", "gioco.nsf")
     durate = [150.0, 120.0, None, 240.0, 240.0]
-    monkeypatch.setitem(chip._INFORMAZIONI, gioco, {"sottobrani": 5, "iniziale": 1, "durate": durate, "titoli": [""] * 5,
-        "titolo": "Gioco", "autore": "", "copyright": "", "sistema": ""})
+    sue = {"sottobrani": 5, "iniziale": 1, "durate": durate, "titoli": [""] * 5, "titolo": "Gioco", "autore": "", "copyright": "", "sistema": ""}
+    vera = chip.info
+    monkeypatch.setattr(chip, "info", lambda percorso: sue if percorso == gioco else vera(percorso))
     pl = _playlist_con_le_schede(finestra, "Console", [("gioco.nsf", {"durata": 150.0, "sottobrani": 5, "durate_sid": durate})])
     finestra.albero.Expand(finestra.nodo_playlist)
     nodo = finestra._nodo_della_playlist(pl)
